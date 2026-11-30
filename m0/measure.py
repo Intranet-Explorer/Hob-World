@@ -48,6 +48,9 @@ WARMTH = [
 ]
 
 
+SAY = {"look": "look at", "sleep": "sleep in"}     # how a verb reads in the list; the answer still names the verb
+
+
 def feel(scale, value):
     for floor, words in scale:
         if value >= floor:
@@ -134,13 +137,13 @@ def situation(rng):
 
     lines.append("")
     lines.append("What you can do now:")
-    lines += [f"- {verb} {target}" for verb, target in acts]
+    lines += [f"- {SAY.get(verb, verb)} {target}" for verb, target in acts]
     if blocked:
         lines.append("Out of reach: " + "; ".join(blocked) + ".")
     lines.append("")
     lines.append('Answer with JSON: {"thought": one or two sentences to yourself, "action": the verb, '
                  '"target": what you do it to, "goal": what you are working toward}. '
-                 "Pick exactly one line from the list.")
+                 "Pick exactly one line from the list. The action is its first word.")
     return s, "\n".join(lines), acts
 
 
