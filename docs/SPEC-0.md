@@ -1,6 +1,6 @@
 # Hob World: SPEC 0, one hob in the lab
 
-28 November 2026, decisions added 29 November.
+28 November 2026. Decisions added 29 November. Revised 30 November after M0 and M1: section 15 lists what changed.
 
 ## 1. The question
 
@@ -38,10 +38,10 @@ One room, held as plain data. No map, no pathfinding. Things are near or far, an
 
 | Thing | What it does | What it needs |
 | --- | --- | --- |
-| Root bed | Grows roots. Six ready at the start, one more every third of a day | Watering once a day, or growth stops |
+| Root bed | Grows roots. Six ready at the start, one more every third of a day, eight at most | Watering once a day, or growth stops |
 | Water pump | Fills the can | Nothing |
-| Woodpile | Holds logs | Chopping with the axe to make firewood |
-| Stove | Cooks roots, warms the room at night | Firewood, and lighting |
+| Woodpile | Holds logs. Six at the start, two more left each morning | Chopping with the axe to make firewood |
+| Stove | Cooks roots, warms the room at night. Lighting it loads up to six pieces, which burn twelve hours | Firewood, and lighting |
 | Bed | Sleep | Nothing |
 | Bench | Where things are joined or shaped | Materials |
 | Scrap corner | Sticks, string, clay, stones, a broken basket | Nothing |
@@ -49,12 +49,13 @@ One room, held as plain data. No map, no pathfinding. Things are near or far, an
 **The food chain.** Dig a root, chop wood, light the stove, cook, eat. A raw root can be eaten and is worth a
 quarter of a cooked one. That keeps a struggling hob alive long enough to learn, and makes cooking worth the work.
 
-**Improvement has to pay.** A mended basket carries four roots where hands carry one. A sharpened stick digs in
-half the time. A clay pot cooks three roots on one fire. These are real numbers in the world, so a hob that makes
-a tool gets its day back.
+**Improvement has to pay.** A mended basket is slung on the back and carries four roots where hands carry one. A
+sharpened stick digs in half the time. A clay pot, held or left by the stove, cooks three roots in the time one
+takes. These are real numbers in the world. In M1 a scripted hob with all three worked 28% of its waking time
+against 34% without them, about an hour a day back.
 
-**Tuning target.** A competent hob covers its needs in about half its waking day. Milestone 1 proves that with a
-scripted hob before any model is attached.
+**Tuning target.** A competent hob covers its needs in about a third of its waking day. M1 measured 34% for a
+scripted hob that never wastes a step, which leaves a real mind room to make mistakes.
 
 ## 4. The body
 
@@ -65,14 +66,17 @@ is told how it feels.
 | --- | --- | --- | --- |
 | Hunger | Full to empty in 1.5 world days | Cooked root +40, raw root +10 | Starving: weakness builds |
 | Rest | Full to empty in 1.2 world days awake | Sleep, 8 world hours to refill | Collapses asleep where it stands |
-| Warmth | Only at night with the stove out, empty in one night | A lit stove, or the bed for half the loss | Cold: weakness builds at half the rate |
+| Warmth | Only at night with the stove out, empty in 200 minutes | A lit stove, or the bed for half the loss | Cold: weakness builds at half the rate |
 
-**Weakness is the road to death.** It rises while hunger or warmth sits at zero and falls slowly once the cause
-is fixed. It passes through three stages the hob feels and the page shows: weak (actions take half again as
+**Weakness is the road to death.** It rises while hunger or warmth sits at zero. It only mends during sleep in a
+warm room, about a fifth of the way back per night. It passes through three stages the hob feels and the page shows: weak (actions take half again as
 long), failing (twice as long), collapsed (can only eat or drink what is within reach). A full world day of
-starving kills. Cold can kill too, at half the rate.
+starving kills. Cold kills too, at half the rate: in M1 a fed hob that never lit a fire and never went to bed
+died of cold in about fifteen days. That is longer than a ten-day run, so within a run cold shows up as bad
+sleep, slower mending and a shorter road to death once hunger joins it. In bed with no fire it lives, and sleeps badly: rest comes back at half speed
+in a cold room.
 
-A hob that does nothing dies in about two and a half world days. Raw roots alone do not hold: it would need
+A hob that does nothing dies in about two and a half world days (2.43 in M1). Raw roots alone do not hold: it would need
 almost seven a day and the bed grows three, so the bed is stripped inside two days. Cooked, it needs fewer than
 two a day.
 
@@ -104,17 +108,19 @@ While a thought is in flight the body keeps doing what it was doing. The world n
 - the routines it knows, by name
 - the actions possible right now
 
-**What it returns.** A small JSON object, enforced by schema:
+**What it returns.** The possible actions are numbered, and the answer is a small JSON object, enforced by
+schema, that names one by its number:
 
 ```
 {
   "thought": "one or two sentences, private",
-  "action": "chop",
-  "target": "log",
-  "with": "axe",
+  "choice": 4,
   "goal": "get a fire going before dark"
 }
 ```
+
+M0 showed why. Asked for a verb and a target, the model was right about what it wanted and loose about how it
+wrote it ("sleep in the bed" where "sleep" was expected). A number cannot be misread.
 
 The goal is the hob's own and it carries between thoughts until the hob changes it. Nothing in the engine acts on
 it. It is there so the next thought continues instead of starting over.
@@ -124,18 +130,19 @@ works. Runs 1 to 5 use the same plain hob so the baseline is clean. Character as
 
 ## 6. Actions and results
 
-Fifteen verbs. Each takes world time, and the engine works out which are possible before every thought.
+Fifteen verbs. Each takes world time, and the engine works out which are possible before every thought. Going
+from one part of the room to another adds five minutes. Times are as tuned in M1.
 
 | Verb | Example | Takes |
 | --- | --- | --- |
 | take, put | take the axe, put the roots in the basket | moments |
-| dig | dig a root | 20 world minutes, 10 with a sharpened stick |
-| water | water the bed | 15 minutes, needs a full can |
-| fill | fill the can at the pump | 5 minutes |
-| chop | chop a log | 30 minutes, makes 3 firewood |
-| light | light the stove | 10 minutes, burns 1 firewood every 2 hours |
-| cook | cook a root | 25 minutes on a lit stove |
-| eat | eat a cooked root | 10 minutes |
+| dig | dig a root | 40 world minutes, 20 with a sharpened stick |
+| water | water the bed | 30 minutes, needs a full can |
+| fill | fill the can at the pump | 10 minutes |
+| chop | chop a log | 45 minutes, makes 3 firewood |
+| light | light the stove | 15 minutes, loads up to 6 firewood, each burns 2 hours |
+| cook | cook a root | 45 minutes on a lit stove |
+| eat | eat a cooked root | 15 minutes |
 | sleep | sleep in the bed | until rested, or until woken by a need |
 | join | join the stick and the string | 30 minutes at the bench |
 | shape | shape the clay, sharpen the stick | 40 minutes at the bench |
@@ -149,12 +156,20 @@ returns "nothing new" and still costs five minutes. Sleeping when not tired fail
 **Only possible actions are offered,** each with its target. Alongside them the hob gets one line on what is out
 of reach and why ("cooking: the stove is cold"). That line is how it finds the next step without being handed it.
 
+**A wrong pick is a failed action, not a fault.** If the answer names something that is not possible, the world
+says why and five minutes are gone. Only an answer that is not valid JSON is asked again, once.
+
 **Results are specific.** "You chopped the log into three pieces of firewood." "The stove will not light: there
 is no firewood in it." "You joined the stick and the string. It holds, but it does nothing yet." A failed action
 costs its time.
 
+**Friction is said out loud.** The world tells the hob what its limits cost it: "You can only carry one root in
+your hands, so the rest stay in the ground." "It was slow work with bare hands." "You could only cook the one at
+a time." "You were not hungry and it did you little good." In M0 the model never once looked at the scrap corner,
+because nothing gave it a reason to. A tool should answer a problem the hob has already felt.
+
 **Making things.** Joining and shaping follow a small table of what the scrap can become: a mended basket, a
-sharpened stick, a clay pot, a rake, a lid. Anything else joins into a harmless object with no use. The hob is
+sharpened stick and a clay pot. Anything else joins into a harmless object with no use. The hob is
 never told the table. It finds out by looking and trying.
 
 ## 7. Routines
@@ -193,14 +208,14 @@ Nothing is written to memory by the engine on the hob's behalf, except the recor
 The brain is sized first this time. Milestone 0 is a measurement, and the numbers below are estimates until it is
 done.
 
-- **The model.** qwen3.8:27b through Ollama on the lab Mac, the same brain PetProject used, so results compare.
+- **The model.** `qwen3.8:27b-mlx` through Ollama on the lab Mac.
   Thinking mode off for ordinary thoughts, on for the night's reflection.
-- **What we know.** In the last Jev round this model answered a 280-token choice in a median 1.7 seconds. A
-  thought here returns a little more, so expect 2 to 4 seconds.
+- **What M0 measured.** 200 thoughts: 2.57 seconds at the median, 3.01 at the 90th percentile, 6.24 at worst.
+  About 23 thoughts a minute. One answer in 200 was not valid JSON.
 - **Watch speed.** One world hour is one real minute, so a world day is 24 minutes. Actions take 5 to 40 real
   seconds and a thought fits inside one.
 - **Lab speed.** Time jumps straight to the end of the current action. Only the model's time is real. At about
-  50 thoughts a world day, a ten-day run should take under an hour and five runs fit in an evening.
+  50 thoughts a world day, a ten-day run takes about 21 minutes and a batch of five under two hours.
 
 If the measurement comes in much worse than this, the answer is a smaller prompt or a second machine, decided
 then. The world does not get a thought ration bolted on afterwards.
@@ -288,3 +303,31 @@ Settled on 29 November:
   to the hob happens in separate runs.
 - **The lab Mac runs it.** M0 is measured there.
 - **The hob is called Wick.** Its first real problem is keeping a fire lit.
+
+## 15. What changed after M0 and M1
+
+M0 (30 November, 200 thoughts on the lab Mac) and M1 (the world built and run with scripted hobs) moved these:
+
+- **Numbered choices** replace verb and target in the answer (section 5).
+- **A wrong pick fails honestly** and costs five minutes. It is not a fault (section 6).
+- **Friction is said out loud** in results, so tools answer felt problems (section 6).
+- **Wasted eating says so** (section 6).
+- **Times roughly doubled** so that a perfect hob works about a third of its day (sections 3 and 6).
+- **The stove takes a load.** Lighting loads up to six pieces and wood left beside it is not burned. Without
+  this a lit stove ate every piece of firewood in the room (section 3).
+- **Two logs arrive each morning.** That is exactly one night's fire, so wood has to be managed (section 3).
+- **The basket is worn, not held,** and the pot works from beside the stove. With only two hands, three tools
+  left no way to hold an axe (section 3).
+- **Weakness mends only in warm sleep,** which is what makes the fire matter beyond cooking (section 4).
+- **Three things can be made,** not five. The rake and the lid had no use yet (section 6).
+
+M1's checks, all passing in `tests/test_m1.py`:
+
+| Hob | Result |
+| --- | --- |
+| Does nothing | Dies of hunger at 2.43 world days |
+| Eats only raw roots | Dies of hunger inside ten days |
+| Fed, but never lights a fire or goes to bed | Dies of cold at about fifteen days |
+| Follows the food chain | Alive at ten days, working 34% of its waking time, never weak |
+| The same, after making all three tools | Alive at ten days, working 28% |
+

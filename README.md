@@ -12,11 +12,17 @@ gets built until Wick can keep itself alive and then do something nobody told it
 
 ## Where it stands
 
-Nothing runs yet. The spec is written and the first step is a measurement.
+The world is built and checked. The mind is next.
 
-- [docs/SPEC-0.md](docs/SPEC-0.md): the whole plan for hob one, with the pass bar set before any code.
-- [m0/measure.py](m0/measure.py): milestone 0. It times the brain on the lab machine and checks that it answers
-  in the shape the engine will need.
+- **M0, done.** The brain was timed on the lab machine: 2.57 seconds a thought, about 23 a minute, and one
+  unusable answer in 200. Given stakes and no idle options, the model worked. It also never once looked at the
+  scrap corner, which shaped what the world now tells it.
+- **M1, done.** The room, the body, fifteen actions and the log, with no model attached. A hob that does nothing
+  dies in two and a half world days. One that follows the food chain lives ten, working a third of its waking
+  time. One that makes tools works less.
+- **M2, next.** Attach the model and let it choose.
+
+The plan is [docs/SPEC-0.md](docs/SPEC-0.md).
 
 ## The pass bar
 
@@ -24,13 +30,19 @@ Nothing runs yet. The spec is written and the first step is a measurement.
 2. **Goes beyond eating.** Once fed, it does something no prompt asked for, in three of five runs.
 3. **Learns.** Feeding itself costs fewer thoughts at the end than at the start.
 
-## Running the measurement
+## Running it
 
-Needs Python 3.9 or later and [Ollama](https://ollama.com) with the model pulled.
+Needs Python 3.9 or later. Nothing to install.
 
 ```sh
-python3 m0/measure.py            # 200 thoughts against qwen3.8:27b
-python3 m0/measure.py --n 20     # a quick look
+python3 -m hob.run --hob idle              # does nothing, and dies
+python3 -m hob.run --hob steady --show     # follows the food chain, every action printed
+python3 -m hob.run --hob toolmaker         # the same, after a morning at the bench
+python3 -m unittest discover tests         # M1's checks
 ```
 
-It writes `m0/RESULTS.md`.
+The brain measurement needs [Ollama](https://ollama.com) with the model pulled:
+
+```sh
+python3 m0/measure.py --model qwen3.8:27b-mlx
+```
