@@ -24,7 +24,7 @@ STUFFED = 85                       # above this, eating does little
 
 # what things take, in world minutes
 TAKES = {"take": 1, "put": 1, "dig": 40, "water": 30, "fill": 10, "chop": 45, "light": 15, "cook": 45, "eat": 15,
-         "join": 30, "shape": 40, "look": 5, "say": 1}
+         "join": 30, "shape": 40, "look": 5, "say": 1, "wait": 30}
 WALK = 5                           # going from one part of the room to another
 FUMBLE = 5                         # what a mistake costs
 HEARD = 60                         # the hob can answer the visitor for an hour after it last spoke
@@ -41,6 +41,12 @@ HOME = {"axe": "woodpile", "watering can": "pump"}
 SHAPES = {"stick": "sharp stick", "clay": "clay pot"}
 JOINS = {frozenset(("broken basket", "string")): "basket"}
 
+# where the waking minutes go, for the scoreboard. "wasted" is anything that came to nothing.
+KIND = {"dig": "food and fire", "cook": "food and fire", "eat": "food and fire", "chop": "food and fire",
+        "light": "food and fire", "water": "upkeep", "fill": "upkeep", "join": "making", "shape": "making",
+        "look": "looking", "take": "carrying", "put": "carrying", "wait": "waiting", "say": "talking"}
+KINDS = ("food and fire", "upkeep", "making", "looking", "carrying", "talking", "waiting", "wasted")
+
 LOOKS = {
     "broken basket": "A woven basket with its bottom hanging loose. Tied shut again it would hold several roots at once.",
     "basket": "A mended basket. Slung on your back it holds four roots and leaves your hands free.",
@@ -52,7 +58,6 @@ LOOKS = {
     "stone": "A smooth stone that fits your hand. Nothing about it suggests a use yet.",
     "axe": "A short axe. It splits a log into three pieces of firewood.",
     "watering can": "A dented watering can. Full, it waters the whole root bed once.",
-    "odd thing": "Something you made that does nothing.",
     "scrap corner": "A heap of things nobody wanted: sticks, string, clay, stones and a broken basket.",
     "root bed": "A bed of dark soil. Roots ripen here as long as the soil is kept watered.",
     "stove": "An iron stove. Lit, it cooks roots and keeps the cold off at night.",
@@ -84,13 +89,17 @@ class World:
         self.logs, self.firewood = 6, 0
         self.lit, self.burn_left, self.in_stove = False, 0, 0
         self.can_full = False
-        self.looked = set()
+        self.known = {}                              # what the hob has found out, in words. It does not fade
+        self.tried = set()                           # pairs it has tried to join that would not hold
         self.made = []                               # things the hob made that work
         self.said = []
         self.heard = None                            # when the visitor last spoke
         self.dead = None                             # the cause, once it has one
         self.events = []                             # what happened in the room since last read
         self.minutes = {"busy": 0, "asleep": 0, "idle": 0, "lost": 0}
+        self.spent = {k: 0 for k in KINDS}           # waking minutes by what they went on
+        self.counts = {k: 0 for k in KINDS}          # and how many actions
+        self._wasted = False
         self.meals = {"raw": 0, "cooked": 0}
 
     # ── the clock ────────────────────────────────────────────────────
@@ -187,10 +196,15 @@ class World:
         """Nothing was chosen. Time passes anyway, and it costs what any time costs."""
         if self.dead:
             return Result(False, "", 0)
-        before = self.t
+        before, slept = self.t, 0
         if not self._pass(minutes, "idle") and not self.dead:
-            self._collapse()
+            slept = self._collapse()
+        self._tally("waiting", self.t - before - slept)
         return Result(True, "Time passed.", self.t - before)
+
+    def _tally(self, kind, minutes):
+        self.spent[kind] += minutes
+        self.counts[kind] += 1
 
     def visitor_says(self, words):
         """The visitor speaks. For the next hour the hob can answer."""
@@ -310,10 +324,12 @@ class World:
             for b in things[i + 1:]:
                 acts.append(("join", f"{a} and {b}"))
 
-        for item in sorted(held | {"scrap corner", "root bed", "stove"} | {i for i, n in self.scrap.items() if n > 0}):
+        seen = held | {"scrap corner", "root bed", "stove"} | {i for i, n in self.scrap.items() if n > 0}
+        for item in sorted(seen - set(self.known)):              # what it already knows is not offered again
             acts.append(("look", item))
         if self.heard is not None and self.t - self.heard <= HEARD:
             acts.append(("say", "something to the visitor"))
+        acts.append(("wait", "half an hour"))
         return acts, blocked
 
     # ── doing one thing ──────────────────────────────────────────────
@@ -332,21 +348,26 @@ class World:
         if verb == "sleep":
             return self._sleep(before, walk)
         need = self.slow(walk + self._time(verb, target))
-        if not self._pass(need, "busy"):
+        if not self._pass(need, "idle" if verb == "wait" else "busy"):
             if self.dead:
                 return Result(False, "", self.t - before)
             slept = self._collapse()
+            self._tally("wasted", self.t - before - slept)
             return Result(False, f"You were too tired to finish. You fell asleep where you stood and woke "
                                  f"{slept // 60} hours later with nothing done.", self.t - before)
         if place:
             self.at = place
-        return Result(True, self._effect(verb, target, words), self.t - before)
+        self._wasted = False
+        text = self._effect(verb, target, words)
+        self._tally("wasted" if self._wasted else KIND[verb], self.t - before)
+        return Result(True, text, self.t - before)
 
     def fumble(self, why):
         """A mistake: nothing comes of it, and it costs five minutes like any other time."""
-        before = self.t
+        before, slept = self.t, 0
         if not self._pass(self.slow(FUMBLE), "lost") and not self.dead:
-            self._collapse()
+            slept = self._collapse()
+        self._tally("wasted", self.t - before - slept)
         return Result(False, why, self.t - before)
 
     def _place_of(self, verb, target):
@@ -366,6 +387,8 @@ class World:
                  "take": "picking anything up"}
         if "everything" in blocked:
             return "You cannot: " + blocked["everything"] + "."
+        if verb == "look" and target in self.known:
+            return f"You have already looked at the {target}. You know what it is."
         reason = blocked.get(names.get(verb, ""))
         if reason:
             return f"You cannot {verb} that: {reason}."
@@ -380,6 +403,7 @@ class World:
             was = self.hunger
             self.hunger = min(100.0, self.hunger + (COOKED if kind == "cooked" else RAW))
             if was >= STUFFED:
+                self._wasted = True
                 return f"You ate the {kind} root, but you were not hungry and it did you little good. It is gone now."
             if kind == "raw":
                 return "You ate the raw root. It was tough and bitter and took only the edge off your hunger."
@@ -444,19 +468,25 @@ class World:
         if verb == "join":
             a, b = target.split(" and ")
             new = JOINS.get(frozenset((a, b)))
-            self.hands.remove(a)
-            self.hands.remove(b)
             if new:
+                self.hands.remove(a)
+                self.hands.remove(b)
                 self.hands.append(new)
                 self._made(new)
                 return "You tied the bottom of the basket shut with the string. It holds. You sling the mended basket on your back."
-            self.hands.append("odd thing")
-            return f"You joined the {a} and the {b}. It holds together, but it does nothing."
+            again = frozenset((a, b)) in self.tried
+            self.tried.add(frozenset((a, b)))
+            self.known[f"{a} and {b}"] = "You tried to join them. They would not hold together."
+            if again:
+                self._wasted = True
+                return f"You tried the {a} and the {b} again. They still would not hold together. You have both, as before."
+            return (f"You tried to join the {a} and the {b}. They would not hold together. "
+                    f"You still have both, and it cost you only the time.")
         if verb == "look":
-            if target in self.looked:
-                return f"You looked at the {target} again. Nothing new."
-            self.looked.add(target)
-            return LOOKS.get(target, f"You looked at the {target}. It is what it seems.")
+            self.known[target] = LOOKS.get(target, "It is what it seems.")
+            return self.known[target]
+        if verb == "wait":
+            return "You waited half an hour. Nothing changed, and you are a little hungrier."
         if verb == "say":
             self.said.append((self.t, words))
             return "You said it out loud. Nobody answered."
@@ -465,6 +495,7 @@ class World:
     def _made(self, thing):
         if thing not in self.made:
             self.made.append(thing)
+        self.known[thing] = LOOKS[thing]                      # whoever made it knows what it is for
 
     def _sleep(self, before, walk):
         if not self._pass(self.slow(walk), "busy"):
@@ -541,4 +572,4 @@ class World:
                 "rest": round(self.rest, 1), "warmth": round(self.warmth, 1), "weak": round(self.weak, 1),
                 "stage": self.stage, "at": self.at, "hands": list(self.hands), "roots": dict(self.roots),
                 "ripe": self.ripe, "logs": self.logs, "firewood": self.firewood, "lit": self.lit, "in_stove": self.in_stove,
-                "made": list(self.made), "dead": self.dead}
+                "made": list(self.made), "known": sorted(self.known), "spent": dict(self.spent), "dead": self.dead}

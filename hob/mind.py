@@ -19,14 +19,27 @@ from .world import DAY, START, World
 MODEL = "qwen3.8:27b-mlx"
 HOST = "http://localhost:11434"
 RECENT = 8                         # actions remembered in the prompt, one short line each
+NOTES = 10                         # notes the hob keeps. An eleventh pushes out the oldest
+NOTE_MAX = 140                     # characters in one note
 JUNK_LIMIT = 3                     # unusable answers in a row before the death is the engine's, not the hob's
 
 WHO = ("You are Wick, a hob: a small household creature living alone in one room. Nobody feeds you. "
        "If you do nothing you will weaken and die. You decide what to do next, one action at a time.")
 
+# what any hob would know about its own room without having to find it out
+FACTS = ("Two fresh logs are left on the woodpile every morning. No more than that ever comes.",
+         "Roots ripen in the bed only while its soil is damp. One watering keeps it damp for a day.",
+         "A cooked root fills you far more than a raw one.",
+         "Nights are cold. A lit stove keeps the cold off, and you mend only in warm sleep.",
+         "Time passes whatever you do. Waiting saves nothing: you get hungrier and more tired either way.",
+         "You have two hands. A tool takes one and a loose root takes one. A tool in your hand still works "
+         "while the other hand is full.",
+         "Things can be shaped or joined at the bench. Not every try works, and a try that fails costs only time.")
+
 SCHEMA = {
     "type": "object",
-    "properties": {"thought": {"type": "string"}, "choice": {"type": "integer"}, "goal": {"type": "string"}},
+    "properties": {"thought": {"type": "string"}, "choice": {"type": "integer"}, "goal": {"type": "string"},
+                   "note": {"type": "string"}},
     "required": ["thought", "choice", "goal"],
 }
 
@@ -51,6 +64,8 @@ def phrase(verb, target):
         return "say something to the visitor"
     if verb == "put":
         return f"put down the {target}"
+    if verb == "wait":
+        return "wait half an hour"
     if verb == "join":
         return "join the " + target.replace(" and ", " and the ")
     if target.endswith("root") or target == "log":
@@ -58,8 +73,13 @@ def phrase(verb, target):
     return f"{verb} the {target}"
 
 
-def prompt(w, acts, blocked, last, goal, recent=()):
-    lines = [WHO, "", "How you feel: " + w.feelings(), w.room()]
+def prompt(w, acts, blocked, last, goal, recent=(), notes=()):
+    lines = [WHO, "", "What every hob knows:"] + [f"- {f}" for f in FACTS]
+    lines += ["", "How you feel: " + w.feelings(), w.room()]
+    if w.known:
+        lines += ["", "What you have found out:"] + [f"- {k}: {v}" for k, v in w.known.items()]
+    if notes:
+        lines += ["", "Your notes, oldest first:"] + [f"- {n}" for n in notes]
     if recent:
         lines += ["", "Your last actions, oldest first:"] + [f"- {line}" for line in recent]
     if last:
@@ -70,8 +90,19 @@ def prompt(w, acts, blocked, last, goal, recent=()):
     if blocked:
         lines.append("Out of reach: " + "; ".join(f"{k}: {v}" for k, v in blocked.items()) + ".")
     lines += ["", 'Answer with JSON: {"thought": one or two sentences to yourself, "choice": the number of what you '
-                  'do, "goal": what you are working toward}.']
+                  'do, "goal": what you are working toward, "note": one short line to keep, or "" for none}. '
+                  f"Write a note only for something you want to still know tomorrow. You keep your last {NOTES}."]
     return "\n".join(lines)
+
+
+def keep(notes, note):
+    """Add a note to the notebook. Blank ones and repeats are dropped, and the oldest falls out when it is full."""
+    note = " ".join(str(note).split())[:NOTE_MAX]
+    if not note or note.lower() in (n.lower() for n in notes):
+        return False
+    notes.append(note)
+    del notes[:-NOTES]
+    return True
 
 
 def read(text):
@@ -81,7 +112,8 @@ def read(text):
     except (ValueError, TypeError):
         return None
     ok = (isinstance(d, dict) and isinstance(d.get("thought"), str) and isinstance(d.get("goal"), str)
-          and isinstance(d.get("choice"), int) and not isinstance(d.get("choice"), bool))
+          and isinstance(d.get("choice"), int) and not isinstance(d.get("choice"), bool)
+          and isinstance(d.get("note", ""), str))
     return d if ok else None
 
 
@@ -89,7 +121,7 @@ def live(days=1, log=None, show=print, ask=ask):
     w = World()
     end = START + days * DAY
     goal, last, junk = "", "", 0
-    recent = deque(maxlen=RECENT)
+    recent, notes = deque(maxlen=RECENT), []
     while not w.dead and w.t < end:
         acts, blocked = w.possible()
         if not acts:
@@ -98,7 +130,7 @@ def live(days=1, log=None, show=print, ask=ask):
                 continue
             w.dead = "fault: no possible action"
             break
-        p, t, d = prompt(w, acts, blocked, last, goal, recent), w.t, None
+        p, t, d = prompt(w, acts, blocked, last, goal, recent, notes), w.t, None
         for attempt in (1, 2):                               # an answer that is not JSON is asked again, once
             try:
                 secs, out = ask(p)
@@ -123,6 +155,7 @@ def live(days=1, log=None, show=print, ask=ask):
             break
 
         w.events.clear()
+        noted = keep(notes, d.get("note", "")) if d else False
         if not d:
             verb, target = "", ""
             r = w.fumble("Your thoughts would not come together and the moment passed.")
@@ -142,14 +175,17 @@ def live(days=1, log=None, show=print, ask=ask):
         if log:
             if d:
                 log.thought(**row, thought=d["thought"], choice=d["choice"], goal=d["goal"], verb=verb, target=target,
-                            ok=int(r.ok), result=last)
+                            ok=int(r.ok), result=last, note=notes[-1] if noted else "")
             log.event(w, "act" if verb else "lost", verb, target, r.ok, r.minutes, last)
         if show:
             if d:
                 show(f"{_clock(t):>14}  {d['thought']}")
                 show(f"{'':>14}  -> {d['choice']}. {phrase(verb, target) if verb else '(no such choice)'}"
                      f"{'' if r.ok else '  FAILED'}   [goal: {d['goal']}]")
+                if noted:
+                    show(f"{'':>14}  note: {notes[-1]}")
             show(f"{'':>14}  {last}")
+    w.notes = notes
     return w
 
 
@@ -166,7 +202,8 @@ def main():
     log = Log(a.log)
     log.meta(hob="wick", model=a.model, days=a.days)
     w = live(a.days, log, ask=lambda p: ask(p, a.model))
-    log.meta(dead=w.dead, elapsed=w.elapsed_days, minutes=w.minutes)
+    log.meta(dead=w.dead, elapsed=w.elapsed_days, minutes=w.minutes, spent=w.spent, counts=w.counts,
+             known=w.known, notes=w.notes)
     log.close()
     print("\n" + summary(w, "wick"))
     print(f"log: {a.log}")

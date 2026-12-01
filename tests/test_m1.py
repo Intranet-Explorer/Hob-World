@@ -90,11 +90,50 @@ class ResultsAreHonest(unittest.TestCase):
         self.assertFalse(r.ok)
         self.assertIn("not tired", r.text)
 
-    def test_looking_twice_tells_nothing_new(self):
+    def test_what_was_looked_at_stays_known_and_is_not_offered_again(self):
         w = World()
-        first = w.act("look", "broken basket").text
-        self.assertIn("several roots", first)
-        self.assertIn("Nothing new", w.act("look", "broken basket").text)
+        self.assertIn("several roots", w.act("look", "broken basket").text)
+        self.assertIn("several roots", w.known["broken basket"])
+        self.assertNotIn(("look", "broken basket"), w.possible()[0])
+        again = w.act("look", "broken basket")
+        self.assertFalse(again.ok)
+        self.assertIn("already looked", again.text)
+
+    def test_a_join_that_does_not_hold_leaves_both_things_whole(self):
+        w = World()
+        w.act("take", "axe")
+        w.act("take", "string")
+        r = w.act("join", "axe and string")
+        self.assertIn("would not hold", r.text)
+        self.assertEqual(sorted(w.hands), ["axe", "string"])
+        self.assertIn("axe and string", w.known)
+        self.assertEqual(r.minutes, 5 + 30)                  # the walk to the bench and the try
+
+    def test_what_it_makes_it_knows(self):
+        w = World()
+        w.act("take", "clay")
+        w.act("shape", "clay")
+        self.assertIn("three roots", w.known["clay pot"])
+
+    def test_waiting_is_always_offered_and_costs_what_time_costs(self):
+        w = World()
+        hunger = w.hunger
+        self.assertIn(("wait", "half an hour"), w.possible()[0])
+        r = w.act("wait", "half an hour")
+        self.assertEqual(r.minutes, 30)
+        self.assertIn("hungrier", r.text)
+        self.assertLess(w.hunger, hunger)
+        self.assertEqual(w.spent["waiting"], 30)
+
+    def test_waking_minutes_are_all_counted_by_kind(self):
+        w = World()
+        for verb, target in (("dig", "root"), ("eat", "raw root"), ("look", "stove"), ("take", "axe"),
+                             ("sleep", "bed"), ("wait", "half an hour")):
+            w.act(verb, target)
+        m = w.minutes
+        self.assertEqual(sum(w.spent.values()), m["busy"] + m["idle"] + m["lost"])
+        self.assertEqual(w.spent["food and fire"], 40 + 5)
+        self.assertEqual(w.spent["wasted"], 15 + 5)          # a root eaten on a full stomach, a sleep refused
 
     def test_only_offered_actions_succeed(self):
         w = World()
@@ -103,7 +142,8 @@ class ResultsAreHonest(unittest.TestCase):
             if w.dead or not acts:
                 break
             verb, target = acts[(w.t * 7) % len(acts)]
-            self.assertTrue(w.act(verb, target).ok, (verb, target))
+            r = w.act(verb, target)
+            self.assertTrue(r.ok or "too tired to finish" in r.text or w.dead, (verb, target, r.text))
 
 
 class TheLog(unittest.TestCase):

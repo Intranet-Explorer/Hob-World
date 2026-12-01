@@ -9,7 +9,7 @@ import argparse
 
 from .log import Log
 from .scripted import Idle, Steady, Toolmaker
-from .world import DAY, START, World
+from .world import DAY, KINDS, START, World
 
 HOBS = {"idle": Idle, "steady": Steady, "toolmaker": Toolmaker}
 
@@ -39,11 +39,14 @@ def summary(w, name):
     lines = [f"hob: {name}",
              (f"died of {w.dead} after {w.elapsed_days:.2f} world days ({w.clock()})" if w.dead
               else f"alive after {w.elapsed_days:.1f} world days"),
-             f"awake {awake / 60:.0f} h: working {100 * m['busy'] / awake:.0f}%, free {100 * m['idle'] / awake:.0f}%, "
-             f"lost to mistakes {100 * m['lost'] / awake:.0f}%",
-             f"asleep {m['asleep'] / 60:.0f} h",
+             f"awake {awake / 60:.0f} h, asleep {m['asleep'] / 60:.0f} h. Where the waking time went:"]
+    for kind in KINDS:
+        if w.counts[kind]:
+            lines.append(f"  {kind:<14}{100 * w.spent[kind] / awake:3.0f}%   {w.spent[kind] / 60:5.1f} h   {w.counts[kind]:4d} actions")
+    lines += [
              f"meals: {w.meals['cooked']} cooked, {w.meals['raw']} raw",
              f"made: {', '.join(w.made) if w.made else 'nothing'}",
+             f"found out about: {', '.join(sorted(w.known)) if w.known else 'nothing'}",
              f"at the end: hunger {w.hunger:.0f}, rest {w.rest:.0f}, warmth {w.warmth:.0f}, weakness {w.weak:.0f}"]
     return "\n".join(lines)
 

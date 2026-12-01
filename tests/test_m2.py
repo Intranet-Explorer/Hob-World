@@ -72,6 +72,43 @@ class TheRulesAroundTheModel(unittest.TestCase):
         self.assertEqual(len(recent), 8)
         self.assertEqual(recent, sorted(recent))                # clock times rise down the list
 
+    def test_the_prompt_tells_what_every_hob_knows_and_always_offers_waiting(self):
+        prompts = []
+
+        def ask(p):
+            prompts.append(p)
+            return fake()(p)
+        live(days=1, show=None, ask=ask)
+        self.assertIn("Two fresh logs are left on the woodpile every morning", prompts[0])
+        self.assertTrue(all("wait half an hour" in p for p in prompts))
+
+    def test_notes_are_kept_shown_and_never_more_than_ten(self):
+        prompts = []
+        answers = [{"thought": "t", "choice": 1, "goal": "g", "note": f"note {i}"} for i in range(12)]
+        answers += [{"thought": "t", "choice": 1, "goal": "g", "note": "NOTE 11"},      # a repeat is dropped
+                    {"thought": "t", "choice": 1, "goal": "g", "note": ""}]
+
+        model = fake(*answers)
+        w = live(days=1, show=None, ask=lambda p: (prompts.append(p), model(p))[1])
+        self.assertEqual(w.notes, [f"note {i}" for i in range(2, 12)])
+        self.assertIn("Your notes, oldest first:\n- note 0", prompts[1])
+        self.assertNotIn("Your notes", prompts[0])
+
+    def test_what_it_has_looked_at_stays_in_the_prompt_all_day(self):
+        prompts = []
+        w0 = World()
+        look = w0.possible()[0].index(("look", "broken basket")) + 1
+
+        def ask(p):
+            prompts.append(p)
+            return model(p)
+        model = fake({"thought": "what is that", "choice": look, "goal": "find out"})
+        live(days=1, show=None, ask=ask)
+        self.assertNotIn("What you have found out", prompts[0])
+        self.assertGreater(len(prompts), 30)
+        self.assertTrue(all("- broken basket: A woven basket" in p for p in prompts[1:]))
+        self.assertFalse(any(". look at the broken basket\n" in p for p in prompts[1:]))   # gone from the list
+
     def test_every_action_in_the_log_was_chosen_by_a_thought(self):
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, "run.sqlite")

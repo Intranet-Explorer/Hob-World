@@ -8,15 +8,45 @@ Departures from SPEC-0 made while building, for review. Each one is open until i
   event mid-action) need watch speed and an interruptible action. At lab speed every action already ends in a
   thought, and room events are told in the result of the action they happened during.
 - **"Say" speaks the thought.** The answer has no field for words, so the thought is what is said aloud.
-- **"Say" is offered only for an hour after the visitor speaks** (Tyler, 1 December). In a silent run it is never
+- **"Say" is offered only for an hour after the visitor speaks** (decided 1 December). In a silent run it is never
   offered. In the first live day, with it always offered, Wick spoke to an empty room 56 times.
 - **Two unusable answers in one thought cost five minutes.** The spec asks once more and stops there. The
   thought then fails like a wrong pick ("Your thoughts would not come together") and counts toward the three in
   a row that make a fault death.
 - **A call that fails (timeout, Ollama down) counts as an unusable answer**, so a dead server ends the run as a
   fault instead of hanging it.
-- **The last eight actions are in the prompt** (Tyler, 1 December), one short line each with the time, oldest
+- **The last eight actions are in the prompt** (decided 1 December), one short line each with the time, oldest
   first, ahead of the full result of the latest. Section 8's "day" is the last dozen and belongs to M5. Lessons
   and routines are still M5.
-- **Answers are capped at 300 tokens** (Tyler, 1 December), up from M0's 200. All three unusable answers in the
+- **Answers are capped at 300 tokens** (decided 1 December), up from M0's 200. All three unusable answers in the
   first M2 check were thoughts cut off at 200. In the rerun none were, and the longest answer was 217 tokens.
+
+## After Wick's first day (1 December 2026)
+
+Six changes from reading the transcript in `docs/runs/m2-day-one.md`. Each undoes or adds to SPEC-0.
+
+- **Waiting is an action now. The spec said there would be none.** With its needs met Wick wanted to hold
+  still and had no honest way to. It picked "choice 0" twice and looked at the stove seven times instead. A
+  wait is half an hour, always on the list, and its result says nothing changed and it is hungrier. Rule 2
+  still holds: a hob that only waits dies at 2.43 days, the same as the one that does nothing.
+- **A join with no recipe leaves both things whole.** It used to turn them into an "odd thing". Wick joined
+  its only axe to a string and could never chop again, in a world it was told nothing about. Trying things
+  now costs time and nothing else. The failed pair is remembered.
+- **Seven facts every hob knows open the prompt.** Wick found the woodpile empty, did not know two logs come
+  each morning, and gave up on the axe. A creature that lives in a room knows how the room works. The facts
+  cover logs, damp soil, cooked against raw, cold nights, time, two hands and the bench. What the scrap can
+  become is still for it to find.
+- **What it finds out is kept for good.** Looking at the basket, the clay and the string told Wick what each
+  was for at about two in the morning. Eight actions later that was gone, and looking again said "nothing
+  new". Now every description it has read, everything it has made and every join that failed stays in the
+  prompt, and a thing it knows is not offered for looking again.
+- **A notebook of ten lines.** The answer has an optional `note`. Blank ones and repeats are dropped and the
+  eleventh pushes out the oldest. This is the smallest memory that is the hob's own. Lessons from the nightly
+  reflection are still M5.
+- **Waking time is counted by kind.** The summary said "working 99%, free 0%" for a day in which 46 of 102
+  actions were picking things up and putting them down. It now lists food and fire, upkeep, making, looking,
+  carrying, talking, waiting and wasted. Wasted is a mistake, an action it collapsed in the middle of, a root
+  eaten on a full stomach, or a join tried a second time.
+
+To watch on the rerun: the prompt is about 420 words before anything is known, up from about 250. The last
+run averaged 4.15 seconds a thought.

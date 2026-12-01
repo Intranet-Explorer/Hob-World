@@ -150,8 +150,9 @@ from one part of the room to another adds five minutes. Times are as tuned in M1
 | say | say something to the visitor | moments |
 | do | do the routine "supper" | runs its steps |
 
-**What is deliberately missing.** There is no rest, wait, wander, watch or think. Looking at the same thing twice
-returns "nothing new" and still costs five minutes. Sleeping when not tired fails.
+**What is deliberately missing.** There is no rest, wander, watch or think. There is a wait, added after the
+first live day (section 15): half an hour passes, and it costs what half an hour costs. A thing already looked
+at is not offered again, because what it said stays in the prompt. Sleeping when not tired fails.
 
 **Only possible actions are offered,** each with its target. Alongside them the hob gets one line on what is out
 of reach and why ("cooking: the stove is cold"). That line is how it finds the next step without being handed it.
@@ -160,7 +161,7 @@ of reach and why ("cooking: the stove is cold"). That line is how it finds the n
 says why and five minutes are gone. Only an answer that is not valid JSON is asked again, once.
 
 **Results are specific.** "You chopped the log into three pieces of firewood." "The stove will not light: there
-is no firewood in it." "You joined the stick and the string. It holds, but it does nothing yet." A failed action
+is no firewood in it." "You tried to join the stick and the string. They would not hold together. You still have both." A failed action
 costs its time.
 
 **Friction is said out loud.** The world tells the hob what its limits cost it: "You can only carry one root in
@@ -331,3 +332,19 @@ M1's checks, all passing in `tests/test_m1.py`:
 | Follows the food chain | Alive at ten days, working 34% of its waking time, never weak |
 | The same, after making all three tools | Alive at ten days, working 28% |
 
+## 16. What changed after Wick's first day
+
+The first live day (1 December, 102 thoughts, `docs/runs/m2-day-one.md`) kept Wick alive and fed. It also showed
+six places where the world was working against it. The reasons are in `docs/DECISIONS.md`.
+
+- **Waiting is an action.** Half an hour, always offered, and the result says it bought nothing (section 6).
+- **A join that does not hold breaks nothing.** Both things stay in hand and only the time is lost. There is
+  no "odd thing" any more (section 6).
+- **The prompt opens with what every hob knows:** seven plain facts about the room. No recipes (section 5).
+- **What it finds out stays found out.** Anything looked at, made, or tried and failed is listed in every
+  prompt from then on, and is not offered for looking again (sections 5 and 8).
+- **A notebook.** The answer can carry one short note. The last ten are in every prompt (sections 5 and 8).
+- **The scoreboard counts waking time by kind:** food and fire, upkeep, making, looking, carrying, talking,
+  waiting, wasted. "Working" and "free" meant nothing for a live mind (section 10).
+
+Routines and the nightly reflection are still M5.
