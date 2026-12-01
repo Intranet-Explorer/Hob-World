@@ -48,5 +48,5 @@ Six changes from reading the transcript in `docs/runs/m2-day-one.md`. Each undoe
   carrying, talking, waiting and wasted. Wasted is a mistake, an action it collapsed in the middle of, a root
   eaten on a full stomach, or a join tried a second time.
 
-To watch on the rerun: the prompt is about 420 words before anything is known, up from about 250. The last
-run averaged 4.15 seconds a thought.
+To watch on the rerun: the prompt now starts at about 420 words, roughly 140 more than before, and grows
+with what Wick finds out. The last run averaged 4.15 seconds a thought.
