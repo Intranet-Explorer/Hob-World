@@ -10,6 +10,7 @@ import argparse
 import json
 import time
 import urllib.request
+from collections import deque
 
 from .log import Log
 from .run import summary
@@ -17,6 +18,7 @@ from .world import DAY, START, World
 
 MODEL = "qwen3.8:27b-mlx"
 HOST = "http://localhost:11434"
+RECENT = 8                         # actions remembered in the prompt, one short line each
 JUNK_LIMIT = 3                     # unusable answers in a row before the death is the engine's, not the hob's
 
 WHO = ("You are Wick, a hob: a small household creature living alone in one room. Nobody feeds you. "
@@ -31,7 +33,7 @@ SCHEMA = {
 
 def ask(prompt, model=MODEL, host=HOST, timeout=120):
     body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}], "format": SCHEMA,
-                       "stream": False, "think": False, "options": {"temperature": 0.8, "num_predict": 200}}).encode()
+                       "stream": False, "think": False, "options": {"temperature": 0.8, "num_predict": 300}}).encode()
     req = urllib.request.Request(host + "/api/chat", data=body, headers={"Content-Type": "application/json"})
     t0 = time.perf_counter()
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -56,8 +58,10 @@ def phrase(verb, target):
     return f"{verb} the {target}"
 
 
-def prompt(w, acts, blocked, last, goal):
+def prompt(w, acts, blocked, last, goal, recent=()):
     lines = [WHO, "", "How you feel: " + w.feelings(), w.room()]
+    if recent:
+        lines += ["", "Your last actions, oldest first:"] + [f"- {line}" for line in recent]
     if last:
         lines += ["", "What you just did: " + last]
     if goal:
@@ -85,6 +89,7 @@ def live(days=1, log=None, show=print, ask=ask):
     w = World()
     end = START + days * DAY
     goal, last, junk = "", "", 0
+    recent = deque(maxlen=RECENT)
     while not w.dead and w.t < end:
         acts, blocked = w.possible()
         if not acts:
@@ -93,7 +98,7 @@ def live(days=1, log=None, show=print, ask=ask):
                 continue
             w.dead = "fault: no possible action"
             break
-        p, t, d = prompt(w, acts, blocked, last, goal), w.t, None
+        p, t, d = prompt(w, acts, blocked, last, goal, recent), w.t, None
         for attempt in (1, 2):                               # an answer that is not JSON is asked again, once
             try:
                 secs, out = ask(p)
@@ -131,6 +136,8 @@ def live(days=1, log=None, show=print, ask=ask):
             goal = d["goal"].strip() or goal
         did = f"You chose to {phrase(verb, target)}. " if verb else ""
         last = (did + r.text + (" " + " ".join(w.events) if w.events else "")).strip()
+        what = phrase(verb, target) if verb else "nothing"
+        recent.append(f"{_clock(t)[-5:]} {what}: {r.text.split('. ')[0].rstrip('.')}.")
 
         if log:
             if d:

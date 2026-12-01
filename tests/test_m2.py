@@ -10,7 +10,7 @@ import unittest
 
 from hob.log import Log
 from hob.mind import live
-from hob.world import START
+from hob.world import START, World
 
 
 def fake(*answers):
@@ -42,6 +42,35 @@ class TheRulesAroundTheModel(unittest.TestCase):
         w = live(days=1, show=None, ask=fake("x", "y", "z"))
         self.assertTrue(w.dead.startswith("fault"), w.dead)
         self.assertEqual(w.t, START + 5)                     # one thought fumbled before the third junk answer
+
+    def test_in_a_silent_run_say_is_never_offered(self):
+        prompts = []
+
+        def ask(p):
+            prompts.append(p)
+            return fake()(p)
+        live(days=1, show=None, ask=ask)
+        self.assertGreater(len(prompts), 10)
+        self.assertFalse(any("visitor" in p for p in prompts))
+
+    def test_say_is_offered_for_an_hour_after_the_visitor_speaks(self):
+        w = World()
+        w.visitor_says("hello, Wick")
+        self.assertIn(("say", "something to the visitor"), w.possible()[0])
+        w.idle(61)
+        self.assertNotIn(("say", "something to the visitor"), w.possible()[0])
+
+    def test_the_prompt_holds_the_last_eight_actions_oldest_first(self):
+        prompts = []
+
+        def ask(p):
+            prompts.append(p)
+            return fake()(p)
+        live(days=1, show=None, ask=ask)
+        p = prompts[20]
+        recent = p.split("Your last actions, oldest first:\n")[1].split("\n\n")[0].splitlines()
+        self.assertEqual(len(recent), 8)
+        self.assertEqual(recent, sorted(recent))                # clock times rise down the list
 
     def test_every_action_in_the_log_was_chosen_by_a_thought(self):
         with tempfile.TemporaryDirectory() as d:

@@ -27,6 +27,7 @@ TAKES = {"take": 1, "put": 1, "dig": 40, "water": 30, "fill": 10, "chop": 45, "l
          "join": 30, "shape": 40, "look": 5, "say": 1}
 WALK = 5                           # going from one part of the room to another
 FUMBLE = 5                         # what a mistake costs
+HEARD = 60                         # the hob can answer the visitor for an hour after it last spoke
 BURN = 120                         # minutes one piece of firewood lasts
 LOAD = 6                           # pieces the stove takes when it is lit: a full stove burns twelve hours
 GROW = 480                         # minutes for a watered bed to ripen one more root
@@ -86,6 +87,7 @@ class World:
         self.looked = set()
         self.made = []                               # things the hob made that work
         self.said = []
+        self.heard = None                            # when the visitor last spoke
         self.dead = None                             # the cause, once it has one
         self.events = []                             # what happened in the room since last read
         self.minutes = {"busy": 0, "asleep": 0, "idle": 0, "lost": 0}
@@ -189,6 +191,11 @@ class World:
         if not self._pass(minutes, "idle") and not self.dead:
             self._collapse()
         return Result(True, "Time passed.", self.t - before)
+
+    def visitor_says(self, words):
+        """The visitor speaks. For the next hour the hob can answer."""
+        self.heard = self.t
+        self.events.append(f'The visitor said: "{words}"')
 
     # ── carrying ─────────────────────────────────────────────────────
     def carrying_roots(self):
@@ -305,7 +312,8 @@ class World:
 
         for item in sorted(held | {"scrap corner", "root bed", "stove"} | {i for i, n in self.scrap.items() if n > 0}):
             acts.append(("look", item))
-        acts.append(("say", "something to the visitor"))
+        if self.heard is not None and self.t - self.heard <= HEARD:
+            acts.append(("say", "something to the visitor"))
         return acts, blocked
 
     # ── doing one thing ──────────────────────────────────────────────
