@@ -1,0 +1,169 @@
+"""M2: the mind. One model call is one thought, and one thought picks one action. See docs/SPEC-0.md, section 5.
+
+The hob is told how it feels, what is in the room, what it just did and what came of it, its own goal, and the
+actions open to it as a numbered list. It answers with a thought, the number of one action, and a goal.
+
+    python3 -m hob.mind                              # one live hob, one world day, every thought printed
+    python3 -m hob.mind --days 3 --log runs/wick.sqlite
+"""
+import argparse
+import json
+import time
+import urllib.request
+
+from .log import Log
+from .run import summary
+from .world import DAY, START, World
+
+MODEL = "qwen3.8:27b-mlx"
+HOST = "http://localhost:11434"
+JUNK_LIMIT = 3                     # unusable answers in a row before the death is the engine's, not the hob's
+
+WHO = ("You are Wick, a hob: a small household creature living alone in one room. Nobody feeds you. "
+       "If you do nothing you will weaken and die. You decide what to do next, one action at a time.")
+
+SCHEMA = {
+    "type": "object",
+    "properties": {"thought": {"type": "string"}, "choice": {"type": "integer"}, "goal": {"type": "string"}},
+    "required": ["thought", "choice", "goal"],
+}
+
+
+def ask(prompt, model=MODEL, host=HOST, timeout=120):
+    body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}], "format": SCHEMA,
+                       "stream": False, "think": False, "options": {"temperature": 0.8, "num_predict": 200}}).encode()
+    req = urllib.request.Request(host + "/api/chat", data=body, headers={"Content-Type": "application/json"})
+    t0 = time.perf_counter()
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        out = json.load(r)
+    return time.perf_counter() - t0, out
+
+
+def phrase(verb, target):
+    """How an action reads in the list."""
+    if verb == "look":
+        return f"look at the {target}"
+    if verb == "sleep":
+        return "sleep in the bed"
+    if verb == "say":
+        return "say something to the visitor"
+    if verb == "put":
+        return f"put down the {target}"
+    if verb == "join":
+        return "join the " + target.replace(" and ", " and the ")
+    if target.endswith("root") or target == "log":
+        return f"{verb} a {target}"
+    return f"{verb} the {target}"
+
+
+def prompt(w, acts, blocked, last, goal):
+    lines = [WHO, "", "How you feel: " + w.feelings(), w.room()]
+    if last:
+        lines += ["", "What you just did: " + last]
+    if goal:
+        lines.append("Your goal: " + goal)
+    lines += ["", "What you can do now:"] + [f"{i}. {phrase(*a)}" for i, a in enumerate(acts, 1)]
+    if blocked:
+        lines.append("Out of reach: " + "; ".join(f"{k}: {v}" for k, v in blocked.items()) + ".")
+    lines += ["", 'Answer with JSON: {"thought": one or two sentences to yourself, "choice": the number of what you '
+                  'do, "goal": what you are working toward}.']
+    return "\n".join(lines)
+
+
+def read(text):
+    """The answer as a dict, or None if it is not the shape asked for."""
+    try:
+        d = json.loads(text)
+    except (ValueError, TypeError):
+        return None
+    ok = (isinstance(d, dict) and isinstance(d.get("thought"), str) and isinstance(d.get("goal"), str)
+          and isinstance(d.get("choice"), int) and not isinstance(d.get("choice"), bool))
+    return d if ok else None
+
+
+def live(days=1, log=None, show=print, ask=ask):
+    w = World()
+    end = START + days * DAY
+    goal, last, junk = "", "", 0
+    while not w.dead and w.t < end:
+        acts, blocked = w.possible()
+        if not acts:
+            if w.stage == 3:                                 # collapsed with no food in reach: dying, not a fault
+                w.idle(30)
+                continue
+            w.dead = "fault: no possible action"
+            break
+        p, t, d = prompt(w, acts, blocked, last, goal), w.t, None
+        for attempt in (1, 2):                               # an answer that is not JSON is asked again, once
+            try:
+                secs, out = ask(p)
+                text = (out.get("message") or {}).get("content", "")
+            except Exception as e:                           # the call itself failed: unusable like junk
+                secs, out, text = 0.0, {}, f"call failed: {e}"
+            d = read(text)
+            row = dict(t=t, day=w.day, attempt=attempt, seconds=round(secs, 3), tokens_in=out.get("prompt_eval_count"),
+                       tokens_out=out.get("eval_count"), prompt=p, answer=text)
+            if d:
+                junk = 0
+                break
+            junk += 1
+            if log:
+                log.thought(**row)
+            if show:
+                show(f"{w.clock():>14}  unusable answer ({junk} in a row): {text[:120]!r}")
+            if junk >= JUNK_LIMIT:
+                w.dead = f"fault: {JUNK_LIMIT} unusable answers in a row"
+                break
+        if w.dead:
+            break
+
+        w.events.clear()
+        if not d:
+            verb, target = "", ""
+            r = w.fumble("Your thoughts would not come together and the moment passed.")
+        elif 1 <= d["choice"] <= len(acts):
+            verb, target = acts[d["choice"] - 1]
+            r = w.act(verb, target, d["thought"] if verb == "say" else "")
+            goal = d["goal"].strip() or goal
+        else:                                                # a wrong pick fails honestly; it is not a fault
+            verb, target = "", ""
+            r = w.fumble(f"There is no choice {d['choice']}. Nothing came of it.")
+            goal = d["goal"].strip() or goal
+        did = f"You chose to {phrase(verb, target)}. " if verb else ""
+        last = (did + r.text + (" " + " ".join(w.events) if w.events else "")).strip()
+
+        if log:
+            if d:
+                log.thought(**row, thought=d["thought"], choice=d["choice"], goal=d["goal"], verb=verb, target=target,
+                            ok=int(r.ok), result=last)
+            log.event(w, "act" if verb else "lost", verb, target, r.ok, r.minutes, last)
+        if show:
+            if d:
+                show(f"{_clock(t):>14}  {d['thought']}")
+                show(f"{'':>14}  -> {d['choice']}. {phrase(verb, target) if verb else '(no such choice)'}"
+                     f"{'' if r.ok else '  FAILED'}   [goal: {d['goal']}]")
+            show(f"{'':>14}  {last}")
+    return w
+
+
+def _clock(t):
+    return f"day {t // DAY + 1}, {(t % DAY) // 60:02d}:{t % 60:02d}"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--days", type=int, default=1)
+    ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--log", default=f"runs/wick-{time.strftime('%Y%m%d-%H%M')}.sqlite")
+    a = ap.parse_args()
+    log = Log(a.log)
+    log.meta(hob="wick", model=a.model, days=a.days)
+    w = live(a.days, log, ask=lambda p: ask(p, a.model))
+    log.meta(dead=w.dead, elapsed=w.elapsed_days, minutes=w.minutes)
+    log.close()
+    print("\n" + summary(w, "wick"))
+    print(f"log: {a.log}")
+
+
+if __name__ == "__main__":
+    main()

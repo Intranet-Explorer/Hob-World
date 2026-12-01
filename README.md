@@ -12,7 +12,7 @@ gets built until Wick can keep itself alive and then do something nobody told it
 
 ## Where it stands
 
-The world is built and checked. The mind is next.
+The world is built and checked, and the model now chooses. The lab page is next.
 
 - **M0, done.** The brain was timed on the lab machine: 2.57 seconds a thought, about 23 a minute, and one
   unusable answer in 200. Given stakes and no idle options, the model worked. It also never once looked at the
@@ -20,7 +20,10 @@ The world is built and checked. The mind is next.
 - **M1, done.** The room, the body, fifteen actions and the log, with no model attached. A hob that does nothing
   dies in two and a half world days. One that follows the food chain lives ten, working a third of its waking
   time. One that makes tools works less.
-- **M2, next.** Attach the model and let it choose.
+- **M2, done.** The model reads how it feels, the room and a numbered list of actions, and picks one. In its
+  first live day it lived, cooked a meal and made a clay pot and a sharp stick. It also talked to an empty
+  room 56 times. Departures from the spec are in [docs/DECISIONS.md](docs/DECISIONS.md).
+- **M3, next.** The lab page.
 
 The plan is [docs/SPEC-0.md](docs/SPEC-0.md).
 
@@ -38,11 +41,12 @@ Needs Python 3.9 or later. Nothing to install.
 python3 -m hob.run --hob idle              # does nothing, and dies
 python3 -m hob.run --hob steady --show     # follows the food chain, every action printed
 python3 -m hob.run --hob toolmaker         # the same, after a morning at the bench
-python3 -m unittest discover tests         # M1's checks
+python3 -m unittest discover tests         # M1's and M2's checks
 ```
 
 The brain measurement needs [Ollama](https://ollama.com) with the model pulled:
 
 ```sh
 python3 m0/measure.py --model qwen3.8:27b-mlx
+python3 -m hob.mind                        # one live hob, one world day, every thought printed
 ```

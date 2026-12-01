@@ -11,6 +11,16 @@ class Log:
         self.db.execute("create table if not exists events (id integer primary key, t integer, day integer, "
                         "kind text, verb text, target text, ok integer, minutes integer, text text, body text)")
         self.db.execute("create table if not exists run (key text primary key, value text)")
+        self.db.execute("create table if not exists thoughts (id integer primary key, t integer, day integer, "
+                        "attempt integer, seconds real, tokens_in integer, tokens_out integer, prompt text, "
+                        "answer text, thought text, choice integer, goal text, verb text, target text, ok integer, "
+                        "result text)")
+
+    def thought(self, **row):
+        """One model call: what it was told, what it answered, and what came of it."""
+        self.db.execute(f"insert into thoughts ({', '.join(row)}) values ({', '.join('?' * len(row))})",
+                        tuple(row.values()))
+        self.db.commit()
 
     def meta(self, **kv):
         for k, v in kv.items():

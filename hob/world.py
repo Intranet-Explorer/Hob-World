@@ -317,10 +317,7 @@ class World:
         self.events.clear()
         acts, blocked = self.possible()
         if (verb, target) not in acts:
-            why = self._why_not(verb, target, blocked)
-            if not self._pass(self.slow(FUMBLE), "lost") and not self.dead:
-                self._collapse()
-            return Result(False, why, self.t - before)
+            return self.fumble(self._why_not(verb, target, blocked))
 
         place = self._place_of(verb, target)
         walk = WALK if place and place != self.at else 0
@@ -336,6 +333,13 @@ class World:
         if place:
             self.at = place
         return Result(True, self._effect(verb, target, words), self.t - before)
+
+    def fumble(self, why):
+        """A mistake: nothing comes of it, and it costs five minutes like any other time."""
+        before = self.t
+        if not self._pass(self.slow(FUMBLE), "lost") and not self.dead:
+            self._collapse()
+        return Result(False, why, self.t - before)
 
     def _place_of(self, verb, target):
         if verb == "take":
