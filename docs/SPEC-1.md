@@ -158,3 +158,27 @@ One line was spoken in three days and it got no answer. Wick never told Tallow t
 - **Two facts added.** The other cannot hear what you think. Saying something is the only way to agree who
   does what, ask, offer or object.
 - **"Answered" now means** a hob spoke while the other's words were still waiting on it.
+
+## 16. A self for each hob
+
+`docs/runs/pair-2/`: the speech fix worked when they spoke, and they spoke four times in three days. A request
+for a root was answered with a root. Otherwise both spent the run in what they called conserving energy, in a
+room that gives them no reason to deal with each other and with nothing in them but needs.
+
+Section 10 left character out. This puts a small one in, and it is the same for every hob in form:
+
+> You {habit}, and you {habit}. What you care about most is {pursuit}. You cannot stand {dread}. To you,
+> {other} is {stance}. When you talk, you {speech}.
+
+- **One frame, six slots.** Each slot is a kind of thing that moved choices when it was measured in the Jev
+  rounds: habits written as what a hob does, a pursuit, a thing it cannot stand, what the other is to it, how
+  it talks. No adjectives about its nature. The words are in `hob/selves.py`.
+- **Wick** counts its roots and grumbles, wants the fullest shelf in the room, cannot stand being taken from,
+  and takes Tallow for a light-fingered layabout.
+- **Tallow** picks things up to see what they could become and says its ideas out loud, wants to make
+  something nobody has made, cannot stand a quiet room, and takes Wick for a grump who is glad of the company.
+- **The opening is calmer.** Dying is still true. It now also says a hob that is fed, warm and rested is safe,
+  that its time is its own, and that sitting still stores nothing.
+- **`--plain` runs them with no selves,** so the two can be compared.
+
+Not yet known: whether six slots move this model at all against the pull of staying alive.

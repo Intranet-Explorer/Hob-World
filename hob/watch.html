@@ -150,7 +150,7 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const outcome = s => String(s ?? "").replace(/^You chose to [^.]*\. /, "");   // the page already says what was chosen
 
 let path = null, lastId = 0, frames = [], talk = [], feed = [], idx = 0, following = true, playing = null, done = false;
-let cur = { t: 360, room: {}, hobs: {} };
+let cur = { t: 360, room: {}, hobs: {} }, selves = {};
 
 function take(e) {
   const b = Object.assign({ meals: { cooked: 0, raw: 0 }, tally: {}, shelf: { cooked: 0, raw: 0 } }, e.body);   // older logs hold less
@@ -192,6 +192,7 @@ function card(name, h) {
   return `<article class="card" style="--c:${COLOR[name]}">
     <h2>${name}</h2>
     <p class="doing">${doing}</p>
+    ${selves[name] ? `<details><summary>Who ${name} is</summary><p>${esc(selves[name])}</p></details>` : ""}
     <div class="meters">
       ${meter("Fed", h.hunger, true)}${meter("Rested", h.rest, true)}${meter("Warm", h.warmth, true)}
       ${meter("Restless", h.restless, false)}${meter("Weak", h.weak, false)}
@@ -286,7 +287,7 @@ async function pull() {
     const got = await (await fetch(`/api/run?path=${encodeURIComponent(path)}&after=${lastId}`)).json();
     if (got.events) {
       for (const e of got.events) { take(e); lastId = e.id; }
-      done = got.done;
+      done = got.done; selves = got.selves || {};
       if (following) idx = frames.length - 1;
       if (got.events.length || !frames.length) render();
     }
@@ -306,7 +307,7 @@ async function list() {
 
 function open(p) {
   path = p; lastId = 0; frames = []; talk = []; feed = []; idx = 0; following = true; done = false;
-  cur = { t: 360, room: {}, hobs: {} };
+  cur = { t: 360, room: {}, hobs: {} }; selves = {};
   $("runs").value = p;
   pull();
 }

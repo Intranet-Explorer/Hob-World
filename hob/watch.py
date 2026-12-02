@@ -52,7 +52,8 @@ def events(root, name, after):
     out = [dict(zip(keys, r)) for r in rows]
     for e in out:
         e["body"] = json.loads(e["body"])
-    return {"events": out, "done": "answered" in meta, "fault": json.loads(meta.get("fault", "null"))}
+    return {"events": out, "done": "answered" in meta, "fault": json.loads(meta.get("fault", "null")),
+            "selves": json.loads(meta.get("selves", "{}"))}
 
 
 def handler(root):

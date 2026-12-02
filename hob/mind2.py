@@ -19,13 +19,16 @@ from .mind import (FACTS, JUNK_LIMIT, LOOK_BACK, LOOKING_BACK, MODEL, RECENT, SL
                    phrase, read, read_lessons, sums)
 from .pair import pair, run
 from .run import summary
+from .selves import FILLS, self_of
 from .world import DAY, KINDS
 
 CALLS_A_DAY = 400                  # model calls a world day for the pair before the run is stopped as a fault
 
 WHO = ("You are {me}, a hob: a small household creature. You share one room with another hob, {other}. Nobody "
-       "feeds either of you. If you do nothing you will weaken and die. You decide what you do next, one action at "
-       "a time. {other} decides for itself.")
+       "feeds either of you, so you keep yourselves. A hob that lets hunger, cold or tiredness go too long weakens "
+       "and can die. A hob that is fed, warm and rested is safe, and its time is its own. There is no strength to "
+       "save up: sitting still stores nothing. You decide what you do next, one action at a time. {other} decides "
+       "for itself.")
 
 SHARED_FACTS = (
     "Four fresh logs are left on the woodpile every morning, for the two of you. No more than that ever comes.",
@@ -104,14 +107,15 @@ def prompt(h, acts, blocked, st, seen):
     return "\n".join(lines)
 
 
-def live(days=3, log=None, show=print, ask=ask):
+def live(days=3, log=None, show=print, ask=ask, selves=FILLS):
     hobs = pair()
     room = hobs[0].r
     room.talk, room.answered = [], 0                         # every line spoken, and how many got an answer
     state = {}
     for h in hobs:
         o = h.other.name
-        state[h.name] = dict(who=WHO.format(me=h.name, other=o), facts=[f.format(other=o) for f in SHARED_FACTS],
+        h.self = self_of(h.name, o, selves or {})
+        state[h.name] = dict(who=WHO.format(me=h.name, other=o) + (" " + h.self if h.self else ""), facts=[f.format(other=o) for f in SHARED_FACTS],
                              goal="", last="", junk=0, recent=deque(maxlen=RECENT), since=deque(maxlen=LOOK_BACK),
                              lessons=[], why={}, mark=_mark(h), calls=0, seconds=0.0, unusable=0, wrong=0,
                              thoughts=0, pending=None)
@@ -296,7 +300,8 @@ def report(hobs):
     room = hobs[0].r
     lines = []
     for h in hobs:
-        lines += [summary(h, h.name), f"the count: {h.tally}", "lessons:"]
+        lines += [summary(h, h.name), f"who it is: {h.self or 'nobody in particular'}", f"the count: {h.tally}",
+                  "lessons:"]
         lines += [f"- {x} (because: {h.why.get(x, '?')})" for x in h.lessons] or ["- none"]
         lines.append("")
     lines.append(f"words spoken: {len(room.talk)}, answered: {room.answered}")
@@ -317,6 +322,7 @@ def main():
     ap.add_argument("--days", type=int, default=3)
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--plain", action="store_true", help="run the hobs with no selves, as before 2 December")
     ap.add_argument("--out", default=f"runs/pair-{time.strftime('%Y%m%d-%H%M')}")
     a = ap.parse_args()
     Path(a.out).mkdir(parents=True, exist_ok=True)
@@ -331,7 +337,9 @@ def main():
                 if a.runs == 1:
                     print(line, flush=True)
             print(f"run {n} of {a.runs} ...", flush=True)
-            hobs = live(a.days, log, show, ask=lambda p, schema=SCHEMA: ask(p, schema, a.model))
+            hobs = live(a.days, log, show, ask=lambda p, schema=SCHEMA: ask(p, schema, a.model),
+                        selves=None if a.plain else FILLS)
+            log.meta(selves={h.name: h.self for h in hobs})
             script.write("\n" + report(hobs) + "\n")
         meta(log, hobs)
         log.close()

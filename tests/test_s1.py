@@ -259,6 +259,36 @@ class TheMindForTwo(unittest.TestCase):
         self.assertEqual(wick.lessons, ["Tallow takes what I cook."])
         self.assertTrue(any("(you saw or heard)" in p for p in prompts if "just woken" in p))
 
+    def test_each_hob_is_told_who_it_is_from_one_frame_with_different_words(self):
+        from hob.selves import FILLS, FRAME, self_of
+        prompts = []
+        ask = model()
+
+        def spy(p, schema=None):
+            prompts.append(p)
+            return ask(p, schema)
+        live(days=0.2, show=None, ask=spy)
+        wick = next(p for p in prompts if p.startswith("You are Wick"))
+        tallow = next(p for p in prompts if p.startswith("You are Tallow"))
+        self.assertIn("You count your roots every time you pass your shelf", wick.split("\n")[0])
+        self.assertIn("To you, Wick is a grump who is secretly glad of the company", tallow.split("\n")[0])
+        self.assertIn("tell Wick your ideas whether it asked or not", tallow)
+        self.assertIn("A hob that is fed, warm and rested is safe", wick)
+        self.assertNotIn("{", self_of("Wick", "Tallow") + self_of("Tallow", "Wick"))
+        self.assertEqual({tuple(sorted(f)) for f in FILLS.values()},
+                         {tuple(sorted(k for k in ("habit_one", "habit_two", "pursuit", "dread", "stance", "speech")))})
+        self.assertEqual(FRAME.count("{"), 7)                 # six slots and the other hob's name
+
+    def test_without_selves_a_hob_is_nobody_in_particular(self):
+        prompts = []
+        ask = model()
+
+        def spy(p, schema=None):
+            prompts.append(p)
+            return ask(p, schema)
+        live(days=0.1, show=None, ask=spy, selves=None)
+        self.assertNotIn("count your roots", prompts[0])
+
     def test_a_pair_that_only_talks_is_stopped_before_it_runs_away(self):
         def chatter(p, schema=None):
             lines = [x for x in p.splitlines() if re.match(r"\d+\. say something", x)]
