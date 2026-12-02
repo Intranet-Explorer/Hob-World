@@ -12,7 +12,7 @@ other's shelf, and say something to the other. The world keeps count and tells e
 """
 import argparse
 
-from .world import DAY, SHAPES, START, Room, World
+from .world import DAY, SHAPES, Room, World
 
 NAMES = ("Wick", "Tallow")
 SEEN = 12                          # lines a hob keeps of what it saw the other do
