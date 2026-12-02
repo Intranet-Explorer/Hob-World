@@ -36,6 +36,7 @@ SMALL = 3                          # pieces in a small fire: six hours, enough t
 RESTLESS_RISE = 100 / 480          # per minute of waiting: eight hours of it fills the cup
 RESTLESS_FALL = 100 / 960          # per minute of work
 NEW_LOOK, NEW_TRY, NEW_MADE = 20, 30, 60     # what something new takes off
+DAMP = 360                         # with more than this many minutes of damp left, watering again is wasted
 GROW = 480                         # minutes for a watered bed to ripen one more root
 BED_MAX, LOG_MAX = 8, 10
 
@@ -101,6 +102,8 @@ class World:
         self.known = {}                              # what the hob has found out, in words. It does not fade
         self.tried = set()                           # pairs it has tried to join that would not hold
         self.made = []                               # things the hob made that work
+        self.made_at = {}                            # and the world minute each was made
+        self.worst = {"weak": 0.0, "hunger": 100.0, "warmth": 100.0}      # the worst the body got
         self.said = []
         self.heard = None                            # when the visitor last spoke
         self.dead = None                             # the cause, once it has one
@@ -182,6 +185,9 @@ class World:
             self.logs = min(LOG_MAX, self.logs + 2)
             self.events.append("Two fresh logs have been left on the woodpile.")
 
+        worst = self.worst
+        worst["weak"], worst["hunger"] = max(worst["weak"], self.weak), min(worst["hunger"], self.hunger)
+        worst["warmth"] = min(worst["warmth"], self.warmth)
         if self.weak >= 100:
             self.dead = "hunger" if self.hunger <= 0 else "cold"
             return False
@@ -447,7 +453,12 @@ class World:
             return (f"You took the axe down, split a log into three pieces of firewood and hung the axe back. "
                     f"There are {self.firewood} by the stove and {self.logs} logs left.")
         if verb == "water":
+            left = self.watered_until - self.t
             self.watered_until = self.t + DAY
+            if left > DAMP:
+                self._wasted = True
+                return ("You filled the can at the pump, watered the root bed and stood the can back. The soil was "
+                        "still damp from the last time, so this did nothing for the roots.")
             return "You filled the can at the pump, watered the root bed and stood the can back. The soil will stay damp for a day."
         if verb == "take":
             self.scrap[target] -= 1
@@ -497,6 +508,7 @@ class World:
     def _made(self, thing):
         if thing not in self.made:
             self.made.append(thing)
+            self.made_at[thing] = self.t
             self._new(NEW_MADE)
         self.known[thing] = LOOKS[thing]                      # whoever made it knows what it is for
 
@@ -560,6 +572,10 @@ class World:
                             "try or make."))
         return " ".join(text for _, text in sorted(out, key=lambda x: x[0]))
 
+    def soil(self):
+        left = self.watered_until - self.t
+        return "dry" if left <= 0 else "drying out" if left <= DAMP else "damp"
+
     def room(self):
         held = list(self.hands)
         roots = f"{self.carried} raw root{'s' if self.carried > 1 else ''}"
@@ -573,7 +589,7 @@ class World:
                  "You are holding: " + (", ".join(held) if held else "nothing") + "."
                  + (f" In the basket on your back: {roots if self.carried else 'nothing'}." if self.has("basket") else ""),
                  "On the shelf by the stove: " + (", ".join(shelf) if shelf else "nothing") + ".",
-                 f"The root bed has {self.ripe} roots ready" + ("." if self.t < self.watered_until else " and its soil is dry."),
+                 f"The root bed has {self.ripe} roots ready and its soil is " + self.soil() + ".",
                  (f"The stove is lit and will burn about {(self.in_stove * BURN + self.burn_left) // 60 + 1} more hours. There are {self.firewood} pieces of firewood beside it." if self.lit
                   else f"The stove is cold. There are {self.firewood} pieces of firewood beside it."),
                  f"There are {self.logs} logs on the woodpile.",

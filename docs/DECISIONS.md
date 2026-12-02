@@ -87,3 +87,17 @@ the bench. Nearly half of what it did was carrying.
   cost is time.
 
 Carrying by the scripted hobs fell from about fifty actions in ten days to under ten.
+
+## Before the first batch (2 December 2026)
+
+From `docs/runs/m2-three-days-c.md`, the first run in which Wick made all three tools and used each one.
+
+- **Watering soil that is still damp is wasted and the result says so.** Wick watered ten times in three days
+  where three would do, about eight hours, because it felt like work and nothing told it otherwise. The room
+  now says whether the soil is damp, drying out or dry. With more than six hours of damp left, watering does
+  nothing for the roots and counts as wasted time.
+- **On waking it rewrites its lessons, six at most.** It used to add three. After two nights it held six lines
+  that were three ideas said twice. Now it is shown the old list and asked for the list it will keep. A blank
+  rewrite changes nothing.
+- **`python3 -m hob.batch` runs several live runs and writes one table.** Every run so far was a single sample
+  at temperature 0.8, and three single runs cannot separate a change from luck.

@@ -104,6 +104,17 @@ class TheRulesAroundTheModel(unittest.TestCase):
         self.assertNotIn("What you have learned", prompts[0])
         self.assertIn("What you have learned from the days before:\n- Light the fire at dusk", prompts[-1])
 
+    def test_looking_back_rewrites_the_lessons_and_a_blank_rewrite_forgets_nothing(self):
+        from hob.mind import keep
+        lessons = ["Eat only when hungry.", "Do not wait long."]
+        added = keep(lessons, ["Eat only when hungry, and wait little.", "Water once a day.", "water once a day."])
+        self.assertEqual(lessons, ["Eat only when hungry, and wait little.", "Water once a day."])
+        self.assertEqual(added, lessons)
+        self.assertEqual(keep(lessons, []), [])
+        self.assertEqual(len(lessons), 2)
+        keep(lessons, [f"lesson {i}" for i in range(9)])
+        self.assertEqual(len(lessons), 6)
+
     def test_a_look_back_that_cannot_be_read_teaches_nothing_and_harms_nothing(self):
         w = live(days=2, show=None, ask=fake())               # the fake answers a look back with a thought
         self.assertIsNone(w.dead)

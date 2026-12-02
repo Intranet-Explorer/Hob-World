@@ -9,7 +9,7 @@ import unittest
 from hob.log import Log
 from hob.run import run
 from hob.scripted import Idle, Steady, Toolmaker
-from hob.world import World
+from hob.world import DAY, World
 
 
 def work_share(w):
@@ -204,6 +204,16 @@ class ResultsAreHonest(unittest.TestCase):
         w.act("take", "stone")
         w.act("put", "stone")
         self.assertEqual((w.hands, w.scrap["stone"]), ([], 3))
+
+    def test_watering_damp_soil_is_wasted_and_the_world_says_so(self):
+        w = World()
+        self.assertIn("soil is damp", w.room())
+        r = w.act("water", "root bed")
+        self.assertIn("still damp", r.text)
+        self.assertEqual(w.spent["upkeep"], 0)
+        w.idle(DAY - 300)
+        self.assertIn("drying out", w.room())
+        self.assertIn("stay damp for a day", w.act("water", "root bed").text)
 
     def test_only_offered_actions_succeed(self):
         w = World()

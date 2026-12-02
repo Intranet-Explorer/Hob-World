@@ -382,3 +382,11 @@ bench where it did nothing, and spent 97 of its 213 actions picking things up an
 
 This replaces "the basket is worn, not held, and the pot works from beside the stove" in section 15, and the
 tool handling in sections 3 and 6.
+
+## 19. Before the first batch
+
+- **The soil is damp, drying out or dry,** and the room says which. Watering with more than six hours of damp
+  left does nothing and is counted as wasted (sections 3 and 6).
+- **Lessons are rewritten on waking,** six at most, in place of three added each time (section 8).
+- **A batch runner,** `python3 -m hob.batch --runs 5 --days 3`, writes each run to its own log and one
+  `BATCH.md` comparing them (section 10).

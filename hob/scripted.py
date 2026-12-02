@@ -28,8 +28,8 @@ class Steady:
             return ("put", w.hands[0])
         if w.firewood < 6 and w.logs > 0 and not w.lit and w.free_hands() > 0:
             return ("chop", "log")                           # the night's wood is cut before the fire is lit
-        if w.t + 600 > w.watered_until and w.free_hands() > 0:
-            return ("water", "root bed")                     # once a day, well before the soil dries
+        if w.t + 300 > w.watered_until and w.free_hands() > 0:
+            return ("water", "root bed")                     # once a day, as the soil starts to dry
 
         if evening and not w.lit and w.firewood > 0:
             return ("light", "full fire" if w.firewood > 3 else "small fire")
