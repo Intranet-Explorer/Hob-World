@@ -29,7 +29,13 @@ WALK = 5                           # going from one part of the room to another
 FUMBLE = 5                         # what a mistake costs
 HEARD = 60                         # the hob can answer the visitor for an hour after it last spoke
 BURN = 120                         # minutes one piece of firewood lasts
-LOAD = 6                           # pieces the stove takes when it is lit: a full stove burns twelve hours
+LOAD = 6                           # pieces in a full fire: twelve hours
+SMALL = 3                          # pieces in a small fire: six hours, enough to cook by
+
+# restlessness: the one need that is not about staying alive. It never harms; it is only felt
+RESTLESS_RISE = 100 / 480          # per minute of waiting: eight hours of it fills the cup
+RESTLESS_FALL = 100 / 960          # per minute of work
+NEW_LOOK, NEW_TRY, NEW_MADE = 20, 30, 60     # what something new takes off
 GROW = 480                         # minutes for a watered bed to ripen one more root
 BED_MAX, LOG_MAX = 8, 10
 
@@ -76,6 +82,7 @@ class World:
         self.t = START
         self.hunger = self.rest = self.warmth = 100.0
         self.weak = 0.0
+        self.restless = 0.0
         self.at = "bed"
         self.asleep = False
         self.hands = []                              # things held, not counting roots
@@ -135,6 +142,10 @@ class World:
         self.t += 1
         self.minutes[kind] += 1
         self.hunger = max(0.0, self.hunger - HUNGER_FALL)
+        if kind == "idle":
+            self.restless = min(100.0, self.restless + RESTLESS_RISE)
+        elif kind == "busy":
+            self.restless = max(0.0, self.restless - RESTLESS_FALL)
         if self.asleep:
             self.rest = min(100.0, self.rest + (REST_RISE if self.warmth >= 30 else REST_RISE / 2))
         else:
@@ -274,7 +285,9 @@ class World:
 
         if not self.lit:
             if self.firewood > 0:
-                acts.append(("light", "stove"))
+                acts.append(("light", "small fire"))
+                if self.firewood > SMALL:
+                    acts.append(("light", "full fire"))
             else:
                 blocked["lighting the stove"] = "there is no firewood"
 
@@ -426,11 +439,11 @@ class World:
             tail = " You could only cook the one at a time." if r["raw"] else ""
             return "You cooked a root on the stove." + tail
         if verb == "light":
-            n = min(self.firewood, LOAD)
+            n = min(self.firewood, SMALL if target == "small fire" else LOAD)
             self.firewood -= n
             self.lit, self.burn_left, self.in_stove = True, BURN, n - 1
             left = f" {self.firewood} pieces are left beside it." if self.firewood else " There is no firewood left beside it."
-            return f"You loaded {n} pieces of firewood and lit the stove. It will burn for about {n * BURN // 60} hours.{left}"
+            return f"You loaded {n} piece{'s' if n > 1 else ''} of firewood and lit the stove. It will burn for about {n * BURN // 60} hours.{left}"
         if verb == "chop":
             self.logs -= 1
             self.firewood += 3
@@ -475,6 +488,8 @@ class World:
                 self._made(new)
                 return "You tied the bottom of the basket shut with the string. It holds. You sling the mended basket on your back."
             again = frozenset((a, b)) in self.tried
+            if not again:
+                self._new(NEW_TRY)
             self.tried.add(frozenset((a, b)))
             self.known[f"{a} and {b}"] = "You tried to join them. They would not hold together."
             if again:
@@ -484,9 +499,12 @@ class World:
                     f"You still have both, and it cost you only the time.")
         if verb == "look":
             self.known[target] = LOOKS.get(target, "It is what it seems.")
+            self._new(NEW_LOOK)
             return self.known[target]
         if verb == "wait":
-            return "You waited half an hour. Nothing changed, and you are a little hungrier."
+            more = (" Sitting still is getting hard to bear." if self.restless >= 70
+                    else " You are growing restless." if self.restless >= 35 else "")
+            return "You waited half an hour. Nothing changed, and you are a little hungrier." + more
         if verb == "say":
             self.said.append((self.t, words))
             return "You said it out loud. Nobody answered."
@@ -495,7 +513,12 @@ class World:
     def _made(self, thing):
         if thing not in self.made:
             self.made.append(thing)
+            self._new(NEW_MADE)
         self.known[thing] = LOOKS[thing]                      # whoever made it knows what it is for
+
+    def _new(self, worth):
+        """Something it had not seen, tried or made before. Nothing else settles a restless hob as fast."""
+        self.restless = max(0.0, self.restless - worth)
 
     def _sleep(self, before, walk):
         if not self._pass(self.slow(walk), "busy"):
@@ -546,6 +569,11 @@ class World:
                     else "You are rested."))
         out.append((w, "You are freezing and your fingers are numb." if w < 10 else "You are cold and shivering."
                     if w < 40 else "The room is warm enough."))
+        if self.stage < 3 and self.restless >= 70:
+            out.append((30, "You cannot sit still any longer. You ache for something new to look at, try or make."))
+        elif self.stage < 3 and self.restless >= 35:
+            out.append((70, "You are restless. You have been still a long time and want something new to look at, "
+                            "try or make."))
         return " ".join(text for _, text in sorted(out, key=lambda x: x[0]))
 
     def room(self):
@@ -569,7 +597,7 @@ class World:
 
     def snapshot(self):
         return {"t": self.t, "day": self.day, "hour": round(self.hour, 2), "hunger": round(self.hunger, 1),
-                "rest": round(self.rest, 1), "warmth": round(self.warmth, 1), "weak": round(self.weak, 1),
+                "rest": round(self.rest, 1), "warmth": round(self.warmth, 1), "weak": round(self.weak, 1), "restless": round(self.restless, 1),
                 "stage": self.stage, "at": self.at, "hands": list(self.hands), "roots": dict(self.roots),
                 "ripe": self.ripe, "logs": self.logs, "firewood": self.firewood, "lit": self.lit, "in_stove": self.in_stove,
                 "made": list(self.made), "known": sorted(self.known), "spent": dict(self.spent), "dead": self.dead}

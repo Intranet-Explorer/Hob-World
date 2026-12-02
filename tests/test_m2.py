@@ -17,7 +17,7 @@ def fake(*answers):
     """A model that gives these answers in turn, then always picks the first action."""
     queue = list(answers)
 
-    def ask(prompt):
+    def ask(prompt, schema=None):
         a = queue.pop(0) if queue else {"thought": "first thing", "choice": 1, "goal": "keep going"}
         return 0.0, {"message": {"content": a if isinstance(a, str) else json.dumps(a)}}
     return ask
@@ -46,7 +46,7 @@ class TheRulesAroundTheModel(unittest.TestCase):
     def test_in_a_silent_run_say_is_never_offered(self):
         prompts = []
 
-        def ask(p):
+        def ask(p, schema=None):
             prompts.append(p)
             return fake()(p)
         live(days=1, show=None, ask=ask)
@@ -63,7 +63,7 @@ class TheRulesAroundTheModel(unittest.TestCase):
     def test_the_prompt_holds_the_last_eight_actions_oldest_first(self):
         prompts = []
 
-        def ask(p):
+        def ask(p, schema=None):
             prompts.append(p)
             return fake()(p)
         live(days=1, show=None, ask=ask)
@@ -75,31 +75,46 @@ class TheRulesAroundTheModel(unittest.TestCase):
     def test_the_prompt_tells_what_every_hob_knows_and_always_offers_waiting(self):
         prompts = []
 
-        def ask(p):
+        def ask(p, schema=None):
             prompts.append(p)
             return fake()(p)
         live(days=1, show=None, ask=ask)
         self.assertIn("Two fresh logs are left on the woodpile every morning", prompts[0])
         self.assertTrue(all("wait half an hour" in p for p in prompts))
 
-    def test_notes_are_kept_shown_and_never_more_than_ten(self):
-        prompts = []
-        answers = [{"thought": "t", "choice": 1, "goal": "g", "note": f"note {i}"} for i in range(12)]
-        answers += [{"thought": "t", "choice": 1, "goal": "g", "note": "NOTE 11"},      # a repeat is dropped
-                    {"thought": "t", "choice": 1, "goal": "g", "note": ""}]
+    def test_on_waking_it_looks_back_and_what_it_learned_stays_in_the_prompt(self):
+        prompts, asked = [], []
+        model = fake()
 
-        model = fake(*answers)
-        w = live(days=1, show=None, ask=lambda p: (prompts.append(p), model(p))[1])
-        self.assertEqual(w.notes, [f"note {i}" for i in range(2, 12)])
-        self.assertIn("Your notes, oldest first:\n- note 0", prompts[1])
-        self.assertNotIn("Your notes", prompts[0])
+        def ask(p, schema=None):
+            if "You have just woken" in p:
+                asked.append(p)
+                return 0.0, {"message": {"content": json.dumps(
+                    {"lessons": ["Light the fire at dusk, not at dawn.", "light the fire at dusk, not at dawn.", " "]})}}
+            prompts.append(p)
+            bed = [line for line in p.splitlines() if line.endswith(". sleep in the bed")]
+            if bed:                                          # it goes to bed whenever it is tired enough to
+                pick = int(bed[0].split(".")[0])
+                return 0.0, {"message": {"content": json.dumps({"thought": "bed", "choice": pick, "goal": "sleep"})}}
+            return model(p)
+        w = live(days=3, show=None, ask=ask)
+        self.assertGreaterEqual(len(asked), 1)
+        self.assertIn("think back over what you did", asked[0])
+        self.assertEqual(w.lessons, ["Light the fire at dusk, not at dawn."])      # repeats and blanks dropped
+        self.assertNotIn("What you have learned", prompts[0])
+        self.assertIn("What you have learned from the days before:\n- Light the fire at dusk", prompts[-1])
+
+    def test_a_look_back_that_cannot_be_read_teaches_nothing_and_harms_nothing(self):
+        w = live(days=2, show=None, ask=fake())               # the fake answers a look back with a thought
+        self.assertIsNone(w.dead)
+        self.assertEqual(w.lessons, [])
 
     def test_what_it_has_looked_at_stays_in_the_prompt_all_day(self):
         prompts = []
         w0 = World()
         look = w0.possible()[0].index(("look", "broken basket")) + 1
 
-        def ask(p):
+        def ask(p, schema=None):
             prompts.append(p)
             return model(p)
         model = fake({"thought": "what is that", "choice": look, "goal": "find out"})

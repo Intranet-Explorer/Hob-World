@@ -47,7 +47,8 @@ def summary(w, name):
              f"meals: {w.meals['cooked']} cooked, {w.meals['raw']} raw",
              f"made: {', '.join(w.made) if w.made else 'nothing'}",
              f"found out about: {', '.join(sorted(w.known)) if w.known else 'nothing'}",
-             f"at the end: hunger {w.hunger:.0f}, rest {w.rest:.0f}, warmth {w.warmth:.0f}, weakness {w.weak:.0f}"]
+             f"at the end: hunger {w.hunger:.0f}, rest {w.rest:.0f}, warmth {w.warmth:.0f}, weakness {w.weak:.0f}, "
+             f"restlessness {w.restless:.0f}"]
     return "\n".join(lines)
 
 

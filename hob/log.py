@@ -14,7 +14,7 @@ class Log:
         self.db.execute("create table if not exists thoughts (id integer primary key, t integer, day integer, "
                         "attempt integer, seconds real, tokens_in integer, tokens_out integer, prompt text, "
                         "answer text, thought text, choice integer, goal text, verb text, target text, ok integer, "
-                        "result text, note text)")
+                        "result text)")
 
     def thought(self, **row):
         """One model call: what it was told, what it answered, and what came of it."""

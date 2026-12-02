@@ -343,8 +343,23 @@ six places where the world was working against it. The reasons are in `docs/DECI
 - **The prompt opens with what every hob knows:** seven plain facts about the room. No recipes (section 5).
 - **What it finds out stays found out.** Anything looked at, made, or tried and failed is listed in every
   prompt from then on, and is not offered for looking again (sections 5 and 8).
-- **A notebook.** The answer can carry one short note. The last ten are in every prompt (sections 5 and 8).
+- **A notebook.** The answer could carry one short note, with the last ten in every prompt. Taken out again
+  after the three-day run (section 17).
 - **The scoreboard counts waking time by kind:** food and fire, upkeep, making, looking, carrying, talking,
   waiting, wasted. "Working" and "free" meant nothing for a live mind (section 10).
 
 Routines and the nightly reflection are still M5.
+
+## 17. What changed after three days
+
+The three-day run (1 December, 150 thoughts, `docs/runs/m2-three-days.md`) kept Wick alive with no mistakes. It
+also waited through half its waking time, made nothing, burned its wood by day and froze on the third night.
+
+- **Two sizes of fire.** A small one takes three pieces and burns six hours. A full one takes six and burns
+  twelve. The prompt says the room is warm by day without one (sections 3 and 5).
+- **Looking back replaces the notebook.** On waking from two hours of sleep or more, with ten actions or more
+  behind it, the hob is asked once what that stretch taught it. It may add three lessons. Nine are kept and
+  shown in every prompt. The call costs no world time (section 8, brought forward from M5).
+- **Restlessness, a fourth feeling.** It rises while the hob waits (eight hours of waiting fills it) and falls
+  slowly while it works. Something new takes a piece off at once: a first look 20, a first try at joining 30,
+  a first thing made 60. It is felt from 35 and felt hard from 70. It never weakens the hob (section 4).

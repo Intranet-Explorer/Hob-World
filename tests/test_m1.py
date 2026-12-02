@@ -135,6 +135,34 @@ class ResultsAreHonest(unittest.TestCase):
         self.assertEqual(w.spent["food and fire"], 40 + 5)
         self.assertEqual(w.spent["wasted"], 15 + 5)          # a root eaten on a full stomach, a sleep refused
 
+    def test_a_small_fire_takes_three_pieces_and_a_full_one_six(self):
+        w = World()
+        w.act("take", "axe")
+        for _ in range(3):
+            w.act("chop", "log")
+        self.assertIn(("light", "full fire"), w.possible()[0])
+        self.assertIn("about 6 hours", w.act("light", "small fire").text)
+        self.assertEqual(w.firewood, 6)
+
+    def test_waiting_makes_it_restless_and_something_new_settles_it(self):
+        w = World()
+        for _ in range(6):
+            r = w.act("wait", "half an hour")
+        self.assertIn("restless", w.feelings())
+        self.assertIn("restless", r.text)
+        before = w.restless
+        w.act("look", "clay")
+        self.assertLess(w.restless, before - 15)
+        w.act("take", "clay")
+        w.act("shape", "clay")
+        self.assertNotIn("restless", w.feelings())
+
+    def test_restlessness_alone_never_harms(self):
+        w = World()
+        w.restless = 100.0
+        w.act("dig", "root")
+        self.assertEqual(w.weak, 0)
+
     def test_only_offered_actions_succeed(self):
         w = World()
         for _ in range(400):

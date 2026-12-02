@@ -1,7 +1,8 @@
 """M2: the mind. One model call is one thought, and one thought picks one action. See docs/SPEC-0.md, section 5.
 
 The hob is told how it feels, what is in the room, what it just did and what came of it, its own goal, and the
-actions open to it as a numbered list. It answers with a thought, the number of one action, and a goal.
+actions open to it as a numbered list. It answers with a thought, the number of one action, and a goal. When it
+wakes from a night's sleep it is asked once what the day before taught it, and those lessons stay in the prompt.
 
     python3 -m hob.mind                              # one live hob, one world day, every thought printed
     python3 -m hob.mind --days 3 --log runs/wick.sqlite
@@ -19,8 +20,11 @@ from .world import DAY, START, World
 MODEL = "qwen3.8:27b-mlx"
 HOST = "http://localhost:11434"
 RECENT = 8                         # actions remembered in the prompt, one short line each
-NOTES = 10                         # notes the hob keeps. An eleventh pushes out the oldest
-NOTE_MAX = 140                     # characters in one note
+LESSONS = 9                        # lessons the hob keeps. A tenth pushes out the oldest
+PER_DAY = 3                        # lessons it may add each time it wakes
+LESSON_MAX = 160                   # characters in one lesson
+LOOK_BACK = 60                     # actions it is shown when it looks back
+SLEPT = 120                        # minutes of sleep that count as a night, for looking back
 JUNK_LIMIT = 3                     # unusable answers in a row before the death is the engine's, not the hob's
 
 WHO = ("You are Wick, a hob: a small household creature living alone in one room. Nobody feeds you. "
@@ -30,7 +34,8 @@ WHO = ("You are Wick, a hob: a small household creature living alone in one room
 FACTS = ("Two fresh logs are left on the woodpile every morning. No more than that ever comes.",
          "Roots ripen in the bed only while its soil is damp. One watering keeps it damp for a day.",
          "A cooked root fills you far more than a raw one.",
-         "Nights are cold. A lit stove keeps the cold off, and you mend only in warm sleep.",
+         "By day the room is warm without a fire. Nights are cold: a lit stove keeps the cold off, and you mend "
+         "only in warm sleep. Wood burned by day is wood you do not have at night.",
          "Time passes whatever you do. Waiting saves nothing: you get hungrier and more tired either way.",
          "You have two hands. A tool takes one and a loose root takes one. A tool in your hand still works "
          "while the other hand is full.",
@@ -38,14 +43,20 @@ FACTS = ("Two fresh logs are left on the woodpile every morning. No more than th
 
 SCHEMA = {
     "type": "object",
-    "properties": {"thought": {"type": "string"}, "choice": {"type": "integer"}, "goal": {"type": "string"},
-                   "note": {"type": "string"}},
+    "properties": {"thought": {"type": "string"}, "choice": {"type": "integer"}, "goal": {"type": "string"}},
     "required": ["thought", "choice", "goal"],
 }
 
 
-def ask(prompt, model=MODEL, host=HOST, timeout=120):
-    body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}], "format": SCHEMA,
+LOOKING_BACK = {
+    "type": "object",
+    "properties": {"lessons": {"type": "array", "items": {"type": "string"}, "maxItems": PER_DAY}},
+    "required": ["lessons"],
+}
+
+
+def ask(prompt, schema=SCHEMA, model=MODEL, host=HOST, timeout=120):
+    body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}], "format": schema,
                        "stream": False, "think": False, "options": {"temperature": 0.8, "num_predict": 300}}).encode()
     req = urllib.request.Request(host + "/api/chat", data=body, headers={"Content-Type": "application/json"})
     t0 = time.perf_counter()
@@ -64,6 +75,9 @@ def phrase(verb, target):
         return "say something to the visitor"
     if verb == "put":
         return f"put down the {target}"
+    if verb == "light":
+        return ("light a small fire in the stove (three pieces, six hours)" if target == "small fire"
+                else "light a full fire in the stove (six pieces, twelve hours)")
     if verb == "wait":
         return "wait half an hour"
     if verb == "join":
@@ -73,13 +87,13 @@ def phrase(verb, target):
     return f"{verb} the {target}"
 
 
-def prompt(w, acts, blocked, last, goal, recent=(), notes=()):
+def prompt(w, acts, blocked, last, goal, recent=(), lessons=()):
     lines = [WHO, "", "What every hob knows:"] + [f"- {f}" for f in FACTS]
     lines += ["", "How you feel: " + w.feelings(), w.room()]
     if w.known:
         lines += ["", "What you have found out:"] + [f"- {k}: {v}" for k, v in w.known.items()]
-    if notes:
-        lines += ["", "Your notes, oldest first:"] + [f"- {n}" for n in notes]
+    if lessons:
+        lines += ["", "What you have learned from the days before:"] + [f"- {n}" for n in lessons]
     if recent:
         lines += ["", "Your last actions, oldest first:"] + [f"- {line}" for line in recent]
     if last:
@@ -90,19 +104,44 @@ def prompt(w, acts, blocked, last, goal, recent=(), notes=()):
     if blocked:
         lines.append("Out of reach: " + "; ".join(f"{k}: {v}" for k, v in blocked.items()) + ".")
     lines += ["", 'Answer with JSON: {"thought": one or two sentences to yourself, "choice": the number of what you '
-                  'do, "goal": what you are working toward, "note": one short line to keep, or "" for none}. '
-                  f"Write a note only for something you want to still know tomorrow. You keep your last {NOTES}."]
+                  'do, "goal": what you are working toward}.']
     return "\n".join(lines)
 
 
-def keep(notes, note):
-    """Add a note to the notebook. Blank ones and repeats are dropped, and the oldest falls out when it is full."""
-    note = " ".join(str(note).split())[:NOTE_MAX]
-    if not note or note.lower() in (n.lower() for n in notes):
-        return False
-    notes.append(note)
-    del notes[:-NOTES]
-    return True
+def look_back(w, since, lessons):
+    """What the hob is asked when it wakes: what did the time since it last slept teach it?"""
+    lines = [WHO, "", "You have just woken. Before you get up, you think back over what you did since you last slept, "
+                      "oldest first:"]
+    lines += [f"- {line}" for line in since]
+    lines += ["", "How you feel now: " + w.feelings()]
+    if lessons:
+        lines += ["", "What you had already learned:"] + [f"- {n}" for n in lessons]
+    lines += ["", f'Answer with JSON: {{"lessons": up to {PER_DAY} short lines}}. A lesson is something you would do '
+                  "differently, or do again, that will still be true tomorrow. Do not list what you have or what "
+                  "time it is; that changes. If the day taught you nothing new, answer with an empty list."]
+    return "\n".join(lines)
+
+
+def read_lessons(text):
+    """The lessons in an answer, cleaned, or None if it is not the shape asked for."""
+    try:
+        got = json.loads(text)["lessons"]
+    except (ValueError, TypeError, KeyError):
+        return None
+    if not isinstance(got, list) or not all(isinstance(x, str) for x in got):
+        return None
+    return [" ".join(x.split())[:LESSON_MAX] for x in got[:PER_DAY] if x.strip()]
+
+
+def keep(lessons, new):
+    """Add what was learned. Repeats are dropped and the oldest fall out when the list is full."""
+    added = []
+    for n in new:
+        if n.lower() not in (x.lower() for x in lessons):
+            lessons.append(n)
+            added.append(n)
+    del lessons[:-LESSONS]
+    return added
 
 
 def read(text):
@@ -112,8 +151,7 @@ def read(text):
     except (ValueError, TypeError):
         return None
     ok = (isinstance(d, dict) and isinstance(d.get("thought"), str) and isinstance(d.get("goal"), str)
-          and isinstance(d.get("choice"), int) and not isinstance(d.get("choice"), bool)
-          and isinstance(d.get("note", ""), str))
+          and isinstance(d.get("choice"), int) and not isinstance(d.get("choice"), bool))
     return d if ok else None
 
 
@@ -121,7 +159,7 @@ def live(days=1, log=None, show=print, ask=ask):
     w = World()
     end = START + days * DAY
     goal, last, junk = "", "", 0
-    recent, notes = deque(maxlen=RECENT), []
+    recent, since, lessons = deque(maxlen=RECENT), deque(maxlen=LOOK_BACK), []
     while not w.dead and w.t < end:
         acts, blocked = w.possible()
         if not acts:
@@ -130,7 +168,7 @@ def live(days=1, log=None, show=print, ask=ask):
                 continue
             w.dead = "fault: no possible action"
             break
-        p, t, d = prompt(w, acts, blocked, last, goal, recent, notes), w.t, None
+        p, t, d = prompt(w, acts, blocked, last, goal, recent, lessons), w.t, None
         for attempt in (1, 2):                               # an answer that is not JSON is asked again, once
             try:
                 secs, out = ask(p)
@@ -155,7 +193,6 @@ def live(days=1, log=None, show=print, ask=ask):
             break
 
         w.events.clear()
-        noted = keep(notes, d.get("note", "")) if d else False
         if not d:
             verb, target = "", ""
             r = w.fumble("Your thoughts would not come together and the moment passed.")
@@ -170,22 +207,42 @@ def live(days=1, log=None, show=print, ask=ask):
         did = f"You chose to {phrase(verb, target)}. " if verb else ""
         last = (did + r.text + (" " + " ".join(w.events) if w.events else "")).strip()
         what = phrase(verb, target) if verb else "nothing"
-        recent.append(f"{_clock(t)[-5:]} {what}: {r.text.split('. ')[0].rstrip('.')}.")
+        line = f"{_clock(t)[-5:]} {what}: {r.text.split('. ')[0].rstrip('.')}."
+        recent.append(line)
+        since.append(line)
 
         if log:
             if d:
                 log.thought(**row, thought=d["thought"], choice=d["choice"], goal=d["goal"], verb=verb, target=target,
-                            ok=int(r.ok), result=last, note=notes[-1] if noted else "")
+                            ok=int(r.ok), result=last)
             log.event(w, "act" if verb else "lost", verb, target, r.ok, r.minutes, last)
         if show:
             if d:
                 show(f"{_clock(t):>14}  {d['thought']}")
                 show(f"{'':>14}  -> {d['choice']}. {phrase(verb, target) if verb else '(no such choice)'}"
                      f"{'' if r.ok else '  FAILED'}   [goal: {d['goal']}]")
-                if noted:
-                    show(f"{'':>14}  note: {notes[-1]}")
             show(f"{'':>14}  {last}")
-    w.notes = notes
+
+        if verb == "sleep" and r.ok and r.minutes >= SLEPT and len(since) >= 10 and not w.dead:
+            p = look_back(w, since, lessons)                 # one call on waking. It costs the hob no time
+            try:
+                secs, out = ask(p, LOOKING_BACK)
+                text = (out.get("message") or {}).get("content", "")
+            except Exception as e:
+                secs, out, text = 0.0, {}, f"call failed: {e}"
+            new = read_lessons(text)
+            added = keep(lessons, new) if new else []
+            if new is not None:
+                since.clear()                                # an answer that could not be read gets the day again
+            if log:
+                log.thought(t=w.t, day=w.day, attempt=1, seconds=round(secs, 3), tokens_in=out.get("prompt_eval_count"),
+                            tokens_out=out.get("eval_count"), prompt=p, answer=text, verb="look back",
+                            result=" | ".join(added))
+            if show:
+                show(f"{w.clock():>14}  looked back" + ("" if added else " and learned nothing new"))
+                for n in added:
+                    show(f"{'':>14}  learned: {n}")
+    w.lessons = lessons
     return w
 
 
@@ -201,9 +258,9 @@ def main():
     a = ap.parse_args()
     log = Log(a.log)
     log.meta(hob="wick", model=a.model, days=a.days)
-    w = live(a.days, log, ask=lambda p: ask(p, a.model))
+    w = live(a.days, log, ask=lambda p, schema=SCHEMA: ask(p, schema, a.model))
     log.meta(dead=w.dead, elapsed=w.elapsed_days, minutes=w.minutes, spent=w.spent, counts=w.counts,
-             known=w.known, notes=w.notes)
+             known=w.known, lessons=w.lessons)
     log.close()
     print("\n" + summary(w, "wick"))
     print(f"log: {a.log}")

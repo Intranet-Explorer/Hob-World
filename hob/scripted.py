@@ -45,7 +45,7 @@ class Steady:
             return ("put", "watering can")
 
         if evening and not w.lit and w.firewood > 0:
-            return ("light", "stove")
+            return ("light", "full fire" if w.firewood > 3 else "small fire")
         batch = min(3 if w.pot_ready() else 1, 4 if "basket" in held else 1)
         if w.roots["raw"] and w.lit and (w.roots["raw"] >= batch or w.ripe == 0 or w.root_room() <= 0):
             return ("cook", "raw root")

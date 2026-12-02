@@ -50,3 +50,21 @@ Six changes from reading the transcript in `docs/runs/m2-day-one.md`. Each undoe
 
 To watch on the rerun: the prompt now starts at about 420 words, roughly 140 more than before, and grows
 with what Wick finds out. The last run averaged 4.15 seconds a thought.
+
+## After three days (1 December 2026)
+
+Three changes from `docs/runs/m2-three-days.md`.
+
+- **The notebook is gone.** Wick wrote a note on almost every thought, each one a timestamped list of what it
+  had. The last ten were near copies of "0 logs; stove cold; waiting for morning". A note asked for on every
+  thought is a status line. Memory is now asked for once, on waking, as up to three lessons.
+- **The stove no longer takes every piece it can.** Lighting loaded up to six pieces, twelve hours, whatever
+  the hour. Wick lit it at 06:51 on day one and four more times in daylight, and had none left for the third
+  night. It can now choose a small fire, and it is told that days are warm without one.
+- **Restlessness. This is the first thing added to the hob and not to the room.** With the wait in, Wick
+  waited 57 times in 150 thoughts and never touched the scrap corner. Survival fills about a third of a day
+  and nothing asked anything of the rest. Restlessness is one feeling with one cure, something new. It is
+  told in words like hunger is and it never harms.
+  **Known limit:** the room holds a fixed number of new things. A hob that has looked at all of it and made
+  all three tools stays restless with no cure. The scripted toolmaker ends ten days at 100. That needs an
+  answer before a ten-day run means anything: more to make, a visitor, or work that settles it more.
