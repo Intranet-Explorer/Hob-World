@@ -101,3 +101,21 @@ From `docs/runs/m2-three-days-c.md`, the first run in which Wick made all three 
   rewrite changes nothing.
 - **`python3 -m hob.batch` runs several live runs and writes one table.** Every run so far was a single sample
   at temperature 0.8, and three single runs cannot separate a change from luck.
+
+## After batch 1: lessons must be earned (2 December 2026)
+
+Batch 1 (`docs/runs/batch-1.md`): five of five alive, none weak, all made tools. The lessons were the weak
+part. Several were false ("dig one root per day before it spoils", "water once every few hours") and nothing
+ever removed them. The ten-day batch was dropped: with the room solved by day three it would only have
+confirmed seven more days of chores and waiting.
+
+- **Old lessons are kept by number or they go.** On waking the hob lists which of its lessons still hold.
+  The rest are dropped. An answer that keeps nothing and adds nothing changes nothing.
+- **A new lesson must say what taught it.** At most two each time, each with a "because" that points at
+  something in the stretch. One with no reason is not kept.
+- **Looking back shows more.** The hob now sees what every hob knows, every wasted action in full and marked
+  as having come to nothing, and the sums of the stretch: what it ate, how long it waited, how many actions
+  were wasted.
+- **One more known fact:** roots do not spoil.
+
+`docs/SPEC-1.md` is the draft for two hobs.

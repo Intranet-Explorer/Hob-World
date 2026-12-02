@@ -89,8 +89,9 @@ class TheRulesAroundTheModel(unittest.TestCase):
         def ask(p, schema=None):
             if "You have just woken" in p:
                 asked.append(p)
-                return 0.0, {"message": {"content": json.dumps(
-                    {"lessons": ["Light the fire at dusk, not at dawn.", "light the fire at dusk, not at dawn.", " "]})}}
+                return 0.0, {"message": {"content": json.dumps({"keep": [1], "new": [
+                    {"lesson": "Light the fire at dusk, not at dawn.", "because": "The stove went out in the night."},
+                    {"lesson": "A guess with nothing behind it.", "because": " "}]})}}
             prompts.append(p)
             bed = [line for line in p.splitlines() if line.endswith(". sleep in the bed")]
             if bed:                                          # it goes to bed whenever it is tired enough to
@@ -98,22 +99,30 @@ class TheRulesAroundTheModel(unittest.TestCase):
                 return 0.0, {"message": {"content": json.dumps({"thought": "bed", "choice": pick, "goal": "sleep"})}}
             return model(p)
         w = live(days=3, show=None, ask=ask)
-        self.assertGreaterEqual(len(asked), 1)
+        self.assertGreaterEqual(len(asked), 2)
         self.assertIn("think back over what you did", asked[0])
-        self.assertEqual(w.lessons, ["Light the fire at dusk, not at dawn."])      # repeats and blanks dropped
+        self.assertIn("What every hob knows", asked[0])
+        self.assertIn("In all: you ate", asked[0])
+        self.assertIn("[This came to nothing.]", asked[0])   # the fake eats on a full stomach
+        self.assertIn("The lessons you were going by:\n1. Light the fire at dusk", asked[1])
+        self.assertEqual(w.lessons, ["Light the fire at dusk, not at dawn."])      # no reason given, no lesson
+        self.assertEqual(w.why[w.lessons[0]], "The stove went out in the night.")
         self.assertNotIn("What you have learned", prompts[0])
         self.assertIn("What you have learned from the days before:\n- Light the fire at dusk", prompts[-1])
 
-    def test_looking_back_rewrites_the_lessons_and_a_blank_rewrite_forgets_nothing(self):
-        from hob.mind import keep
-        lessons = ["Eat only when hungry.", "Do not wait long."]
-        added = keep(lessons, ["Eat only when hungry, and wait little.", "Water once a day.", "water once a day."])
-        self.assertEqual(lessons, ["Eat only when hungry, and wait little.", "Water once a day."])
-        self.assertEqual(added, lessons)
-        self.assertEqual(keep(lessons, []), [])
-        self.assertEqual(len(lessons), 2)
-        keep(lessons, [f"lesson {i}" for i in range(9)])
+    def test_a_look_back_drops_what_it_does_not_keep_and_a_blank_one_forgets_nothing(self):
+        from hob.mind import keep, read_lessons
+        lessons, why = ["Roots spoil.", "Eat only when hungry.", "Wait little."], {}
+        got = read_lessons(json.dumps({"keep": [2, 3, 9], "new": [{"lesson": "Water once a day.",
+                                                                  "because": "Two waterings did nothing."}]}), 3)
+        dropped, added = keep(lessons, why, *got)
+        self.assertEqual(lessons, ["Eat only when hungry.", "Wait little.", "Water once a day."])
+        self.assertEqual((dropped, added), (["Roots spoil."], ["Water once a day."]))
+        self.assertEqual(keep(lessons, why, [], []), ([], []))
+        self.assertEqual(len(lessons), 3)
+        keep(lessons, why, [1, 2, 3], [(f"lesson {i}", "it happened") for i in range(5)])
         self.assertEqual(len(lessons), 6)
+        self.assertIsNone(read_lessons('{"lessons": []}', 3))
 
     def test_a_look_back_that_cannot_be_read_teaches_nothing_and_harms_nothing(self):
         w = live(days=2, show=None, ask=fake())               # the fake answers a look back with a thought

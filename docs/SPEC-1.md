@@ -1,0 +1,128 @@
+# SPEC 1: two hobs in one room
+
+2 December 2026. Draft for review. Nothing here is built.
+
+SPEC 0 asked whether one hob, with a model choosing every action, could stay alive and do something
+nobody asked for. Batch 1 says yes: five runs of three days, five alive, none ever weak, all five made
+tools. It also showed the limit. The room is solved by day three and Wick waits through 44% of its waking
+time. One hob has nobody to talk to, nothing to share and nothing to lose to anyone.
+
+SPEC 1 adds one hob and only what a second hob forces: a shared room, food that belongs to someone,
+sight of each other, and speech. No traits, no relationships, no trade system.
+
+## 1. The question
+
+With two hobs in one room and food that belongs to whoever got it, do they deal with each other at all?
+That means talk that gets an answer, giving, taking, or one leaning on the other's work. Any of those is
+a result, and so is neither of them bothering.
+
+## 2. The rules from SPEC 0 still hold
+
+The body never decides. Doing nothing costs. When a hob is passive, change the world and not the hob.
+Every action gets an honest result. Nothing is added until this passes.
+
+## 3. The room
+
+One room. Wick and a second hob, Tallow.
+
+Shared, one of each: the root bed, the stove, the woodpile, the pump, the bench, the scrap corner.
+
+One each: a bed to sleep in and a shelf by the stove.
+
+The room gives twice what it gave one hob: four logs each morning, and a root ripens every four hours
+while the soil is damp. Two hobs who each do their part live as well as one did alone.
+
+## 4. Whose is what
+
+**Food belongs to whoever dug it.** A root Wick digs is Wick's, raw or cooked, in its hands or on its
+shelf. This is the only thing in the room that is owned.
+
+**Everything else is the room's.** Firewood by the stove burns for both. A fire warms both. The pot and
+the sharp stick stay where they live and either hob may use them. A basket is on the back of the hob
+that mended it and stays there.
+
+So one hob can chop all the wood while the other sleeps warm. Nothing stops that. The world reports it.
+
+## 5. Giving and taking
+
+Two new actions, both about food:
+
+- **Give** a root from your shelf or your hands to the other. It becomes theirs.
+- **Take** a root from the other's shelf. It becomes yours. Nothing prevents it.
+
+A take is seen if the owner is awake. If the owner is asleep it finds the shelf short when it wakes and
+is told a root is gone, not who took it. With two hobs it can work that out.
+
+There is no trade action. A trade is two gives, and whether the second one comes is up to the hob.
+
+## 6. Time
+
+One clock. Each action takes the minutes it takes, as now. When a hob finishes an action it thinks and
+picks the next one. Thinking takes no world time. The world then moves to whichever hob finishes next.
+
+So no hob ever stands idle because the model is busy with the other one. One model call runs at a time
+and the room does not notice.
+
+The stove cooks for one hob at a time. If it is in use, cooking is out of reach and the reason says who
+has it.
+
+## 7. What one hob knows of the other
+
+Each prompt adds three things:
+
+- **Now:** where the other is and what it is doing. "Tallow is at the woodpile, chopping."
+- **Since you last chose:** what the other did where you could see it, while you were awake.
+- **The count:** a plain tally the world keeps for each hob. Roots given to you, roots taken from you,
+  roots you gave, roots you took, and how many logs each of you has chopped and fires each has lit.
+
+The count is arithmetic. There is no trust score and no mood toward the other. What a hob makes of the
+numbers is its own business, and its lessons on waking may be about the other hob.
+
+## 8. Speech
+
+**Say something to the other** is always offered while the other is awake. The answer carries the words.
+It takes a minute.
+
+The other hears it at its next thought: "Wick said to you: ...". It does not have to answer.
+
+Talking or being talked to takes a little off restlessness. That gives restlessness a cure that does not
+run out, which the one-hob room lacked.
+
+## 9. Death
+
+If one dies the run goes on. The other is told, keeps its own food, and the dead hob's shelf is the
+room's.
+
+## 10. What is left out, on purpose
+
+Different characters. Both hobs are the same model with the same prompt and a different name. Any
+difference between them comes from what happens to them. Character is still M6.
+
+Also out: fighting, locks, hiding food, private rooms, more than two hobs, the visitor.
+
+## 11. How it is judged
+
+Batches of five runs, three world days each. About 300 model calls a run, so roughly half an hour a run.
+
+It passes if:
+
+- both hobs are alive at the end in 4 of 5 runs,
+- one speaks and the other answers in 4 of 5,
+- food is given or taken at least once in 3 of 5.
+
+Reported as well, with no bar set: how the chores split between them, whether one carried the other, and
+how long each waited.
+
+## 12. Build order
+
+- **S1. The room for two, no model.** Two scripted hobs share it. Two steady ones must both live ten
+  days. A scripted one that takes and never works must be able to starve the other, or taking has no
+  teeth.
+- **S2. The mind for two.** Sight of the other, the count, speech, give and take. One live three-day run.
+- **S3. Batch 2.** Five runs against section 11.
+
+## 13. Open questions
+
+1. Taking from the other's shelf is allowed and unprevented. Should it be?
+2. Firewood and warmth are the room's, so one hob can live off the other's chopping. Keep that?
+3. The second hob is called Tallow. Change it if you like.

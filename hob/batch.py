@@ -67,7 +67,7 @@ def main():
         print(f"  {rows[-1]['end']}; made: {rows[-1]['made']}", flush=True)
     text = (f"# Batch: {a.runs} runs of {a.days} world days on `{a.model}`\n\n{tally(worlds)}\n\n{table(rows)}\n\n"
             "## Lessons at the end of each run\n\n"
-            + "\n\n".join(f"Run {n}:\n" + ("\n".join(f"- {x}" for x in w.lessons) or "- none")
+            + "\n\n".join(f"Run {n}:\n" + ("\n".join(f"- {x} (because: {w.why.get(x, '?')})" for x in w.lessons) or "- none")
                            for n, w in enumerate(worlds, 1)) + "\n")
     with open(f"{a.out}/BATCH.md", "w") as f:
         f.write(text)

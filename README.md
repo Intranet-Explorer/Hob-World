@@ -20,10 +20,13 @@ The world is built and checked, and the model now chooses. The lab page is next.
 - **M1, done.** The room, the body, its actions and the log, with no model attached. A hob that does nothing
   dies in two and a half world days. One that follows the food chain lives ten, working a third of its waking
   time. One that makes tools works less.
-- **M2, done.** The model reads how it feels, the room and a numbered list of actions, and picks one. In its
-  first live day it lived, cooked a meal and made a clay pot and a sharp stick. It also talked to an empty
-  room 56 times. Departures from the spec are in [docs/DECISIONS.md](docs/DECISIONS.md).
-- **M3, next.** The lab page.
+- **M2, done.** The model reads how it feels, the room and a numbered list of actions, and picks one. After
+  four rounds of reading its transcripts and fixing the room, a batch of five three-day runs came back with
+  five alive, none ever weak, and tools made in every one. The table is
+  [docs/runs/batch-1.md](docs/runs/batch-1.md). What changed along the way and why is in
+  [docs/DECISIONS.md](docs/DECISIONS.md).
+- **Next: a second hob.** One hob solves the room in three days and then waits. The draft for two hobs in one
+  room, with food that belongs to whoever dug it, is [docs/SPEC-1.md](docs/SPEC-1.md).
 
 The plan is [docs/SPEC-0.md](docs/SPEC-0.md).
 

@@ -20,7 +20,8 @@ from .world import DAY, START, World
 MODEL = "qwen3.8:27b-mlx"
 HOST = "http://localhost:11434"
 RECENT = 8                         # actions remembered in the prompt, one short line each
-LESSONS = 6                        # lessons the hob keeps. Each time it wakes it writes the list again
+LESSONS = 6                        # lessons the hob keeps
+NEW = 2                            # lessons it may add each time it wakes, each with what taught it
 LESSON_MAX = 160                   # characters in one lesson
 LOOK_BACK = 60                     # actions it is shown when it looks back
 SLEPT = 120                        # minutes of sleep that count as a night, for looking back
@@ -40,6 +41,7 @@ FACTS = ("Two fresh logs are left on the woodpile every morning. No more than th
          "them there and they go straight back. Roots you are not carrying keep on the shelf by the stove.",
          "You have two hands. Using a tool needs one of them free. A piece of scrap takes a hand, and so does a "
          "root carried loose.",
+         "Roots do not spoil, in the ground or on the shelf.",
          "Things can be shaped or joined at the bench. Not every try works, and a try that fails costs only time.")
 
 SCHEMA = {
@@ -51,8 +53,14 @@ SCHEMA = {
 
 LOOKING_BACK = {
     "type": "object",
-    "properties": {"lessons": {"type": "array", "items": {"type": "string"}, "maxItems": LESSONS}},
-    "required": ["lessons"],
+    "properties": {
+        "keep": {"type": "array", "items": {"type": "integer"}},
+        "new": {"type": "array", "maxItems": NEW, "items": {
+            "type": "object",
+            "properties": {"lesson": {"type": "string"}, "because": {"type": "string"}},
+            "required": ["lesson", "because"]}},
+    },
+    "required": ["keep", "new"],
 }
 
 
@@ -114,49 +122,92 @@ def prompt(w, acts, blocked, last, goal, recent=(), lessons=()):
     return "\n".join(lines)
 
 
-def look_back(w, since, lessons):
-    """What the hob is asked when it wakes: what did the time since it last slept teach it?"""
-    lines = [WHO, "", "You have just woken. Before you get up, you think back over what you did since you last slept, "
-                      "oldest first:"]
+def look_back(w, since, lessons, sums=""):
+    """What the hob is asked when it wakes: which of its lessons held, and what did this stretch teach it?
+
+    It is shown what every hob knows, what it did with every wasted action marked, and the plain sums of the
+    stretch. A new lesson has to name the thing that taught it.
+    """
+    lines = [WHO, "", "What every hob knows:"] + [f"- {f}" for f in FACTS]
+    lines += ["", "You have just woken. Before you get up, you think back over what you did since you last slept, "
+                  "oldest first:"]
     lines += [f"- {line}" for line in since]
+    if sums:
+        lines += ["", "In all: " + sums]
     lines += ["", "How you feel now: " + w.feelings()]
     if lessons:
-        lines += ["", "What you had already learned:"] + [f"- {n}" for n in lessons]
-    lines += ["", f'Answer with JSON: {{"lessons": the short lines you will keep from now on, {LESSONS} at most}}. '
-                  "A lesson is something you would do differently, or do again, that will still be true tomorrow. "
-                  "Keep the old ones that still hold, put two that say the same thing into one, drop any that "
-                  "turned out wrong, and add what this stretch taught you. Do not list what you have or what "
-                  "time it is; that changes."]
+        lines += ["", "The lessons you were going by:"] + [f"{i}. {n}" for i, n in enumerate(lessons, 1)]
+    lines += ["", 'Answer with JSON: {"keep": the numbers of the old lessons that still hold, "new": at most '
+                  f'{NEW} of {{"lesson": one short line, "because": what happened above that taught you this}}}}.',
+              "Drop an old lesson if what you did above, or what every hob knows, shows it to be wrong. A new "
+              "lesson must come from something that happened above: an action that came to nothing, a need you "
+              "let get bad, or something that worked well. It must still be true tomorrow. If nothing above "
+              f"taught you anything, give no new lesson. You keep {LESSONS} at most."]
     return "\n".join(lines)
 
 
-def read_lessons(text):
-    """The lessons in an answer, cleaned, or None if it is not the shape asked for."""
+def read_lessons(text, had):
+    """What an answer keeps and adds, or None if it is not the shape asked for.
+
+    Returns (numbers of old lessons kept, [(lesson, because)]). A new lesson with no "because" is dropped: a
+    lesson that came from nowhere is a guess.
+    """
     try:
-        got = json.loads(text)["lessons"]
+        got = json.loads(text)
+        keep_, new = got["keep"], got["new"]
     except (ValueError, TypeError, KeyError):
         return None
-    if not isinstance(got, list) or not all(isinstance(x, str) for x in got):
+    if not isinstance(keep_, list) or not isinstance(new, list):
         return None
-    return [" ".join(x.split())[:LESSON_MAX] for x in got if x.strip()]
-
-
-def keep(lessons, new):
-    """The hob's own rewrite of its lessons replaces the old list. Returns the lines that are new in it.
-
-    Exact repeats are dropped and only the first six count. An empty rewrite changes nothing: forgetting
-    everything is never what a blank answer means.
-    """
+    kept = sorted({k for k in keep_ if isinstance(k, int) and not isinstance(k, bool) and 1 <= k <= had})
     fresh = []
-    for n in new:
-        if n.lower() not in (x.lower() for x in fresh):
-            fresh.append(n)
-    fresh = fresh[:LESSONS]
-    if not fresh:
-        return []
-    added = [n for n in fresh if n.lower() not in (x.lower() for x in lessons)]
-    lessons[:] = fresh
-    return added
+    for item in new[:NEW]:
+        if not isinstance(item, dict):
+            return None
+        lesson = " ".join(str(item.get("lesson", "")).split())[:LESSON_MAX]
+        because = " ".join(str(item.get("because", "")).split())[:LESSON_MAX]
+        if lesson and because:
+            fresh.append((lesson, because))
+    return kept, fresh
+
+
+def keep(lessons, why, kept, fresh):
+    """Apply a look back. Returns (lessons dropped, lessons added).
+
+    An answer that keeps nothing and adds nothing changes nothing: forgetting everything is never what a blank
+    answer means. When there are more than six, the oldest go first.
+    """
+    if not kept and not fresh:
+        return [], []
+    held = [lessons[k - 1] for k in kept]
+    dropped = [n for n in lessons if n not in held]
+    added = []
+    for lesson, because in fresh:
+        if lesson.lower() not in (x.lower() for x in held):
+            held.append(lesson)
+            why[lesson] = because
+            added.append(lesson)
+    dropped += held[:-LESSONS] if len(held) > LESSONS else []
+    lessons[:] = held[-LESSONS:]
+    for n in dropped:
+        why.pop(n, None)
+    return dropped, added
+
+
+def sums(w, mark):
+    """The plain sums of a stretch, from the world's own count: what was eaten, waited and wasted."""
+    spent, counts, meals = mark
+    ate = [f"{w.meals[k] - meals[k]} {k}" for k in ("cooked", "raw") if w.meals[k] - meals[k]]
+    waited = (w.spent["waiting"] - spent["waiting"]) / 60
+    wasted = w.counts["wasted"] - counts["wasted"]
+    parts = ["you ate " + (" and ".join(ate) + " roots" if ate else "nothing"),
+             f"you waited {waited:.1f} hours" if waited >= 0.5 else "you hardly waited",
+             f"{wasted} of your actions came to nothing" if wasted else "none of your actions came to nothing"]
+    return ", ".join(parts) + "."
+
+
+def _mark(w):
+    return dict(w.spent), dict(w.counts), dict(w.meals)
 
 
 def read(text):
@@ -174,7 +225,8 @@ def live(days=1, log=None, show=print, ask=ask):
     w = World()
     end = START + days * DAY
     goal, last, junk = "", "", 0
-    recent, since, lessons = deque(maxlen=RECENT), deque(maxlen=LOOK_BACK), []
+    recent, since, lessons, why = deque(maxlen=RECENT), deque(maxlen=LOOK_BACK), [], {}
+    mark = _mark(w)
     calls, seconds, junked, wrong = 0, 0.0, 0, 0
     while not w.dead and w.t < end:
         acts, blocked = w.possible()
@@ -228,7 +280,8 @@ def live(days=1, log=None, show=print, ask=ask):
         what = phrase(verb, target) if verb else "nothing"
         line = f"{_clock(t)[-5:]} {what}: {r.text.split('. ')[0].rstrip('.')}."
         recent.append(line)
-        since.append(line)
+        nothing = not r.ok or w._wasted                        # looking back, it sees the whole of what went wrong
+        since.append(f"{_clock(t)[-5:]} {what}: {r.text} [This came to nothing.]" if nothing else line)
 
         if log:
             if d:
@@ -243,26 +296,29 @@ def live(days=1, log=None, show=print, ask=ask):
             show(f"{'':>14}  {last}")
 
         if verb == "sleep" and r.ok and r.minutes >= SLEPT and len(since) >= 10 and not w.dead:
-            p = look_back(w, since, lessons)                 # one call on waking. It costs the hob no time
+            p = look_back(w, since, lessons, sums(w, mark))  # one call on waking. It costs the hob no time
             try:
                 secs, out = ask(p, LOOKING_BACK)
                 text = (out.get("message") or {}).get("content", "")
             except Exception as e:
                 secs, out, text = 0.0, {}, f"call failed: {e}"
             calls, seconds = calls + 1, seconds + secs
-            new = read_lessons(text)
-            added = keep(lessons, new) if new else []
-            if new is not None:
+            got = read_lessons(text, len(lessons))
+            dropped, added = keep(lessons, why, *got) if got else ([], [])
+            if got is not None:
                 since.clear()                                # an answer that could not be read gets the day again
+                mark = _mark(w)
             if log:
                 log.thought(t=w.t, day=w.day, attempt=1, seconds=round(secs, 3), tokens_in=out.get("prompt_eval_count"),
                             tokens_out=out.get("eval_count"), prompt=p, answer=text, verb="look back",
                             result=" | ".join(lessons))
             if show:
-                show(f"{w.clock():>14}  looked back" + ("" if added else " and changed nothing"))
-                for n in lessons if added else ():
-                    show(f"{'':>14}  {'new ' if n in added else 'kept'}: {n}")
-    w.lessons = lessons
+                show(f"{w.clock():>14}  looked back" + ("" if added or dropped else " and changed nothing"))
+                for n in dropped:
+                    show(f"{'':>14}  dropped: {n}")
+                for n in added:
+                    show(f"{'':>14}  new: {n}  (because: {why[n]})")
+    w.lessons, w.why = lessons, why
     w.model = {"calls": calls, "seconds": round(seconds, 1), "unusable": junked, "wrong picks": wrong}
     return w
 
