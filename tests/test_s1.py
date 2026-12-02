@@ -162,6 +162,20 @@ class Speech(unittest.TestCase):
         self.assertEqual(tallow.seen, ['Wick said to you: "Will you chop today?"'])
         self.assertEqual(wick.tally["said"], 1)
 
+    def test_words_wait_for_an_answer_at_the_top_of_the_list_for_an_hour(self):
+        hobs = pair()
+        wick, tallow = hobs
+        play({"Wick": [("say", "something to Tallow", "Stop taking my roots.")]}, days=0.005, hobs=hobs)
+        self.assertEqual(tallow.waiting_words()[1], "Stop taking my roots.")
+        self.assertEqual(tallow.possible()[0][0], ("say", "something to Wick"))
+        self.assertEqual(wick.possible()[0][-2], ("say", "something to Tallow"))      # nobody is waiting on Wick
+        play({"Tallow": [("say", "something to Wick", "I was hungry.")]}, days=0.005, hobs=hobs)
+        self.assertIsNone(tallow.waiting_words())
+        self.assertEqual(wick.waiting_words()[1], "I was hungry.")
+        play({}, days=0.05, hobs=hobs)
+        self.assertIsNone(wick.waiting_words())              # an hour on, the moment has passed
+        self.assertNotEqual(wick.possible()[0][0], ("say", "something to Tallow"))
+
     def test_nothing_said_is_nothing_said(self):
         (wick, tallow), results = play({"Wick": [("say", "something to Tallow", "  ")]}, days=0.01)
         self.assertIn("said nothing", results["Wick"][0].text)
@@ -233,6 +247,9 @@ class TheMindForTwo(unittest.TestCase):
         self.assertIn("take one from its shelf", first)
         self.assertTrue(any("Since you last chose:\n- Wick chopped a log." in p for p in prompts))
         self.assertTrue(any("Tallow is asleep." in p for p in prompts))
+        self.assertTrue(any('ago: "Will you chop today?" You have not answered.\n\nWhat you can do now:\n'
+                            "1. say something to Wick" in p for p in prompts))
+        self.assertIn("Tallow cannot hear what you think", first)
         room = wick.r
         self.assertIsNone(room.fault)
         self.assertEqual(room.talk[0][1:], ("Wick", "Will you chop today?"))

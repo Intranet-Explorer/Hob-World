@@ -21,7 +21,6 @@ from .pair import pair, run
 from .run import summary
 from .world import DAY, KINDS
 
-ANSWER_WITHIN = 3                  # thoughts a hob has to answer in for words to count as answered
 CALLS_A_DAY = 400                  # model calls a world day for the pair before the run is stopped as a fault
 
 WHO = ("You are {me}, a hob: a small household creature. You share one room with another hob, {other}. Nobody "
@@ -35,7 +34,9 @@ SHARED_FACTS = (
     "Everything else is the room's: the firewood, the fire and the tools. A fire warms you both, whoever lit it.",
     "You can give {other} a root, and you can take one from its shelf. Nothing stops either of you. {other} sees "
     "it if it is awake, and finds the root gone if it was asleep.",
-    "You can say something to {other} while it is awake. It may answer or it may not.",
+    "{other} cannot hear what you think. It knows only what it sees you do and what you say to it out loud.",
+    "Saying something is how the two of you can agree who does what, ask for a root, offer one, or object to "
+    "something the other did. Nothing else will tell {other} what you want. It takes five minutes.",
 )
 
 SCHEMA = {
@@ -89,6 +90,11 @@ def prompt(h, acts, blocked, st, seen):
         lines += ["", "What you just did: " + st["last"]]
     if st["goal"]:
         lines.append("Your goal: " + st["goal"])
+    asked = h.waiting_words()
+    if asked:
+        ago = h.t - asked[0]
+        lines += ["", f'{o} said to you {ago} minute{"" if ago == 1 else "s"} ago: "{asked[1]}" '
+                      "You have not answered."]
     lines += ["", "What you can do now:"] + [f"{i}. {say(*a, o)}" for i, a in enumerate(acts, 1)]
     if blocked:
         lines.append("Out of reach: " + "; ".join(f"{k}: {v}" for k, v in blocked.items()) + ".")
@@ -108,7 +114,7 @@ def live(days=3, log=None, show=print, ask=ask):
         state[h.name] = dict(who=WHO.format(me=h.name, other=o), facts=[f.format(other=o) for f in SHARED_FACTS],
                              goal="", last="", junk=0, recent=deque(maxlen=RECENT), since=deque(maxlen=LOOK_BACK),
                              lessons=[], why={}, mark=_mark(h), calls=0, seconds=0.0, unusable=0, wrong=0,
-                             thoughts=0, heard_at=None, pending=None)
+                             thoughts=0, pending=None)
     fault = []
 
     def out(h, text):
@@ -140,8 +146,6 @@ def live(days=3, log=None, show=print, ask=ask):
         seen, h.seen = list(h.seen), []
         for line in seen:
             st["since"].append(f"{h.clock()[-5:]} (you saw or heard) {line}")
-            if "said to you:" in line:
-                st["heard_at"] = st["thoughts"]
         p, d = prompt(h, acts, blocked, st, seen), None
         for attempt in (1, 2):                               # an answer that is not JSON is asked again, once
             secs, got, text = call(h, st, p, SCHEMA)
@@ -172,9 +176,8 @@ def live(days=3, log=None, show=print, ask=ask):
             st["goal"] = d["goal"].strip() or st["goal"]
             if verb == "say" and words:
                 room.talk.append((h.t, h.name, words))
-                if st["heard_at"] is not None and st["thoughts"] - st["heard_at"] <= ANSWER_WITHIN:
+                if h.waiting_words():                        # said while the other's words were still waiting
                     room.answered += 1
-                st["heard_at"] = None
         else:                                                # a wrong pick fails honestly; it is not a fault
             verb, target = "", ""
             st["wrong"] += 1

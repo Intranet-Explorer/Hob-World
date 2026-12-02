@@ -16,6 +16,7 @@ from .world import DAY, SHAPES, START, Room, World
 
 NAMES = ("Wick", "Tallow")
 SEEN = 12                          # lines a hob keeps of what it saw the other do
+OPEN = 60                          # minutes that words said to a hob stay in front of it, waiting for an answer
 DOING = {"dig": "digging at the root bed", "cook": "cooking at the stove", "eat": "eating", "chop": "chopping a log",
          "light": "lighting the stove", "water": "watering the root bed", "take": "at the scrap corner",
          "put": "putting something away", "shape": "working at the bench", "join": "working at the bench",
@@ -46,11 +47,18 @@ class Mate(World):
         super().__init__(room, name)
         self.seen = []                               # what it saw or heard of the other since it last chose
         self.reach = {"raw": 0, "cooked": 0}         # food put in its hands while it could not get up
+        self.asked = None                            # (when, words) the other said to it and it has not answered
         self.tally = {"dug": 0, "chopped": 0, "lit": 0, "watered": 0, "gave": 0, "took": 0, "said": 0}
 
     @property
     def other(self):
         return next(h for h in self.r.hobs if h is not self)
+
+    def waiting_words(self):
+        """What the other said that this hob has not answered, while it is still fresh. Otherwise None."""
+        if self.asked and (self.t - self.asked[0] > OPEN or self.other.dead):
+            self.asked = None
+        return self.asked
 
     def notice(self, awake, asleep=None):
         """Leave word for this hob of something the other did. Asleep, it only finds what was left behind."""
@@ -86,9 +94,13 @@ class Mate(World):
         for kind in ("cooked", "raw"):
             if o.shelf[kind]:
                 more.append(("takefrom", f"{kind} root"))
-        if not o.dead and not o.asleep:
-            more.append(("say", f"something to {o.name}"))
         acts[-1:-1] = more                                    # waiting stays last on the list
+        if not o.dead and not o.asleep:
+            talk = ("say", f"something to {o.name}")
+            if self.waiting_words():
+                acts.insert(0, talk)                          # someone is waiting on an answer: it comes first
+            else:
+                acts.insert(-1, talk)
         return acts, blocked
 
     def _place_of(self, verb, target):
@@ -147,6 +159,7 @@ class Mate(World):
             self._new(5)                                      # company settles a restless hob a little
             o._new(5)
             o.notice(f'{self.name} said to you: "{words}"')
+            o.asked, self.asked = (self.t, words), None       # the other now owes an answer, and this one has given its own
             return f'You said to {o.name}: "{words}"'
         text = super()._effect(verb, target, words)
         if verb in ("dig", "chop", "light", "water") and not self._wasted:
@@ -200,12 +213,13 @@ def pair():
 
 
 def run(hobs, choose, days, after=None):
-    """Move the room forward until the days are up or nobody is left.
+    """Move the room forward by this many days, or until nobody is left.
 
     choose(hob) gives the next stretch for a hob that has finished one: a generator from hob.acting(),
     hob.fumbling() or hob.idling(). after(hob, result) is told how each one ended.
     """
-    room, end = hobs[0].r, START + days * DAY
+    room = hobs[0].r
+    end = room.t + days * DAY                                 # from now, so a room can be run on in stretches
     jobs = {h.name: None for h in hobs}
     told = set()
     while room.t < end and any(not h.dead for h in hobs):

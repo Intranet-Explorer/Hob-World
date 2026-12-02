@@ -142,3 +142,19 @@ how long each waited.
 - **There is one broken basket,** so one basket between them. The pot and the sharp stick serve both.
 - **Looking back includes the other.** What a hob saw or heard of the other is in the stretch it looks back
   over, with the count, so a lesson can be about the other hob.
+
+## 15. After the first live pair
+
+`docs/runs/pair-1/` is the first live run: three days, both alive. Wick dug 19 roots and Tallow 6. Tallow took
+from Wick's shelf five times with Wick watching, Wick gave once to keep the peace, and later ate a root it did
+not need so that Tallow could not have it. Both called it stealing in their lessons. The room never uses the
+word.
+
+One line was spoken in three days and it got no answer. Wick never told Tallow to stop.
+
+- **Words wait for an answer.** What the other said stays in the prompt, just above the choices, marked as
+  unanswered, for an hour or until the hob says something back. While it waits, saying something is first on
+  the list.
+- **Two facts added.** The other cannot hear what you think. Saying something is the only way to agree who
+  does what, ask, offer or object.
+- **"Answered" now means** a hob spoke while the other's words were still waiting on it.
