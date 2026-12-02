@@ -37,8 +37,10 @@ FACTS = ("Two fresh logs are left on the woodpile every morning. No more than th
          "By day the room is warm without a fire. Nights are cold: a lit stove keeps the cold off, and you mend "
          "only in warm sleep. Wood burned by day is wood you do not have at night.",
          "Time passes whatever you do. Waiting saves nothing: you get hungrier and more tired either way.",
-         "You have two hands. A tool takes one and a loose root takes one. A tool in your hand still works "
-         "while the other hand is full.",
+         "Everything has its place. The axe hangs by the woodpile and the watering can stands at the pump; you use "
+         "them there and they go straight back. Roots you are not carrying keep on the shelf by the stove.",
+         "You have two hands. Using a tool needs one of them free. A piece of scrap takes a hand, and so does a "
+         "root carried loose.",
          "Things can be shaped or joined at the bench. Not every try works, and a try that fails costs only time.")
 
 SCHEMA = {
@@ -57,7 +59,7 @@ LOOKING_BACK = {
 
 def ask(prompt, schema=SCHEMA, model=MODEL, host=HOST, timeout=120):
     body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}], "format": schema,
-                       "stream": False, "think": False, "options": {"temperature": 0.8, "num_predict": 300}}).encode()
+                       "stream": False, "think": False, "options": {"temperature": 0.8, "num_predict": 500}}).encode()
     req = urllib.request.Request(host + "/api/chat", data=body, headers={"Content-Type": "application/json"})
     t0 = time.perf_counter()
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -74,7 +76,12 @@ def phrase(verb, target):
     if verb == "say":
         return "say something to the visitor"
     if verb == "put":
-        return f"put down the {target}"
+        return ("put your raw roots on the shelf" if target == "raw roots"
+                else f"put the {target} back in the scrap corner")
+    if verb == "water":
+        return "water the root bed"
+    if verb == "eat":
+        return f"eat a {target}" + (" from the shelf" if target == "cooked root" else "")
     if verb == "light":
         return ("light a small fire in the stove (three pieces, six hours)" if target == "small fire"
                 else "light a full fire in the stove (six pieces, twelve hours)")

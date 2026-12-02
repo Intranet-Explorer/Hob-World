@@ -23,7 +23,7 @@ COOKED, RAW = 40, 10               # what a root is worth
 STUFFED = 85                       # above this, eating does little
 
 # what things take, in world minutes
-TAKES = {"take": 1, "put": 1, "dig": 40, "water": 30, "fill": 10, "chop": 45, "light": 15, "cook": 45, "eat": 15,
+TAKES = {"take": 1, "put": 1, "dig": 40, "water": 45, "chop": 45, "light": 15, "cook": 45, "eat": 15,
          "join": 30, "shape": 40, "look": 5, "say": 1, "wait": 30}
 WALK = 5                           # going from one part of the room to another
 FUMBLE = 5                         # what a mistake costs
@@ -41,7 +41,11 @@ BED_MAX, LOG_MAX = 8, 10
 
 PLACES = ("bed", "pump", "root bed", "woodpile", "stove", "bench", "scrap corner")
 SCRAP = {"stick": 4, "string": 2, "clay": 2, "stone": 3, "broken basket": 1}
-HOME = {"axe": "woodpile", "watering can": "pump"}
+# Everything has a home. Tools are used where they live and are never carried about; only roots and scrap are.
+HOME = {"axe": "woodpile", "watering can": "pump", "sharp stick": "root bed", "clay pot": "stove", "basket": "your back"}
+SETTLED = {"sharp stick": "You lean it against the root bed, where it will be to hand for digging.",
+           "clay pot": "You set it on the stove, where it belongs.",
+           "basket": "You sling it on your back, where it stays."}
 
 # what the scrap can become. The hob is never shown this; it finds out by looking and trying.
 SHAPES = {"stick": "sharp stick", "clay": "clay pot"}
@@ -49,21 +53,22 @@ JOINS = {frozenset(("broken basket", "string")): "basket"}
 
 # where the waking minutes go, for the scoreboard. "wasted" is anything that came to nothing.
 KIND = {"dig": "food and fire", "cook": "food and fire", "eat": "food and fire", "chop": "food and fire",
-        "light": "food and fire", "water": "upkeep", "fill": "upkeep", "join": "making", "shape": "making",
+        "light": "food and fire", "water": "upkeep", "join": "making", "shape": "making",
         "look": "looking", "take": "carrying", "put": "carrying", "wait": "waiting", "say": "talking"}
 KINDS = ("food and fire", "upkeep", "making", "looking", "carrying", "talking", "waiting", "wasted")
 
 LOOKS = {
     "broken basket": "A woven basket with its bottom hanging loose. Tied shut again it would hold several roots at once.",
-    "basket": "A mended basket. Slung on your back it holds four roots and leaves your hands free.",
+    "basket": "A mended basket. It stays on your back, holds four roots and leaves your hands free.",
     "stick": "A straight stick as long as your arm. Brought to a point, it would break soil faster than fingers do.",
-    "sharp stick": "A stick with a hard point. It digs twice as fast as bare hands.",
+    "sharp stick": "A stick with a hard point. It stays by the root bed and digs twice as fast as bare hands.",
     "clay": "A lump of wet clay. Shaped into a bowl it could sit on the stove with more than one root in it.",
-    "clay pot": "A clay pot. Held or left by the stove, three roots cook in it in the time one takes.",
+    "clay pot": "A clay pot. It sits on the stove, and three roots cook in it in the time one takes.",
     "string": "A length of tough string, good for tying one thing to another.",
     "stone": "A smooth stone that fits your hand. Nothing about it suggests a use yet.",
-    "axe": "A short axe. It splits a log into three pieces of firewood.",
-    "watering can": "A dented watering can. Full, it waters the whole root bed once.",
+    "axe": "A short axe that hangs by the woodpile. It splits a log into three pieces of firewood.",
+    "watering can": "A dented watering can that stands at the pump. One can waters the whole root bed.",
+    "shelf": "A shelf by the stove. Roots you are not carrying keep here, raw or cooked.",
     "scrap corner": "A heap of things nobody wanted: sticks, string, clay, stones and a broken basket.",
     "root bed": "A bed of dark soil. Roots ripen here as long as the soil is kept watered.",
     "stove": "An iron stove. Lit, it cooks roots and keeps the cold off at night.",
@@ -85,17 +90,14 @@ class World:
         self.restless = 0.0
         self.at = "bed"
         self.asleep = False
-        self.hands = []                              # things held, not counting roots
-        self.roots = {"raw": 0, "cooked": 0}         # roots carried
-        self.loose = {p: [] for p in PLACES}         # things put down somewhere
-        for item, place in HOME.items():
-            self.loose[place].append(item)
+        self.hands = []                              # scrap held. Tools are never in here
+        self.carried = 0                             # raw roots carried, in a hand or in the basket
+        self.shelf = {"raw": 0, "cooked": 0}         # roots kept on the shelf by the stove
         self.scrap = dict(SCRAP)
         self.ripe, self.grow_clock = 6, 0
         self.watered_until = START + DAY             # the bed starts the first day watered
         self.logs, self.firewood = 6, 0
         self.lit, self.burn_left, self.in_stove = False, 0, 0
-        self.can_full = False
         self.known = {}                              # what the hob has found out, in words. It does not fade
         self.tried = set()                           # pairs it has tried to join that would not hold
         self.made = []                               # things the hob made that work
@@ -223,27 +225,18 @@ class World:
         self.events.append(f'The visitor said: "{words}"')
 
     # ── carrying ─────────────────────────────────────────────────────
-    def carrying_roots(self):
-        return self.roots["raw"] + self.roots["cooked"]
+    def has(self, tool):
+        return tool in self.made
 
     def root_room(self):
-        return (4 if "basket" in self.hands else 1) - self.carrying_roots()
+        return (4 if self.has("basket") else 1) - self.carried
 
     def free_hands(self):
-        """Two hands. A mended basket is slung on the back and takes neither."""
-        loose_root = 1 if self.carrying_roots() and "basket" not in self.hands else 0
-        return 2 - len([h for h in self.hands if h != "basket"]) - loose_root
+        """Two hands. Scrap takes one each. A root carried without a basket takes one."""
+        return 2 - len(self.hands) - (1 if self.carried and not self.has("basket") else 0)
 
-    def pot_ready(self):
-        return "clay pot" in self.hands or "clay pot" in self.loose["stove"]
-
-    def where(self, item):
-        for place, things in self.loose.items():
-            if item in things:
-                return place
-        if self.scrap.get(item, 0) > 0:
-            return "scrap corner"
-        return None
+    def raw(self):
+        return self.carried + self.shelf["raw"]
 
     # ── what can be done right now ───────────────────────────────────
     def possible(self):
@@ -251,33 +244,38 @@ class World:
         acts, blocked = [], {}
         if self.dead:
             return acts, blocked
-        held = set(self.hands)
+        held = sorted(set(self.hands))
+        by_shelf = self.at == "stove"
 
-        if self.stage == 3:                                   # collapsed: only what is already in its hands
-            for kind in ("cooked", "raw"):
-                if self.roots[kind]:
-                    acts.append(("eat", f"{kind} root"))
+        if self.stage == 3:                                   # collapsed: only what is within reach
+            if self.carried or (by_shelf and self.shelf["raw"]):
+                acts.append(("eat", "raw root"))
+            if by_shelf and self.shelf["cooked"]:
+                acts.append(("eat", "cooked root"))
             if not acts:
                 blocked["everything"] = "you are too weak to stand and there is no food within reach"
             return acts, blocked
 
-        for kind in ("cooked", "raw"):
-            if self.roots[kind]:
-                acts.append(("eat", f"{kind} root"))
-        if not self.carrying_roots():
-            blocked["eating"] = "you are not holding any food"
+        if self.shelf["cooked"]:
+            acts.append(("eat", "cooked root"))
+        if self.raw():
+            acts.append(("eat", "raw root"))
+        if not self.shelf["cooked"] and not self.raw():
+            blocked["eating"] = "you have no food"
 
         if self.ripe <= 0:
             blocked["digging"] = "no roots are ready in the bed"
         elif self.root_room() <= 0:
-            blocked["digging"] = ("your basket is full" if "basket" in held
+            blocked["digging"] = ("your basket is full" if self.has("basket")
                                   else "you can only carry one root in your hands")
-        elif self.free_hands() <= 0 and "basket" not in held and not self.carrying_roots():
+        elif self.free_hands() <= 0:
             blocked["digging"] = "your hands are full"
         else:
             acts.append(("dig", "root"))
+        if self.carried:
+            acts.append(("put", "raw roots"))
 
-        if self.roots["raw"]:
+        if self.raw():
             if self.lit:
                 acts.append(("cook", "raw root"))
             else:
@@ -293,18 +291,15 @@ class World:
 
         if self.logs <= 0:
             blocked["chopping"] = "the woodpile is empty"
-        elif "axe" not in held:
-            blocked["chopping"] = "you are not holding the axe"
+        elif self.free_hands() <= 0:
+            blocked["chopping"] = "your hands are full and the axe needs one"
         else:
             acts.append(("chop", "log"))
 
-        if "watering can" in held:
-            if not self.can_full:
-                acts.append(("fill", "watering can"))
-            else:
-                acts.append(("water", "root bed"))
+        if self.free_hands() <= 0:
+            blocked["watering"] = "your hands are full and the watering can needs one"
         else:
-            blocked["watering"] = "you are not holding the watering can"
+            acts.append(("water", "root bed"))
 
         if self.rest <= 60:
             acts.append(("sleep", "bed"))
@@ -312,32 +307,24 @@ class World:
             blocked["sleeping"] = "you are not tired"
 
         if self.free_hands() > 0:
-            seen = set()
-            for place in PLACES:
-                for item in self.loose[place]:
-                    if item not in seen and (not item.endswith("root") or self.root_room() > 0):
-                        seen.add(item)
-                        acts.append(("take", item))
             for item, n in self.scrap.items():
-                if n > 0 and item not in seen:
+                if n > 0:
                     acts.append(("take", item))
         else:
             blocked["picking anything up"] = "your hands are full"
-        for item in sorted(held):
+        for item in held:
             acts.append(("put", item))
-        for kind in ("raw", "cooked"):
-            if self.roots[kind]:
-                acts.append(("put", f"{kind} root"))
 
-        for item in sorted(held):
-            if item in SHAPES:
+        for item in held:
+            if item in SHAPES and not self.has(SHAPES[item]):
                 acts.append(("shape", item))
-        things = sorted(held)
-        for i, a in enumerate(things):
-            for b in things[i + 1:]:
-                acts.append(("join", f"{a} and {b}"))
+        for i, a in enumerate(held):
+            for b in held[i + 1:]:
+                if frozenset((a, b)) not in self.tried:        # a pair that would not hold is not offered twice
+                    acts.append(("join", f"{a} and {b}"))
 
-        seen = held | {"scrap corner", "root bed", "stove"} | {i for i, n in self.scrap.items() if n > 0}
+        seen = (set(held) | {"scrap corner", "root bed", "stove", "shelf", "axe", "watering can"}
+                | {i for i, n in self.scrap.items() if n > 0})
         for item in sorted(seen - set(self.known)):              # what it already knows is not offered again
             acts.append(("look", item))
         if self.heard is not None and self.t - self.heard <= HEARD:
@@ -385,59 +372,69 @@ class World:
 
     def _place_of(self, verb, target):
         if verb == "take":
-            return self.where(target)
-        return {"dig": "root bed", "water": "root bed", "fill": "pump", "chop": "woodpile", "light": "stove",
+            return "scrap corner"
+        if verb == "put":
+            return "stove" if target == "raw roots" else "scrap corner"
+        if verb == "eat":
+            return None if target == "raw root" and self.carried else "stove"
+        return {"dig": "root bed", "water": "root bed", "chop": "woodpile", "light": "stove",
                 "cook": "stove", "sleep": "bed", "join": "bench", "shape": "bench"}.get(verb)
 
     def _time(self, verb, target):
-        if verb == "dig" and "sharp stick" in self.hands:
+        if verb == "dig" and self.has("sharp stick"):
             return TAKES["dig"] // 2
         return TAKES[verb]
 
     def _why_not(self, verb, target, blocked):
         names = {"dig": "digging", "cook": "cooking", "light": "lighting the stove", "chop": "chopping",
-                 "water": "watering", "fill": "watering", "sleep": "sleeping", "eat": "eating",
-                 "take": "picking anything up"}
+                 "water": "watering", "sleep": "sleeping", "eat": "eating", "take": "picking anything up"}
         if "everything" in blocked:
             return "You cannot: " + blocked["everything"] + "."
         if verb == "look" and target in self.known:
             return f"You have already looked at the {target}. You know what it is."
+        if verb == "join" and frozenset(target.split(" and ")) in self.tried:
+            return f"You have already tried the {target.replace(' and ', ' and the ')}. They would not hold together."
         reason = blocked.get(names.get(verb, ""))
         if reason:
             return f"You cannot {verb} that: {reason}."
         return f'You cannot "{verb} {target}" right now. Nothing came of it.'
 
     def _effect(self, verb, target, words):
-        r = self.roots
         if verb == "eat":
             kind = target.split()[0]
-            r[kind] -= 1
+            if kind == "raw" and self.carried:
+                self.carried -= 1
+            else:
+                self.shelf[kind] -= 1
             self.meals[kind] += 1
             was = self.hunger
             self.hunger = min(100.0, self.hunger + (COOKED if kind == "cooked" else RAW))
             if was >= STUFFED:
                 self._wasted = True
-                return f"You ate the {kind} root, but you were not hungry and it did you little good. It is gone now."
+                return f"You ate a {kind} root, but you were not hungry and it did you little good. It is gone now."
             if kind == "raw":
-                return "You ate the raw root. It was tough and bitter and took only the edge off your hunger."
-            return "You ate the cooked root. It was hot and filling."
+                return "You ate a raw root. It was tough and bitter and took only the edge off your hunger."
+            return "You ate a cooked root. It was hot and filling."
         if verb == "dig":
             self.ripe -= 1
-            r["raw"] += 1
-            how = "The sharp stick made quick work of it." if "sharp stick" in self.hands else "It was slow work with bare hands."
+            self.carried += 1
+            how = ("The sharp stick made quick work of it." if self.has("sharp stick")
+                   else "It was slow work with bare hands.")
             more = ""
             if self.root_room() <= 0 and self.ripe > 0:
-                more = (" Your basket is full." if "basket" in self.hands
+                more = (" Your basket is full." if self.has("basket")
                         else " You can only carry one root in your hands, so the rest stay in the ground.")
             return f"You dug up a root. {how} {self.ripe} more are ready.{more}"
         if verb == "cook":
-            n = min(r["raw"], 3) if self.pot_ready() else 1
-            r["raw"] -= n
-            r["cooked"] += n
+            n = min(self.raw(), 3 if self.has("clay pot") else 1)
+            from_hand = min(n, self.carried)
+            self.carried -= from_hand
+            self.shelf["raw"] -= n - from_hand
+            self.shelf["cooked"] += n
             if n > 1:
-                return f"You cooked {n} roots together in the clay pot."
-            tail = " You could only cook the one at a time." if r["raw"] else ""
-            return "You cooked a root on the stove." + tail
+                return f"You cooked {n} roots together in the clay pot and put them on the shelf."
+            tail = " You could only cook the one at a time." if self.raw() else ""
+            return "You cooked a root on the stove and put it on the shelf." + tail
         if verb == "light":
             n = min(self.firewood, SMALL if target == "small fire" else LOAD)
             self.firewood -= n
@@ -447,54 +444,41 @@ class World:
         if verb == "chop":
             self.logs -= 1
             self.firewood += 3
-            return f"You split a log into three pieces of firewood. There are {self.firewood} by the stove and {self.logs} logs left."
-        if verb == "fill":
-            self.can_full = True
-            return "You filled the watering can at the pump."
+            return (f"You took the axe down, split a log into three pieces of firewood and hung the axe back. "
+                    f"There are {self.firewood} by the stove and {self.logs} logs left.")
         if verb == "water":
-            self.can_full = False
             self.watered_until = self.t + DAY
-            return "You watered the root bed. The soil will stay damp for a day."
+            return "You filled the can at the pump, watered the root bed and stood the can back. The soil will stay damp for a day."
         if verb == "take":
-            if target in self.loose.get(self.at, []):
-                self.loose[self.at].remove(target)
-            else:
-                self.scrap[target] -= 1
-            if target.endswith("root"):
-                self.roots[target.split()[0]] += 1
-            else:
-                self.hands.append(target)
+            self.scrap[target] -= 1
+            self.hands.append(target)
             return f"You picked up the {target}."
         if verb == "put":
-            if target.endswith("root"):
-                self.roots[target.split()[0]] -= 1
-            else:
-                self.hands.remove(target)
-            self.loose[self.at].append(target)
-            return f"You put the {target} down by the {self.at}."
+            if target == "raw roots":
+                n, self.carried = self.carried, 0
+                self.shelf["raw"] += n
+                return f"You put {n} raw root{'s' if n > 1 else ''} on the shelf by the stove."
+            self.hands.remove(target)
+            self.scrap[target] = self.scrap.get(target, 0) + 1
+            return f"You put the {target} back in the scrap corner."
         if verb == "shape":
             new = SHAPES[target]
-            self.hands[self.hands.index(target)] = new
+            self.hands.remove(target)
             self._made(new)
-            return {"sharp stick": "You worked the stick against the bench until it had a hard point. You are holding a sharp stick.",
-                    "clay pot": "You shaped the clay into a pot and it set firm. You are holding a clay pot."}[new]
+            first = {"sharp stick": "You worked the stick against the bench until it had a hard point.",
+                     "clay pot": "You shaped the clay into a pot and it set firm."}[new]
+            return f"{first} {SETTLED[new]}"
         if verb == "join":
             a, b = target.split(" and ")
             new = JOINS.get(frozenset((a, b)))
             if new:
                 self.hands.remove(a)
                 self.hands.remove(b)
-                self.hands.append(new)
                 self._made(new)
-                return "You tied the bottom of the basket shut with the string. It holds. You sling the mended basket on your back."
-            again = frozenset((a, b)) in self.tried
-            if not again:
-                self._new(NEW_TRY)
+                return f"You tied the bottom of the basket shut with the string. It holds. {SETTLED[new]}"
             self.tried.add(frozenset((a, b)))
             self.known[f"{a} and {b}"] = "You tried to join them. They would not hold together."
-            if again:
-                self._wasted = True
-                return f"You tried the {a} and the {b} again. They still would not hold together. You have both, as before."
+            self._new(NEW_TRY)
             return (f"You tried to join the {a} and the {b}. They would not hold together. "
                     f"You still have both, and it cost you only the time.")
         if verb == "look":
@@ -578,19 +562,22 @@ class World:
 
     def room(self):
         held = list(self.hands)
-        for kind in ("raw", "cooked"):
-            n = self.roots[kind]
-            if n:
-                held.append(f"{n} {kind} root{'s' if n > 1 else ''}" if n > 1 else f"a {kind} root")
+        roots = f"{self.carried} raw root{'s' if self.carried > 1 else ''}"
+        if self.carried and not self.has("basket"):
+            held.append("a raw root")
+        shelf = [f"{n} {kind} root{'s' if n > 1 else ''}" for kind, n in self.shelf.items() if n]
+        tools = ["axe by the woodpile", "watering can at the pump"]
+        tools += [{"sharp stick": "sharp stick by the root bed", "clay pot": "clay pot on the stove",
+                   "basket": "basket on your back"}[t] for t in self.made]
         lines = ["It is night." if self.night else "It is day.",
-                 "You are holding: " + (", ".join(held) if held else "nothing") + ".",
+                 "You are holding: " + (", ".join(held) if held else "nothing") + "."
+                 + (f" In the basket on your back: {roots if self.carried else 'nothing'}." if self.has("basket") else ""),
+                 "On the shelf by the stove: " + (", ".join(shelf) if shelf else "nothing") + ".",
                  f"The root bed has {self.ripe} roots ready" + ("." if self.t < self.watered_until else " and its soil is dry."),
                  (f"The stove is lit and will burn about {(self.in_stove * BURN + self.burn_left) // 60 + 1} more hours. There are {self.firewood} pieces of firewood beside it." if self.lit
                   else f"The stove is cold. There are {self.firewood} pieces of firewood beside it."),
-                 f"There are {self.logs} logs on the woodpile."]
-        lying = [f"{item} by the {place}" for place in PLACES for item in self.loose[place]]
-        if lying:
-            lines.append("Lying about: " + ", ".join(lying) + ".")
+                 f"There are {self.logs} logs on the woodpile.",
+                 "Your tools, each in its place: " + ", ".join(tools) + "."]
         scrap = [f"{n} {item}{'s' if n > 1 and not item.endswith('y') else ''}" for item, n in self.scrap.items() if n > 0]
         lines.append("In the scrap corner: " + (", ".join(scrap) if scrap else "nothing") + ".")
         return " ".join(lines)
@@ -598,6 +585,6 @@ class World:
     def snapshot(self):
         return {"t": self.t, "day": self.day, "hour": round(self.hour, 2), "hunger": round(self.hunger, 1),
                 "rest": round(self.rest, 1), "warmth": round(self.warmth, 1), "weak": round(self.weak, 1), "restless": round(self.restless, 1),
-                "stage": self.stage, "at": self.at, "hands": list(self.hands), "roots": dict(self.roots),
+                "stage": self.stage, "at": self.at, "hands": list(self.hands), "carried": self.carried, "shelf": dict(self.shelf),
                 "ripe": self.ripe, "logs": self.logs, "firewood": self.firewood, "lit": self.lit, "in_stove": self.in_stove,
                 "made": list(self.made), "known": sorted(self.known), "spent": dict(self.spent), "dead": self.dead}

@@ -34,9 +34,9 @@ class TheWorldHasTeeth(unittest.TestCase):
     def test_raw_roots_alone_do_not_hold(self):
         class RawOnly:
             def choose(self, w):
-                if w.roots["raw"] and w.hunger <= 85:
+                if w.raw() and w.hunger <= 85:
                     return ("eat", "raw root")
-                if not w.roots["raw"] and w.ripe > 0:
+                if not w.raw() and w.ripe > 0:
                     return ("dig", "root")
                 if w.rest <= 45:
                     return ("sleep", "bed")
@@ -66,7 +66,7 @@ class ResultsAreHonest(unittest.TestCase):
         r = w.act("cook", "raw root")
         self.assertFalse(r.ok)
         self.assertGreater(r.minutes, 0)
-        self.assertEqual(w.roots, {"raw": 0, "cooked": 0})
+        self.assertEqual((w.carried, w.shelf), (0, {"raw": 0, "cooked": 0}))
         w.act("dig", "root")
         r = w.act("cook", "raw root")
         self.assertIn("the stove is cold", r.text)
@@ -101,13 +101,15 @@ class ResultsAreHonest(unittest.TestCase):
 
     def test_a_join_that_does_not_hold_leaves_both_things_whole(self):
         w = World()
-        w.act("take", "axe")
+        w.act("take", "stone")
         w.act("take", "string")
-        r = w.act("join", "axe and string")
+        r = w.act("join", "stone and string")
         self.assertIn("would not hold", r.text)
-        self.assertEqual(sorted(w.hands), ["axe", "string"])
-        self.assertIn("axe and string", w.known)
+        self.assertEqual(sorted(w.hands), ["stone", "string"])
+        self.assertIn("stone and string", w.known)
         self.assertEqual(r.minutes, 5 + 30)                  # the walk to the bench and the try
+        self.assertNotIn(("join", "stone and string"), w.possible()[0])      # and it is not offered twice
+        self.assertIn("already tried", w.act("join", "stone and string").text)
 
     def test_what_it_makes_it_knows(self):
         w = World()
@@ -127,17 +129,17 @@ class ResultsAreHonest(unittest.TestCase):
 
     def test_waking_minutes_are_all_counted_by_kind(self):
         w = World()
-        for verb, target in (("dig", "root"), ("eat", "raw root"), ("look", "stove"), ("take", "axe"),
+        for verb, target in (("dig", "root"), ("eat", "raw root"), ("look", "stove"), ("take", "stone"),
                              ("sleep", "bed"), ("wait", "half an hour")):
             w.act(verb, target)
         m = w.minutes
         self.assertEqual(sum(w.spent.values()), m["busy"] + m["idle"] + m["lost"])
         self.assertEqual(w.spent["food and fire"], 40 + 5)
         self.assertEqual(w.spent["wasted"], 15 + 5)          # a root eaten on a full stomach, a sleep refused
+        self.assertEqual(w.spent["carrying"], 5 + 1)         # the walk to the scrap corner and the picking up
 
     def test_a_small_fire_takes_three_pieces_and_a_full_one_six(self):
         w = World()
-        w.act("take", "axe")
         for _ in range(3):
             w.act("chop", "log")
         self.assertIn(("light", "full fire"), w.possible()[0])
@@ -162,6 +164,46 @@ class ResultsAreHonest(unittest.TestCase):
         w.restless = 100.0
         w.act("dig", "root")
         self.assertEqual(w.weak, 0)
+
+    def test_tools_are_used_where_they_live_and_never_carried(self):
+        w = World()
+        self.assertIn("hung the axe back", w.act("chop", "log").text)
+        self.assertIn("stood the can back", w.act("water", "root bed").text)
+        self.assertEqual(w.hands, [])
+        self.assertFalse(any(target in ("axe", "watering can") for verb, target in w.possible()[0] if verb != "look"))
+
+    def test_full_hands_block_the_axe_and_the_reason_is_given(self):
+        w = World()
+        w.act("take", "stone")
+        w.act("take", "stick")
+        r = w.act("chop", "log")
+        self.assertFalse(r.ok)
+        self.assertIn("hands are full", r.text)
+
+    def test_what_it_makes_goes_to_its_place_and_cannot_be_put_down(self):
+        w = World()
+        for verb, target in (("take", "broken basket"), ("take", "string"), ("join", "broken basket and string"),
+                             ("take", "clay"), ("shape", "clay"), ("take", "stick"), ("shape", "stick")):
+            r = w.act(verb, target)
+            self.assertTrue(r.ok, (verb, target, r.text))
+        self.assertEqual(w.hands, [])
+        self.assertEqual(w.made, ["basket", "clay pot", "sharp stick"])
+        self.assertIn("clay pot on the stove", w.room())
+        self.assertFalse(any(verb == "put" for verb, _ in w.possible()[0]))
+        for _ in range(4):
+            w.act("dig", "root")
+        self.assertEqual(w.carried, 4)                       # the basket holds four and both hands are still free
+        self.assertEqual(w.free_hands(), 2)
+        w.act("chop", "log")
+        w.act("light", "small fire")
+        self.assertIn("3 roots together", w.act("cook", "raw root").text)
+        self.assertEqual((w.carried, w.shelf["cooked"]), (1, 3))
+
+    def test_scrap_put_down_goes_back_to_the_scrap_corner(self):
+        w = World()
+        w.act("take", "stone")
+        w.act("put", "stone")
+        self.assertEqual((w.hands, w.scrap["stone"]), ([], 3))
 
     def test_only_offered_actions_succeed(self):
         w = World()

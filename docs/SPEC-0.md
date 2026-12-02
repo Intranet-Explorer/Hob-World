@@ -363,3 +363,22 @@ also waited through half its waking time, made nothing, burned its wood by day a
 - **Restlessness, a fourth feeling.** It rises while the hob waits (eight hours of waiting fills it) and falls
   slowly while it works. Something new takes a piece off at once: a first look 20, a first try at joining 30,
   a first thing made 60. It is felt from 35 and felt hard from 70. It never weakens the hob (section 4).
+
+## 18. Everything has a home
+
+The second three-day run (1 December, `docs/runs/m2-three-days-b.md`) was the first in which Wick made things
+unasked: the basket on day one and the clay pot on day three. It then took the basket off, left the pot by the
+bench where it did nothing, and spent 97 of its 213 actions picking things up and putting them down.
+
+- **Tools are used where they live.** The axe hangs by the woodpile and the watering can stands at the pump.
+  Chopping and watering need one free hand and nothing else. Filling the can is part of watering (45 minutes).
+- **What it makes goes to its place at once.** The basket stays on its back, the pot sits on the stove, the
+  sharp stick leans by the root bed. None of them can be put down or carried off.
+- **A shelf by the stove.** Roots it is not carrying keep there. Cooked roots go to the shelf and are eaten
+  from it.
+- **Only roots and scrap are ever in its hands.** Scrap put down goes back to the scrap corner.
+- **A join that failed is not offered again.**
+- **Answers are capped at 500 tokens.**
+
+This replaces "the basket is worn, not held, and the pot works from beside the stove" in section 15, and the
+tool handling in sections 3 and 6.

@@ -68,3 +68,22 @@ Three changes from `docs/runs/m2-three-days.md`.
   **Known limit:** the room holds a fixed number of new things. A hob that has looked at all of it and made
   all three tools stays restless with no cure. The scripted toolmaker ends ten days at 100. That needs an
   answer before a ten-day run means anything: more to make, a visitor, or work that settles it more.
+
+## Everything has a home (2 December 2026)
+
+From `docs/runs/m2-three-days-b.md`. Wick made a basket and a pot and then lost the good of both: it put the
+basket down "to free my hands", forgot it was mended, and never cooked in the pot because it had left it by
+the bench. Nearly half of what it did was carrying.
+
+- **Tools stay in their places and are used there.** Nothing a hob uses is ever dropped somewhere at random.
+  This takes the axe, the can and all three made things out of its hands for good. The two-hands limit now
+  only bears on roots and scrap, which is all that is left to carry.
+- **Roots have a shelf.** Before, a root put down lay wherever Wick stood. Cooked roots now go to the shelf
+  by the stove and are eaten from there, which removes the pick-up before every meal.
+- **Watering is one action.** Fetching, filling and returning the can were three choices that never differed.
+- **A failed join leaves the list.** Wick tried the mended basket and the string four times with its own
+  note that they would not hold in front of it.
+- **The cap on an answer is 500 tokens.** Seven answers were cut off at 300. The model is local, so the only
+  cost is time.
+
+Carrying by the scripted hobs fell from about fifty actions in ten days to under ten.

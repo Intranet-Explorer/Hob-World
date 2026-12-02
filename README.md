@@ -17,7 +17,7 @@ The world is built and checked, and the model now chooses. The lab page is next.
 - **M0, done.** The brain was timed on the lab machine: 2.57 seconds a thought, about 23 a minute, and one
   unusable answer in 200. Given stakes and no idle options, the model worked. It also never once looked at the
   scrap corner, which shaped what the world now tells it.
-- **M1, done.** The room, the body, fifteen actions and the log, with no model attached. A hob that does nothing
+- **M1, done.** The room, the body, its actions and the log, with no model attached. A hob that does nothing
   dies in two and a half world days. One that follows the food chain lives ten, working a third of its waking
   time. One that makes tools works less.
 - **M2, done.** The model reads how it feels, the room and a numbered list of actions, and picks one. In its
