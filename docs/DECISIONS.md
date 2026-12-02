@@ -119,3 +119,16 @@ confirmed seven more days of chores and waiting.
 - **One more known fact:** roots do not spoil.
 
 `docs/SPEC-1.md` is the draft for two hobs.
+
+## Two hobs (2 December 2026)
+
+Built to `docs/SPEC-1.md`, whose section 14 lists what changed in the building. For the code:
+
+- **`hob/world.py` now splits the room from the hob.** `Room` holds the clock, the bed, the stove, the wood
+  and the scrap. `World` is one hob and reads the room as its own. Every stretch of time is a generator that
+  hands back after each minute. One hob alone runs its own to the end, and the three scripted one-hob runs
+  come out the same to the last character as before the split.
+- **`hob/pair.py` is the room for two.** It steps both hobs a minute at a time and asks each for its next
+  action the moment the last one ends.
+- **`hob/mind2.py` is the mind for two,** with its own batch table. `hob/mind.py` and the one-hob runs are
+  untouched.

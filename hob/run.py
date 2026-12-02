@@ -37,7 +37,7 @@ def summary(w, name):
     m = w.minutes
     awake = m["busy"] + m["idle"] + m["lost"]
     lines = [f"hob: {name}",
-             (f"died of {w.dead} after {w.elapsed_days:.2f} world days ({w.clock()})" if w.dead
+             (f"died of {w.dead} after {w.elapsed_days:.2f} world days ({w.clock(w.died_at)})" if w.dead
               else f"alive after {w.elapsed_days:.1f} world days"),
              f"awake {awake / 60:.0f} h, asleep {m['asleep'] / 60:.0f} h. Where the waking time went:"]
     for kind in KINDS:

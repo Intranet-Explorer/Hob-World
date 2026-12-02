@@ -122,13 +122,13 @@ def prompt(w, acts, blocked, last, goal, recent=(), lessons=()):
     return "\n".join(lines)
 
 
-def look_back(w, since, lessons, sums=""):
+def look_back(w, since, lessons, sums="", who=WHO, facts=FACTS):
     """What the hob is asked when it wakes: which of its lessons held, and what did this stretch teach it?
 
     It is shown what every hob knows, what it did with every wasted action marked, and the plain sums of the
     stretch. A new lesson has to name the thing that taught it.
     """
-    lines = [WHO, "", "What every hob knows:"] + [f"- {f}" for f in FACTS]
+    lines = [who, "", "What every hob knows:"] + [f"- {f}" for f in facts]
     lines += ["", "You have just woken. Before you get up, you think back over what you did since you last slept, "
                   "oldest first:"]
     lines += [f"- {line}" for line in since]
@@ -189,6 +189,7 @@ def keep(lessons, why, kept, fresh):
             added.append(lesson)
     dropped += held[:-LESSONS] if len(held) > LESSONS else []
     lessons[:] = held[-LESSONS:]
+    dropped = [n for n in dropped if n not in lessons]         # dropped and learned again in one go is kept
     for n in dropped:
         why.pop(n, None)
     return dropped, added

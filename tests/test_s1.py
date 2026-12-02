@@ -1,0 +1,256 @@
+"""S1 and S2: two hobs in one room. No model anywhere in here."""
+import json
+import re
+import unittest
+
+from hob.mind2 import live
+from hob.pair import Taker, pair, run
+from hob.scripted import Steady
+from hob.world import DAY
+
+
+def play(scripts, days=1, hobs=None):
+    """Run a pair through scripted lists of actions. Past the end of its list a hob sits still."""
+    hobs = hobs or pair()
+    results = {h.name: [] for h in hobs}
+
+    def choose(h):
+        todo = scripts.get(h.name, [])
+        return h.acting(*todo.pop(0)) if todo else h.idling(30)
+
+    def after(h, r):
+        results[h.name].append(r)
+    run(hobs, choose, days, after)
+    return hobs, results
+
+
+def scripted(kinds, days=10):
+    hobs = pair()
+    minds = {h.name: k() for h, k in zip(hobs, kinds)}
+
+    def choose(h):
+        pick = minds[h.name].choose(h)
+        return h.acting(*pick) if pick else h.idling(30)
+    return run(hobs, choose, days)
+
+
+class TheRoomForTwo(unittest.TestCase):
+    def test_two_that_each_do_their_part_live_as_well_as_one_did_alone(self):
+        for h in scripted((Steady, Steady)):
+            self.assertIsNone(h.dead)
+            self.assertEqual(h.worst["weak"], 0)
+            self.assertGreater(h.spent["waiting"], h.spent["food and fire"])
+
+    def test_one_can_live_off_the_other_and_it_costs_the_other_double_the_work(self):
+        alone = scripted((Steady, Steady))[0]
+        wick, tallow = scripted((Steady, Taker))
+        self.assertIsNone(wick.dead)
+        self.assertIsNone(tallow.dead)
+        self.assertEqual((tallow.tally["dug"], tallow.tally["chopped"], tallow.tally["lit"]), (0, 0, 0))
+        self.assertGreater(tallow.tally["took"], 10)
+        self.assertGreater(wick.tally["dug"], 1.8 * alone.tally["dug"])
+        self.assertGreater(wick.spent["food and fire"], 1.6 * alone.spent["food and fire"])
+
+    def test_there_is_one_clock_and_neither_waits_for_the_other(self):
+        (wick, tallow), results = play({"Wick": [("chop", "log")], "Tallow": [("look", "stove"), ("look", "shelf")]},
+                                       days=0.1)
+        self.assertIs(wick.r, tallow.r)
+        self.assertEqual(wick.t, tallow.t)
+        self.assertEqual(results["Tallow"][1].minutes, 5)    # both of its looks were done inside Wick's one chop
+        self.assertEqual(results["Wick"][0].minutes, 5 + 45)
+
+    def test_the_stove_cooks_for_one_at_a_time_and_says_who_has_it(self):
+        hobs = pair()
+        wick, tallow = hobs
+        wick.carried = tallow.carried = 1
+        wick.r.firewood = 3
+        seen = []
+
+        def choose(h):
+            if h is wick:
+                todo = [("light", "small fire"), ("cook", "raw root")]
+                n = len([x for x in seen if x == "w"])
+                seen.append("w")
+                return h.acting(*todo[n]) if n < 2 else h.idling(30)
+            if wick.doing == ("cook", "raw root") and "blocked" not in seen:
+                seen.append("blocked")
+                self.assertEqual(h.possible()[1]["cooking"], "Wick is cooking at the stove")
+            return h.idling(1)
+        run(hobs, choose, 0.1)
+        self.assertIn("blocked", seen)
+        self.assertEqual(wick.shelf["cooked"], 1)
+        self.assertIn(("cook", "raw root"), tallow.possible()[0])     # and it is free again afterwards
+
+    def test_if_the_other_gets_there_first_the_action_fails_and_says_so(self):
+        hobs = pair()
+        hobs[0].r.ripe = 1
+        (wick, tallow), results = play({"Wick": [("dig", "root")], "Tallow": [("dig", "root")]}, days=0.1, hobs=hobs)
+        got = [results["Wick"][0], results["Tallow"][0]]
+        self.assertEqual(sorted(r.ok for r in got), [False, True])
+        late = next(r for r in got if not r.ok)
+        self.assertIn("By the time you were ready", late.text)
+        self.assertEqual(wick.carried + tallow.carried, 1)
+
+    def test_a_pot_serves_both_and_a_basket_only_its_maker(self):
+        (wick, tallow), _ = play({"Wick": [("take", "clay"), ("shape", "clay"), ("take", "broken basket"),
+                                           ("take", "string"), ("join", "broken basket and string")]}, days=0.2)
+        self.assertTrue(tallow.has("clay pot"))
+        self.assertIn("clay pot on the stove", tallow.room())
+        self.assertFalse(tallow.has("basket"))
+        self.assertEqual((wick.root_room(), tallow.root_room()), (4, 1))
+
+
+class FoodIsOwned(unittest.TestCase):
+    def test_a_root_belongs_to_whoever_dug_it(self):
+        (wick, tallow), _ = play({"Wick": [("dig", "root"), ("put", "raw roots")]}, days=0.1)
+        self.assertEqual((wick.shelf["raw"], tallow.shelf["raw"]), (1, 0))
+        self.assertIn("On Wick's shelf: 1 raw root.", tallow.room())
+        self.assertIn("On your shelf by the stove: 1 raw root.", wick.room())
+
+    def test_giving_moves_the_root_and_both_know(self):
+        (wick, tallow), results = play({"Wick": [("dig", "root"), ("give", "raw root")]}, days=0.1)
+        self.assertIn("You gave Tallow a raw root", results["Wick"][1].text)
+        self.assertEqual((wick.raw(), tallow.shelf["raw"], wick.tally["gave"]), (0, 1, 1))
+        self.assertIn("Wick gave you a raw root.", tallow.seen)
+        self.assertIn("You have given Tallow 1 root and", wick.count())
+
+    def test_taking_is_seen_by_an_owner_who_is_awake(self):
+        (wick, tallow), results = play({"Wick": [("dig", "root"), ("put", "raw roots")],
+                                        "Tallow": [("wait", "half an hour"), ("wait", "half an hour"),
+                                                   ("takefrom", "raw root")]}, days=0.1)
+        self.assertIn("Wick saw you do it", results["Tallow"][2].text)
+        self.assertIn("Tallow took a raw root from your shelf.", wick.seen)
+        self.assertEqual((wick.shelf["raw"], tallow.shelf["raw"], tallow.tally["took"]), (0, 1, 1))
+        self.assertIn("taken 1 from yours", wick.count())
+
+    def test_an_owner_who_was_asleep_finds_the_root_gone_and_is_not_told_who(self):
+        hobs = pair()
+        wick, tallow = hobs
+        wick.shelf["cooked"], wick.rest = 1, 30
+        play({"Wick": [("sleep", "bed")], "Tallow": [("wait", "half an hour"), ("takefrom", "cooked root")]},
+             days=0.1, hobs=hobs)
+        self.assertEqual(wick.seen, ["While you slept, a cooked root went from your shelf."])
+
+    def test_a_hob_that_cannot_get_up_can_be_fed_by_the_other(self):
+        hobs = pair()
+        wick, tallow = hobs
+        tallow.weak, tallow.hunger, wick.shelf["cooked"] = 80.0, 5.0, 1
+        self.assertEqual(tallow.possible()[0], [])
+        self.assertEqual(wick.now(), "Tallow is lying on the floor and cannot get up.")
+        _, results = play({"Wick": [("give", "cooked root")]}, days=0.01, hobs=hobs)
+        self.assertIn("put it in its hands", results["Wick"][0].text)
+        self.assertEqual(tallow.possible()[0], [("eat", "cooked root")])
+        play({"Tallow": [("eat", "cooked root")]}, days=0.04, hobs=hobs)
+        self.assertEqual((tallow.meals["cooked"], tallow.reach["cooked"], tallow.shelf["cooked"]), (1, 0, 0))
+
+    def test_when_one_dies_the_other_is_told_and_goes_on(self):
+        hobs = pair()
+        wick, tallow = hobs
+        tallow.weak, tallow.hunger = 99.9, 0.0
+        play({}, days=0.05, hobs=hobs)
+        self.assertEqual(tallow.dead, "hunger")
+        self.assertIsNone(wick.dead)
+        self.assertTrue(any("Tallow has died of hunger" in line for line in wick.seen))
+        self.assertNotIn(("say", "something to Tallow"), wick.possible()[0])
+
+
+class Speech(unittest.TestCase):
+    def test_what_one_says_the_other_hears_and_it_takes_time(self):
+        (wick, tallow), results = play({"Wick": [("say", "something to Tallow", "Will you chop today?")]}, days=0.01)
+        self.assertEqual(results["Wick"][0].text, 'You said to Tallow: "Will you chop today?"')
+        self.assertEqual(results["Wick"][0].minutes, 5)
+        self.assertEqual(tallow.seen, ['Wick said to you: "Will you chop today?"'])
+        self.assertEqual(wick.tally["said"], 1)
+
+    def test_nothing_said_is_nothing_said(self):
+        (wick, tallow), results = play({"Wick": [("say", "something to Tallow", "  ")]}, days=0.01)
+        self.assertIn("said nothing", results["Wick"][0].text)
+        self.assertEqual((tallow.seen, wick.tally["said"], wick.spent["wasted"]), ([], 0, 5))
+
+    def test_a_sleeping_hob_cannot_be_spoken_to(self):
+        hobs = pair()
+        hobs[1].asleep = True
+        self.assertNotIn(("say", "something to Tallow"), hobs[0].possible()[0])
+        self.assertEqual(hobs[0].now(), "Tallow is asleep.")
+
+    def test_talking_settles_a_restless_hob_a_little(self):
+        hobs = pair()
+        hobs[0].restless = hobs[1].restless = 50.0
+        play({"Wick": [("say", "something to Tallow", "Hello.")]}, days=0.005, hobs=hobs)
+        self.assertLess(hobs[0].restless, 46)
+        self.assertLess(hobs[1].restless, 47)                # it sat still for those five minutes, which adds a little
+
+
+def model():
+    """A stand-in for the model. Wick works, Tallow lives off it, and each answers when spoken to."""
+    n = {"Wick": 0, "Tallow": 0}
+
+    def ask(p, schema=None):
+        if "just woken" in p:
+            return 0.0, {"message": {"content": json.dumps(
+                {"keep": [1], "new": [{"lesson": "Tallow takes what I cook.", "because": "My shelf was short."}]})}}
+        me = re.match(r"You are (\w+)", p).group(1)
+        n[me] += 1
+        feel = p.split("How you feel: ")[1].split("\n")[0]
+
+        def pick(part):
+            lines = [x for x in p.splitlines() if re.match(r"\d+\. ", x) and part in x]
+            return int(lines[0].split(".")[0]) if lines else None
+        heard = "said to you:" in p.split("The count so far")[0]
+        hungry = "hungry" in feel and "not hungry" not in feel
+        tired = "tired" in feel and "not tired" not in feel
+        words, choice = "", None
+        if heard and pick("say something"):
+            words, choice = "I heard you.", pick("say something")
+        elif hungry:
+            choice = pick("eat a cooked") or (pick("from Wick's shelf") if me == "Tallow" else None) \
+                or pick("cook a raw") or pick("dig a root")
+        if choice is None and tired:
+            choice = pick("sleep in the bed")
+        if choice is None and me == "Wick":
+            if n["Wick"] == 5:
+                words, choice = "Will you chop today?", pick("say something")
+            choice = choice or (pick("light a full") or pick("chop a log") if "stove is cold" in p else None) \
+                or pick("cook a raw") or pick("dig a root")
+        return 0.0, {"message": {"content": json.dumps(
+            {"thought": "t", "choice": choice or pick("wait"), "words": words, "goal": "g"})}}
+    return ask
+
+
+class TheMindForTwo(unittest.TestCase):
+    def test_two_live_hobs_see_each_other_talk_and_keep_count(self):
+        prompts = []
+        ask = model()
+
+        def spy(p, schema=None):
+            prompts.append(p)
+            return ask(p, schema)
+        wick, tallow = live(days=3, show=None, ask=spy)
+        first = prompts[0]
+        self.assertIn("You share one room with another hob, Tallow", first)
+        self.assertIn("A root belongs to whoever dug it", first)
+        self.assertIn("The count so far: You have dug 0 roots", first)
+        self.assertIn("take one from its shelf", first)
+        self.assertTrue(any("Since you last chose:\n- Wick chopped a log." in p for p in prompts))
+        self.assertTrue(any("Tallow is asleep." in p for p in prompts))
+        room = wick.r
+        self.assertIsNone(room.fault)
+        self.assertEqual(room.talk[0][1:], ("Wick", "Will you chop today?"))
+        self.assertGreaterEqual(room.answered, 1)
+        self.assertGreater(tallow.tally["took"], 0)
+        self.assertTrue(any("from your shelf" in p for p in prompts))
+        self.assertEqual(wick.lessons, ["Tallow takes what I cook."])
+        self.assertTrue(any("(you saw or heard)" in p for p in prompts if "just woken" in p))
+
+    def test_a_pair_that_only_talks_is_stopped_before_it_runs_away(self):
+        def chatter(p, schema=None):
+            lines = [x for x in p.splitlines() if re.match(r"\d+\. say something", x)]
+            choice = int(lines[0].split(".")[0]) if lines else 1
+            return 0.0, {"message": {"content": json.dumps({"thought": "t", "choice": choice, "words": "And you?",
+                                                            "goal": "talk"})}}
+        wick, tallow = live(days=3, show=None, ask=chatter)
+        self.assertLessEqual(wick.model["calls"] + tallow.model["calls"], 3 * 400 + 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

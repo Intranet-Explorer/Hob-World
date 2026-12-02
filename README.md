@@ -25,8 +25,10 @@ The world is built and checked, and the model now chooses. The lab page is next.
   five alive, none ever weak, and tools made in every one. The table is
   [docs/runs/batch-1.md](docs/runs/batch-1.md). What changed along the way and why is in
   [docs/DECISIONS.md](docs/DECISIONS.md).
-- **Next: a second hob.** One hob solves the room in three days and then waits. The draft for two hobs in one
-  room, with food that belongs to whoever dug it, is [docs/SPEC-1.md](docs/SPEC-1.md).
+- **Two hobs, built and not yet run live.** One hob solves the room in three days and then waits. Wick now
+  shares the room with Tallow. Food belongs to whoever dug it, either can give a root or take one from the
+  other's shelf, and they can talk. The plan and what changed in building it are in
+  [docs/SPEC-1.md](docs/SPEC-1.md).
 
 The plan is [docs/SPEC-0.md](docs/SPEC-0.md).
 

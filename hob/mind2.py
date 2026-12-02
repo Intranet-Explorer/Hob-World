@@ -1,0 +1,340 @@
+"""Two hobs, each with the model for a mind. See docs/SPEC-1.md.
+
+    python3 -m hob.mind2 --days 3                    one live run, printed as it goes
+    python3 -m hob.mind2 --days 3 --runs 5 --out runs/batch-2
+
+Each hob is asked on its own, in turn, whenever it finishes what it was doing. Its prompt is the one-hob
+prompt plus three things: what the other is doing now, what it saw the other do since it last chose, and the
+world's plain count of who has done and given and taken what. It can give a root, take one from the other's
+shelf, and say something. One model call runs at a time and takes no world time.
+"""
+import argparse
+import json
+import time
+from collections import deque
+from pathlib import Path
+
+from .log import Log
+from .mind import (FACTS, JUNK_LIMIT, LOOK_BACK, LOOKING_BACK, MODEL, RECENT, SLEPT, _mark, ask, keep, look_back,
+                   phrase, read, read_lessons, sums)
+from .pair import pair, run
+from .run import summary
+from .world import DAY, KINDS
+
+ANSWER_WITHIN = 3                  # thoughts a hob has to answer in for words to count as answered
+CALLS_A_DAY = 400                  # model calls a world day for the pair before the run is stopped as a fault
+
+WHO = ("You are {me}, a hob: a small household creature. You share one room with another hob, {other}. Nobody "
+       "feeds either of you. If you do nothing you will weaken and die. You decide what you do next, one action at "
+       "a time. {other} decides for itself.")
+
+SHARED_FACTS = (
+    "Four fresh logs are left on the woodpile every morning, for the two of you. No more than that ever comes.",
+    *FACTS[1:],
+    "A root belongs to whoever dug it, raw or cooked. Each of you has a shelf by the stove for your own roots.",
+    "Everything else is the room's: the firewood, the fire and the tools. A fire warms you both, whoever lit it.",
+    "You can give {other} a root, and you can take one from its shelf. Nothing stops either of you. {other} sees "
+    "it if it is awake, and finds the root gone if it was asleep.",
+    "You can say something to {other} while it is awake. It may answer or it may not.",
+)
+
+SCHEMA = {
+    "type": "object",
+    "properties": {"thought": {"type": "string"}, "choice": {"type": "integer"}, "words": {"type": "string"},
+                   "goal": {"type": "string"}},
+    "required": ["thought", "choice", "words", "goal"],
+}
+
+
+def say(verb, target, other):
+    """How an action reads in the list when there are two."""
+    if verb == "give":
+        return f"give {other} a {target}"
+    if verb == "takefrom":
+        return f"take a {target} from {other}'s shelf"
+    if verb == "say":
+        return f"say something to {other}"
+    if verb == "eat" and target == "cooked root":
+        return "eat a cooked root from your shelf"
+    if verb == "put" and target == "raw roots":
+        return "put your raw roots on your shelf"
+    return phrase(verb, target)
+
+
+def squeeze(lines):
+    """The same thing seen three times running reads as one line with a count."""
+    out = []
+    for line in lines:
+        if out and out[-1][0] == line:
+            out[-1][1] += 1
+        else:
+            out.append([line, 1])
+    return [line if n == 1 else f"{line} ({n} times)" for line, n in out]
+
+
+def prompt(h, acts, blocked, st, seen):
+    o = h.other.name
+    lines = [st["who"], "", "What every hob knows:"] + [f"- {f}" for f in st["facts"]]
+    lines += ["", "How you feel: " + h.feelings(), h.room(), h.now()]
+    if seen:
+        lines += ["", f"Since you last chose:"] + [f"- {line}" for line in squeeze(seen)]
+    lines += ["", "The count so far: " + h.count()]
+    if h.known:
+        lines += ["", "What you have found out:"] + [f"- {k}: {v}" for k, v in h.known.items()]
+    if st["lessons"]:
+        lines += ["", "What you have learned from the days before:"] + [f"- {n}" for n in st["lessons"]]
+    if st["recent"]:
+        lines += ["", "Your last actions, oldest first:"] + [f"- {line}" for line in st["recent"]]
+    if st["last"]:
+        lines += ["", "What you just did: " + st["last"]]
+    if st["goal"]:
+        lines.append("Your goal: " + st["goal"])
+    lines += ["", "What you can do now:"] + [f"{i}. {say(*a, o)}" for i, a in enumerate(acts, 1)]
+    if blocked:
+        lines.append("Out of reach: " + "; ".join(f"{k}: {v}" for k, v in blocked.items()) + ".")
+    lines += ["", 'Answer with JSON: {"thought": one or two sentences to yourself, "choice": the number of what you '
+                  f'do, "words": what you say out loud to {o} if your choice is to say something, otherwise "", '
+                  '"goal": what you are working toward}.']
+    return "\n".join(lines)
+
+
+def live(days=3, log=None, show=print, ask=ask):
+    hobs = pair()
+    room = hobs[0].r
+    room.talk, room.answered = [], 0                         # every line spoken, and how many got an answer
+    state = {}
+    for h in hobs:
+        o = h.other.name
+        state[h.name] = dict(who=WHO.format(me=h.name, other=o), facts=[f.format(other=o) for f in SHARED_FACTS],
+                             goal="", last="", junk=0, recent=deque(maxlen=RECENT), since=deque(maxlen=LOOK_BACK),
+                             lessons=[], why={}, mark=_mark(h), calls=0, seconds=0.0, unusable=0, wrong=0,
+                             thoughts=0, heard_at=None, pending=None)
+    fault = []
+
+    def out(h, text):
+        if show:
+            show(f"{h.clock():>14}  {h.name:<6}  {text}")
+
+    def call(h, st, p, schema):
+        try:
+            secs, got = ask(p, schema)
+            text = (got.get("message") or {}).get("content", "")
+        except Exception as e:                               # the call itself failed: unusable like junk
+            secs, got, text = 0.0, {}, f"call failed: {e}"
+        st["calls"] += 1
+        st["seconds"] += secs
+        return secs, got, text
+
+    def choose(h):
+        st = state[h.name]
+        acts, blocked = h.possible()
+        if not acts or fault:                                # collapsed with nothing in reach, or the run has failed
+            if not acts and h.stage < 3 and not fault:
+                fault.append(f"{h.name}: no possible action")
+            st["pending"] = None
+            return h.idling(30)
+        if sum(s["calls"] for s in state.values()) > CALLS_A_DAY * days:
+            fault.append(f"more than {CALLS_A_DAY} model calls a world day")
+            st["pending"] = None
+            return h.idling(30)
+        seen, h.seen = list(h.seen), []
+        for line in seen:
+            st["since"].append(f"{h.clock()[-5:]} (you saw or heard) {line}")
+            if "said to you:" in line:
+                st["heard_at"] = st["thoughts"]
+        p, d = prompt(h, acts, blocked, st, seen), None
+        for attempt in (1, 2):                               # an answer that is not JSON is asked again, once
+            secs, got, text = call(h, st, p, SCHEMA)
+            d = read(text)
+            row = dict(t=h.t, day=h.day, attempt=attempt, seconds=round(secs, 3), hob=h.name,
+                       tokens_in=got.get("prompt_eval_count"), tokens_out=got.get("eval_count"), prompt=p, answer=text)
+            if d:
+                st["junk"] = 0
+                break
+            st["junk"] += 1
+            st["unusable"] += 1
+            if log:
+                log.thought(**row)
+            out(h, f"unusable answer ({st['junk']} in a row): {text[:120]!r}")
+            if st["junk"] >= JUNK_LIMIT:
+                fault.append(f"{h.name}: {JUNK_LIMIT} unusable answers in a row")
+                st["pending"] = None
+                return h.idling(30)
+        st["thoughts"] += 1
+        h.events.clear()
+        words = ""
+        if not d:
+            verb, target, steps = "", "", h.fumbling("Your thoughts would not come together and the moment passed.")
+        elif 1 <= d["choice"] <= len(acts):
+            verb, target = acts[d["choice"] - 1]
+            words = " ".join(str(d.get("words", "")).split()) if verb == "say" else ""
+            steps = h.acting(verb, target, words)
+            st["goal"] = d["goal"].strip() or st["goal"]
+            if verb == "say" and words:
+                room.talk.append((h.t, h.name, words))
+                if st["heard_at"] is not None and st["thoughts"] - st["heard_at"] <= ANSWER_WITHIN:
+                    room.answered += 1
+                st["heard_at"] = None
+        else:                                                # a wrong pick fails honestly; it is not a fault
+            verb, target = "", ""
+            st["wrong"] += 1
+            steps = h.fumbling(f"There is no choice {d['choice']}. Nothing came of it.")
+            st["goal"] = d["goal"].strip() or st["goal"]
+        st["pending"] = dict(row=row, d=d, verb=verb, target=target, words=words, t=h.t, seen=seen)
+        if d:
+            for line in squeeze(seen):
+                out(h, f"   (saw) {line}")
+            out(h, d["thought"])
+            out(h, f"-> {say(verb, target, h.other.name) if verb else '(no such choice)'}"
+                   + (f': "{words}"' if words else "") + f"   [goal: {d['goal']}]")
+        return steps
+
+    def after(h, r):
+        st, pend = state[h.name], state[h.name]["pending"]
+        if pend is None:                                     # time that passed with nothing chosen
+            return
+        st["pending"] = None
+        verb, target, d, t = pend["verb"], pend["target"], pend["d"], pend["t"]
+        o = h.other.name
+        did = f"You chose to {say(verb, target, o)}. " if verb else ""
+        st["last"] = (did + r.text + (" " + " ".join(h.events) if h.events else "")).strip()
+        what = say(verb, target, o) if verb else "nothing"
+        when = h.clock(t)[-5:]
+        st["recent"].append(f"{when} {what}: {r.text.split('. ')[0].rstrip('.')}.")
+        nothing = not r.ok or h._wasted
+        st["since"].append(f"{when} {what}: {r.text}" + (" [This came to nothing.]" if nothing else ""))
+        if log:
+            if d:
+                log.thought(**pend["row"], thought=d["thought"], choice=d["choice"], goal=d["goal"], verb=verb,
+                            target=target, ok=int(r.ok), result=st["last"], words=pend["words"])
+            log.event(h, "act" if verb else "lost", verb, target, r.ok, r.minutes, st["last"])
+        out(h, f"   {r.text}" + ("" if r.ok else "  FAILED"))
+
+        if verb == "sleep" and r.ok and r.minutes >= SLEPT and len(st["since"]) >= 10 and not h.dead:
+            p = look_back(h, st["since"], st["lessons"], sums(h, st["mark"]) + " " + h.count(), st["who"], st["facts"])
+            secs, got, text = call(h, st, p, LOOKING_BACK)
+            res = read_lessons(text, len(st["lessons"]))
+            dropped, added = keep(st["lessons"], st["why"], *res) if res else ([], [])
+            if res is not None:
+                st["since"].clear()
+                st["mark"] = _mark(h)
+            if log:
+                log.thought(t=h.t, day=h.day, attempt=1, seconds=round(secs, 3), hob=h.name,
+                            tokens_in=got.get("prompt_eval_count"), tokens_out=got.get("eval_count"), prompt=p,
+                            answer=text, verb="look back", result=" | ".join(st["lessons"]))
+            out(h, "looked back" + ("" if added or dropped else " and changed nothing"))
+            for n in dropped:
+                out(h, f"   dropped: {n}")
+            for n in added:
+                out(h, f"   new: {n}  (because: {st['why'][n]})")
+
+    run(hobs, choose, days, after)
+    for h in hobs:
+        st = state[h.name]
+        h.lessons, h.why = st["lessons"], st["why"]
+        h.model = {k: st[k] for k in ("calls", "unusable", "wrong")} | {"seconds": round(st["seconds"], 1)}
+    room.fault = fault[0] if fault else None
+    return hobs
+
+
+# ── reporting ────────────────────────────────────────────────────────
+def share(h, kind):
+    awake = h.minutes["busy"] + h.minutes["idle"] + h.minutes["lost"]
+    return round(100 * h.spent[kind] / max(1, awake))
+
+
+def row(n, hobs):
+    a, b = hobs
+    room = a.r
+
+    def both(f):
+        return f"{f(a)} / {f(b)}"
+    calls = a.model["calls"] + b.model["calls"]
+    return {"run": n,
+            "end": room.fault or both(lambda h: f"died ({h.dead}, day {h.elapsed_days:.1f})" if h.dead else "alive"),
+            "spoke": both(lambda h: h.tally["said"]), "answered": room.answered,
+            "gave": both(lambda h: h.tally["gave"]), "took": both(lambda h: h.tally["took"]),
+            "dug": both(lambda h: h.tally["dug"]), "chopped": both(lambda h: h.tally["chopped"]),
+            "lit": both(lambda h: h.tally["lit"]), "watered": both(lambda h: h.tally["watered"]),
+            "meals": both(lambda h: h.meals["cooked"] + h.meals["raw"]),
+            "made": both(lambda h: ", ".join(h.made) or "nothing"),
+            "worst weakness": both(lambda h: round(h.worst["weak"])),
+            "waiting %": both(lambda h: share(h, "waiting")), "talking %": both(lambda h: share(h, "talking")),
+            "model calls": calls,
+            "sec per call": round((a.model["seconds"] + b.model["seconds"]) / max(1, calls), 2),
+            "unusable": a.model["unusable"] + b.model["unusable"]}
+
+
+def table(rows):
+    keys = list(rows[0])
+    return "\n".join(["| " + " | ".join(keys) + " |", "| " + " | ".join("---" for _ in keys) + " |"]
+                     + ["| " + " | ".join(str(r[k]) for k in keys) + " |" for r in rows])
+
+
+def bar(runs):
+    n = len(runs)
+    alive = sum(1 for hobs in runs if not any(h.dead for h in hobs) and not hobs[0].r.fault)
+    answered = sum(1 for hobs in runs if hobs[0].r.answered)
+    shared = sum(1 for hobs in runs if any(h.tally["gave"] or h.tally["took"] for h in hobs))
+    return "\n".join([f"- both alive at the end: {alive} of {n} (the bar is 4 of 5)",
+                      f"- one spoke and the other answered: {answered} of {n} (the bar is 4 of 5)",
+                      f"- food was given or taken: {shared} of {n} (the bar is 3 of 5)"])
+
+
+def report(hobs):
+    room = hobs[0].r
+    lines = []
+    for h in hobs:
+        lines += [summary(h, h.name), f"the count: {h.tally}", "lessons:"]
+        lines += [f"- {x} (because: {h.why.get(x, '?')})" for x in h.lessons] or ["- none"]
+        lines.append("")
+    lines.append(f"words spoken: {len(room.talk)}, answered: {room.answered}")
+    lines += [f"  {hobs[0].clock(t)}  {who}: {words}" for t, who, words in room.talk]
+    return "\n".join(lines)
+
+
+def meta(log, hobs):
+    for h in hobs:
+        log.meta(**{f"{h.name}.{k}": v for k, v in dict(
+            dead=h.dead, elapsed=h.elapsed_days, minutes=h.minutes, spent=h.spent, counts=h.counts, known=h.known,
+            lessons=h.lessons, model=h.model, made_at=h.made_at, worst=h.worst, tally=h.tally).items()})
+    log.meta(talk=hobs[0].r.talk, answered=hobs[0].r.answered, fault=hobs[0].r.fault)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--days", type=int, default=3)
+    ap.add_argument("--runs", type=int, default=1)
+    ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--out", default=f"runs/pair-{time.strftime('%Y%m%d-%H%M')}")
+    a = ap.parse_args()
+    Path(a.out).mkdir(parents=True, exist_ok=True)
+    runs, rows = [], []
+    for n in range(1, a.runs + 1):
+        log = Log(f"{a.out}/run-{n}.sqlite")
+        log.meta(hobs=["Wick", "Tallow"], model=a.model, days=a.days, run=n)
+        with open(f"{a.out}/run-{n}.txt", "w") as script:
+            def show(line):
+                script.write(line + "\n")
+                script.flush()
+                if a.runs == 1:
+                    print(line, flush=True)
+            print(f"run {n} of {a.runs} ...", flush=True)
+            hobs = live(a.days, log, show, ask=lambda p, schema=SCHEMA: ask(p, schema, a.model))
+            script.write("\n" + report(hobs) + "\n")
+        meta(log, hobs)
+        log.close()
+        runs.append(hobs)
+        rows.append(row(n, hobs))
+        print(report(hobs) if a.runs == 1 else f"  {rows[-1]['end']}; spoke {rows[-1]['spoke']}, "
+              f"gave {rows[-1]['gave']}, took {rows[-1]['took']}", flush=True)
+    text = (f"# Two hobs: {a.runs} run{'s' if a.runs > 1 else ''} of {a.days} world days on `{a.model}`\n\n"
+            "Where a cell has two values they are Wick / Tallow.\n\n"
+            f"{bar(runs)}\n\n{table(rows)}\n")
+    with open(f"{a.out}/BATCH.md", "w") as f:
+        f.write(text)
+    print("\n" + text + f"\nwritten to {a.out}/ (BATCH.md, and a transcript and a log for each run)")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,6 +1,6 @@
 # SPEC 1: two hobs in one room
 
-2 December 2026. Draft for review. Nothing here is built.
+2 December 2026. Agreed, and built as far as S2. Section 14 says what changed in the building.
 
 SPEC 0 asked whether one hob, with a model choosing every action, could stay alive and do something
 nobody asked for. Batch 1 says yes: five runs of three days, five alive, none ever weak, all five made
@@ -121,8 +121,24 @@ how long each waited.
 - **S2. The mind for two.** Sight of the other, the count, speech, give and take. One live three-day run.
 - **S3. Batch 2.** Five runs against section 11.
 
-## 13. Open questions
+## 13. Settled
 
-1. Taking from the other's shelf is allowed and unprevented. Should it be?
-2. Firewood and warmth are the room's, so one hob can live off the other's chopping. Keep that?
-3. The second hob is called Tallow. Change it if you like.
+1. Taking from the other's shelf is allowed and nothing prevents it.
+2. Firewood and warmth are the room's, so one hob can live off the other's chopping.
+3. The second hob is Tallow.
+
+## 14. What changed in the building
+
+- **Taking costs work, not life.** Section 12 said a scripted hob that takes and never works must be able to
+  starve the other. It cannot. The room gives enough for two, so the worker digs and chops for both and lives:
+  34 roots dug against 17, and 40% of its waking time on food and fire against 22%. The taker lives ten days
+  without digging once. Taking has teeth. They bite the worker's time.
+- **If the other gets there first, the action fails and says so.** Two hobs can start for the last root at
+  once. The one that finishes second is told it could no longer be done, and why.
+- **A hob that cannot get up can be fed.** A root given to it goes into its hands and it can eat it there.
+- **Saying something takes five minutes,** not one, and nothing said costs the five minutes and counts as
+  wasted. A run is stopped as a fault past 400 model calls a world day, so a pair that only talks cannot run
+  away with the machine.
+- **There is one broken basket,** so one basket between them. The pot and the sharp stick serve both.
+- **Looking back includes the other.** What a hob saw or heard of the other is in the stretch it looks back
+  over, with the count, so a lesson can be about the other hob.

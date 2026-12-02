@@ -24,7 +24,7 @@ STUFFED = 85                       # above this, eating does little
 
 # what things take, in world minutes
 TAKES = {"take": 1, "put": 1, "dig": 40, "water": 45, "chop": 45, "light": 15, "cook": 45, "eat": 15,
-         "join": 30, "shape": 40, "look": 5, "say": 1, "wait": 30}
+         "join": 30, "shape": 40, "look": 5, "say": 1, "wait": 30, "give": 2, "takefrom": 2}
 WALK = 5                           # going from one part of the room to another
 FUMBLE = 5                         # what a mistake costs
 HEARD = 60                         # the hob can answer the visitor for an hour after it last spoke
@@ -55,8 +55,9 @@ JOINS = {frozenset(("broken basket", "string")): "basket"}
 # where the waking minutes go, for the scoreboard. "wasted" is anything that came to nothing.
 KIND = {"dig": "food and fire", "cook": "food and fire", "eat": "food and fire", "chop": "food and fire",
         "light": "food and fire", "water": "upkeep", "join": "making", "shape": "making",
-        "look": "looking", "take": "carrying", "put": "carrying", "wait": "waiting", "say": "talking"}
-KINDS = ("food and fire", "upkeep", "making", "looking", "carrying", "talking", "waiting", "wasted")
+        "look": "looking", "take": "carrying", "put": "carrying", "wait": "waiting", "say": "talking",
+        "give": "sharing", "takefrom": "sharing"}
+KINDS = ("food and fire", "upkeep", "making", "looking", "carrying", "talking", "sharing", "waiting", "wasted")
 
 LOOKS = {
     "broken basket": "A woven basket with its bottom hanging loose. Tied shut again it would hold several roots at once.",
@@ -83,22 +84,80 @@ class Result:
     minutes: int = 0
 
 
-class World:
-    def __init__(self):
+class Room:
+    """What every hob in the room shares: the clock, the bed of roots, the stove, the wood and the scrap.
+
+    One hob has a room to itself. With more, the room gives in proportion: roots ripen faster, the bed holds
+    more and more logs come each morning.
+    """
+    def __init__(self, hobs=1):
+        self.n = hobs
         self.t = START
+        self.scrap = dict(SCRAP)
+        self.bed_max, self.grow = BED_MAX + 4 * (hobs - 1), GROW // hobs
+        self.logs_daily, self.log_max = 2 * hobs, LOG_MAX * hobs
+        self.ripe, self.grow_clock = 6 + 2 * (hobs - 1), 0
+        self.watered_until = START + DAY             # the bed starts the first day watered
+        self.logs, self.firewood = 6 * hobs, 0
+        self.lit, self.burn_left, self.in_stove = False, 0, 0
+        self.tools = []                              # made things that live in the room: the pot, the sharp stick
+        self.cooking = None                          # who has the stove, while something is cooking
+        self.hobs = []
+
+    def begin_minute(self):
+        self.t += 1
+
+    def end_minute(self):
+        """The fire burns, the roots grow, the morning's logs arrive. Once per world minute, whoever is in."""
+        if self.lit:
+            self.burn_left -= 1
+            if self.burn_left <= 0:
+                if self.in_stove > 0:
+                    self.in_stove -= 1
+                    self.burn_left = BURN
+                else:
+                    self.lit = False
+                    self.tell("The fire in the stove has gone out.")
+        if self.t < self.watered_until and self.ripe < self.bed_max:
+            self.grow_clock += 1
+            if self.grow_clock >= self.grow:
+                self.grow_clock = 0
+                self.ripe += 1
+        if self.t % DAY == START and self.t > START:
+            self.logs = min(self.log_max, self.logs + self.logs_daily)
+            self.tell(f"{NUMBER[self.logs_daily]} fresh logs have been left on the woodpile.")
+
+    def tell(self, text):
+        for hob in self.hobs:
+            if not hob.dead:
+                hob.events.append(text)
+
+
+NUMBER = {2: "Two", 4: "Four", 6: "Six"}
+SHARED = frozenset(("t", "scrap", "ripe", "grow_clock", "watered_until", "logs", "firewood", "lit", "burn_left",
+                    "in_stove"))
+
+
+class World:
+    """One hob: its body, what it holds and knows, and its view of the room it is in.
+
+    Alone, it owns the room and its own actions move the clock. With another hob the room is shared and
+    something outside (hob.pair) moves the clock one minute at a time for everyone.
+    """
+    def __init__(self, room=None, name="Wick"):
+        object.__setattr__(self, "r", room or Room())
+        self.solo = room is None
+        self.name = name
+        self.r.hobs.append(self)
         self.hunger = self.rest = self.warmth = 100.0
         self.weak = 0.0
         self.restless = 0.0
         self.at = "bed"
         self.asleep = False
+        self.doing = None                            # (verb, target) while an action is under way
         self.hands = []                              # scrap held. Tools are never in here
         self.carried = 0                             # raw roots carried, in a hand or in the basket
         self.shelf = {"raw": 0, "cooked": 0}         # roots kept on the shelf by the stove
-        self.scrap = dict(SCRAP)
-        self.ripe, self.grow_clock = 6, 0
-        self.watered_until = START + DAY             # the bed starts the first day watered
-        self.logs, self.firewood = 6, 0
-        self.lit, self.burn_left, self.in_stove = False, 0, 0
         self.known = {}                              # what the hob has found out, in words. It does not fade
         self.tried = set()                           # pairs it has tried to join that would not hold
         self.made = []                               # things the hob made that work
@@ -107,12 +166,24 @@ class World:
         self.said = []
         self.heard = None                            # when the visitor last spoke
         self.dead = None                             # the cause, once it has one
+        self.died_at = None
         self.events = []                             # what happened in the room since last read
         self.minutes = {"busy": 0, "asleep": 0, "idle": 0, "lost": 0}
         self.spent = {k: 0 for k in KINDS}           # waking minutes by what they went on
         self.counts = {k: 0 for k in KINDS}          # and how many actions
         self._wasted = False
         self.meals = {"raw": 0, "cooked": 0}
+
+    def __getattr__(self, name):                     # what the room holds reads as if the hob held it
+        if name in SHARED:
+            return getattr(self.__dict__["r"], name)
+        raise AttributeError(name)
+
+    def __setattr__(self, name, value):
+        if name in SHARED:
+            setattr(self.r, name, value)
+        else:
+            object.__setattr__(self, name, value)
 
     # ── the clock ────────────────────────────────────────────────────
     @property
@@ -129,10 +200,11 @@ class World:
 
     @property
     def elapsed_days(self):
-        return (self.t - START) / DAY
+        return ((self.died_at or self.t) - START) / DAY
 
-    def clock(self):
-        return f"day {self.day}, {int(self.hour):02d}:{self.t % 60:02d}"
+    def clock(self, t=None):
+        t = self.t if t is None else t
+        return f"day {t // DAY + 1}, {(t % DAY) // 60:02d}:{t % 60:02d}"
 
     # ── the body ─────────────────────────────────────────────────────
     @property
@@ -143,8 +215,9 @@ class World:
         return round(minutes * (1, 1.5, 2, 2)[self.stage])
 
     def _minute(self, kind):
-        """One world minute passes. Returns False if the hob can no longer go on with what it was doing."""
-        self.t += 1
+        """One world minute passes for this body. Returns False if it can no longer go on with what it was doing."""
+        if self.solo:
+            self.r.begin_minute()
         self.minutes[kind] += 1
         self.hunger = max(0.0, self.hunger - HUNGER_FALL)
         if kind == "idle":
@@ -166,39 +239,36 @@ class World:
             self.weak += WEAK_COLD
         if self.asleep and self.warmth >= 50 and self.hunger > 0:
             self.weak = max(0.0, self.weak - WEAK_MEND)
-
-        if self.lit:
-            self.burn_left -= 1
-            if self.burn_left <= 0:
-                if self.in_stove > 0:
-                    self.in_stove -= 1
-                    self.burn_left = BURN
-                else:
-                    self.lit = False
-                    self.events.append("The fire in the stove has gone out.")
-        if self.t < self.watered_until and self.ripe < BED_MAX:
-            self.grow_clock += 1
-            if self.grow_clock >= GROW:
-                self.grow_clock = 0
-                self.ripe += 1
-        if self.t % DAY == START and self.t > START:
-            self.logs = min(LOG_MAX, self.logs + 2)
-            self.events.append("Two fresh logs have been left on the woodpile.")
+        if self.solo:
+            self.r.end_minute()
 
         worst = self.worst
         worst["weak"], worst["hunger"] = max(worst["weak"], self.weak), min(worst["hunger"], self.hunger)
         worst["warmth"] = min(worst["warmth"], self.warmth)
         if self.weak >= 100:
             self.dead = "hunger" if self.hunger <= 0 else "cold"
+            self.died_at = self.t
             return False
         if self.rest <= 0 and not self.asleep:
             return False
         return True
 
+    # Every stretch of time is a generator that hands back control after each minute. Alone, a hob runs its
+    # own to the end at once. In a shared room the pair runs everyone's a minute at a time, side by side.
+    @staticmethod
+    def _run(steps):
+        try:
+            while True:
+                next(steps)
+        except StopIteration as done:
+            return done.value
+
     def _pass(self, minutes, kind):
-        """Let time pass. Returns True if all of it passed with the hob still on its feet."""
+        """Let time pass. Gives True if all of it passed with the hob still on its feet."""
         for _ in range(minutes):
-            if not self._minute(kind):
+            ok = self._minute(kind)
+            yield
+            if not ok:
                 return False
         return True
 
@@ -208,16 +278,20 @@ class World:
         before = self.t
         while not self.dead and self.rest < 40:
             self._minute("asleep")
+            yield
         self.asleep = False
         return self.t - before
 
     def idle(self, minutes=30):
         """Nothing was chosen. Time passes anyway, and it costs what any time costs."""
+        return self._run(self.idling(minutes))
+
+    def idling(self, minutes=30):
         if self.dead:
             return Result(False, "", 0)
         before, slept = self.t, 0
-        if not self._pass(minutes, "idle") and not self.dead:
-            slept = self._collapse()
+        if not (yield from self._pass(minutes, "idle")) and not self.dead:
+            slept = yield from self._collapse()
         self._tally("waiting", self.t - before - slept)
         return Result(True, "Time passed.", self.t - before)
 
@@ -232,7 +306,8 @@ class World:
 
     # ── carrying ─────────────────────────────────────────────────────
     def has(self, tool):
-        return tool in self.made
+        """The basket is on one hob's back. The pot and the sharp stick live in the room and serve whoever is there."""
+        return tool in self.made or (tool != "basket" and tool in self.r.tools)
 
     def root_room(self):
         return (4 if self.has("basket") else 1) - self.carried
@@ -282,10 +357,12 @@ class World:
             acts.append(("put", "raw roots"))
 
         if self.raw():
-            if self.lit:
-                acts.append(("cook", "raw root"))
-            else:
+            if not self.lit:
                 blocked["cooking"] = "the stove is cold"
+            elif self.r.cooking and self.r.cooking != self.name:
+                blocked["cooking"] = f"{self.r.cooking} is cooking at the stove"
+            else:
+                acts.append(("cook", "raw root"))
 
         if not self.lit:
             if self.firewood > 0:
@@ -341,38 +418,60 @@ class World:
     # ── doing one thing ──────────────────────────────────────────────
     def act(self, verb, target, words=""):
         """Carry out one action. Always returns what happened, in words the hob can read."""
+        return self._run(self.acting(verb, target, words))
+
+    def acting(self, verb, target, words=""):
         if self.dead:
             return Result(False, "", 0)
         before = self.t
         self.events.clear()
         acts, blocked = self.possible()
         if (verb, target) not in acts:
-            return self.fumble(self._why_not(verb, target, blocked))
+            return (yield from self.fumbling(self._why_not(verb, target, blocked)))
 
         place = self._place_of(verb, target)
         walk = WALK if place and place != self.at else 0
-        if verb == "sleep":
-            return self._sleep(before, walk)
-        need = self.slow(walk + self._time(verb, target))
-        if not self._pass(need, "idle" if verb == "wait" else "busy"):
-            if self.dead:
-                return Result(False, "", self.t - before)
-            slept = self._collapse()
-            self._tally("wasted", self.t - before - slept)
-            return Result(False, f"You were too tired to finish. You fell asleep where you stood and woke "
-                                 f"{slept // 60} hours later with nothing done.", self.t - before)
-        if place:
-            self.at = place
-        self._wasted = False
-        text = self._effect(verb, target, words)
-        self._tally("wasted" if self._wasted else KIND[verb], self.t - before)
-        return Result(True, text, self.t - before)
+        self.doing = (verb, target)
+        try:
+            if verb == "sleep":
+                return (yield from self._sleep(before, walk))
+            if verb == "cook":
+                self.r.cooking = self.name                    # the stove is taken until this is done
+            need = self.slow(walk + self._time(verb, target))
+            if not (yield from self._pass(need, "idle" if verb == "wait" else "busy")):
+                if self.dead:
+                    return Result(False, "", self.t - before)
+                slept = yield from self._collapse()
+                self._tally("wasted", self.t - before - slept)
+                return Result(False, f"You were too tired to finish. You fell asleep where you stood and woke "
+                                     f"{slept // 60} hours later with nothing done.", self.t - before)
+            if place:
+                self.at = place
+            if verb == "cook":
+                self.r.cooking = None
+            if not self.solo:                                 # in a shared room things change while you work
+                acts, blocked = self.possible()
+                if (verb, target) not in acts:
+                    self._tally("wasted", self.t - before)
+                    return Result(False, "By the time you were ready it could no longer be done. "
+                                         + self._why_not(verb, target, blocked), self.t - before)
+            self._wasted = False
+            text = self._effect(verb, target, words)
+            self._tally("wasted" if self._wasted else KIND[verb], self.t - before)
+            return Result(True, text, self.t - before)
+        finally:
+            self.doing = None
+            if self.r.cooking == self.name:
+                self.r.cooking = None
 
     def fumble(self, why):
         """A mistake: nothing comes of it, and it costs five minutes like any other time."""
+        return self._run(self.fumbling(why))
+
+    def fumbling(self, why):
         before, slept = self.t, 0
-        if not self._pass(self.slow(FUMBLE), "lost") and not self.dead:
-            slept = self._collapse()
+        if not (yield from self._pass(self.slow(FUMBLE), "lost")) and not self.dead:
+            slept = yield from self._collapse()
         self._tally("wasted", self.t - before - slept)
         return Result(False, why, self.t - before)
 
@@ -510,6 +609,8 @@ class World:
             self.made.append(thing)
             self.made_at[thing] = self.t
             self._new(NEW_MADE)
+            if thing != "basket" and thing not in self.r.tools:
+                self.r.tools.append(thing)
         self.known[thing] = LOOKS[thing]                      # whoever made it knows what it is for
 
     def _new(self, worth):
@@ -517,9 +618,9 @@ class World:
         self.restless = max(0.0, self.restless - worth)
 
     def _sleep(self, before, walk):
-        if not self._pass(self.slow(walk), "busy"):
+        if not (yield from self._pass(self.slow(walk), "busy")):
             if not self.dead:
-                self._collapse()
+                yield from self._collapse()
             return Result(False, "You did not make it to the bed.", self.t - before)
         self.at = "bed"
         self.asleep = True
@@ -527,6 +628,7 @@ class World:
         woke = "rested"
         while not self.dead:
             self._minute("asleep")
+            yield
             cold_min += self.warmth < 30
             if self.rest >= 95:
                 break
@@ -584,7 +686,8 @@ class World:
         shelf = [f"{n} {kind} root{'s' if n > 1 else ''}" for kind, n in self.shelf.items() if n]
         tools = ["axe by the woodpile", "watering can at the pump"]
         tools += [{"sharp stick": "sharp stick by the root bed", "clay pot": "clay pot on the stove",
-                   "basket": "basket on your back"}[t] for t in self.made]
+                   "basket": "basket on your back"}[t]
+                  for t in self.made + [x for x in self.r.tools if x not in self.made]]
         lines = ["It is night." if self.night else "It is day.",
                  "You are holding: " + (", ".join(held) if held else "nothing") + "."
                  + (f" In the basket on your back: {roots if self.carried else 'nothing'}." if self.has("basket") else ""),
