@@ -31,6 +31,7 @@ class Log:
         self.db.execute("insert into events (t, day, kind, verb, target, ok, minutes, text, body, hob) "
                         "values (?,?,?,?,?,?,?,?,?,?)",
                         (w.t, w.day, kind, verb, target, int(ok), minutes, text, json.dumps(w.snapshot()), w.name))
+        self.db.commit()                                     # so a page watching the file sees it at once
 
     def close(self):
         self.db.commit()

@@ -132,3 +132,16 @@ Built to `docs/SPEC-1.md`, whose section 14 lists what changed in the building. 
   action the moment the last one ends.
 - **`hob/mind2.py` is the mind for two,** with its own batch table. `hob/mind.py` and the one-hob runs are
   untouched.
+
+## The lab page (2 December 2026)
+
+`python3 -m hob.watch` serves one page that reads the run logs and nothing else. It follows a run that is
+going and replays any that is finished. It needs nothing installed.
+
+- **It is a window.** It has no controls over the room and cannot write to a log. PetProject's page was the
+  best part of that project and it did not make the hobs work.
+- **A thought is logged when it is had,** not when the action ends, so the page shows what a hob has just
+  decided while it is still doing it.
+- **The page takes its light from the room.** It is pale by day and dark by night, and the stove glows only
+  while it is lit, so a cold night shows at a glance.
+- Logs written before this day hold less. The page shows what they have and leaves the thoughts blank.

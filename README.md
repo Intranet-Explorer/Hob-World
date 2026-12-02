@@ -30,6 +30,10 @@ The world is built and checked, and the model now chooses. The lab page is next.
   other's shelf, and they can talk. The plan and what changed in building it are in
   [docs/SPEC-1.md](docs/SPEC-1.md).
 
+To watch a two-hob run, live or afterwards, start `python3 -m hob.watch` and open http://localhost:8765. It
+draws the room, both hobs, what each is thinking and everything they say to each other, and it only reads
+the logs.
+
 The plan is [docs/SPEC-0.md](docs/SPEC-0.md).
 
 ## The pass bar

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hob World lab</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --page: #edf0ea; --floor: #dbe2d7; --wall: #8b978f; --ink: #1e2a30; --soft: #5c6a6c; --line: #c3ccc2;
+    --panel: #f7f9f5; --wick: #2f7c82; --tallow: #b98416; --ember: #e8692c; --soil: #5b4636; --bad: #c2452d;
+    --ui: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    --voice: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  body.night {
+    --page: #141d25; --floor: #1f2c38; --wall: #47586a; --ink: #e4eae8; --soft: #9aa8ad; --line: #2e3e4d;
+    --panel: #1a2631; --wick: #58b3b9; --tallow: #e2b23e; --soil: #3d3027;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.45 var(--ui);
+         transition: background .8s, color .8s; }
+  main { max-width: 1040px; margin: 0 auto; padding: 14px 14px 48px; }
+  header { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: baseline; margin-bottom: 10px; }
+  h1 { font: 600 26px/1.1 var(--ui); margin: 0; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  h2 { font: 600 15px/1.2 var(--ui); margin: 0 0 8px; }
+  #sky { color: var(--soft); }
+  #pick { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  select, button { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line);
+                   border-radius: 6px; padding: 5px 9px; }
+  button { cursor: pointer; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--wick); outline-offset: 2px; }
+  #state { font-size: 13px; color: var(--soft); }
+  #state.live::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+                        background: var(--ember); margin-right: 6px; }
+
+  #room { width: 100%; max-width: 660px; height: auto; display: block; border-radius: 10px; }
+  #room text { font: 9px var(--ui); fill: var(--soft); }
+  #room .thing { fill: var(--panel); stroke: var(--wall); stroke-width: 1; }
+  #room .count { font-weight: 600; fill: var(--ink); }
+  .hob { transition: transform .9s cubic-bezier(.4, 0, .2, 1); }
+  .hob text { font: 700 11px var(--ui); fill: var(--panel); text-anchor: middle; }
+  .hob.asleep { opacity: .55; }
+  #glow { transition: opacity 1.2s; }
+
+  #scrub { display: flex; gap: 8px; align-items: center; margin: 10px 0 16px; }
+  #scrub input { flex: 1; accent-color: var(--wick); min-width: 0; }
+  #scrub span { font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--c);
+          border-radius: 8px; padding: 12px 14px; min-width: 0; transition: background .8s; }
+  .card h2 { font-size: 19px; margin-bottom: 0; }
+  .doing { color: var(--soft); margin: 0 0 10px; min-height: 1.45em; }
+  .thought { font: italic 16px/1.5 var(--voice); margin: 10px 0 6px; max-width: 62ch; }
+  .thought:empty::before { content: "No thought yet."; color: var(--soft); }
+  .said { font: 16px/1.5 var(--voice); margin: 6px 0; padding-left: 10px; border-left: 3px solid var(--c); }
+  .note { font-size: 13px; color: var(--soft); margin: 4px 0; }
+  .note b { color: var(--ink); font-weight: 600; }
+  .failed { color: var(--bad); }
+  .meters { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; font-size: 13px; }
+  .meters i { display: block; height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .meters i b { display: block; height: 100%; background: var(--c); border-radius: 4px; transition: width .6s; }
+  .meters i b.low { background: var(--bad); }
+  .meters span:last-child { font-variant-numeric: tabular-nums; color: var(--soft); min-width: 2.5ch; text-align: right; }
+  details { margin-top: 8px; font-size: 14px; }
+  details li { margin: 3px 0; }
+  summary { cursor: pointer; color: var(--soft); }
+
+  section { margin-top: 20px; }
+  table { border-collapse: collapse; width: 100%; max-width: 420px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font-weight: 600; }
+  .talk p { font: 16px/1.5 var(--voice); margin: 0 0 8px; max-width: 70ch; }
+  .talk time, .feed time { font: 12px var(--ui); color: var(--soft); margin-right: 8px; font-variant-numeric: tabular-nums; }
+  .who { font: 600 13px var(--ui); margin-right: 6px; }
+  .feed { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+  .feed li { padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .empty { color: var(--soft); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  @media (max-width: 700px) { .pair, .cols { grid-template-columns: 1fr; } h1 { font-size: 22px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="clock">Hob World lab</h1>
+    <span id="sky"></span>
+    <div id="pick">
+      <span id="state"></span>
+      <label for="runs" hidden>Run</label>
+      <select id="runs" aria-label="Run to watch"></select>
+    </div>
+  </header>
+
+  <svg id="room" viewBox="0 0 360 250" role="img" aria-label="The room, seen from above">
+    <defs>
+      <radialGradient id="fire"><stop offset="0" stop-color="#e8692c" stop-opacity=".55"/>
+        <stop offset=".5" stop-color="#e8692c" stop-opacity=".16"/><stop offset="1" stop-color="#e8692c" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect x="4" y="4" width="352" height="242" rx="8" fill="var(--floor)" stroke="var(--wall)" stroke-width="2" style="transition:fill .8s"/>
+    <circle id="glow" cx="180" cy="160" r="120" fill="url(#fire)" opacity="0"/>
+    <g id="things"></g>
+    <g id="hobs"></g>
+  </svg>
+
+  <div id="scrub">
+    <button id="play" type="button">Play</button>
+    <input id="at" type="range" min="0" max="0" value="0" aria-label="Moment in the run">
+    <span id="pos"></span>
+    <button id="follow" type="button">Latest</button>
+  </div>
+
+  <div class="pair" id="cards"></div>
+
+  <div class="cols">
+    <section>
+      <h2>Said out loud, latest thirty</h2>
+      <div class="talk" id="talk"></div>
+    </section>
+    <section>
+      <h2>The count</h2>
+      <table id="count"></table>
+    </section>
+  </div>
+
+  <section>
+    <h2>What happened, newest first</h2>
+    <ul class="feed" id="feed"></ul>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const NAMES = ["Wick", "Tallow"], COLOR = { Wick: "var(--wick)", Tallow: "var(--tallow)" };
+const SPOT = {                       // where each hob stands at each place, in the room's own units
+  "bed":          { Wick: [44, 44],   Tallow: [44, 206] },
+  "scrap corner": { Wick: [158, 72],  Tallow: [186, 72] },
+  "root bed":     { Wick: [246, 40],  Tallow: [246, 68] },
+  "woodpile":     { Wick: [262, 180], Tallow: [290, 180] },
+  "stove":        { Wick: [158, 222], Tallow: [202, 222] },
+  "bench":        { Wick: [88, 150],  Tallow: [88, 178] },
+};
+const GOES = { dig: "root bed", water: "root bed", chop: "woodpile", light: "stove", cook: "stove", give: "stove",
+               takefrom: "stove", sleep: "bed", join: "bench", shape: "bench", take: "scrap corner" };
+const clock = t => `Day ${Math.floor(t / 1440) + 1}, ${String(Math.floor(t % 1440 / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const outcome = s => String(s ?? "").replace(/^You chose to [^.]*\. /, "");   // the page already says what was chosen
+
+let path = null, lastId = 0, frames = [], talk = [], feed = [], idx = 0, following = true, playing = null, done = false;
+let cur = { t: 360, room: {}, hobs: {} };
+
+function take(e) {
+  const b = Object.assign({ meals: { cooked: 0, raw: 0 }, tally: {}, shelf: { cooked: 0, raw: 0 } }, e.body);   // older logs hold less
+  const h = cur.hobs[e.hob] = Object.assign(cur.hobs[e.hob] || { thought: "", lessons: [] }, b);
+  cur.t = e.t;
+  cur.room = { ripe: b.ripe, logs: b.logs, firewood: b.firewood, lit: b.lit, hours: b.burn_hours, soil: b.soil,
+               night: b.night, scrap: b.scrap, tools: b.tools || [] };
+  if (e.kind === "start") {
+    const info = JSON.parse(e.text);
+    Object.assign(h, { thought: info.thought, goal: info.goal, now: info.what, words: info.words, result: "", failed: false });
+    if (GOES[e.verb]) h.at = GOES[e.verb];
+    if (e.verb === "put") h.at = e.target === "raw roots" ? "stove" : "scrap corner";
+    if (e.verb === "eat" && !(e.target === "raw root" && b.carried)) h.at = "stove";
+    h.asleep = false;
+  } else if (e.kind === "act" || e.kind === "lost") {
+    h.result = e.text; h.failed = !e.ok; h.now = "";
+    if (e.verb === "say" && e.ok && h.words) talk.push({ t: e.t, who: e.hob, words: h.words });
+    feed.push({ t: e.t, who: e.hob, text: e.text, failed: !e.ok });
+  } else if (e.kind === "lessons") {
+    const l = JSON.parse(e.text);
+    h.lessons = l.kept;
+    if (l.new.length || l.dropped.length)
+      feed.push({ t: e.t, who: e.hob, text: "Looked back." + l.new.map(x => " Learned: " + x).join("") + l.dropped.map(x => " Dropped: " + x).join("") });
+  }
+  if (e.kind === "start" && e.verb === "sleep") h.asleep = true;
+  frames.push(JSON.parse(JSON.stringify({ t: cur.t, room: cur.room, hobs: cur.hobs, talk: talk.length, feed: feed.length })));
+}
+
+function meter(label, value, lowIsBad) {
+  const bad = lowIsBad ? value < 30 : value > 60;
+  return `<span>${label}</span><i><b class="${bad ? "low" : ""}" style="width:${Math.max(0, Math.min(100, value))}%"></b></i><span>${Math.round(value)}</span>`;
+}
+
+function card(name, h) {
+  if (!h) return `<article class="card" style="--c:${COLOR[name]}"><h2>${name}</h2><p class="doing">Not in this run yet.</p></article>`;
+  const doing = h.dead ? `Dead of ${esc(h.dead)}.` : h.asleep ? "Asleep." : h.now ? `Choosing to ${esc(h.now)}.` : "Between one thing and the next.";
+  const holding = [...(h.hands || []), ...(h.carried ? [plural(h.carried, "raw root")] : [])].join(", ") || "nothing";
+  const shelf = [h.shelf.cooked ? `${h.shelf.cooked} cooked` : "", h.shelf.raw ? `${h.shelf.raw} raw` : ""].filter(Boolean).join(", ") || "empty";
+  return `<article class="card" style="--c:${COLOR[name]}">
+    <h2>${name}</h2>
+    <p class="doing">${doing}</p>
+    <div class="meters">
+      ${meter("Fed", h.hunger, true)}${meter("Rested", h.rest, true)}${meter("Warm", h.warmth, true)}
+      ${meter("Restless", h.restless, false)}${meter("Weak", h.weak, false)}
+    </div>
+    <p class="thought">${esc(h.thought)}</p>
+    ${h.words && h.now ? `<p class="said">"${esc(h.words)}"</p>` : ""}
+    ${h.result ? `<p class="note ${h.failed ? "failed" : ""}">${esc(outcome(h.result))}</p>` : ""}
+    ${h.asked ? `<p class="note"><b>Waiting on its answer:</b> "${esc(h.asked)}"</p>` : ""}
+    <p class="note"><b>Working toward:</b> ${esc(h.goal) || "nothing yet"}</p>
+    <p class="note"><b>Holding:</b> ${esc(holding)}. <b>Shelf:</b> ${shelf}. <b>Made:</b> ${esc((h.made || []).join(", ")) || "nothing"}.</p>
+    <details><summary>${plural((h.lessons || []).length, "lesson")} learned</summary>
+      <ul>${(h.lessons || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>
+  </article>`;
+}
+
+function dots(x, y, n, per, fill, stroke) {
+  let s = "";
+  for (let i = 0; i < Math.min(n, per * 3); i++)
+    s += `<circle cx="${x + (i % per) * 9}" cy="${y + Math.floor(i / per) * 9}" r="3" fill="${fill}" stroke="${stroke || "none"}"/>`;
+  return s;
+}
+
+function drawRoom(f) {
+  const r = f.room, w = f.hobs.Wick, t = f.hobs.Tallow;
+  const soil = { damp: "var(--soil)", "drying out": "#8a715c", dry: "#b3a08c" }[r.soil] || "var(--soil)";
+  const items = Object.entries(r.scrap || {}).filter(([, n]) => n > 0)
+    .map(([k, n]) => `${n} ${k}${n > 1 && k !== "clay" ? "s" : ""}`);
+  const half = Math.ceil(items.length / 2);
+  const scrap = [items.slice(0, half).join(", ") || "empty", items.slice(half).join(", ")];
+  const shelf = (h, x) => h ? dots(x + 6, 137, h.shelf.cooked, 5, "var(--ember)") + dots(x + 6, 146, h.shelf.raw, 5, "none", "var(--soil)") : "";
+  let logs = "";
+  for (let i = 0; i < Math.min(r.logs || 0, 15); i++)
+    logs += `<rect x="${262 + (i % 5) * 16}" y="${226 - Math.floor(i / 5) * 8}" width="14" height="6" rx="3" fill="#9a7550"/>`;
+  $("glow").setAttribute("opacity", r.lit ? 1 : 0);
+  $("things").innerHTML = `
+    <rect class="thing" x="16" y="26" width="56" height="34" rx="5"/><text x="18" y="21">Wick's bed</text>
+    <rect class="thing" x="16" y="188" width="56" height="34" rx="5"/><text x="18" y="234">Tallow's bed</text>
+    <rect class="thing" x="108" y="14" width="128" height="40" rx="4"/><text x="114" y="26">Scrap corner</text>
+    <text x="114" y="37" class="count">${esc(scrap[0])}</text><text x="114" y="48" class="count">${esc(scrap[1])}</text>
+    <rect x="260" y="18" width="84" height="64" rx="4" fill="${soil}" stroke="var(--wall)"/>${dots(270, 30, r.ripe || 0, 8, "#e9d9a8")}
+    <text x="260" y="94">Root bed, ${esc(r.soil || "")}</text><text x="260" y="105" class="count">${plural(r.ripe || 0, "root")} ready</text>
+    <circle class="thing" cx="336" cy="130" r="9"/><text x="318" y="151">Pump</text>
+    ${logs}<text x="262" y="244" class="count">${plural(r.logs || 0, "log")}</text>
+    <rect class="thing" x="96" y="130" width="56" height="22" rx="3"/><text x="96" y="126">Wick's shelf</text>${shelf(w, 96)}
+    <rect class="thing" x="208" y="130" width="56" height="22" rx="3"/><text x="208" y="126">Tallow's shelf</text>${shelf(t, 208)}
+    <rect x="160" y="140" width="40" height="40" rx="6" fill="${r.lit ? "var(--ember)" : "var(--wall)"}" stroke="var(--ink)"/>
+    <text x="180" y="136" text-anchor="middle" class="count">${r.lit ? `Lit, ${r.hours} h left` : "Stove cold"}</text>
+    <text x="180" y="192" text-anchor="middle">${plural(r.firewood || 0, "piece")} of firewood</text>
+    <rect class="thing" x="22" y="140" width="46" height="26" rx="3"/><text x="24" y="136">Bench</text>
+    <text x="16" y="110">${esc(["axe", "watering can", ...(r.tools || [])].join(", "))}</text>`;
+  $("hobs").innerHTML = NAMES.map(n => {
+    const h = f.hobs[n];
+    if (!h || h.dead) return "";
+    const [x, y] = (SPOT[h.at] || SPOT.bed)[n];
+    return `<g class="hob ${h.asleep ? "asleep" : ""}" style="transform:translate(${x}px,${y}px)">
+      <circle r="12" fill="${COLOR[n]}" stroke="var(--panel)" stroke-width="2"/>
+      <text y="4">${h.asleep ? "z" : n[0]}</text>${(h.made || []).includes("basket") ? '<circle r="15" fill="none" stroke="' + COLOR[n] + '" stroke-dasharray="3 3"/>' : ""}</g>`;
+  }).join("");
+}
+
+function render() {
+  const f = frames[idx];
+  if (!f) {
+    $("cards").innerHTML = `<p class="empty">No run to show yet. Start one with <code>python3 -m hob.mind2 --days 3</code> and it will appear here.</p>`;
+    return;
+  }
+  document.body.classList.toggle("night", !!f.room.night);
+  $("clock").textContent = clock(f.t);
+  $("sky").textContent = f.room.night ? "Night" : "Day";
+  drawRoom(f);
+  $("cards").innerHTML = NAMES.map(n => card(n, f.hobs[n])).join("");
+  const said = talk.slice(Math.max(0, f.talk - 30), f.talk);
+  $("talk").innerHTML = said.length ? said.map(s => `<p><time>${clock(s.t)}</time><span class="who" style="color:${COLOR[s.who]}">${s.who}</span>${esc(s.words)}</p>`).join("")
+    : `<p class="empty" style="font:inherit">Neither has said anything yet.</p>`;
+  const [w, t] = NAMES.map(n => f.hobs[n]);
+  const rows = [["Roots dug", "dug"], ["Logs chopped", "chopped"], ["Fires lit", "lit"], ["Times watered", "watered"],
+                ["Roots given", "gave"], ["Roots taken", "took"], ["Things said", "said"]];
+  $("count").innerHTML = `<thead><tr><th></th><th style="color:var(--wick)">Wick</th><th style="color:var(--tallow)">Tallow</th></tr></thead>` +
+    rows.map(([label, k]) => `<tr><td>${label}</td><td>${w?.tally?.[k] ?? 0}</td><td>${t?.tally?.[k] ?? 0}</td></tr>`).join("") +
+    `<tr><td>Meals eaten</td><td>${w ? w.meals.cooked + w.meals.raw : 0}</td><td>${t ? t.meals.cooked + t.meals.raw : 0}</td></tr>`;
+  $("feed").innerHTML = feed.slice(Math.max(0, f.feed - 40), f.feed).reverse().map(e =>
+    `<li><time>${clock(e.t)}</time><span class="who" style="color:${COLOR[e.who]}">${e.who}</span><span class="${e.failed ? "failed" : ""}">${esc(outcome(e.text))}</span></li>`).join("");
+  $("at").max = frames.length - 1; $("at").value = idx;
+  $("pos").textContent = `${idx + 1} of ${frames.length}`;
+  $("state").textContent = done ? "Finished run" : "Running now";
+  $("state").className = done ? "" : "live";
+}
+
+async function pull() {
+  if (!path) return;
+  try {
+    const got = await (await fetch(`/api/run?path=${encodeURIComponent(path)}&after=${lastId}`)).json();
+    if (got.events) {
+      for (const e of got.events) { take(e); lastId = e.id; }
+      done = got.done;
+      if (following) idx = frames.length - 1;
+      if (got.events.length || !frames.length) render();
+    }
+  } catch (err) { $("state").textContent = "Cannot reach the lab page server"; }
+}
+
+async function list() {
+  try {
+    const runs = await (await fetch("/api/runs")).json();
+    const was = $("runs").value;
+    $("runs").innerHTML = runs.map(r => `<option value="${esc(r.path)}">${esc(r.path)}${r.done ? "" : " (running)"}</option>`).join("");
+    if (!path && runs.length) open(runs[0].path);
+    else if (was) $("runs").value = was;
+    if (!runs.length) render();
+  } catch (err) { $("state").textContent = "Cannot reach the lab page server"; }
+}
+
+function open(p) {
+  path = p; lastId = 0; frames = []; talk = []; feed = []; idx = 0; following = true; done = false;
+  cur = { t: 360, room: {}, hobs: {} };
+  $("runs").value = p;
+  pull();
+}
+
+function stop() { clearInterval(playing); playing = null; $("play").textContent = "Play"; }
+$("runs").onchange = e => { stop(); open(e.target.value); };
+$("at").oninput = e => { stop(); idx = +e.target.value; following = idx === frames.length - 1; render(); };
+$("follow").onclick = () => { stop(); following = true; idx = frames.length - 1; render(); };
+$("play").onclick = () => {
+  if (playing) return stop();
+  if (idx >= frames.length - 1) idx = 0;
+  following = false; $("play").textContent = "Pause";
+  playing = setInterval(() => { if (idx >= frames.length - 1) return stop(); idx++; render(); }, 450);
+};
+list(); setInterval(pull, 2000); setInterval(list, 15000);
+</script>
+</body>
+</html>

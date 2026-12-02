@@ -116,6 +116,9 @@ def live(days=3, log=None, show=print, ask=ask):
                              lessons=[], why={}, mark=_mark(h), calls=0, seconds=0.0, unusable=0, wrong=0,
                              thoughts=0, pending=None)
     fault = []
+    if log:
+        for h in hobs:
+            log.event(h, "begin")
 
     def out(h, text):
         if show:
@@ -184,6 +187,10 @@ def live(days=3, log=None, show=print, ask=ask):
             steps = h.fumbling(f"There is no choice {d['choice']}. Nothing came of it.")
             st["goal"] = d["goal"].strip() or st["goal"]
         st["pending"] = dict(row=row, d=d, verb=verb, target=target, words=words, t=h.t, seen=seen)
+        if log:                                              # the lab page shows a thought the moment it is had
+            log.event(h, "start", verb, target, text=json.dumps(
+                {"thought": d["thought"] if d else "", "goal": st["goal"], "words": words,
+                 "what": say(verb, target, h.other.name) if verb else "nothing"}))
         if d:
             for line in squeeze(seen):
                 out(h, f"   (saw) {line}")
@@ -225,6 +232,7 @@ def live(days=3, log=None, show=print, ask=ask):
                 log.thought(t=h.t, day=h.day, attempt=1, seconds=round(secs, 3), hob=h.name,
                             tokens_in=got.get("prompt_eval_count"), tokens_out=got.get("eval_count"), prompt=p,
                             answer=text, verb="look back", result=" | ".join(st["lessons"]))
+                log.event(h, "lessons", text=json.dumps({"kept": st["lessons"], "new": added, "dropped": dropped}))
             out(h, "looked back" + ("" if added or dropped else " and changed nothing"))
             for n in dropped:
                 out(h, f"   dropped: {n}")

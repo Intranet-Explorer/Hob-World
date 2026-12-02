@@ -179,6 +179,15 @@ class Mate(World):
         text = super().room().replace("On the shelf by the stove:", "On your shelf by the stove:")
         return text + f" On {o.name}'s shelf: " + (", ".join(shelf) if shelf else "nothing") + "."
 
+    def snapshot(self):
+        """The hob and the room as the lab page needs them. Nothing in here is shown to the hob."""
+        return super().snapshot() | {
+            "name": self.name, "asleep": self.asleep, "doing": list(self.doing) if self.doing else None,
+            "tally": dict(self.tally), "reach": dict(self.reach), "soil": self.soil(), "night": self.night,
+            "burn_hours": round((self.in_stove * 120 + self.burn_left) / 60, 1) if self.lit else 0,
+            "scrap": dict(self.scrap), "tools": list(self.r.tools), "cooking": self.r.cooking,
+            "meals": dict(self.meals), "asked": self.asked[1] if self.waiting_words() else None}
+
     def now(self):
         o = self.other
         if o.dead:
