@@ -145,3 +145,14 @@ going and replays any that is finished. It needs nothing installed.
 - **The page takes its light from the room.** It is pale by day and dark by night, and the stove glows only
   while it is lit, so a cold night shows at a glance.
 - Logs written before this day hold less. The page shows what they have and leaves the thoughts blank.
+
+## The lab page becomes a script (3 December 2026)
+
+Watching pair-3 and pair-4 live, the room and the bars barely moved and the life was in what the two hobs
+thought and said. The page had the dull part on top.
+
+- **The script is the page.** Each beat is one hob's choice: what it said in full, or what it did, with its
+  thought beside it and what came of it. Giving, taking, making and dying read as stage directions.
+- **"Only between them"** keeps speech, giving, taking, making and lessons, and folds every stretch of chores
+  between them into one line.
+- **The room and the count are folded away** under one line. The two hobs' bars stay in a strip at the top.
