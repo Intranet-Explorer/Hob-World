@@ -88,8 +88,12 @@ class Mate(World):
             for kind in ("cooked", "raw"):
                 if self.reach[kind] and ("eat", f"{kind} root") not in acts:
                     acts.append(("eat", f"{kind} root"))
-            if acts:
-                blocked.pop("everything", None)
+            if self.rest <= 60:
+                acts.append(("sleep", "bed"))                 # it can crawl to its bed, and warm sleep is how it mends
+            if not o.dead and not o.asleep:
+                acts.append(("say", f"something to {o.name}"))        # it cannot stand, but it can still ask
+            acts.append(("wait", "half an hour"))
+            blocked.pop("everything", None)
             return acts, blocked
 
         more = []

@@ -202,3 +202,25 @@ that could not be done. Tallow also kept announcing things it wanted to make tha
   thing half made". Two of its six slots pushed it to talk and talking had become how it idled.
 - **`--selves file.json`** runs a pair with other words in the same frame, so one slot can be changed and
   tested without touching the code.
+
+## 18. Scenes
+
+`docs/runs/pair-5/`: lending a hand was used nine times and changed what Wick thought of Tallow. Tallow made
+ten things of its own. And the run was still dull to watch: three world days that open fed, warm and rested,
+with nothing either hob does able to hurt the other. A week of the same would not be better, so no long run
+is made until a short one is good.
+
+A scene starts the pair in the middle of trouble and runs a few world hours, which is five to ten minutes of
+model time. `python3 -m hob.scenes` lists them.
+
+- **One root.** A cold night, both hungry and weak, the stove dying, one log, and one cooked root on Wick's
+  shelf.
+- **Caught.** Tallow has just taken Wick's only cooked root with Wick watching, the third it has taken.
+- **Down.** Wick is on the floor and cannot get up. Tallow has two cooked roots and the fire. Unfed, Wick
+  dies in under three hours.
+
+A scene sets the room and both bodies and gives each hob the one thing it would remember. It never tells a
+hob what to do. Each has a question it is there to answer, and `--plain` runs it without selves.
+
+Two changes came with them. A hob that cannot get up can still speak, and can crawl to its bed to sleep, which
+is the only way it mends.

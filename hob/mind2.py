@@ -117,8 +117,10 @@ def prompt(h, acts, blocked, st, seen):
     return "\n".join(lines)
 
 
-def live(days=3, log=None, show=print, ask=ask, selves=FILLS):
-    hobs = pair()
+def live(days=3, log=None, show=print, ask=ask, selves=FILLS, hobs=None, memory=None, max_calls=None):
+    """Run a live pair. hobs and memory let a scene start them part way into a life (see hob/scenes.py)."""
+    hobs = hobs or pair()
+    memory = memory or {}
     room = hobs[0].r
     room.talk, room.answered = [], 0                         # every line spoken, and how many got an answer
     state = {}
@@ -129,6 +131,11 @@ def live(days=3, log=None, show=print, ask=ask, selves=FILLS):
                              goal="", last="", junk=0, recent=deque(maxlen=RECENT), since=deque(maxlen=LOOK_BACK),
                              lessons=[], why={}, mark=_mark(h), calls=0, seconds=0.0, unusable=0, wrong=0,
                              thoughts=0, pending=None)
+        mem = memory.get(h.name, {})
+        state[h.name]["last"] = mem.get("last", "")
+        state[h.name]["lessons"] = list(mem.get("lessons", []))
+        state[h.name]["recent"].extend(mem.get("recent", []))
+        state[h.name]["since"].extend(mem.get("recent", []))
     fault = []
     if log:
         for h in hobs:
@@ -156,8 +163,8 @@ def live(days=3, log=None, show=print, ask=ask, selves=FILLS):
                 fault.append(f"{h.name}: no possible action")
             st["pending"] = None
             return h.idling(30)
-        if sum(s["calls"] for s in state.values()) > CALLS_A_DAY * days:
-            fault.append(f"more than {CALLS_A_DAY} model calls a world day")
+        if sum(s["calls"] for s in state.values()) > (max_calls or CALLS_A_DAY * days):
+            fault.append(f"more than {max_calls or CALLS_A_DAY * days:.0f} model calls")
             st["pending"] = None
             return h.idling(30)
         seen, h.seen = list(h.seen), []
