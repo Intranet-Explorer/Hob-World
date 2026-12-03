@@ -126,6 +126,7 @@
       <g id="things"></g>
       <g id="hobs"></g>
     </svg>
+    <p class="note" id="works"></p>
     <table id="count" style="margin-top:12px"></table>
   </details>
 
@@ -187,8 +188,11 @@ function take(e) {
       stage = `${e.hob} takes a ${kind} root from ${other}'s shelf. ` +
               (/was asleep/.test(e.text) ? `${other} is asleep.` : /saw you/.test(e.text) ? `${other} is watching.` : "");
     if (e.ok && (b.made || []).length > (h.had ?? 0)) stage = `${e.hob} makes a ${b.made[b.made.length - 1]}.`;
+    if (e.ok && e.verb === "help") stage = `${e.hob} lends ${other} a hand.`;
+    if (e.ok && e.verb === "make" && h.words) stage = `${e.hob} makes something of its own: ${h.words}`;
     if (/By the time you were ready/.test(e.text)) stage = `${e.hob} was too late: ${other} got there first.`;
     const spoke = e.verb === "say" && e.ok && h.words;
+    cur.works = b.works || cur.works || [];
     beats.push({ t: e.t, who: e.hob, verb: e.verb, what: h.now || "do nothing", thought: h.thought, words: spoke ? h.words : "",
                  text: outcome(e.text), failed: !e.ok, stage, social: !!(spoke || stage) });
     h.result = e.text; h.failed = !e.ok; h.now = "";
@@ -326,7 +330,10 @@ function render() {
   $("cards").innerHTML = NAMES.map(n => card(n, f.hobs[n])).join("");
   const [w, t] = NAMES.map(n => f.hobs[n]);
   const rows = [["Roots dug", "dug"], ["Logs chopped", "chopped"], ["Fires lit", "lit"], ["Times watered", "watered"],
-                ["Roots given", "gave"], ["Roots taken", "took"], ["Things said", "said"]];
+                ["Roots given", "gave"], ["Roots taken", "took"], ["Times lent a hand", "helped"],
+                ["Things made for itself", "made"], ["Things said", "said"]];
+  const works = [w?.works || [], t?.works || []].sort((a, b) => b.length - a.length)[0];
+  $("works").innerHTML = works.length ? "<b>Made for their own sake:</b> " + works.map(([who, name]) => `${esc(name)} (${who})`).join("; ") + "." : "";
   $("count").innerHTML = `<thead><tr><th></th><th style="color:var(--wick)">Wick</th><th style="color:var(--tallow)">Tallow</th></tr></thead>` +
     rows.map(([label, k]) => `<tr><td>${label}</td><td>${w?.tally?.[k] ?? 0}</td><td>${t?.tally?.[k] ?? 0}</td></tr>`).join("") +
     `<tr><td>Meals eaten</td><td>${w ? w.meals.cooked + w.meals.raw : 0}</td><td>${t ? t.meals.cooked + t.meals.raw : 0}</td></tr>`;

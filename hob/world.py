@@ -24,7 +24,7 @@ STUFFED = 85                       # above this, eating does little
 
 # what things take, in world minutes
 TAKES = {"take": 1, "put": 1, "dig": 40, "water": 45, "chop": 45, "light": 15, "cook": 45, "eat": 15,
-         "join": 30, "shape": 40, "look": 5, "say": 1, "wait": 30, "give": 2, "takefrom": 2}
+         "join": 30, "shape": 40, "look": 5, "say": 1, "wait": 30, "give": 2, "takefrom": 2, "make": 40}
 WALK = 5                           # going from one part of the room to another
 FUMBLE = 5                         # what a mistake costs
 HEARD = 60                         # the hob can answer the visitor for an hour after it last spoke
@@ -56,7 +56,7 @@ JOINS = {frozenset(("broken basket", "string")): "basket"}
 KIND = {"dig": "food and fire", "cook": "food and fire", "eat": "food and fire", "chop": "food and fire",
         "light": "food and fire", "water": "upkeep", "join": "making", "shape": "making",
         "look": "looking", "take": "carrying", "put": "carrying", "wait": "waiting", "say": "talking",
-        "give": "sharing", "takefrom": "sharing"}
+        "give": "sharing", "takefrom": "sharing", "help": "sharing", "make": "making"}
 KINDS = ("food and fire", "upkeep", "making", "looking", "carrying", "talking", "sharing", "waiting", "wasted")
 
 LOOKS = {
@@ -101,6 +101,7 @@ class Room:
         self.logs, self.firewood = 6 * hobs, 0
         self.lit, self.burn_left, self.in_stove = False, 0, 0
         self.tools = []                              # made things that live in the room: the pot, the sharp stick
+        self.works = []                              # things made for their own sake: (maker, what it is called)
         self.cooking = None                          # who has the stove, while something is cooking
         self.hobs = []
 
@@ -155,6 +156,7 @@ class World:
         self.at = "bed"
         self.asleep = False
         self.doing = None                            # (verb, target) while an action is under way
+        self.helper = None                           # who is lending a hand with it, if anyone
         self.hands = []                              # scrap held. Tools are never in here
         self.carried = 0                             # raw roots carried, in a hand or in the basket
         self.shelf = {"raw": 0, "cooked": 0}         # roots kept on the shelf by the stove
@@ -265,11 +267,13 @@ class World:
 
     def _pass(self, minutes, kind):
         """Let time pass. Gives True if all of it passed with the hob still on its feet."""
-        for _ in range(minutes):
+        left = minutes
+        while left > 0:
             ok = self._minute(kind)
             yield
             if not ok:
                 return False
+            left -= 2 if self.helper else 1                   # with a second pair of hands the job goes twice as fast
         return True
 
     def _collapse(self):

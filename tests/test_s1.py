@@ -154,6 +154,70 @@ class FoodIsOwned(unittest.TestCase):
         self.assertNotIn(("say", "something to Tallow"), wick.possible()[0])
 
 
+class LendingAHand(unittest.TestCase):
+    def test_with_two_the_job_takes_half_the_time_and_both_are_told(self):
+        hobs = pair()
+        wick, tallow = hobs
+        wick.at = tallow.at = "woodpile"                     # both standing there, so no walk for either
+        _, results = play({"Wick": [("chop", "log")], "Tallow": [("wait", "half an hour")]}, days=0.05, hobs=pair())
+        alone = results["Wick"][0].minutes
+        offered = []
+
+        def choose(h):
+            if h is wick:
+                return h.acting("chop", "log") if not wick.tally["chopped"] and not wick.doing else h.idling(60)
+            if wick.doing and not tallow.tally["helped"] and not tallow.doing:
+                offered.append(("help", "Wick") in h.possible()[0])
+                return h.acting("help", "Wick")
+            return h.idling(1)
+        got = {}
+        run(hobs, choose, 0.05, lambda h, r: got.setdefault(h.name, []).append(r))
+        chop = next(r for r in got["Wick"] if "split a log" in r.text)
+        self.assertTrue(offered and offered[0])
+        self.assertIn("Tallow lent a hand and it took half the time", chop.text)
+        self.assertLess(chop.minutes, 0.6 * alone)
+        self.assertTrue(any("With two of you it took half the time" in r.text for r in got["Tallow"]))
+        self.assertEqual(tallow.tally["helped"], 1)
+        self.assertIn("Tallow has lent you a hand 1 time.", wick.count())
+        self.assertIsNone(wick.helper)
+
+    def test_help_is_only_offered_while_the_other_is_at_a_job_two_can_share(self):
+        hobs = pair()
+        wick, tallow = hobs
+        self.assertNotIn(("help", "Wick"), tallow.possible()[0])
+        wick.doing = ("dig", "root")
+        self.assertNotIn(("help", "Wick"), tallow.possible()[0])
+        wick.doing = ("shape", "clay")
+        self.assertIn(("help", "Wick"), tallow.possible()[0])
+        self.assertEqual(tallow.now(), "Wick is working at the bench. It is working alone.")
+        self.assertIn("not doing anything you could lend a hand with", tallow._why_not("help", "Tallow", {}))
+
+
+class AThingOfItsOwn(unittest.TestCase):
+    def test_a_hob_can_make_something_useless_name_it_and_both_can_see_it(self):
+        hobs = pair()
+        wick, tallow = hobs
+        tallow.restless = 80.0
+        _, results = play({"Tallow": [("take", "clay"), ("take", "stone"),
+                                      ("make", "something of your own", "a clay figure of Wick looking cross.")]},
+                          days=0.05, hobs=hobs)
+        made = results["Tallow"][2]
+        self.assertIn("You made a clay figure of Wick looking cross out of the clay, stone", made.text)
+        self.assertIn("no use for anything", made.text)
+        self.assertEqual((tallow.hands, tallow.r.scrap["clay"], tallow.tally["made"]), ([], 1, 1))
+        self.assertEqual(tallow.r.works, [("Tallow", "a clay figure of Wick looking cross")])
+        self.assertIn("a clay figure of Wick looking cross (Tallow's)", wick.room())
+        self.assertIn("(yours)", tallow.room())
+        self.assertTrue(any("Tallow made something out of clay, stone" in line for line in wick.seen))
+        self.assertLess(tallow.restless, 45)
+
+    def test_a_thing_with_no_name_is_not_made_and_the_scrap_is_kept(self):
+        _, results = play({"Tallow": [("take", "stick"), ("make", "something of your own", " ")]}, days=0.05)
+        self.assertIn("could not think what to make", results["Tallow"][1].text)
+        hobs = pair()
+        self.assertNotIn(("make", "something of your own"), hobs[0].possible()[0])     # empty hands, nothing to make from
+
+
 class Speech(unittest.TestCase):
     def test_what_one_says_the_other_hears_and_it_takes_time(self):
         (wick, tallow), results = play({"Wick": [("say", "something to Tallow", "Will you chop today?")]}, days=0.01)
@@ -272,7 +336,7 @@ class TheMindForTwo(unittest.TestCase):
         tallow = next(p for p in prompts if p.startswith("You are Tallow"))
         self.assertIn("You count your roots every time you pass your shelf", wick.split("\n")[0])
         self.assertIn("To you, Wick is a grump who is secretly glad of the company", tallow.split("\n")[0])
-        self.assertIn("tell Wick your ideas whether it asked or not", tallow)
+        self.assertIn("you never leave a thing half made", tallow)
         self.assertIn("A hob that is fed, warm and rested is safe", wick)
         self.assertNotIn("{", self_of("Wick", "Tallow") + self_of("Tallow", "Wick"))
         self.assertEqual({tuple(sorted(f)) for f in FILLS.values()},

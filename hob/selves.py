@@ -21,7 +21,7 @@ FILLS = {
         speech="are blunt, keep score and never say thank you first"),
     "Tallow": dict(
         habit_one="pick up anything that is not nailed down to see what it could become",
-        habit_two="tell {other} your ideas whether it asked or not",
+        habit_two="never leave a thing half made",
         pursuit="making something nobody has made before",
         dread="a quiet room",
         stance="a grump who is secretly glad of the company",

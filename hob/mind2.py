@@ -40,6 +40,11 @@ SHARED_FACTS = (
     "{other} cannot hear what you think. It knows only what it sees you do and what you say to it out loud.",
     "Saying something is how the two of you can agree who does what, ask for a root, offer one, or object to "
     "something the other did. Nothing else will tell {other} what you want. It takes five minutes.",
+    "While {other} is chopping or working at the bench you can lend it a hand. With two of you the job takes "
+    "half the time. It can do the same for you.",
+    "At the bench you can make something of your own out of the scrap in your hands, and say what it is. It will "
+    "be no use for anything. It is yours, it stays by the bench where you can both see it, and the scrap is "
+    "used up.",
 )
 
 SCHEMA = {
@@ -58,6 +63,10 @@ def say(verb, target, other):
         return f"take a {target} from {other}'s shelf"
     if verb == "say":
         return f"say something to {other}"
+    if verb == "help":
+        return f"lend {other} a hand with what it is doing"
+    if verb == "make":
+        return "make something of your own at the bench out of what you are holding"
     if verb == "eat" and target == "cooked root":
         return "eat a cooked root from your shelf"
     if verb == "put" and target == "raw roots":
@@ -102,7 +111,8 @@ def prompt(h, acts, blocked, st, seen):
     if blocked:
         lines.append("Out of reach: " + "; ".join(f"{k}: {v}" for k, v in blocked.items()) + ".")
     lines += ["", 'Answer with JSON: {"thought": one or two sentences to yourself, "choice": the number of what you '
-                  f'do, "words": what you say out loud to {o} if your choice is to say something, otherwise "", '
+                  f'do, "words": what you say out loud to {o} if your choice is to say something, or what the thing is if '
+                  'your choice is to make something of your own, otherwise "", '
                   '"goal": what you are working toward}.']
     return "\n".join(lines)
 
@@ -178,7 +188,7 @@ def live(days=3, log=None, show=print, ask=ask, selves=FILLS):
             verb, target, steps = "", "", h.fumbling("Your thoughts would not come together and the moment passed.")
         elif 1 <= d["choice"] <= len(acts):
             verb, target = acts[d["choice"] - 1]
-            words = " ".join(str(d.get("words", "")).split()) if verb == "say" else ""
+            words = " ".join(str(d.get("words", "")).split()) if verb in ("say", "make") else ""
             steps = h.acting(verb, target, words)
             st["goal"] = d["goal"].strip() or st["goal"]
             if verb == "say" and words:
@@ -269,6 +279,7 @@ def row(n, hobs):
             "end": room.fault or both(lambda h: f"died ({h.dead}, day {h.elapsed_days:.1f})" if h.dead else "alive"),
             "spoke": both(lambda h: h.tally["said"]), "answered": room.answered,
             "gave": both(lambda h: h.tally["gave"]), "took": both(lambda h: h.tally["took"]),
+            "lent a hand": both(lambda h: h.tally["helped"]), "made for itself": both(lambda h: h.tally["made"]),
             "dug": both(lambda h: h.tally["dug"]), "chopped": both(lambda h: h.tally["chopped"]),
             "lit": both(lambda h: h.tally["lit"]), "watered": both(lambda h: h.tally["watered"]),
             "meals": both(lambda h: h.meals["cooked"] + h.meals["raw"]),
@@ -304,6 +315,8 @@ def report(hobs):
                   "lessons:"]
         lines += [f"- {x} (because: {h.why.get(x, '?')})" for x in h.lessons] or ["- none"]
         lines.append("")
+    lines.append("made for their own sake:" + ("" if room.works else " nothing"))
+    lines += [f"  {who}: {name}" for who, name in room.works]
     lines.append(f"words spoken: {len(room.talk)}, answered: {room.answered}")
     lines += [f"  {hobs[0].clock(t)}  {who}: {words}" for t, who, words in room.talk]
     return "\n".join(lines)
@@ -323,6 +336,7 @@ def main():
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--plain", action="store_true", help="run the hobs with no selves, as before 2 December")
+    ap.add_argument("--selves", help="a JSON file of fills to use in place of hob/selves.py, to try other words")
     ap.add_argument("--out", default=f"runs/pair-{time.strftime('%Y%m%d-%H%M')}")
     a = ap.parse_args()
     Path(a.out).mkdir(parents=True, exist_ok=True)
@@ -337,8 +351,9 @@ def main():
                 if a.runs == 1:
                     print(line, flush=True)
             print(f"run {n} of {a.runs} ...", flush=True)
+            fills = json.loads(Path(a.selves).read_text()) if a.selves else FILLS
             hobs = live(a.days, log, show, ask=lambda p, schema=SCHEMA: ask(p, schema, a.model),
-                        selves=None if a.plain else FILLS)
+                        selves=None if a.plain else fills)
             log.meta(selves={h.name: h.self for h in hobs})
             script.write("\n" + report(hobs) + "\n")
         meta(log, hobs)

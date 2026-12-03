@@ -182,3 +182,23 @@ Section 10 left character out. This puts a small one in, and it is the same for 
 - **`--plain` runs them with no selves,** so the two can be compared.
 
 Not yet known: whether six slots move this model at all against the pull of staying alive.
+
+## 17. After two runs with selves
+
+`docs/runs/pair-3/` and `docs/runs/pair-4/`. In both, Wick spoke about ten times and Tallow about sixty, Tallow
+made all three tools and Wick made none, and both lived without ever being weak. Without selves the pair had
+spoken four times in three days. Who did which chore still changed from run to run.
+
+In pair-3 Tallow spent hours asking Wick to help with the basket and Wick refused. Each wrote a lesson about
+the other from it. But the room had no way for one hob to help another, so Tallow was asking for something
+that could not be done. Tallow also kept announcing things it wanted to make that the room has no recipe for.
+
+- **Lending a hand.** While one hob is chopping or working at the bench, the other can join in. For as long
+  as both are at it the job goes twice as fast. Both are told, and it is in the count.
+- **A thing of its own.** At the bench a hob can use up the scrap in its hands to make something and say what
+  it is. It is no use for anything. It stays by the bench where both can see it, with its maker's name, and
+  making it settles a restless hob. The scrap is gone, so it costs what the scrap could have become.
+- **One of Tallow's slots changed.** "Tell Wick your ideas whether it asked or not" became "never leave a
+  thing half made". Two of its six slots pushed it to talk and talking had become how it idled.
+- **`--selves file.json`** runs a pair with other words in the same frame, so one slot can be changed and
+  tested without touching the code.

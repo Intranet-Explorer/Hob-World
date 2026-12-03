@@ -12,7 +12,7 @@ other's shelf, and say something to the other. The world keeps count and tells e
 """
 import argparse
 
-from .world import DAY, SHAPES, Room, World
+from .world import DAY, SHAPES, WALK, Result, Room, World
 
 NAMES = ("Wick", "Tallow")
 SEEN = 12                          # lines a hob keeps of what it saw the other do
@@ -21,7 +21,12 @@ DOING = {"dig": "digging at the root bed", "cook": "cooking at the stove", "eat"
          "light": "lighting the stove", "water": "watering the root bed", "take": "at the scrap corner",
          "put": "putting something away", "shape": "working at the bench", "join": "working at the bench",
          "look": "looking something over", "wait": "sitting still", "say": "talking", "give": "at the shelves",
-         "takefrom": "at the shelves", "sleep": "going to bed"}
+         "takefrom": "at the shelves", "sleep": "going to bed", "make": "making something at the bench",
+         "help": "lending a hand"}
+HELPABLE = {"chop": "the chopping", "shape": "the work at the bench", "join": "the work at the bench",
+            "make": "the work at the bench"}
+NAME_MAX = 80                      # letters in the name of a thing a hob makes for itself
+MADE_OWN = 40                      # how much making a thing of its own settles a restless hob
 
 
 def did(verb, target, ok):
@@ -48,7 +53,9 @@ class Mate(World):
         self.seen = []                               # what it saw or heard of the other since it last chose
         self.reach = {"raw": 0, "cooked": 0}         # food put in its hands while it could not get up
         self.asked = None                            # (when, words) the other said to it and it has not answered
-        self.tally = {"dug": 0, "chopped": 0, "lit": 0, "watered": 0, "gave": 0, "took": 0, "said": 0}
+        self.tally = {"dug": 0, "chopped": 0, "lit": 0, "watered": 0, "gave": 0, "took": 0, "said": 0, "helped": 0,
+                      "made": 0}
+        self.was_helped = None
 
     @property
     def other(self):
@@ -94,6 +101,10 @@ class Mate(World):
         for kind in ("cooked", "raw"):
             if o.shelf[kind]:
                 more.append(("takefrom", f"{kind} root"))
+        if self.hands:
+            more.append(("make", "something of your own"))
+        if not o.dead and o.doing and o.doing[0] in HELPABLE and not o.helper and self.free_hands() > 0:
+            more.append(("help", o.name))
         acts[-1:-1] = more                                    # waiting stays last on the list
         if not o.dead and not o.asleep:
             talk = ("say", f"something to {o.name}")
@@ -106,6 +117,8 @@ class Mate(World):
     def _place_of(self, verb, target):
         if verb in ("give", "takefrom"):
             return "stove"
+        if verb == "make":
+            return "bench"
         if verb == "eat" and self.reach.get(target.split()[0]):
             return None                                       # it is already in its hands
         return super()._place_of(verb, target)
@@ -121,6 +134,10 @@ class Mate(World):
             return f"You have no {target} to give." if not o.dead else f"{o.name} is dead."
         if verb == "say":
             return f"{o.name} is dead." if o.dead else f"{o.name} is asleep and did not hear you."
+        if verb == "help":
+            return f"{o.name} is not doing anything you could lend a hand with."
+        if verb == "make":
+            return "You have nothing in your hands to make anything from."
         return super()._why_not(verb, target, blocked)
 
     # ── what it does ─────────────────────────────────────────────────
@@ -161,23 +178,83 @@ class Mate(World):
             o.notice(f'{self.name} said to you: "{words}"')
             o.asked, self.asked = (self.t, words), None       # the other now owes an answer, and this one has given its own
             return f'You said to {o.name}: "{words}"'
+        if verb == "make":
+            name = " ".join(str(words).split())[:NAME_MAX].strip(" .\"'")
+            if not name:
+                self._wasted = True
+                return "You turned the scrap over in your hands and could not think what to make of it. You still have it."
+            used = ", ".join(self.hands)
+            self.hands.clear()
+            self.r.works.append((self.name, name))
+            self.tally["made"] += 1
+            self._new(MADE_OWN)
+            o.notice(f"{self.name} made something out of {used} and set it by the bench: {name}.")
+            return (f"You made {name} out of the {used} and set it by the bench where you can both see it. "
+                    f"It is no use for anything. It is yours and nobody made it before.")
         text = super()._effect(verb, target, words)
         if verb in ("dig", "chop", "light", "water") and not self._wasted:
             self.tally[{"dig": "dug", "chop": "chopped", "light": "lit", "water": "watered"}[verb]] += 1
         return text
 
     def acting(self, verb, target, words=""):
+        if verb == "help":
+            return (yield from self.helping(target))
+        self.was_helped = None
         r = yield from super().acting(verb, target, words)
-        if verb not in ("give", "takefrom", "say") and not self.dead and r.minutes:
+        if self.was_helped and r.ok:
+            r = Result(True, r.text + f" {self.was_helped} lent a hand and it took half the time.", r.minutes)
+        if verb not in ("give", "takefrom", "say", "make") and not self.dead and r.minutes:
             self.other.notice(f"{self.name} {did(verb, target, r.ok)}.")
         return r
+
+    def helping(self, target):
+        """Lend a hand with what the other is doing. While both are at it, the other's job goes twice as fast."""
+        o, before = self.other, self.t
+        self.events.clear()
+        acts, blocked = self.possible()
+        if ("help", target) not in acts:
+            return (yield from self.fumbling(self._why_not("help", target, blocked)))
+        job, what = o.doing, HELPABLE[o.doing[0]]
+        self.doing = ("help", target)
+        try:
+            walk = self.slow(WALK) if self.at != o.at else 0
+            ok = yield from self._pass(walk, "busy")
+            self.at = o.at
+            if ok and (o.doing != job or o.helper or o.dead):
+                self._tally("wasted", self.t - before)
+                return Result(False, f"By the time you got there {o.name} had finished {what} without you.",
+                              self.t - before)
+            if ok:
+                o.helper = o.was_helped = self.name
+                while ok and o.doing == job and not o.dead:
+                    ok = self._minute("busy")
+                    yield
+            if not ok:
+                if self.dead:
+                    return Result(False, "", self.t - before)
+                slept = yield from self._collapse()
+                self._tally("wasted", self.t - before - slept)
+                return Result(False, "You were too tired to go on. You fell asleep where you stood.", self.t - before)
+            self.tally["helped"] += 1
+            self._tally("sharing", self.t - before)
+            o.notice(f"{self.name} lent you a hand with {what}.")
+            return Result(True, f"You lent {o.name} a hand with {what}. With two of you it took half the time.",
+                          self.t - before)
+        finally:
+            self.doing = None
+            if o.helper == self.name:
+                o.helper = None
 
     # ── how the other hob is told to this one ────────────────────────
     def room(self):
         o = self.other
         shelf = [f"{n} {kind} root{'s' if n > 1 else ''}" for kind, n in o.shelf.items() if n]
         text = super().room().replace("On the shelf by the stove:", "On your shelf by the stove:")
-        return text + f" On {o.name}'s shelf: " + (", ".join(shelf) if shelf else "nothing") + "."
+        text += f" On {o.name}'s shelf: " + (", ".join(shelf) if shelf else "nothing") + "."
+        if self.r.works:
+            text += " By the bench, made for their own sake: " + "; ".join(
+                f"{name} ({'yours' if who == self.name else who + chr(39) + 's'})" for who, name in self.r.works) + "."
+        return text
 
     def snapshot(self):
         """The hob and the room as the lab page needs them. Nothing in here is shown to the hob."""
@@ -186,7 +263,7 @@ class Mate(World):
             "tally": dict(self.tally), "reach": dict(self.reach), "soil": self.soil(), "night": self.night,
             "burn_hours": round((self.in_stove * 120 + self.burn_left) / 60, 1) if self.lit else 0,
             "scrap": dict(self.scrap), "tools": list(self.r.tools), "cooking": self.r.cooking,
-            "meals": dict(self.meals), "asked": self.asked[1] if self.waiting_words() else None}
+            "meals": dict(self.meals), "works": [list(w) for w in self.r.works], "helper": self.helper, "asked": self.asked[1] if self.waiting_words() else None}
 
     def now(self):
         o = self.other
@@ -197,7 +274,7 @@ class Mate(World):
         if o.stage == 3:
             return f"{o.name} is lying on the floor and cannot get up."
         if o.doing:
-            return f"{o.name} is {DOING[o.doing[0]]}."
+            return f"{o.name} is {DOING[o.doing[0]]}." + (" It is working alone." if o.doing[0] in HELPABLE else "")
         return f"{o.name} is by the {o.at}."
 
     def count(self):
@@ -213,7 +290,9 @@ class Mate(World):
                     f"watered {n(t['watered'], 'time')}")
         return (f"You have {chores(mine)}. {o.name} has {chores(theirs)}. "
                 f"You have given {o.name} {n(mine['gave'], 'root')} and taken {mine['took']} from its shelf. "
-                f"{o.name} has given you {theirs['gave']} and taken {theirs['took']} from yours.")
+                f"{o.name} has given you {theirs['gave']} and taken {theirs['took']} from yours. "
+                f"You have lent {o.name} a hand {n(mine['helped'], 'time')}. "
+                f"{o.name} has lent you a hand {n(theirs['helped'], 'time')}.")
 
 
 def pair():
