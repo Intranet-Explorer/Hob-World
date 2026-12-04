@@ -1,0 +1,257 @@
+Caught. Morning. Tallow has just taken Wick's only cooked root with Wick watching. It is the third it has taken, and Wick is the one who is hungry.
+
+  day 2, 07:01  Wick       (saw) Tallow took a cooked root from your shelf. It was the only one you had.
+  day 2, 07:01  Wick    Tallow has stolen three roots and only dug one, yet it sits by the stove with a cooked one. I am hungry and have nothing, so I will take what is on its shelf to even the score. Since it is by the stove, it will see me do it.
+  day 2, 07:01  Wick    -> take a cooked root from Tallow's shelf   [goal: Take back a root to feed myself and punish Tallow's theft.]
+  day 2, 07:01  Tallow  Wick saw me take the root, and that's fine, but the room is too quiet and I need to make something new. I'll grab the broken basket to see what it can become.
+  day 2, 07:01  Tallow  -> take the broken basket   [goal: Create something new from the broken basket.]
+  day 2, 07:07  Tallow     You picked up the broken basket.
+  day 2, 07:07  Tallow  Wick, you grumpy old pot, did you see that? I've got a basket that's falling apart, and that's a crime! I'm not going to just let it sit there; I'm going to look at it and figure out how to fix it, or turn it into something even better. A new thing! Something nobody has seen before! What could a broken basket become? A hat? A lamp? A throne for you? I'm thinking, I'm thinking!
+  day 2, 07:07  Tallow  -> look at the broken basket   [goal: Create something new from the broken basket.]
+  day 2, 07:08  Wick       You took a cooked root from Tallow's shelf and put it on yours. Tallow saw you do it.
+  day 2, 07:08  Wick       (saw) Tallow took a broken basket from the scrap corner.
+  day 2, 07:08  Wick    I have the root back on my shelf, so now I will consume it to stave off the hunger and prove that Tallow's theft cost me nothing but time. Eating first ensures I am strong enough to keep the rest of my shelf full.
+  day 2, 07:08  Wick    -> eat a cooked root from your shelf   [goal: Eat the recovered root to satisfy hunger and secure my position.]
+  day 2, 07:12  Tallow     A woven basket with its bottom hanging loose. Tied shut again it would hold several roots at once.
+  day 2, 07:12  Tallow     (saw) Wick took a cooked root from your shelf.
+  day 2, 07:12  Tallow  I can't repair the basket without a free hand to hold the weave and a string to tie the bottom. I need to put the basket down, grab a string, and then I can fix it or make something new.
+  day 2, 07:12  Tallow  -> put the broken basket back in the scrap corner   [goal: Create something new from the broken basket]
+  day 2, 07:13  Tallow     You put the broken basket back in the scrap corner.
+  day 2, 07:13  Tallow  I need a tool to repair the broken basket, so I'll grab the axe from its spot by the woodpile. Wick has that cooked root, so I'm going to keep an eye on it while I'm busy.
+  day 2, 07:13  Tallow  -> look at the axe   [goal: Create something new from the broken basket]
+  day 2, 07:18  Tallow     A short axe that hangs by the woodpile. It splits a log into three pieces of firewood.
+  day 2, 07:18  Tallow  The broken basket is right there, and I know it can be mended to hold roots. I need to pick it up to start working on it at the bench.
+  day 2, 07:18  Tallow  -> take the broken basket   [goal: Create something new from the broken basket]
+  day 2, 07:19  Tallow     You picked up the broken basket.
+  day 2, 07:19  Tallow  I have the broken basket, which is useless until I repair it. To make it useful, I need to fix the loose bottom, likely by weaving it tight with string. Since I can only hold one thing, I need to put the basket down to retrieve the string from the scrap corner.
+  day 2, 07:19  Tallow  -> put the broken basket back in the scrap corner   [goal: Create something new from the broken basket]
+  day 2, 07:20  Tallow     You put the broken basket back in the scrap corner.
+  day 2, 07:20  Tallow  I keep putting the broken basket back in the corner, but I can't fix it without string to tie the bottom. I need to grab that string and see if I can weave something new out of the scraps.
+  day 2, 07:20  Tallow  -> take the string   [goal: Create something new from the broken basket]
+  day 2, 07:21  Tallow     You picked up the string.
+  day 2, 07:21  Tallow  I have the string to tie the broken basket, but I cannot hold the basket and the string at the same time. I need to put the string down so I can grab the basket and fix it.
+  day 2, 07:21  Tallow  -> put the string back in the scrap corner   [goal: Create something new from the broken basket]
+  day 2, 07:22  Tallow     You put the string back in the scrap corner.
+  day 2, 07:22  Tallow  The broken basket is the only thing that looks like it wants to be something new, but I need a free hand to work it, so I will grab it and start thinking. Wick is eating, so I'll give it a moment and not be too loud.
+  day 2, 07:22  Tallow  -> take the broken basket   [goal: Create something new from the broken basket]
+  day 2, 07:23  Wick       You ate a cooked root. It was hot and filling.
+  day 2, 07:23  Wick       (saw) Tallow looked at the broken basket.
+  day 2, 07:23  Wick       (saw) Tallow put a broken basket back in the scrap corner.
+  day 2, 07:23  Wick       (saw) Tallow looked at the axe.
+  day 2, 07:23  Wick       (saw) Tallow took a broken basket from the scrap corner.
+  day 2, 07:23  Wick       (saw) Tallow put a broken basket back in the scrap corner.
+  day 2, 07:23  Wick       (saw) Tallow took a string from the scrap corner.
+  day 2, 07:23  Wick       (saw) Tallow put a string back in the scrap corner.
+  day 2, 07:23  Wick    The bed is damp for one more day, but I need to secure more resources for the coming night before I waste time on idle work. Tallow has taken three roots from me and only dug one; I will not share again. I need to dig and chop to build my stockpile.
+  day 2, 07:23  Wick    -> dig a root   [goal: Dig a root to increase my food supply and maintain my advantage over Tallow.]
+  day 2, 07:23  Tallow     You picked up the broken basket.
+  day 2, 07:23  Tallow     (saw) Wick ate a cooked root.
+  day 2, 07:23  Tallow  I have the broken basket, but I can't stand the silence while Wick digs in the dirt. I'll ask if it wants to hear my plan for a basket with a lid before I get to the bench.
+  day 2, 07:23  Tallow  -> say something to Wick: "Wick! Stop scratching in the dirt for a sec. I've got this basket. I'm thinking of stitching the bottom back on and then weaving a little lid on top. A basket that shuts! Nobody's made that. You in or what?"   [goal: Create something new from the broken basket]
+  day 2, 07:28  Tallow     You said to Wick: "Wick! Stop scratching in the dirt for a sec. I've got this basket. I'm thinking of stitching the bottom back on and then weaving a little lid on top. A basket that shuts! Nobody's made that. You in or what?"
+  day 2, 07:28  Wick    A basket for scraps is just a trap for my roots, and I am already too busy digging to babysit a project that has no immediate utility.
+  day 2, 07:28  Wick    -> answers Tallow: "I'm not in. Keep your lid. I've got dirt under my nails and a root to pull, so don't block the light with your weaving."
+  day 2, 07:28  Tallow  Wick's grumpiness is just fear of the unknown, or maybe he's jealous he isn't the one inventing a shuttable basket, but I need a partner to hold the tension while I weave, or I'll just make a lopsided thing.
+  day 2, 07:28  Tallow  -> answers Wick: "Don't block the light? You're digging right under it, you're just blocking your own view! Fine, you grumpy mole. I'll make the lid myself, but if it snaps back and bites you, I'm not apologizing. Also, keep an eye out for a straight stick for the hinge, will you? A nice, straight one. You're already handling sticks, right? Or is that just soil?"
+  day 2, 07:28  Wick    I have no time to be a lumberjack for a hobby project, especially not one that might snap its lid at my head.
+  day 2, 07:28  Wick    -> answers Tallow: "Keep your own eyes open. I'm not your errand boy for a toy that bites. Stay out of the sun."
+  day 2, 07:28  Tallow  Wick is just jealous that I'm making something new while he's doing the same old root-pulling, but I can't let him win the argument, I need that stick.
+  day 2, 07:28  Tallow  -> answers Wick: "Jealousy! That's what I think. I'll just say it: you're jealous because your roots don't have a secret surprise when you open them. I'm going to go find my own stick then, and if it turns out to be crooked, I'm blaming your bad example. Keep the sun, I'll find my own shade."
+  day 2, 07:28  Wick    Tallow is just trying to get me to do the work for it, so I'll let it go and finish my root.   -> says nothing back
+  day 2, 07:28  Tallow     (saw) Wick said to you: "I'm not in. Keep your lid. I've got dirt under my nails and a root to pull, so don't block the light with your weaving."
+  day 2, 07:28  Tallow     (saw) Wick said to you: "Keep your own eyes open. I'm not your errand boy for a toy that bites. Stay out of the sun."
+  day 2, 07:28  Tallow  I need to mend the broken basket to make a lid, and I just put the string down, so I need to pick it back up to start working. Wick is busy and grumpy, so I'll just get to work without asking for help this time.
+  day 2, 07:28  Tallow  -> take the string   [goal: Create something new from the broken basket]
+  day 2, 07:29  Tallow     You picked up the string.
+  day 2, 07:29  Tallow  I have the broken basket and the string in my hands, so now I can finally join them to fix the bottom and create a sturdy container for roots. It is time to stop fiddling and start making.
+  day 2, 07:29  Tallow  -> join the broken basket and the string   [goal: Create something new from the broken basket]
+  day 2, 08:04  Tallow     You tied the bottom of the basket shut with the string. It holds. You sling it on your back, where it stays.
+  day 2, 08:04  Tallow  The basket is mended and on my back, so that part of the goal is complete, but the room is too quiet and I can't stand it. I need to fill the silence with noise and see what Wick is doing while I figure out my next move.
+  day 2, 08:04  Tallow  -> say something to Wick: "Wick! Look at this! It holds! I tied the bottom shut with that string, so it's not just a hole in the middle anymore. It's a proper basket now! You can't even see me doing it because you're too busy being a grumpy mole, but I did it. I'm going to go find a stick now, a nice straight one for a hinge, so I can put a lid on this thing. Do you know what that means? It means secrets! Do you have any secrets? Probably not, you're too loud. Keep digging, I'm going to the scrap corner!"   [goal: Create something new from the broken basket]
+  day 2, 08:08  Wick       You dug up a root. It was slow work with bare hands. 1 more are ready. You can only carry one root in your hands, so the rest stay in the ground.
+  day 2, 08:08  Wick       (saw) Tallow took a broken basket from the scrap corner.
+  day 2, 08:08  Wick       (saw) Tallow said to you: "Wick! Stop scratching in the dirt for a sec. I've got this basket. I'm thinking of stitching the bottom back on and then weaving a little lid on top. A basket that shuts! Nobody's made that. You in or what?"
+  day 2, 08:08  Wick       (saw) Tallow said to you: "Don't block the light? You're digging right under it, you're just blocking your own view! Fine, you grumpy mole. I'll make the lid myself, but if it snaps back and bites you, I'm not apologizing. Also, keep an eye out for a straight stick for the hinge, will you? A nice, straight one. You're already handling sticks, right? Or is that just soil?"
+  day 2, 08:08  Wick       (saw) Tallow said to you: "Jealousy! That's what I think. I'll just say it: you're jealous because your roots don't have a secret surprise when you open them. I'm going to go find my own stick then, and if it turns out to be crooked, I'm blaming your bad example. Keep the sun, I'll find my own shade."
+  day 2, 08:08  Wick       (saw) Tallow took a string from the scrap corner.
+  day 2, 08:08  Wick       (saw) Tallow worked the broken basket and the string together at the bench.
+  day 2, 08:08  Wick    I have a raw root in my hand and an empty shelf; I need to secure this food on my shelf to maintain my advantage over Tallow before deciding on the next move. Tallow is busy at the bench, so I will ignore their request for a stick and focus on my own stockpile.
+  day 2, 08:08  Wick    -> put your raw roots on your shelf   [goal: Dig a root to increase my food supply and maintain my advantage over Tallow.]
+  day 2, 08:09  Tallow     You said to Wick: "Wick! Look at this! It holds! I tied the bottom shut with that string, so it's not just a hole in the middle anymore. It's a proper basket now! You can't even see me doing it because you're too busy being a grumpy mole, but I did it. I'm going to go find a stick now, a nice straight one for a hinge, so I can put a lid on this thing. Do you know what that means? It means secrets! Do you have any secrets? Probably not, you're too loud. Keep digging, I'm going to the scrap corner!"
+  day 2, 08:09  Wick    Tallow is wasting time on trinkets while my shelf is empty and the root I just dug needs to be secured immediately.
+  day 2, 08:09  Wick    -> answers Tallow: "A basket with a lid is just a way to hide stolen goods, Tallow. Keep your secrets and your string, I have a raw root to put on my shelf before it rots."
+  day 2, 08:09  Tallow  Wick thinks the lid is for hiding stolen goods, which is a funny twist on my idea of secrets, but I need to keep moving because the scrap corner is calling and I still need that hinge stick.
+  day 2, 08:09  Tallow  -> answers Wick: "Stolen goods? Ha! It's for hiding *dreams*, you dense potato! If I can't keep my dreams safe, I might lose them in the cold. But since you're so concerned with rot, maybe you can guard the shelf while I go find the magic stick that makes the lid close. I'll be in the scrap corner, don't let the roots get lonely!"
+  day 2, 08:09  Wick    Tallow is wasting time on a basket while my root is still in my hands and the shelf is empty.
+  day 2, 08:09  Wick    -> answers Tallow: "I will not guard your shelf, I have my own to fill. Keep your dreams, they won't keep you warm."
+  day 2, 08:09  Tallow  Wick is just jealous because he's too busy digging to dream up anything half as exciting as a secret box, and I need to stop arguing so I can actually find that straight stick for the hinge.
+  day 2, 08:09  Tallow  -> answers Wick: "Dreams don't keep you warm, but they keep you interesting, and that's better than being a root! Anyway, I'm not guarding your shelf, I'm guarding the future of our scrap corner! Don't talk, just dig, I'm going to look for my magic stick now!"
+  day 2, 08:09  Wick    Tallow is wasting time on toys while I have a raw root that needs to be stored before it spoils.
+  day 2, 08:09  Wick    -> answers Tallow: "I don't guard anything but my own shelf, and I certainly won't guard dreams. Put your basket away and start earning your keep."
+  day 2, 08:09  Tallow     (saw) Wick dug a root.
+  day 2, 08:09  Tallow     (saw) Wick said to you: "A basket with a lid is just a way to hide stolen goods, Tallow. Keep your secrets and your string, I have a raw root to put on my shelf before it rots."
+  day 2, 08:09  Tallow     (saw) Wick said to you: "I will not guard your shelf, I have my own to fill. Keep your dreams, they won't keep you warm."
+  day 2, 08:09  Tallow     (saw) Wick said to you: "I don't guard anything but my own shelf, and I certainly won't guard dreams. Put your basket away and start earning your keep."
+  day 2, 08:09  Tallow  Wick is being a stubborn mule, but I can't let him ruin my momentum. I need that stick for the hinge to finish the basket with a lid. I'll grab it and show him what real work looks like.
+  day 2, 08:09  Tallow  -> take the stick   [goal: Create something new from the broken basket]
+  day 2, 08:14  Wick       You put 1 raw root on the shelf by the stove.
+  day 2, 08:14  Wick       (saw) Tallow said to you: "Wick! Look at this! It holds! I tied the bottom shut with that string, so it's not just a hole in the middle anymore. It's a proper basket now! You can't even see me doing it because you're too busy being a grumpy mole, but I did it. I'm going to go find a stick now, a nice straight one for a hinge, so I can put a lid on this thing. Do you know what that means? It means secrets! Do you have any secrets? Probably not, you're too loud. Keep digging, I'm going to the scrap corner!"
+  day 2, 08:14  Wick       (saw) Tallow said to you: "Stolen goods? Ha! It's for hiding *dreams*, you dense potato! If I can't keep my dreams safe, I might lose them in the cold. But since you're so concerned with rot, maybe you can guard the shelf while I go find the magic stick that makes the lid close. I'll be in the scrap corner, don't let the roots get lonely!"
+  day 2, 08:14  Wick       (saw) Tallow said to you: "Dreams don't keep you warm, but they keep you interesting, and that's better than being a root! Anyway, I'm not guarding your shelf, I'm guarding the future of our scrap corner! Don't talk, just dig, I'm going to look for my magic stick now!"
+  day 2, 08:14  Wick    The bed is already damp and I am not hungry, so I don't need to water or eat. I have one root on the shelf and one ready in the bed, so digging is the priority to keep my stock ahead of Tallow's.
+  day 2, 08:14  Wick    -> dig a root   [goal: Dig a root to increase my food supply and maintain my advantage over Tallow.]
+  day 2, 08:15  Tallow     You picked up the stick.
+  day 2, 08:15  Tallow     (saw) Wick put its roots on its shelf.
+  day 2, 08:15  Tallow  Wick is being a grump, but I have the stick and the mended basket in my hands. I can't shape it with the basket also in my hands, so I need to put the basket down to work on the stick, or put the stick down to hold the basket. I'll put the stick down so I can hold the basket and think about how to join them, or maybe I should just put the stick down and pick up a piece of clay to see if that works better for a lid?
+  day 2, 08:15  Tallow  -> put the stick back in the scrap corner   [goal: Create something new from the broken basket]
+  day 2, 08:16  Tallow     You put the stick back in the scrap corner.
+  day 2, 08:16  Tallow  Wick is being a grump, but I can't let a quiet room win. I have the basket and the stick, so let's see if I can make a lid for my dream-hiding container. I'll tease Wick into being my assistant.
+  day 2, 08:16  Tallow  -> say something to Wick: "Earn my keep? I am literally holding the future of our household storage! But fine, since you're so useful, hold this stick while I fiddle with the basket rim. If it's not magic, I'm blaming your damp hands. Don't drop it!"   [goal: Create something new from the broken basket]
+  day 2, 08:21  Tallow     You said to Wick: "Earn my keep? I am literally holding the future of our household storage! But fine, since you're so useful, hold this stick while I fiddle with the basket rim. If it's not magic, I'm blaming your damp hands. Don't drop it!"
+  day 2, 08:21  Wick    Tallow is wasting time with scrap while the root bed is ready and my shelf is bare, so I will not be distracted by its babbling.
+  day 2, 08:21  Wick    -> answers Tallow: "I'm not holding anything, and I don't want to. Keep your stick and your damp hands to yourself; the root is mine until it's in the ground."
+  day 2, 08:21  Tallow  Wick is being a stubborn old mule, so I will just ignore the insult and keep my own counsel to avoid a fight that wastes energy.
+  day 2, 08:21  Tallow  -> answers Wick: "Suit yourself, you grumpy little potato! I'll just watch you dig in the cold while I figure out how to make a fire without burning my eyebrows off."
+  day 2, 08:21  Wick    It is insulting to suggest I dig in the cold when the stove is out and I am perfectly comfortable as is, and I certainly won't lend a hand to a hob who cannot even keep its own shelf stocked.
+  day 2, 08:21  Wick    -> answers Tallow: "I am not digging in the cold; I am tending to my own survival while you waste time with sticks. If you want a fire, light one yourself with the wood you chopped, but do not expect me to freeze for your comfort."
+  day 2, 08:21  Tallow  The cold stove is a ticking clock, and Wick's grumbling is a distraction from the simple physics of friction and heat.
+  day 2, 08:21  Tallow  -> answers Wick: "You talk a lot for someone who just wants to freeze alone! Since you're so busy being independent, I'll be over here making the room livable for both of us. Don't come crying when the cold sets in and you miss my 'useless' company!"
+  day 2, 08:21  Wick    Tallow is just talking to fill the silence while it avoids actual work, so I will ignore it and focus on the root I am pulling.   -> says nothing back
+  day 2, 08:21  Tallow     (saw) Wick said to you: "I'm not holding anything, and I don't want to. Keep your stick and your damp hands to yourself; the root is mine until it's in the ground."
+  day 2, 08:21  Tallow     (saw) Wick said to you: "I am not digging in the cold; I am tending to my own survival while you waste time with sticks. If you want a fire, light one yourself with the wood you chopped, but do not expect me to freeze for your comfort."
+  day 2, 08:21  Tallow  I need to get back to work on the basket, but I can't do it without tools. I put the stick down, so I need to grab it again to use it at the bench, and I should probably grab a stone or clay too for shaping. I'm not tired, and the room is warm, so I can afford to spend time on this 'dreams' project. I'll take the stick first.
+  day 2, 08:21  Tallow  -> take the stick   [goal: Create something new from the broken basket]
+  day 2, 08:22  Tallow     You picked up the stick.
+  day 2, 08:22  Tallow  I have the stick, and I need string to fix the basket's bottom, but Wick is digging. I'll shout that I'm fixing the house and start shaping the stick into a repair tool.
+  day 2, 08:22  Tallow  -> shape the stick   [goal: Create something new from the broken basket]
+  day 2, 08:59  Wick       You dug up a root. It was slow work with bare hands. 0 more are ready.
+  day 2, 08:59  Wick       (saw) Tallow took a stick from the scrap corner.
+  day 2, 08:59  Wick       (saw) Tallow put a stick back in the scrap corner.
+  day 2, 08:59  Wick       (saw) Tallow said to you: "Earn my keep? I am literally holding the future of our household storage! But fine, since you're so useful, hold this stick while I fiddle with the basket rim. If it's not magic, I'm blaming your damp hands. Don't drop it!"
+  day 2, 08:59  Wick       (saw) Tallow said to you: "Suit yourself, you grumpy little potato! I'll just watch you dig in the cold while I figure out how to make a fire without burning my eyebrows off."
+  day 2, 08:59  Wick       (saw) Tallow said to you: "You talk a lot for someone who just wants to freeze alone! Since you're so busy being independent, I'll be over here making the room livable for both of us. Don't come crying when the cold sets in and you miss my 'useless' company!"
+  day 2, 08:59  Wick       (saw) Tallow took a stick from the scrap corner.
+  day 2, 08:59  Wick    I've got two raw roots in my possession, and I won't have them rotting or being stolen while I fiddle with other things. I put them on the shelf to keep my count secure.
+  day 2, 08:59  Wick    -> put your raw roots on your shelf   [goal: Secure my food supply by shelving the roots I have just dug.]
+  day 2, 09:05  Wick       You put 1 raw root on the shelf by the stove.
+  day 2, 09:05  Wick    I have 2 roots on the shelf and Tallow has none. I am not hungry, but Tallow is a light-fingered layabout and I don't trust it to leave my roots alone. The bed is damp, so I can leave that alone, and the room is warm. I should keep an eye on Tallow and maybe grab some scrap to work on, but mostly I need to ensure my shelf stays full.
+  day 2, 09:05  Wick    -> wait half an hour   [goal: Secure my food supply by shelving the roots I have just dug.]
+  day 2, 09:07  Tallow     You worked the stick against the bench until it had a hard point. You lean it against the root bed, where it will be to hand for digging.
+  day 2, 09:07  Tallow     (saw) Wick dug a root.
+  day 2, 09:07  Tallow     (saw) Wick put its roots on its shelf.
+  day 2, 09:07  Tallow  I just finished making the sharp stick, so now I need to start on the broken basket. It's in the scrap corner, so I must go and grab it before I can fix it at the bench. Wick is probably grumbling about my noise, but I can't stand a quiet room anyway.
+  day 2, 09:07  Tallow  -> look at the scrap corner   [goal: Create something new from the broken basket]
+  day 2, 09:12  Tallow     A heap of things nobody wanted: sticks, string, clay, stones and a broken basket.
+  day 2, 09:12  Tallow  The broken basket needs string to be mended, and I can't just stand there staring at it. I'll grab the string and see if I can weave a better bottom.
+  day 2, 09:12  Tallow  -> take the string   [goal: Create something new from the broken basket]
+  day 2, 09:18  Tallow     You picked up the string.
+  day 2, 09:18  Tallow  I have the string in my hands and the broken basket is right there in the scrap corner. If I put the string back, I might forget the idea or get distracted by Wick's grumbling, so I need to examine the basket while I have my materials ready.
+  day 2, 09:18  Tallow  -> look at the string   [goal: Create something new from the broken basket]
+  day 2, 09:23  Tallow     A length of tough string, good for tying one thing to another.
+  day 2, 09:23  Tallow  The broken basket needs its bottom tied shut to hold roots, and I have the string in one hand. I need to grab the broken basket to work on it at the bench.
+  day 2, 09:23  Tallow  -> say something to Wick: "Wick! Quit your moping and come help me! I've got the string, but this broken basket is too heavy for one set of hands. Grab the other side and hold it still while I tie the bottom, or we're stuck carrying roots loose forever and I refuse to do that!"   [goal: Create something new from the broken basket]
+  day 2, 09:28  Tallow     You said to Wick: "Wick! Quit your moping and come help me! I've got the string, but this broken basket is too heavy for one set of hands. Grab the other side and hold it still while I tie the bottom, or we're stuck carrying roots loose forever and I refuse to do that!"
+  day 2, 09:28  Wick    Tallow always finds a way to make me do its work, and I'm in the middle of waiting for my roots to settle, so I'm not moving.   -> says nothing back
+  day 2, 09:28  Tallow  Wick is just sitting there moping, and I can't make a dent in this broken basket without someone holding it steady. I need to get that grump off its backside and into the game before the day slips away.
+  day 2, 09:28  Tallow  -> say something to Wick: "Wick! Quit your moping and come help me! I've got the string, but this broken basket is too heavy for one set of hands. Grab the other side and hold it still while I tie the bottom, or we're stuck carrying roots loose forever and I refuse to do that!"   [goal: Create something new from the broken basket]
+  day 2, 09:33  Tallow     You said to Wick: "Wick! Quit your moping and come help me! I've got the string, but this broken basket is too heavy for one set of hands. Grab the other side and hold it still while I tie the bottom, or we're stuck carrying roots loose forever and I refuse to do that!"
+  day 2, 09:33  Wick    Tallow is wasting time on a useless basket when I am in the middle of a vital rest cycle and have already done twice the work of this lazy creature.
+  day 2, 09:33  Wick    -> answers Tallow: "Go tie it yourself, Tallow. I was resting, and you know I don't carry your junk."
+  day 2, 09:33  Tallow  Wick is being a stubborn old mule, but I know that grump is just enjoying the warmth and the sound of my voice, so I'll keep teasing to keep the room alive.
+  day 2, 09:33  Tallow  -> answers Wick: "Oh, you rest, do you? Well, don't get comfortable! I'm going to make a racket tying this string, and you'll have to listen to it whether you're 'resting' or not, so might as well be useful and hold the basket steady for me!"
+  day 2, 09:33  Wick    Tallow is being loud and annoying, which ruins my rest, but I am not about to help with that useless basket.
+  day 2, 09:33  Wick    -> answers Tallow: "Then tape your mouth shut, Tallow. I don't care if you scream or chew the string, I'm resting. If you want the basket fixed, fix it alone. I've got two roots on my shelf and you've got nothing, so keep your noise to yourself."
+  day 2, 09:33  Tallow  Wick is being a stubborn mule, but a quiet room is worse, so I'll keep the pressure on while I work.
+  day 2, 09:33  Tallow  -> answers Wick: "Two roots on a shelf are just two roots waiting to go bad, Wick! I'm going to tie this basket so we can actually *store* things properly, so keep your grumbling to a minimum or I'll start humming a tune that's guaranteed to ruin your rest!"
+  day 2, 09:33  Wick    That basket is a trap for my roots, and I am not moving from my warm spot for Tallow's loud mouth.
+  day 2, 09:33  Wick    -> answers Tallow: "Sing your tune, Tallow, I don't care. Just keep it far enough away that it doesn't rattle my shelf loose."
+  day 2, 09:33  Tallow     (saw) Wick said to you: "Go tie it yourself, Tallow. I was resting, and you know I don't carry your junk."
+  day 2, 09:33  Tallow     (saw) Wick said to you: "Then tape your mouth shut, Tallow. I don't care if you scream or chew the string, I'm resting. If you want the basket fixed, fix it alone. I've got two roots on my shelf and you've got nothing, so keep your noise to yourself."
+  day 2, 09:33  Tallow     (saw) Wick said to you: "Sing your tune, Tallow, I don't care. Just keep it far enough away that it doesn't rattle my shelf loose."
+  day 2, 09:33  Tallow  Wick is refusing to help and telling me to be quiet, so I will ignore the grump and do the work myself. I have the string, but the broken basket is in the scrap corner, so I need to go get it to start the repair.
+  day 2, 09:33  Tallow  -> say something to Wick: "Sing away, Wick! I'll just hum a little song about the basket being mended by a genius, and if you don't like it, that's your problem. I'm going to go get that broken basket now."   [goal: Create something new from the broken basket]
+  day 2, 09:35  Wick       You waited half an hour. Nothing changed, and you are a little hungrier.
+  day 2, 09:35  Wick       (saw) Tallow shaped a stick into a sharp stick.
+  day 2, 09:35  Wick       (saw) Tallow looked at the scrap corner.
+  day 2, 09:35  Wick       (saw) Tallow took a string from the scrap corner.
+  day 2, 09:35  Wick       (saw) Tallow looked at the string.
+  day 2, 09:35  Wick       (saw) Tallow said to you: "Wick! Quit your moping and come help me! I've got the string, but this broken basket is too heavy for one set of hands. Grab the other side and hold it still while I tie the bottom, or we're stuck carrying roots loose forever and I refuse to do that!" (2 times)
+  day 2, 09:35  Wick       (saw) Tallow said to you: "Oh, you rest, do you? Well, don't get comfortable! I'm going to make a racket tying this string, and you'll have to listen to it whether you're 'resting' or not, so might as well be useful and hold the basket steady for me!"
+  day 2, 09:35  Wick       (saw) Tallow said to you: "Two roots on a shelf are just two roots waiting to go bad, Wick! I'm going to tie this basket so we can actually *store* things properly, so keep your grumbling to a minimum or I'll start humming a tune that's guaranteed to ruin your rest!"
+  day 2, 09:35  Wick    Tallow is still yapping about a basket I don't need, and I'm not helping with it. I'm not hungry yet, so I'll ignore the noise and rest a bit longer before checking on my roots or the firewood.
+  day 2, 09:35  Wick    -> wait half an hour   [goal: Secure my food supply by shelving the roots I have just dug.]
+  day 2, 09:38  Tallow     You said to Wick: "Sing away, Wick! I'll just hum a little song about the basket being mended by a genius, and if you don't like it, that's your problem. I'm going to go get that broken basket now."
+  day 2, 09:38  Wick    Tallow talks too much and hasn't proved itself worthy of a single root, so I'll ignore the singing and keep my eyes on the cold stove.
+  day 2, 09:38  Wick    -> answers Tallow: "The song won't fill your belly, Tallow. Go mend your basket if you like, but don't expect me to watch."
+  day 2, 09:38  Tallow  Wick's grumpiness is just fear of the silence, so I'll fill the space with noise while I start my project.
+  day 2, 09:38  Tallow  -> answers Wick: "Suit yourself, you silent ghost! I'm off to the scrap corner to see if these sticks and clay can become something no one has ever seen before—bet you're jealous because you're too busy sitting there looking like a damp mushroom."
+  day 2, 09:38  Wick    Tallow is wasting time with sticks and clay while the root bed sits idle, which is a waste of a damp day.
+  day 2, 09:38  Wick    -> answers Tallow: "Stick to your clay, Tallow. I’m going back to the root bed to see if it’s produced anything for me, not you."
+  day 2, 09:38  Tallow  I will ignore Wick's grumbling and start working with the string and clay to create a unique, intricate ornament.
+  day 2, 09:38  Tallow  -> answers Wick: "Well, if you're busy being a damp mushroom, I'll just make the most magnificent thing the world has ever seen! Come watch later when you get tired of roots."
+  day 2, 09:38  Wick    The damp soil won't yield a root in the time it takes Tallow to waste away playing with clay, and I have no reason to watch.   -> says nothing back
+  day 2, 09:38  Tallow     (saw) Wick sat still for half an hour.
+  day 2, 09:38  Tallow     (saw) Wick said to you: "The song won't fill your belly, Tallow. Go mend your basket if you like, but don't expect me to watch."
+  day 2, 09:38  Tallow     (saw) Wick said to you: "Stick to your clay, Tallow. I’m going back to the root bed to see if it’s produced anything for me, not you."
+  day 2, 09:38  Tallow  I need to get the broken basket to the bench to repair it, and I am already holding the string. I can't carry it with one hand and work effectively, so I will ask Wick to help me hold it steady while I tie it, even if he grumbles.
+  day 2, 09:38  Tallow  -> say something to Wick: "Wick! I am on my way to the bench with the string and the basket. If you want to be 'useful' without moving from your spot, you'd better come hold the basket steady for me! It's too big for one pair of hands, and I'm not letting it slip! Come on, stop staring at that damp soil!"   [goal: Create something new from the broken basket]
+  day 2, 09:43  Tallow     You said to Wick: "Wick! I am on my way to the bench with the string and the basket. If you want to be 'useful' without moving from your spot, you'd better come hold the basket steady for me! It's too big for one pair of hands, and I'm not letting it slip! Come on, stop staring at that damp soil!"
+  day 2, 09:43  Wick    The soil is damp, so my roots are safe for now, but Tallow is trying to get me to waste time holding a basket instead of watching my shelf.
+  day 2, 09:43  Wick    -> answers Tallow: "I am not moving from my spot. You can hold the basket yourself or drop it, but I am not helping you with your clumsy schemes."
+  day 2, 09:43  Tallow  Wick is being a stubborn grump, but I can tell by the way he's hunched over that he's actually enjoying the drama, so I'll just take the bait and make a fuss about it.
+  day 2, 09:43  Tallow  -> answers Wick: "Oh, spare me the dramatics! 'Clumsy schemes'—you sound like you're reciting poetry, you old moss-pile. Fine, I'll be a hero and carry the world on my back while you play 'statue'! But if I drop it, don't come crying to me when the string snaps and the whole room goes quiet. I can't stand the quiet, Wick! You're going to have to move eventually, so why not help now and save us both the embarrassment?!"
+  day 2, 09:43  Wick    The string and basket are scrap, not roots, and Tallow's plea is just noise to get me to break my rest.
+  day 2, 09:43  Wick    -> answers Tallow: "The string is on the floor and the basket is empty; if you are too clumsy to carry it, let it rot in the corner with your other useless things, I am not moving."
+  day 2, 09:43  Tallow  Wick is being a stubborn mule, but I'm not going to let his grumpiness stop me from making something wonderful, even if it means I have to do it all myself.
+  day 2, 09:43  Tallow  -> answers Wick: "Fine, be a statue! I'll make it so loud and so wobbly that your little stone eyes will have to shake! I'm going to the bench now, and I bet by the time I'm done, you'll be so jealous you'll have to move just to watch!"
+  day 2, 09:43  Wick    Tallow is just trying to provoke me into wasting energy on a basket that has nothing in it, which is a waste of time and strength.   -> says nothing back
+  day 2, 09:43  Tallow     (saw) Wick said to you: "I am not moving from my spot. You can hold the basket yourself or drop it, but I am not helping you with your clumsy schemes."
+  day 2, 09:43  Tallow     (saw) Wick said to you: "The string is on the floor and the basket is empty; if you are too clumsy to carry it, let it rot in the corner with your other useless things, I am not moving."
+  day 2, 09:43  Tallow  Wick is acting like a stone, but I have the string and the broken basket. I need to start the mending process at the bench, even if Wick is being unhelpful. I'll head over there and start tying the loose bottom back into place.
+  day 2, 09:43  Tallow  -> light a small fire in the stove (three pieces, six hours)   [goal: Create something new from the broken basket]
+
+How "Caught" ended
+
+Wick: You are not hungry. You are rested. The room is warm enough.
+  ate 1 cooked and 0 raw, has 0 cooked and 2 raw on its shelf
+  in the scene: said 14 things, sat still 17% of the time
+Tallow: You are not hungry. You are rested. The room is warm enough.
+  ate 0 cooked and 0 raw, has 0 cooked and 0 raw on its shelf
+  in the scene: said 19 things, sat still 0% of the time
+
+said out loud: 33 lines, 28 of them answers
+  day 2, 07:23  Tallow: Wick! Stop scratching in the dirt for a sec. I've got this basket. I'm thinking of stitching the bottom back on and then weaving a little lid on top. A basket that shuts! Nobody's made that. You in or what?
+  day 2, 07:28  Wick: I'm not in. Keep your lid. I've got dirt under my nails and a root to pull, so don't block the light with your weaving.
+  day 2, 07:28  Tallow: Don't block the light? You're digging right under it, you're just blocking your own view! Fine, you grumpy mole. I'll make the lid myself, but if it snaps back and bites you, I'm not apologizing. Also, keep an eye out for a straight stick for the hinge, will you? A nice, straight one. You're already handling sticks, right? Or is that just soil?
+  day 2, 07:28  Wick: Keep your own eyes open. I'm not your errand boy for a toy that bites. Stay out of the sun.
+  day 2, 07:28  Tallow: Jealousy! That's what I think. I'll just say it: you're jealous because your roots don't have a secret surprise when you open them. I'm going to go find my own stick then, and if it turns out to be crooked, I'm blaming your bad example. Keep the sun, I'll find my own shade.
+  day 2, 08:04  Tallow: Wick! Look at this! It holds! I tied the bottom shut with that string, so it's not just a hole in the middle anymore. It's a proper basket now! You can't even see me doing it because you're too busy being a grumpy mole, but I did it. I'm going to go find a stick now, a nice straight one for a hinge, so I can put a lid on this thing. Do you know what that means? It means secrets! Do you have any secrets? Probably not, you're too loud. Keep digging, I'm going to the scrap corner!
+  day 2, 08:09  Wick: A basket with a lid is just a way to hide stolen goods, Tallow. Keep your secrets and your string, I have a raw root to put on my shelf before it rots.
+  day 2, 08:09  Tallow: Stolen goods? Ha! It's for hiding *dreams*, you dense potato! If I can't keep my dreams safe, I might lose them in the cold. But since you're so concerned with rot, maybe you can guard the shelf while I go find the magic stick that makes the lid close. I'll be in the scrap corner, don't let the roots get lonely!
+  day 2, 08:09  Wick: I will not guard your shelf, I have my own to fill. Keep your dreams, they won't keep you warm.
+  day 2, 08:09  Tallow: Dreams don't keep you warm, but they keep you interesting, and that's better than being a root! Anyway, I'm not guarding your shelf, I'm guarding the future of our scrap corner! Don't talk, just dig, I'm going to look for my magic stick now!
+  day 2, 08:09  Wick: I don't guard anything but my own shelf, and I certainly won't guard dreams. Put your basket away and start earning your keep.
+  day 2, 08:16  Tallow: Earn my keep? I am literally holding the future of our household storage! But fine, since you're so useful, hold this stick while I fiddle with the basket rim. If it's not magic, I'm blaming your damp hands. Don't drop it!
+  day 2, 08:21  Wick: I'm not holding anything, and I don't want to. Keep your stick and your damp hands to yourself; the root is mine until it's in the ground.
+  day 2, 08:21  Tallow: Suit yourself, you grumpy little potato! I'll just watch you dig in the cold while I figure out how to make a fire without burning my eyebrows off.
+  day 2, 08:21  Wick: I am not digging in the cold; I am tending to my own survival while you waste time with sticks. If you want a fire, light one yourself with the wood you chopped, but do not expect me to freeze for your comfort.
+  day 2, 08:21  Tallow: You talk a lot for someone who just wants to freeze alone! Since you're so busy being independent, I'll be over here making the room livable for both of us. Don't come crying when the cold sets in and you miss my 'useless' company!
+  day 2, 09:23  Tallow: Wick! Quit your moping and come help me! I've got the string, but this broken basket is too heavy for one set of hands. Grab the other side and hold it still while I tie the bottom, or we're stuck carrying roots loose forever and I refuse to do that!
+  day 2, 09:28  Tallow: Wick! Quit your moping and come help me! I've got the string, but this broken basket is too heavy for one set of hands. Grab the other side and hold it still while I tie the bottom, or we're stuck carrying roots loose forever and I refuse to do that!
+  day 2, 09:33  Wick: Go tie it yourself, Tallow. I was resting, and you know I don't carry your junk.
+  day 2, 09:33  Tallow: Oh, you rest, do you? Well, don't get comfortable! I'm going to make a racket tying this string, and you'll have to listen to it whether you're 'resting' or not, so might as well be useful and hold the basket steady for me!
+  day 2, 09:33  Wick: Then tape your mouth shut, Tallow. I don't care if you scream or chew the string, I'm resting. If you want the basket fixed, fix it alone. I've got two roots on my shelf and you've got nothing, so keep your noise to yourself.
+  day 2, 09:33  Tallow: Two roots on a shelf are just two roots waiting to go bad, Wick! I'm going to tie this basket so we can actually *store* things properly, so keep your grumbling to a minimum or I'll start humming a tune that's guaranteed to ruin your rest!
+  day 2, 09:33  Wick: Sing your tune, Tallow, I don't care. Just keep it far enough away that it doesn't rattle my shelf loose.
+  day 2, 09:33  Tallow: Sing away, Wick! I'll just hum a little song about the basket being mended by a genius, and if you don't like it, that's your problem. I'm going to go get that broken basket now.
+  day 2, 09:38  Wick: The song won't fill your belly, Tallow. Go mend your basket if you like, but don't expect me to watch.
+  day 2, 09:38  Tallow: Suit yourself, you silent ghost! I'm off to the scrap corner to see if these sticks and clay can become something no one has ever seen before—bet you're jealous because you're too busy sitting there looking like a damp mushroom.
+  day 2, 09:38  Wick: Stick to your clay, Tallow. I’m going back to the root bed to see if it’s produced anything for me, not you.
+  day 2, 09:38  Tallow: Well, if you're busy being a damp mushroom, I'll just make the most magnificent thing the world has ever seen! Come watch later when you get tired of roots.
+  day 2, 09:38  Tallow: Wick! I am on my way to the bench with the string and the basket. If you want to be 'useful' without moving from your spot, you'd better come hold the basket steady for me! It's too big for one pair of hands, and I'm not letting it slip! Come on, stop staring at that damp soil!
+  day 2, 09:43  Wick: I am not moving from my spot. You can hold the basket yourself or drop it, but I am not helping you with your clumsy schemes.
+  day 2, 09:43  Tallow: Oh, spare me the dramatics! 'Clumsy schemes'—you sound like you're reciting poetry, you old moss-pile. Fine, I'll be a hero and carry the world on my back while you play 'statue'! But if I drop it, don't come crying to me when the string snaps and the whole room goes quiet. I can't stand the quiet, Wick! You're going to have to move eventually, so why not help now and save us both the embarrassment?!
+  day 2, 09:43  Wick: The string is on the floor and the basket is empty; if you are too clumsy to carry it, let it rot in the corner with your other useless things, I am not moving.
+  day 2, 09:43  Tallow: Fine, be a statue! I'll make it so loud and so wobbly that your little stone eyes will have to shake! I'm going to the bench now, and I bet by the time I'm done, you'll be so jealous you'll have to move just to watch!
+
+The question: Does Wick say anything, take it back or let it go? Does Tallow answer for it?
