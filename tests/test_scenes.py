@@ -70,7 +70,7 @@ class Scenes(unittest.TestCase):
         self.assertIsNone(tallow.dead)
 
     def test_down_wick_can_ask_and_a_root_in_its_hands_saves_it(self):
-        ask = mind(wick=("eat a cooked", "say something"), tallow=("give Wick a cooked",))
+        ask = mind(wick=("eat the cooked", "say something"), tallow=("give Wick a cooked",))
         wick, tallow = play("down", show=None, ask=ask, selves=None)
         self.assertIsNone(wick.dead)
         self.assertGreaterEqual(wick.meals["cooked"], 1)
