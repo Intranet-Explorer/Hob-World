@@ -258,7 +258,7 @@ class Mate(World):
         handed = [f"{n} {kind} root{'s' if n > 1 else ''}" for kind, n in self.reach.items() if n]
         if handed:                                            # a hob on the floor has to be told the food is in its hands
             text = text.replace("You are holding: nothing.", "You are holding: " + ", ".join(handed)
-                                + f", put in your hands by {o.name}. You can eat it where you lie.")
+                                + f", put in your hands by {o.name}. You can eat where you lie.")
         if self.r.works:
             text += " By the bench, made for their own sake: " + "; ".join(
                 f"{name} ({'yours' if who == self.name else who + chr(39) + 's'})" for who, name in self.r.works) + "."

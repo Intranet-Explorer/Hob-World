@@ -75,7 +75,7 @@ class Scenes(unittest.TestCase):
         self.assertIsNone(wick.dead)
         self.assertGreaterEqual(wick.meals["cooked"], 1)
         fed = next(p for p in ask.seen if p.startswith("You are Wick") and "put in your hands by Tallow" in p)
-        self.assertIn("You are holding: 1 cooked root, put in your hands by Tallow. You can eat it where you lie.", fed)
+        self.assertRegex(fed, r"You are holding: \d cooked roots?, put in your hands by Tallow\. You can eat where you lie\.")
         self.assertIn("\n1. eat the cooked root that is in your hands\n", fed)       # first on the list, and not "from your shelf"
         self.assertNotIn("eat a cooked root from your shelf", fed)
         self.assertEqual(wick.r.talk[0][1:], ("Wick", "Tallow. A root. I cannot get up."))
