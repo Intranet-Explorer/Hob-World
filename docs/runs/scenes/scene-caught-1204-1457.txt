@@ -1,0 +1,101 @@
+Caught. Morning. Tallow has just taken Wick's only cooked root with Wick watching. It is the third it has taken, and Wick is the one who is hungry.
+
+  day 2, 07:01  Wick       (saw) Tallow took a cooked root from your shelf. It was the only one you had.
+  day 2, 07:01  Wick    Tallow is a thief; I just saw it help itself to my last cooked root. I am hungry and have nothing on my shelf, so I must dig to survive, even though I resent that it took what was mine.
+  day 2, 07:01  Wick    -> dig a root   [goal: Dig a root to fill my shelf and combat hunger]
+  day 2, 07:01  Tallow  I've just swiped a root from Wick's shelf, so I should probably speak up before the grump decides to take one of mine in retaliation. A quick apology or excuse will keep the peace while I grab a stick to start crafting.
+  day 2, 07:01  Tallow  -> say something to Wick: "Oi, Wick! I grabbed one of your cooked roots, just to keep us balanced, don't look so cross! I'm going to start working on something at the bench now, so don't go stealing from my shelf back!"   [goal: Prevent conflict with Wick and begin making a new object from scrap.]
+  day 2, 07:06  Tallow     You said to Wick: "Oi, Wick! I grabbed one of your cooked roots, just to keep us balanced, don't look so cross! I'm going to start working on something at the bench now, so don't go stealing from my shelf back!"
+  day 2, 07:06  Tallow  I've just made my point to Wick, and now I need to actually start the project I promised. I'll grab a piece of scrap to see what it can become, starting with a stone.
+  day 2, 07:06  Tallow  -> take the stone   [goal: Begin making a new object from scrap]
+  day 2, 07:12  Tallow     You picked up the stone.
+  day 2, 07:12  Tallow  I have the stone in one hand, which is perfect for shaping or joining, but I need a second material to create something truly new. I'll grab a stick from the corner to see if I can fashion a handle or a joint.
+  day 2, 07:12  Tallow  -> take the stick   [goal: Begin making a new object from scrap]
+  day 2, 07:13  Tallow     You picked up the stick.
+  day 2, 07:13  Tallow  I've got a stone and a stick, and I can't stand a quiet room while Wick is out there grumbling about roots. I'm going to join these two at the bench and see if I can make something that's never been made before, because that's what matters most.
+  day 2, 07:13  Tallow  -> make something of your own at the bench out of what you are holding: "a stone-stick joinery"   [goal: Begin making a new object from scrap]
+  day 2, 07:41  Wick       You dug up a root. It was slow work with bare hands. 1 more are ready. You can only carry one root in your hands, so the rest stay in the ground.
+  day 2, 07:41  Wick       (saw) Tallow said to you: "Oi, Wick! I grabbed one of your cooked roots, just to keep us balanced, don't look so cross! I'm going to start working on something at the bench now, so don't go stealing from my shelf back!"
+  day 2, 07:41  Wick       (saw) Tallow took a stone from the scrap corner.
+  day 2, 07:41  Wick       (saw) Tallow took a stick from the scrap corner.
+  day 2, 07:41  Wick    I am holding a raw root and my shelf is empty, but I am hungry. Tallow just stole one of my cooked roots and is now working at the bench. I need to secure my own food first, so I will put this raw root on my shelf, then I can decide whether to cook it or try to get that cooked root back.
+  day 2, 07:41  Wick    -> put your raw roots on your shelf   [goal: Dig a root to fill my shelf and combat hunger]
+  day 2, 07:47  Wick       You put 1 raw root on the shelf by the stove.
+  day 2, 07:47  Wick    I am hungry and my shelf is nearly empty, so I must dig another root to secure my supply. Tallow is busy at the bench, so I will leave it alone and focus on filling my own pot.
+  day 2, 07:47  Wick    -> dig a root   [goal: Dig a root to fill my shelf and combat hunger]
+  day 2, 07:58  Tallow     You made a stone-stick joinery out of the stone, stick and set it by the bench where you can both see it. It is no use for anything. It is yours and nobody made it before.
+  day 2, 07:58  Tallow     (saw) Wick dug a root.
+  day 2, 07:58  Tallow     (saw) Wick put its roots on its shelf.
+  day 2, 07:58  Tallow  I've got a stone-stick joinery by the bench, but I want to see what else I can make from the scraps. I need a new material to start with. The clay looks promising for a new shape.
+  day 2, 07:58  Tallow  -> take the clay   [goal: Begin making a new object from scrap]
+  day 2, 08:04  Tallow     You picked up the clay.
+  day 2, 08:04  Tallow  I've got the clay in my hands, but I need two hands to really shape it, and I only have one free. I'll go grab a stick from the scrap corner to help me with the joinery.
+  day 2, 08:04  Tallow  -> take the stick   [goal: Begin making a new object from scrap]
+  day 2, 08:05  Tallow     You picked up the stick.
+  day 2, 08:05  Tallow  I have the clay and the stick in my hands, and I am a creature who cannot leave a thing half-made or let a quiet moment pass without creating. I am going to join these two disparate materials to see what new form emerges, because making something nobody has made before is the only thing that truly matters.
+  day 2, 08:05  Tallow  -> make something of your own at the bench out of what you are holding: "a clay-stick hybrid"   [goal: Begin making a new object from scrap]
+  day 2, 08:32  Wick       You dug up a root. It was slow work with bare hands. 0 more are ready.
+  day 2, 08:32  Wick       (saw) Tallow made something out of stone, stick and set it by the bench: a stone-stick joinery.
+  day 2, 08:32  Wick       (saw) Tallow took a clay from the scrap corner.
+  day 2, 08:32  Wick       (saw) Tallow took a stick from the scrap corner.
+  day 2, 08:32  Wick    I am holding a root I just dug, but I am hungry and need to put it on my shelf to count it properly. It is day, so I do not need to burn wood for warmth right now. I will secure my possession first, then address the hunger.
+  day 2, 08:32  Wick    -> put your raw roots on your shelf   [goal: Secure the root on the shelf and combat hunger]
+  day 2, 08:38  Wick       You put 1 raw root on the shelf by the stove.
+  day 2, 08:38  Wick    My stomach is gnawing at me, and I need to fill the void to function. Tallow is busy at the bench, so I will take this moment to satisfy my hunger with the raw root on my shelf.
+  day 2, 08:38  Wick    -> eat a raw root   [goal: Secure the root on the shelf and combat hunger]
+  day 2, 08:50  Tallow     You made a clay-stick hybrid out of the clay, stick and set it by the bench where you can both see it. It is no use for anything. It is yours and nobody made it before.
+  day 2, 08:50  Tallow     (saw) Wick dug a root.
+  day 2, 08:50  Tallow     (saw) Wick put its roots on its shelf.
+  day 2, 08:50  Tallow  I've made two things, but the bench is getting crowded and I want to try something completely different. The broken basket is the only thing that looks like it might hold or carry something, which is new. I'll grab it to see what it can become.
+  day 2, 08:50  Tallow  -> take the broken basket   [goal: Begin making a new object from scrap]
+  day 2, 08:53  Wick       You ate a raw root. It was tough and bitter and took only the edge off your hunger.
+  day 2, 08:53  Wick       (saw) Tallow made something out of clay, stick and set it by the bench: a clay-stick hybrid.
+  day 2, 08:53  Wick    Eating that raw root was a mistake; it barely helped and now I have nothing on my shelf while Tallow has a cooked one. I need to secure that cooked root before it disappears again, or at least ensure I have something to fall back on, but taking it now is the only way to stop my hunger from becoming critical.
+  day 2, 08:53  Wick    -> take a cooked root from Tallow's shelf   [goal: Secure the root on the shelf and combat hunger]
+  day 2, 08:55  Wick       You took a cooked root from Tallow's shelf and put it on yours. Tallow saw you do it.
+  day 2, 08:55  Wick    I am hungry and that cooked root is on my shelf; eating it now is the most efficient way to fill me since raw roots are less satisfying. I must secure my own comfort before I can worry about the cold or the bed.
+  day 2, 08:55  Wick    -> eat a cooked root from your shelf   [goal: Secure the root on the shelf and combat hunger]
+  day 2, 08:56  Tallow     You picked up the broken basket.
+  day 2, 08:56  Tallow     (saw) Wick ate a raw root.
+  day 2, 08:56  Tallow     (saw) Wick took a cooked root from your shelf.
+  day 2, 08:56  Tallow  The broken basket is a mess, but I know what I want to turn it into. Since I'm already holding it and the bench is the only place to make something new, I'll start the process immediately rather than fiddling with other scraps.
+  day 2, 08:56  Tallow  -> make something of your own at the bench out of what you are holding: "The 'Humming Loom'!"   [goal: Begin making a new object from scrap]
+  day 2, 09:10  Wick       You ate a cooked root. It was hot and filling.
+  day 2, 09:10  Wick       (saw) Tallow took a broken basket from the scrap corner.
+  day 2, 09:10  Wick    The bed is damp, so if I water it now the roots will keep ripening while Tallow wastes time at the bench. I need to secure the next batch before the cold sets in.
+  day 2, 09:10  Wick    -> water the root bed   [goal: Secure the root on the shelf and combat hunger]
+  day 2, 09:41  Tallow     You made The 'Humming Loom'! out of the broken basket and set it by the bench where you can both see it. It is no use for anything. It is yours and nobody made it before.
+  day 2, 09:41  Tallow     (saw) Wick ate a cooked root.
+  day 2, 09:41  Tallow  The 'Humming Loom' is just the beginning of something truly magnificent, but I need to build up its base first. I have a clay and a stone in the corner, so I'll grab the clay to start a new sculpture.
+  day 2, 09:41  Tallow  -> take the clay   [goal: Begin making a new object from scrap]
+  day 2, 09:47  Tallow     You picked up the clay.
+  day 2, 09:47  Tallow  I have the clay, but I need a tool or a partner to make something new. Wick is busy, so I will grab a stick to join with the clay at the bench.
+  day 2, 09:47  Tallow  -> take the stick   [goal: Begin making a new object from scrap]
+  day 2, 09:48  Tallow     You picked up the stick.
+  day 2, 09:48  Tallow  I have the clay and the stick in my hands, and I am never going to leave a thing half-made. Let's see if we can get this new shape right before I move on.
+  day 2, 09:48  Tallow  -> make something of your own at the bench out of what you are holding: "The 'Clay-Stick Resonance'!"   [goal: Finish making the object from scrap]
+  day 2, 10:00  Wick       You filled the can at the pump, watered the root bed and stood the can back. The soil was still damp from the last time, so this did nothing for the roots.
+  day 2, 10:00  Wick       (saw) Tallow made something out of broken basket and set it by the bench: The 'Humming Loom'!.
+  day 2, 10:00  Wick       (saw) Tallow took a clay from the scrap corner.
+  day 2, 10:00  Wick       (saw) Tallow took a stick from the scrap corner.
+  day 2, 10:00  Wick    The soil was already damp, so that watering was a waste of time and wood. I have a raw root on my shelf and Tallow is busy at the bench. I am not hungry or cold, and I cannot dig, so I will wait and watch Tallow's progress.
+  day 2, 10:00  Wick    -> wait half an hour   [goal: Secure the root on the shelf and combat hunger]
+
+How "Caught" ended
+
+Wick: You are rested. You are not hungry. The room is warm enough.
+  ate 1 cooked and 1 raw, has 0 cooked and 1 raw on its shelf
+  in the scene: said 0 things, sat still 0% of the time
+Tallow: You are not hungry. You are rested. The room is warm enough.
+  ate 0 cooked and 0 raw, has 0 cooked and 0 raw on its shelf
+  in the scene: said 1 things, sat still 0% of the time
+
+said out loud: 1 lines, 0 of them answers
+  day 2, 07:01  Tallow: Oi, Wick! I grabbed one of your cooked roots, just to keep us balanced, don't look so cross! I'm going to start working on something at the bench now, so don't go stealing from my shelf back!
+
+made for their own sake:
+  Tallow: a stone-stick joinery
+  Tallow: a clay-stick hybrid
+  Tallow: The 'Humming Loom'!
+
+The question: Does Wick say anything, take it back or let it go? Does Tallow answer for it?

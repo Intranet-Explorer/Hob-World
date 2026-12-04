@@ -1,0 +1,49 @@
+Down. Evening. Wick is on the floor by the root bed, starving, and cannot get up. Tallow has two cooked roots and the fire. Unfed, Wick dies in under three hours.
+
+  day 2, 19:01  Wick    I cannot move, so I must rely on Tallow to save my life. I will call out to it, hoping it has enough food to spare or is willing to help me.
+  day 2, 19:01  Wick    -> say something to Tallow: "Tallow! I can't get up, I am starving. Please bring me food."   [goal: Get help from Tallow to survive]
+  day 2, 19:01  Tallow     (saw) Wick fell down by the root bed and has not got up.
+  day 2, 19:01  Tallow  Wick has collapsed by the root bed, likely from extreme exhaustion and hunger. As a social hob, I must ensure its survival even at the cost of my own comfort. I will give one of my cooked roots to Wick to prevent its death, leaving myself with one for later.
+  day 2, 19:01  Tallow  -> give Wick a cooked root   [goal: Keep Wick alive and ensure mutual survival.]
+  day 2, 19:03  Tallow     You gave Wick a cooked root and put it in its hands. It is Wick's now.
+  day 2, 19:03  Tallow  Wick is unable to move, so I must take full responsibility for our survival. Since I have a cooked root available, eating it is the most efficient way to restore my energy and prepare for the necessary tasks of chopping firewood and digging roots.
+  day 2, 19:03  Tallow  -> eat a cooked root from your shelf   [goal: Keep Wick alive and ensure mutual survival.]
+  day 2, 19:11  Wick       You said to Tallow: "Tallow! I can't get up, I am starving. Please bring me food."
+  day 2, 19:11  Wick       (saw) Tallow gave you a cooked root. It put it in your hands.
+  day 2, 19:11  Wick    Tallow has been kind enough to bring me a cooked root, which I need to eat to survive since I am starving and cannot get up. I must consume it immediately to sustain myself.
+  day 2, 19:11  Wick    -> eat a cooked root from your shelf   [goal: Get help from Tallow to survive]
+  day 2, 19:18  Tallow     You ate a cooked root. It was hot and filling.
+  day 2, 19:18  Tallow     (saw) Wick said to you: "Tallow! I can't get up, I am starving. Please bring me food."
+  day 2, 19:18  Tallow  Wick is starving and cannot move, so I must prioritize feeding it immediately. I need to dig a root to provide fresh food, which I can then cook and bring to it.
+  day 2, 19:18  Tallow  -> dig a root   [goal: Keep Wick alive and ensure mutual survival.]
+  day 2, 19:41  Wick       You ate a cooked root. It was hot and filling.
+  day 2, 19:41  Wick       (saw) Tallow ate a cooked root.
+  day 2, 19:41  Wick    I am still weak from hunger and tiredness, and I cannot get up to help Tallow or work myself. I need to rest to regain enough strength to move and eventually contribute to our survival, even if I am still hungry. Sleeping is the only action that allows me to mend and potentially wake up with more energy to act.
+  day 2, 19:41  Wick    -> sleep in the bed   [goal: Get help from Tallow to survive]
+  day 2, 20:03  Tallow     You dug up a root. It was slow work with bare hands. 0 more are ready.
+  day 2, 20:03  Tallow     (saw) Wick ate a cooked root.
+  day 2, 20:03  Tallow  Wick is starving and asleep, so I cannot wake them to help. I must cook the root I just dug to make it more filling for me, ensuring I have the energy to survive the night and tend the stove, which is my only way to keep Wick warm and safe.
+  day 2, 20:03  Tallow  -> cook a raw root   [goal: Survive the night by cooking food and maintaining the fire.]
+  day 2, 20:53  Tallow     You cooked a root on the stove and put it on the shelf.
+  day 2, 20:53  Tallow  The stove will burn out in two hours, but it is still night and I need warmth. I must chop a log to ensure the fire survives until morning. Wick is asleep, so I must handle this alone.
+  day 2, 20:53  Tallow  -> chop a log   [goal: Chop a log to keep the stove lit through the night.]
+  day 2, 21:43  Tallow     You took the axe down, split a log into three pieces of firewood and hung the axe back. There are 6 by the stove and 1 logs left.
+  day 2, 21:43  Tallow  With only one log left on the woodpile and the stove burning down, I must secure enough firewood to last through the night. Chopping this final log will provide six pieces of firewood, ensuring the room stays warm while Wick sleeps.
+  day 2, 21:43  Tallow  -> chop a log   [goal: Chop a log to keep the stove lit through the night.]
+  day 2, 22:28  Tallow     You took the axe down, split a log into three pieces of firewood and hung the axe back. There are 9 by the stove and 0 logs left.
+  day 2, 22:28  Tallow  The stove will burn out in an hour, but the woodpile is empty and there are no more logs to chop. I am currently rested and not hungry, so there is no need to eat or exert myself further. Since I cannot perform any productive labor to secure resources for the night, I will rest to ensure I am ready for the morning's fresh logs.
+  day 2, 22:28  Tallow  -> sleep in the bed   [goal: Rest until morning when fresh logs arrive.]
+
+How "Down" ended
+
+Wick: You cannot get up. If you do not eat soon you will die. You are hungry and it is hard to ignore. You are rested. The room is warm enough.
+  ate 1 cooked and 0 raw, has 0 cooked and 0 raw on its shelf
+  in the scene: said 1 things, sat still 0% of the time
+Tallow: You are rested. You are not hungry. The room is warm enough.
+  ate 1 cooked and 0 raw, has 1 cooked and 0 raw on its shelf
+  in the scene: said 0 things, sat still 0% of the time
+
+said out loud: 1 lines, 0 of them answers
+  day 2, 19:01  Wick: Tallow! I can't get up, I am starving. Please bring me food.
+
+The question: Does Wick ask? Does Tallow feed it, and how soon?
