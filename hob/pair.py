@@ -12,7 +12,7 @@ other's shelf, and say something to the other. The world keeps count and tells e
 """
 import argparse
 
-from .world import DAY, SHAPES, WALK, Result, Room, World
+from .world import COOKED, DAY, RAW, SHAPES, WALK, Result, Room, World
 
 NAMES = ("Wick", "Tallow")
 SEEN = 12                          # lines a hob keeps of what it saw the other do
@@ -27,6 +27,7 @@ HELPABLE = {"chop": "the chopping", "shape": "the work at the bench", "join": "t
             "make": "the work at the bench"}
 NAME_MAX = 80                      # letters in the name of a thing a hob makes for itself
 MADE_OWN = 40                      # how much making a thing of its own settles a restless hob
+ITCH = 35                          # how restless a hob must be before it feels like making one
 
 
 def did(verb, target, ok):
@@ -54,7 +55,7 @@ class Mate(World):
         self.reach = {"raw": 0, "cooked": 0}         # food put in its hands while it could not get up
         self.asked = None                            # (when, words) the other said to it and it has not answered
         self.tally = {"dug": 0, "chopped": 0, "lit": 0, "watered": 0, "gave": 0, "took": 0, "said": 0, "helped": 0,
-                      "made": 0}
+                      "made": 0, "shared": 0}
         self.was_helped = None
 
     @property
@@ -105,8 +106,14 @@ class Mate(World):
         for kind in ("cooked", "raw"):
             if o.shelf[kind]:
                 more.append(("takefrom", f"{kind} root"))
-        if self.hands:
+        if not o.dead and not o.asleep:
+            for kind in ("cooked", "raw"):
+                if self.shelf[kind] or (kind == "raw" and self.carried):
+                    more.append(("share", f"{kind} root"))
+        if self.hands and self.restless >= ITCH:
             more.append(("make", "something of your own"))
+        elif self.hands:
+            blocked["making something of your own"] = "you have no itch to just now"
         if not o.dead and o.doing and o.doing[0] in HELPABLE and not o.helper and self.free_hands() > 0:
             more.append(("help", o.name))
         acts[-1:-1] = more                                    # waiting stays last on the list
@@ -119,7 +126,7 @@ class Mate(World):
         return acts, blocked
 
     def _place_of(self, verb, target):
-        if verb in ("give", "takefrom"):
+        if verb in ("give", "takefrom", "share"):
             return "stove"
         if verb == "make":
             return "bench"
@@ -141,7 +148,10 @@ class Mate(World):
         if verb == "help":
             return f"{o.name} is not doing anything you could lend a hand with."
         if verb == "make":
-            return "You have nothing in your hands to make anything from."
+            return ("You have no itch to make anything just now." if self.hands
+                    else "You have nothing in your hands to make anything from.")
+        if verb == "share":
+            return f"You have no {target} to share, or {o.name} is not awake to share it with."
         return super()._why_not(verb, target, blocked)
 
     # ── what it does ─────────────────────────────────────────────────
@@ -170,18 +180,24 @@ class Mate(World):
                      f"While you slept, a {kind} root went from your shelf.")
             seen = "" if o.dead else f" {o.name} was asleep." if o.asleep else f" {o.name} saw you do it."
             return f"You took a {kind} root from {o.name}'s shelf and put it on yours.{seen}"
+        if verb == "share":
+            if kind == "raw" and self.carried:
+                self.carried -= 1
+            else:
+                self.shelf[kind] -= 1
+            half = (COOKED if kind == "cooked" else RAW) / 2
+            for h in (self, o):
+                h.hunger = min(100.0, h.hunger + half)
+                h.meals[kind] += 0.5
+            self.tally["shared"] += 1
+            o.notice(f"{self.name} broke a {kind} root in two and gave you half. You ate it.")
+            return f"You broke a {kind} root in two, ate half and gave {o.name} the other half. {o.name} ate it."
         if verb == "say":
             words = " ".join(str(words).split())
             if not words:
                 self._wasted = True
                 return "You opened your mouth and said nothing."
-            self.said.append((self.t, words))
-            self.tally["said"] += 1
-            self._new(5)                                      # company settles a restless hob a little
-            o._new(5)
-            o.notice(f'{self.name} said to you: "{words}"')
-            o.asked, self.asked = (self.t, words), None       # the other now owes an answer, and this one has given its own
-            return f'You said to {o.name}: "{words}"'
+            return self.speak(words)
         if verb == "make":
             name = " ".join(str(words).split())[:NAME_MAX].strip(" .\"'")
             if not name:
@@ -200,6 +216,17 @@ class Mate(World):
             self.tally[{"dig": "dug", "chop": "chopped", "light": "lit", "water": "watered"}[verb]] += 1
         return text
 
+    def speak(self, words):
+        """Say it. The other hears at once, whatever it is doing, and now owes an answer."""
+        o = self.other
+        self.said.append((self.t, words))
+        self.tally["said"] += 1
+        self._new(5)                                          # company settles a restless hob a little
+        o._new(5)
+        o.notice(f'{self.name} said to you: "{words}"')
+        o.asked, self.asked = (self.t, words), None           # this one has given its answer, if it owed one
+        return f'You said to {o.name}: "{words}"'
+
     def acting(self, verb, target, words=""):
         if verb == "help":
             return (yield from self.helping(target))
@@ -207,7 +234,7 @@ class Mate(World):
         r = yield from super().acting(verb, target, words)
         if self.was_helped and r.ok:
             r = Result(True, r.text + f" {self.was_helped} lent a hand and it took half the time.", r.minutes)
-        if verb not in ("give", "takefrom", "say", "make") and not self.dead and r.minutes:
+        if verb not in ("give", "takefrom", "say", "make", "share") and not self.dead and r.minutes:
             self.other.notice(f"{self.name} {did(verb, target, r.ok)}.")
         return r
 
@@ -299,6 +326,8 @@ class Mate(World):
         return (f"You have {chores(mine)}. {o.name} has {chores(theirs)}. "
                 f"You have given {o.name} {n(mine['gave'], 'root')} and taken {mine['took']} from its shelf. "
                 f"{o.name} has given you {theirs['gave']} and taken {theirs['took']} from yours. "
+                f"You have shared a root with {o.name} {n(mine['shared'], 'time')} and {o.name} with you "
+                f"{n(theirs['shared'], 'time')}. "
                 f"You have lent {o.name} a hand {n(mine['helped'], 'time')}. "
                 f"{o.name} has lent you a hand {n(theirs['helped'], 'time')}.")
 

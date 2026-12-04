@@ -24,7 +24,7 @@ STUFFED = 85                       # above this, eating does little
 
 # what things take, in world minutes
 TAKES = {"take": 1, "put": 1, "dig": 40, "water": 45, "chop": 45, "light": 15, "cook": 45, "eat": 15,
-         "join": 30, "shape": 40, "look": 5, "say": 1, "wait": 30, "give": 2, "takefrom": 2, "make": 40}
+         "join": 30, "shape": 40, "look": 5, "say": 1, "wait": 30, "give": 2, "takefrom": 2, "make": 40, "share": 5}
 WALK = 5                           # going from one part of the room to another
 FUMBLE = 5                         # what a mistake costs
 HEARD = 60                         # the hob can answer the visitor for an hour after it last spoke
@@ -56,7 +56,7 @@ JOINS = {frozenset(("broken basket", "string")): "basket"}
 KIND = {"dig": "food and fire", "cook": "food and fire", "eat": "food and fire", "chop": "food and fire",
         "light": "food and fire", "water": "upkeep", "join": "making", "shape": "making",
         "look": "looking", "take": "carrying", "put": "carrying", "wait": "waiting", "say": "talking",
-        "give": "sharing", "takefrom": "sharing", "help": "sharing", "make": "making"}
+        "give": "sharing", "takefrom": "sharing", "help": "sharing", "make": "making", "share": "sharing"}
 KINDS = ("food and fire", "upkeep", "making", "looking", "carrying", "talking", "sharing", "waiting", "wasted")
 
 LOOKS = {

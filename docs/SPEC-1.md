@@ -224,3 +224,24 @@ hob what to do. Each has a question it is there to answer, and `--plain` runs it
 
 Two changes came with them. A hob that cannot get up can still speak, and can crawl to its bed to sleep, which
 is the only way it mends.
+
+## 19. Talk that can be answered
+
+Five scenes (`docs/runs/scenes/`). Only "Down" had the two deal with each other, and there speaking was almost
+the only thing Wick could do. In "One root" nobody spoke: Wick ate its root and Tallow went to bed starving
+without asking for it. In "Caught" Wick said nothing and quietly took the root back an hour later.
+
+Three things in the room made that the likely outcome.
+
+- **Being spoken to is heard at once and can be answered at once.** Saying something was one choice among
+  twenty, took five minutes, and reached the other only when its own job ended, up to 45 minutes later.
+  Nobody could have a back-and-forth. Now the hearer is asked the moment the words are said, whatever it is
+  doing, and may answer or say nothing. So may the first speaker in turn, up to six lines. The exchange costs
+  no more than the five minutes the first line took. A hob that chooses to say nothing is not asked again.
+- **A root can be broken in two.** One eats half and the other eats half, there and then. With one root
+  between two hungry hobs there was no way to share it.
+- **Only a restless hob makes a thing of its own.** Tallow made three while a theft was unsettled and one
+  while Wick was dying.
+
+The first run of "Down" also found a fault that killed Wick: Tallow put a root in its hands and nothing told
+Wick it was there. The room now says so, and eating it is first on the list.

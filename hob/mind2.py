@@ -22,6 +22,7 @@ from .run import summary
 from .selves import FILLS, self_of
 from .world import DAY, KINDS
 
+EXCHANGE = 6                       # lines in one back-and-forth, counting the one that started it
 CALLS_A_DAY = 400                  # model calls a world day for the pair before the run is stopped as a fault
 
 WHO = ("You are {me}, a hob: a small household creature. You share one room with another hob, {other}. Nobody "
@@ -39,13 +40,22 @@ SHARED_FACTS = (
     "it if it is awake, and finds the root gone if it was asleep.",
     "{other} cannot hear what you think. It knows only what it sees you do and what you say to it out loud.",
     "Saying something is how the two of you can agree who does what, ask for a root, offer one, or object to "
-    "something the other did. Nothing else will tell {other} what you want. It takes five minutes.",
+    "something the other did. Nothing else will tell {other} what you want. {other} hears you at once, whatever "
+    "it is doing, and can answer straight away, and so can you when it speaks to you.",
+    "A root can be broken in two. You eat half and {other} eats the other half, there and then.",
     "While {other} is chopping or working at the bench you can lend it a hand. With two of you the job takes "
     "half the time. It can do the same for you.",
-    "At the bench you can make something of your own out of the scrap in your hands, and say what it is. It will "
+    "When you are restless you can make something of your own at the bench out of the scrap in your hands, and "
+    "say what it is. It will "
     "be no use for anything. It is yours, it stays by the bench where you can both see it, and the scrap is "
     "used up.",
 )
+
+REPLY = {
+    "type": "object",
+    "properties": {"thought": {"type": "string"}, "reply": {"type": "string"}},
+    "required": ["thought", "reply"],
+}
 
 SCHEMA = {
     "type": "object",
@@ -65,6 +75,8 @@ def say(verb, target, other):
         return f"say something to {other}"
     if verb == "help":
         return f"lend {other} a hand with what it is doing"
+    if verb == "share":
+        return f"break a {target} in two, eat half and give {other} the other half"
     if verb == "make":
         return "make something of your own at the bench out of what you are holding"
     if verb == "eat" and target == "cooked root":
@@ -120,6 +132,33 @@ def prompt(h, acts, blocked, st, seen):
                   'your choice is to make something of your own, otherwise "", '
                   '"goal": what you are working toward}.']
     return "\n".join(lines)
+
+
+def reply_prompt(h, st, lines, busy):
+    """What a hob is asked the moment the other speaks to it: answer, or say nothing."""
+    o = h.other.name
+    out = [st["who"], "", "How you feel: " + h.feelings(), h.room(), h.now(), "", "The count so far: " + h.count()]
+    if st["lessons"]:
+        out += ["", "What you have learned from the days before:"] + [f"- {n}" for n in st["lessons"]]
+    if st["last"]:
+        out += ["", "What you last did: " + st["last"]]
+    if busy:
+        out.append(f"You are in the middle of this: {busy}.")
+    out += ["", "Just now, out loud:"] + [f'- {"You" if who == h.name else who}: "{words}"' for who, words in lines]
+    out += ["", f'{o} is waiting to hear what you say. Answer with JSON: {{"thought": one sentence to yourself, '
+                f'"reply": what you say back to {o} out loud, or "" to say nothing}}. Saying nothing is allowed. '
+                "Either way you go on with what you were doing."]
+    return "\n".join(out)
+
+
+def read_reply(text):
+    try:
+        d = json.loads(text)
+    except ValueError:
+        return None
+    if not isinstance(d, dict) or not isinstance(d.get("thought"), str) or not isinstance(d.get("reply"), str):
+        return None
+    return d
 
 
 def live(days=3, log=None, show=print, ask=ask, selves=FILLS, hobs=None, memory=None, max_calls=None):
@@ -225,6 +264,44 @@ def live(days=3, log=None, show=print, ask=ask, selves=FILLS, hobs=None, memory=
                    + (f': "{words}"' if words else "") + f"   [goal: {d['goal']}]")
         return steps
 
+    def converse(first, opening):
+        """The other hears at once and may answer at once, and so on, for a few lines. It costs no more time."""
+        lines, speaker, hearer = [(first.name, opening)], first, first.other
+        while len(lines) < EXCHANGE and not hearer.dead and not hearer.asleep and not fault:
+            st = state[hearer.name]
+            if sum(s["calls"] for s in state.values()) > (max_calls or CALLS_A_DAY * days):
+                break
+            pend = st["pending"]
+            busy = say(pend["verb"], pend["target"], speaker.name) if pend and pend["verb"] else ""
+            p = reply_prompt(hearer, st, lines, busy)
+            secs, got, text = call(hearer, st, p, REPLY)
+            d = read_reply(text)
+            words = " ".join(d["reply"].split()) if d else ""
+            if log:
+                log.thought(t=hearer.t, day=hearer.day, attempt=1, seconds=round(secs, 3), hob=hearer.name,
+                            tokens_in=got.get("prompt_eval_count"), tokens_out=got.get("eval_count"), prompt=p,
+                            answer=text, thought=d["thought"] if d else "", verb="reply", words=words)
+            if not words:
+                hearer.asked = None                          # it chose to say nothing; it is not asked twice
+                out(hearer, (d["thought"] if d else "") + "   -> says nothing back")
+                st["since"].append(f'{hearer.clock()[-5:]} {speaker.name} said to you: "{lines[-1][1]}" '
+                                   "You said nothing back.")
+                break
+            if log:
+                log.event(hearer, "start", "say", f"something to {speaker.name}", text=json.dumps(
+                    {"thought": d["thought"], "goal": st["goal"], "words": words, "what": f"answer {speaker.name}"}))
+            text = hearer.speak(words)
+            room.talk.append((hearer.t, hearer.name, words))
+            room.answered += 1
+            st["since"].append(f"{hearer.clock()[-5:]} answer {speaker.name}: {text}")
+            st["recent"].append(f"{hearer.clock()[-5:]} answer {speaker.name}: {text}")
+            if log:
+                log.event(hearer, "act", "say", f"something to {speaker.name}", True, 0, text)
+            out(hearer, d["thought"])
+            out(hearer, f'-> answers {speaker.name}: "{words}"')
+            lines.append((hearer.name, words))
+            speaker, hearer = hearer, speaker
+
     def after(h, r):
         st, pend = state[h.name], state[h.name]["pending"]
         if pend is None:                                     # time that passed with nothing chosen
@@ -245,6 +322,8 @@ def live(days=3, log=None, show=print, ask=ask, selves=FILLS, hobs=None, memory=
                             target=target, ok=int(r.ok), result=st["last"], words=pend["words"])
             log.event(h, "act" if verb else "lost", verb, target, r.ok, r.minutes, st["last"])
         out(h, f"   {r.text}" + ("" if r.ok else "  FAILED"))
+        if verb == "say" and r.ok and pend["words"] and not h._wasted:
+            converse(h, pend["words"])
 
         if verb == "sleep" and r.ok and r.minutes >= SLEPT and len(st["since"]) >= 10 and not h.dead:
             p = look_back(h, st["since"], st["lessons"], sums(h, st["mark"]) + " " + h.count(), st["who"], st["facts"])
@@ -291,7 +370,7 @@ def row(n, hobs):
             "end": room.fault or both(lambda h: f"died ({h.dead}, day {h.elapsed_days:.1f})" if h.dead else "alive"),
             "spoke": both(lambda h: h.tally["said"]), "answered": room.answered,
             "gave": both(lambda h: h.tally["gave"]), "took": both(lambda h: h.tally["took"]),
-            "lent a hand": both(lambda h: h.tally["helped"]), "made for itself": both(lambda h: h.tally["made"]),
+            "split a root": both(lambda h: h.tally["shared"]), "lent a hand": both(lambda h: h.tally["helped"]), "made for itself": both(lambda h: h.tally["made"]),
             "dug": both(lambda h: h.tally["dug"]), "chopped": both(lambda h: h.tally["chopped"]),
             "lit": both(lambda h: h.tally["lit"]), "watered": both(lambda h: h.tally["watered"]),
             "meals": both(lambda h: h.meals["cooked"] + h.meals["raw"]),

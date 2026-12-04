@@ -155,6 +155,29 @@ class FoodIsOwned(unittest.TestCase):
         self.assertNotIn(("say", "something to Tallow"), wick.possible()[0])
 
 
+class ARootInTwo(unittest.TestCase):
+    def test_a_root_can_be_broken_in_two_and_both_eat_half(self):
+        hobs = pair()
+        wick, tallow = hobs
+        wick.shelf["cooked"], wick.hunger, tallow.hunger = 1, 20.0, 20.0
+        _, results = play({"Wick": [("share", "cooked root")]}, days=0.01, hobs=hobs)
+        self.assertIn("ate half and gave Tallow the other half", results["Wick"][0].text)
+        self.assertEqual(wick.shelf["cooked"], 0)
+        self.assertAlmostEqual(wick.hunger, tallow.hunger, delta=0.5)
+        self.assertGreater(tallow.hunger, 38)
+        self.assertEqual((wick.meals["cooked"], tallow.meals["cooked"], wick.tally["shared"]), (0.5, 0.5, 1))
+        self.assertIn("Wick broke a cooked root in two and gave you half. You ate it.", tallow.seen)
+        self.assertIn("You have shared a root with Tallow 1 time", wick.count())
+
+    def test_there_is_no_sharing_with_a_sleeping_hob_or_an_empty_shelf(self):
+        hobs = pair()
+        self.assertNotIn(("share", "cooked root"), hobs[0].possible()[0])
+        hobs[0].shelf["cooked"] = 1
+        self.assertIn(("share", "cooked root"), hobs[0].possible()[0])
+        hobs[1].asleep = True
+        self.assertNotIn(("share", "cooked root"), hobs[0].possible()[0])
+
+
 class LendingAHand(unittest.TestCase):
     def test_with_two_the_job_takes_half_the_time_and_both_are_told(self):
         hobs = pair()
@@ -213,8 +236,20 @@ class AThingOfItsOwn(unittest.TestCase):
         self.assertLess(tallow.restless, 45)
 
     def test_a_thing_with_no_name_is_not_made_and_the_scrap_is_kept(self):
-        _, results = play({"Tallow": [("take", "stick"), ("make", "something of your own", " ")]}, days=0.05)
+        hobs = pair()
+        hobs[1].restless = 60.0
+        _, results = play({"Tallow": [("take", "stick"), ("make", "something of your own", " ")]}, days=0.05, hobs=hobs)
         self.assertIn("could not think what to make", results["Tallow"][1].text)
+
+    def test_only_a_restless_hob_feels_like_making_something(self):
+        hobs = pair()
+        tallow = hobs[1]
+        tallow.hands.append("stick")
+        acts, blocked = tallow.possible()
+        self.assertNotIn(("make", "something of your own"), acts)
+        self.assertEqual(blocked["making something of your own"], "you have no itch to just now")
+        tallow.restless = 40.0
+        self.assertIn(("make", "something of your own"), tallow.possible()[0])
         hobs = pair()
         self.assertNotIn(("make", "something of your own"), hobs[0].possible()[0])     # empty hands, nothing to make from
 
@@ -269,19 +304,19 @@ def model():
             return 0.0, {"message": {"content": json.dumps(
                 {"keep": [1], "new": [{"lesson": "Tallow takes what I cook.", "because": "My shelf was short."}]})}}
         me = re.match(r"You are (\w+)", p).group(1)
+        if "is waiting to hear what you say" in p:           # spoken to: answer once, then let it rest
+            back = "Chop them yourself." if p.count('- You: "') == 0 else ""
+            return 0.0, {"message": {"content": json.dumps({"thought": "hm", "reply": back})}}
         n[me] += 1
         feel = p.split("How you feel: ")[1].split("\n")[0]
 
         def pick(part):
             lines = [x for x in p.splitlines() if re.match(r"\d+\. ", x) and part in x]
             return int(lines[0].split(".")[0]) if lines else None
-        heard = "said to you:" in p.split("The count so far")[0]
         hungry = "hungry" in feel and "not hungry" not in feel
         tired = "tired" in feel and "not tired" not in feel
         words, choice = "", None
-        if heard and pick("say something"):
-            words, choice = "I heard you.", pick("say something")
-        elif hungry:
+        if hungry:
             choice = pick("eat a cooked") or (pick("from Wick's shelf") if me == "Tallow" else None) \
                 or pick("cook a raw") or pick("dig a root")
         if choice is None and tired:
@@ -311,13 +346,19 @@ class TheMindForTwo(unittest.TestCase):
         self.assertIn("The count so far: You have dug 0 roots", first)
         self.assertIn("take one from its shelf", first)
         self.assertTrue(any("Since you last chose:\n- Wick chopped a log." in p for p in prompts))
-        self.assertTrue(any("Tallow is asleep." in p for p in prompts))
-        self.assertTrue(any('ago: "Will you chop today?" You have not answered.\n\nWhat you can do now:\n'
-                            "1. say something to Wick" in p for p in prompts))
+        self.assertTrue(any(" is asleep." in p for p in prompts))
+        asked = next(p for p in prompts if "is waiting to hear what you say" in p)
+        self.assertTrue(asked.startswith("You are Tallow"))
+        self.assertIn('Just now, out loud:\n- Wick: "Will you chop today?"', asked)
+        self.assertIn("You are in the middle of this:", asked)
+        back = next(p for p in prompts if "is waiting to hear" in p and p.startswith("You are Wick"))
+        self.assertIn('- You: "Will you chop today?"\n- Tallow: "Chop them yourself."', back)
         self.assertIn("Tallow cannot hear what you think", first)
         room = wick.r
         self.assertIsNone(room.fault)
         self.assertEqual(room.talk[0][1:], ("Wick", "Will you chop today?"))
+        self.assertEqual(room.talk[1], (room.talk[0][0] + 5, "Tallow", "Chop them yourself."))   # answered the moment it was said
+        self.assertIsNone(wick.asked)                        # Wick chose to say nothing more, and is not asked twice
         self.assertGreaterEqual(room.answered, 1)
         self.assertGreater(tallow.tally["took"], 0)
         self.assertTrue(any("from your shelf" in p for p in prompts))
@@ -353,6 +394,23 @@ class TheMindForTwo(unittest.TestCase):
             return ask(p, schema)
         live(days=0.1, show=None, ask=spy, selves=None)
         self.assertNotIn("count your roots", prompts[0])
+
+    def test_a_back_and_forth_stops_at_six_lines_and_takes_no_more_time(self):
+        def chatty(p, schema=None):
+            if "is waiting to hear what you say" in p:
+                return 0.0, {"message": {"content": json.dumps({"thought": "hm", "reply": "And another thing."})}}
+            lines = [x for x in p.splitlines() if re.match(r"\d+\. ", x)]
+            say_ = [x for x in lines if "say something" in x]
+            first = p.startswith("You are Wick") and "Your last actions" not in p
+            choice = int((say_ if first else [x for x in lines if "wait" in x])[0].split(".")[0])
+            return 0.0, {"message": {"content": json.dumps({"thought": "t", "choice": choice, "words": "Listen.",
+                                                            "goal": "g"})}}
+        wick, tallow = live(days=0.02, show=None, ask=chatty)
+        talk = wick.r.talk
+        self.assertEqual(len(talk), 6)
+        self.assertEqual([who for _, who, _ in talk], ["Wick", "Tallow", "Wick", "Tallow", "Wick", "Tallow"])
+        self.assertEqual(talk[-1][0] - talk[0][0], 5)         # the five minutes the first line took, and no more
+        self.assertEqual(wick.r.answered, 5)
 
     def test_a_pair_that_only_talks_is_stopped_before_it_runs_away(self):
         def chatter(p, schema=None):
