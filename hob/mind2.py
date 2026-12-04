@@ -69,6 +69,8 @@ def say(verb, target, other):
         return "make something of your own at the bench out of what you are holding"
     if verb == "eat" and target == "cooked root":
         return "eat a cooked root from your shelf"
+    if verb == "eat in hand":
+        return f"eat the {target} that is in your hands"
     if verb == "put" and target == "raw roots":
         return "put your raw roots on your shelf"
     return phrase(verb, target)
@@ -107,7 +109,10 @@ def prompt(h, acts, blocked, st, seen):
         ago = h.t - asked[0]
         lines += ["", f'{o} said to you {ago} minute{"" if ago == 1 else "s"} ago: "{asked[1]}" '
                       "You have not answered."]
-    lines += ["", "What you can do now:"] + [f"{i}. {say(*a, o)}" for i, a in enumerate(acts, 1)]
+    def name(verb, target):                                  # food in a fallen hob's hands is not on any shelf
+        handed = verb == "eat" and h.reach.get(target.split()[0]) and not (target == "raw root" and h.carried)
+        return say("eat in hand" if handed else verb, target, o)
+    lines += ["", "What you can do now:"] + [f"{i}. {name(*a)}" for i, a in enumerate(acts, 1)]
     if blocked:
         lines.append("Out of reach: " + "; ".join(f"{k}: {v}" for k, v in blocked.items()) + ".")
     lines += ["", 'Answer with JSON: {"thought": one or two sentences to yourself, "choice": the number of what you '

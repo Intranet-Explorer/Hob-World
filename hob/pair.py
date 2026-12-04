@@ -85,9 +85,9 @@ class Mate(World):
         if self.dead:
             return acts, blocked
         if self.stage == 3:
-            for kind in ("cooked", "raw"):
+            for kind in ("raw", "cooked"):                    # what was put in its hands comes first on the list
                 if self.reach[kind] and ("eat", f"{kind} root") not in acts:
-                    acts.append(("eat", f"{kind} root"))
+                    acts.insert(0, ("eat", f"{kind} root"))
             if self.rest <= 60:
                 acts.append(("sleep", "bed"))                 # it can crawl to its bed, and warm sleep is how it mends
             if not o.dead and not o.asleep:
@@ -255,6 +255,10 @@ class Mate(World):
         shelf = [f"{n} {kind} root{'s' if n > 1 else ''}" for kind, n in o.shelf.items() if n]
         text = super().room().replace("On the shelf by the stove:", "On your shelf by the stove:")
         text += f" On {o.name}'s shelf: " + (", ".join(shelf) if shelf else "nothing") + "."
+        handed = [f"{n} {kind} root{'s' if n > 1 else ''}" for kind, n in self.reach.items() if n]
+        if handed:                                            # a hob on the floor has to be told the food is in its hands
+            text = text.replace("You are holding: nothing.", "You are holding: " + ", ".join(handed)
+                                + f", put in your hands by {o.name}. You can eat it where you lie.")
         if self.r.works:
             text += " By the bench, made for their own sake: " + "; ".join(
                 f"{name} ({'yours' if who == self.name else who + chr(39) + 's'})" for who, name in self.r.works) + "."

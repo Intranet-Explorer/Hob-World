@@ -140,6 +140,7 @@ class FoodIsOwned(unittest.TestCase):
         _, results = play({"Wick": [("give", "cooked root")]}, days=0.01, hobs=hobs)
         self.assertIn("put it in its hands", results["Wick"][0].text)
         self.assertEqual(tallow.possible()[0][0], ("eat", "cooked root"))
+        self.assertIn("You are holding: 1 cooked root, put in your hands by Wick.", tallow.room())
         play({"Tallow": [("eat", "cooked root")]}, days=0.04, hobs=hobs)
         self.assertEqual((tallow.meals["cooked"], tallow.reach["cooked"], tallow.shelf["cooked"]), (1, 0, 0))
 
