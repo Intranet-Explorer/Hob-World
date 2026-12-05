@@ -83,6 +83,9 @@
   #script li.chores { border-left-style: dotted; padding-top: 4px; padding-bottom: 4px; color: var(--soft); font-size: 13px; }
   #script li.chores p { margin: 2px 0; }
   #script li.learned { border-left-style: double; }
+  #script li.episode { border-left: 0; padding: 18px 0 4px; border-top: 2px solid var(--ink); margin-top: 18px; }
+  #script li.episode h3 { font: 600 19px/1.2 var(--ui); margin: 0 0 4px; }
+  #script li.episode p { margin: 0; color: var(--soft); }
   .empty { color: var(--soft); }
 
   table { border-collapse: collapse; width: 100%; max-width: 420px; font-variant-numeric: tabular-nums; font-size: 14px; }
@@ -199,8 +202,10 @@ function take(e) {
   } else if (e.kind === "lessons") {
     const l = JSON.parse(e.text);
     h.lessons = l.kept;
-    if (l.new.length || l.dropped.length)
+    if (l.new.length || l.dropped.length || l.stance)
       beats.push({ t: e.t, who: e.hob, lessons: l, social: true });
+  } else if (e.kind === "episode") {
+    beats.push({ t: e.t, episode: JSON.parse(e.text), social: true });
   }
   if (b.dead && !h.buried) { h.buried = true; beats.push({ t: e.t, who: e.hob, stage: `${e.hob} dies of ${b.dead}.`, social: true, what: "", text: "" }); }
   if (e.kind === "start" && e.verb === "sleep") h.asleep = true;
@@ -238,8 +243,11 @@ const DID = { dig: "dug", cook: "cooked", eat: "ate", chop: "chopped", light: "l
 
 function beat(b) {
   const c = `style="--c:${COLOR[b.who]}"`, head = `<time>${clock(b.t)}</time><span class="who">${b.who}</span>`;
+  if (b.episode)
+    return `<li class="episode"><h3>Episode ${b.episode.n}: ${esc(b.episode.title)}</h3><p>${esc(b.episode.about)}</p></li>`;
   if (b.lessons)
-    return `<li class="learned" ${c}>${head}<p class="stage">${b.who} wakes and thinks it over.</p>` +
+    return `<li class="learned" ${c}>${head}<p class="stage">${b.who} thinks it over.</p>` +
+      (b.lessons.stance ? `<p class="line">To me, ${esc(b.lessons.other)} is ${esc(b.lessons.stance)}.</p>` : "") +
       b.lessons.new.map(x => `<p class="line">${esc(x)}</p>`).join("") +
       b.lessons.dropped.map(x => `<p class="came">No longer believes: ${esc(x)}</p>`).join("") + `</li>`;
   return `<li ${c}>${head}

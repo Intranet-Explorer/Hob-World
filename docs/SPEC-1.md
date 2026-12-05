@@ -245,3 +245,28 @@ Three things in the room made that the likely outcome.
 
 The first run of "Down" also found a fault that killed Wick: Tallow put a root in its hands and nothing told
 Wick it was there. The room now says so, and eating it is first on the list.
+
+## 20. Episodes, trials, and four fixes
+
+`docs/runs/scenes/`, the reruns of 4 December. With talk that can be answered, "One root" became a story:
+Tallow took the root while Wick was reaching for it, they argued, Tallow ate it, and Wick chopped the last log
+and lit the fire for both and went to bed starving. "Caught" settled itself in two moves and became 33 lines of
+bickering about a basket Tallow had already mended.
+
+Four fixes from those two transcripts:
+
+- **A root being eaten cannot be taken.** It is in the eater's hands from the moment it starts.
+- **Saying it again gets no answer.** A line that is nearly one the same hob said in the last hour is heard,
+  and the other is not asked to reply.
+- **A hob is told what it has already made,** with when, in every prompt.
+- **What the other is to a hob can change.** Looking back, a hob finishes the sentence "To you, the other
+  is ..." from what the other actually did. That replaces the stance slot it was given, which had been fixed.
+
+**Episodes** (`python3 -m hob.episodes`). One pair goes through five situations in a row: a hungry night, the
+morning after, an evening with no logs, one of them down, and a day of plenty. Each hob looks back between
+them. An episode sets the room, the hour and what the gap did to their bodies. It does not touch what they own,
+made, learned or think of each other. Whichever hob is worse off is the one that goes down. A death ends the run.
+
+**Trials** (`python3 -m hob.trials`). Every scene several times with written selves and without, plus episode
+runs, and one `REPORT.md`. What became of the thing each scene is about is read from the count, not from what
+either hob said.

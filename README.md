@@ -30,6 +30,9 @@ The world is built and checked, and the model now chooses. The lab page is next.
   other's shelf, and they can talk. The plan and what changed in building it are in
   [docs/SPEC-1.md](docs/SPEC-1.md).
 
+`python3 -m hob.episodes` takes one pair through five situations in a row with their history carried along,
+and `python3 -m hob.trials` runs everything in bulk and writes one report.
+
 For a quick look, run a scene: `python3 -m hob.scenes down` drops the pair into trouble for a few world hours
 and takes five to ten minutes. `python3 -m hob.scenes` lists them.
 

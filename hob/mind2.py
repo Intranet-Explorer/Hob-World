@@ -22,6 +22,8 @@ from .run import summary
 from .selves import FILLS, self_of
 from .world import DAY, KINDS
 
+STANCE_MAX = 120                   # letters in what one hob takes the other for
+ECHO = 0.6                         # how alike two lines must be for the second to count as saying it again
 EXCHANGE = 6                       # lines in one back-and-forth, counting the one that started it
 CALLS_A_DAY = 400                  # model calls a world day for the pair before the run is stopped as a fault
 
@@ -50,6 +52,12 @@ SHARED_FACTS = (
     "be no use for anything. It is yours, it stays by the bench where you can both see it, and the scrap is "
     "used up.",
 )
+
+LOOKING_BACK_PAIR = {
+    "type": "object",
+    "properties": dict(LOOKING_BACK["properties"], stance={"type": "string"}),
+    "required": ["keep", "new", "stance"],
+}
 
 REPLY = {
     "type": "object",
@@ -88,6 +96,17 @@ def say(verb, target, other):
     return phrase(verb, target)
 
 
+def echo(talk, who, words, now, within=60):
+    """Has this hob said nearly this in the last hour? Saying it again gets no answer."""
+    mine = set(words.lower().split())
+    for t, speaker, said in talk:
+        if speaker == who and now - t <= within:
+            theirs = set(said.lower().split())
+            if mine and len(mine & theirs) / len(mine | theirs) >= ECHO:
+                return True
+    return False
+
+
 def squeeze(lines):
     """The same thing seen three times running reads as one line with a count."""
     out = []
@@ -106,6 +125,8 @@ def prompt(h, acts, blocked, st, seen):
     if seen:
         lines += ["", f"Since you last chose:"] + [f"- {line}" for line in squeeze(seen)]
     lines += ["", "The count so far: " + h.count()]
+    if h.made_so_far():
+        lines.append(h.made_so_far())
     if h.known:
         lines += ["", "What you have found out:"] + [f"- {k}: {v}" for k, v in h.known.items()]
     if st["lessons"]:
@@ -138,6 +159,8 @@ def reply_prompt(h, st, lines, busy):
     """What a hob is asked the moment the other speaks to it: answer, or say nothing."""
     o = h.other.name
     out = [st["who"], "", "How you feel: " + h.feelings(), h.room(), h.now(), "", "The count so far: " + h.count()]
+    if h.made_so_far():
+        out.append(h.made_so_far())
     if st["lessons"]:
         out += ["", "What you have learned from the days before:"] + [f"- {n}" for n in st["lessons"]]
     if st["last"]:
@@ -161,23 +184,33 @@ def read_reply(text):
     return d
 
 
-def live(days=3, log=None, show=print, ask=ask, selves=FILLS, hobs=None, memory=None, max_calls=None):
-    """Run a live pair. hobs and memory let a scene start them part way into a life (see hob/scenes.py)."""
+def live(days=3, log=None, show=print, ask=ask, selves=FILLS, hobs=None, memory=None, max_calls=None,
+         look_back_at_end=False):
+    """Run a live pair.
+
+    hobs and memory let a scene start them part way into a life, and let one stretch follow another with what
+    they learned carried over (hob/scenes.py, hob/episodes.py). look_back_at_end has each hob look back when
+    the stretch is over, as it would after a night.
+    """
     hobs = hobs or pair()
     memory = memory or {}
     room = hobs[0].r
-    room.talk, room.answered = [], 0                         # every line spoken, and how many got an answer
+    if not hasattr(room, "talk"):
+        room.talk, room.answered = [], 0                     # every line spoken, and how many got an answer
     state = {}
     for h in hobs:
         o = h.other.name
-        h.self = self_of(h.name, o, selves or {})
-        state[h.name] = dict(who=WHO.format(me=h.name, other=o) + (" " + h.self if h.self else ""), facts=[f.format(other=o) for f in SHARED_FACTS],
+        mem = memory.get(h.name, {})
+        h.stance = mem.get("stance", "")
+        h.self = self_of(h.name, o, selves or {}, h.stance)
+        state[h.name] = dict(stance=h.stance, who=WHO.format(me=h.name, other=o) + (" " + h.self if h.self else ""), facts=[f.format(other=o) for f in SHARED_FACTS],
                              goal="", last="", junk=0, recent=deque(maxlen=RECENT), since=deque(maxlen=LOOK_BACK),
                              lessons=[], why={}, mark=_mark(h), calls=0, seconds=0.0, unusable=0, wrong=0,
                              thoughts=0, pending=None)
-        mem = memory.get(h.name, {})
         state[h.name]["last"] = mem.get("last", "")
         state[h.name]["lessons"] = list(mem.get("lessons", []))
+        state[h.name]["why"] = dict(mem.get("why", {}))
+        state[h.name]["goal"] = mem.get("goal", "")
         state[h.name]["recent"].extend(mem.get("recent", []))
         state[h.name]["since"].extend(mem.get("recent", []))
     fault = []
@@ -290,6 +323,7 @@ def live(days=3, log=None, show=print, ask=ask, selves=FILLS, hobs=None, memory=
             if log:
                 log.event(hearer, "start", "say", f"something to {speaker.name}", text=json.dumps(
                     {"thought": d["thought"], "goal": st["goal"], "words": words, "what": f"answer {speaker.name}"}))
+            again = echo(room.talk, hearer.name, words, hearer.t)
             text = hearer.speak(words)
             room.talk.append((hearer.t, hearer.name, words))
             room.answered += 1
@@ -300,6 +334,9 @@ def live(days=3, log=None, show=print, ask=ask, selves=FILLS, hobs=None, memory=
             out(hearer, d["thought"])
             out(hearer, f'-> answers {speaker.name}: "{words}"')
             lines.append((hearer.name, words))
+            if again:                                        # it is only saying what it said before: the talk ends there
+                speaker.asked = None
+                break
             speaker, hearer = hearer, speaker
 
     def after(h, r):
@@ -323,31 +360,62 @@ def live(days=3, log=None, show=print, ask=ask, selves=FILLS, hobs=None, memory=
             log.event(h, "act" if verb else "lost", verb, target, r.ok, r.minutes, st["last"])
         out(h, f"   {r.text}" + ("" if r.ok else "  FAILED"))
         if verb == "say" and r.ok and pend["words"] and not h._wasted:
-            converse(h, pend["words"])
+            if echo(room.talk[:-1], h.name, pend["words"], h.t):
+                st["last"] += f" You had said as much already. {h.other.name} did not answer it again."
+                h.other.asked = None
+                out(h, f"   (said before: {h.other.name} is not asked to answer)")
+            else:
+                converse(h, pend["words"])
 
         if verb == "sleep" and r.ok and r.minutes >= SLEPT and len(st["since"]) >= 10 and not h.dead:
-            p = look_back(h, st["since"], st["lessons"], sums(h, st["mark"]) + " " + h.count(), st["who"], st["facts"])
-            secs, got, text = call(h, st, p, LOOKING_BACK)
-            res = read_lessons(text, len(st["lessons"]))
-            dropped, added = keep(st["lessons"], st["why"], *res) if res else ([], [])
-            if res is not None:
-                st["since"].clear()
-                st["mark"] = _mark(h)
-            if log:
-                log.thought(t=h.t, day=h.day, attempt=1, seconds=round(secs, 3), hob=h.name,
-                            tokens_in=got.get("prompt_eval_count"), tokens_out=got.get("eval_count"), prompt=p,
-                            answer=text, verb="look back", result=" | ".join(st["lessons"]))
-                log.event(h, "lessons", text=json.dumps({"kept": st["lessons"], "new": added, "dropped": dropped}))
-            out(h, "looked back" + ("" if added or dropped else " and changed nothing"))
-            for n in dropped:
-                out(h, f"   dropped: {n}")
-            for n in added:
-                out(h, f"   new: {n}  (because: {st['why'][n]})")
+            reflect(h)
+
+    def reflect(h):
+        """Look back: which lessons held, what was learned, and what the other hob now is to this one."""
+        st, o = state[h.name], h.other.name
+        was = st["stance"] or (selves or {}).get(h.name, {}).get("stance", "")
+        p = look_back(h, st["since"], st["lessons"], sums(h, st["mark"]) + " " + h.count(), st["who"], st["facts"])
+        p += (f'\nAlso give "stance": a few words that finish this sentence, from what {o} has actually done and not '
+              f'from what you expected of it: "To you, {o} is ...".'
+              + (f' Until now it was: "{was}". Keep it if it still holds.' if was else ""))
+        secs, got, text = call(h, st, p, LOOKING_BACK_PAIR)
+        res = read_lessons(text, len(st["lessons"]))
+        dropped, added = keep(st["lessons"], st["why"], *res) if res else ([], [])
+        stance = ""
+        if res is not None:
+            st["since"].clear()
+            st["mark"] = _mark(h)
+            try:
+                stance = " ".join(str(json.loads(text).get("stance", "")).split())[:STANCE_MAX].strip(" .\"")
+            except ValueError:
+                stance = ""
+        changed = bool(stance) and stance.lower() != was.lower()
+        if changed:
+            st["stance"] = h.stance = stance
+            h.self = self_of(h.name, o, selves or {}, stance)
+            st["who"] = WHO.format(me=h.name, other=o) + (" " + h.self if h.self else "")
+        if log:
+            log.thought(t=h.t, day=h.day, attempt=1, seconds=round(secs, 3), hob=h.name,
+                        tokens_in=got.get("prompt_eval_count"), tokens_out=got.get("eval_count"), prompt=p,
+                        answer=text, verb="look back", result=" | ".join(st["lessons"]))
+            log.event(h, "lessons", text=json.dumps({"kept": st["lessons"], "new": added, "dropped": dropped,
+                                                     "stance": stance if changed else "", "other": o}))
+        out(h, "looked back" + ("" if added or dropped or changed else " and changed nothing"))
+        for n in dropped:
+            out(h, f"   dropped: {n}")
+        for n in added:
+            out(h, f"   new: {n}  (because: {st['why'][n]})")
+        if changed:
+            out(h, f"   now, to {h.name}, {o} is: {stance}   (was: {was or 'nothing in particular'})")
 
     run(hobs, choose, days, after)
     for h in hobs:
         st = state[h.name]
+        if look_back_at_end and not h.dead and not fault and len(st["since"]) >= 3:
+            reflect(h)
         h.lessons, h.why = st["lessons"], st["why"]
+        h.memory = dict(lessons=list(st["lessons"]), why=dict(st["why"]), stance=st["stance"], last=st["last"],
+                        goal=st["goal"], recent=list(st["recent"]))
         h.model = {k: st[k] for k in ("calls", "unusable", "wrong")} | {"seconds": round(st["seconds"], 1)}
     room.fault = fault[0] if fault else None
     return hobs
@@ -402,7 +470,8 @@ def report(hobs):
     room = hobs[0].r
     lines = []
     for h in hobs:
-        lines += [summary(h, h.name), f"who it is: {h.self or 'nobody in particular'}", f"the count: {h.tally}",
+        lines += [summary(h, h.name), f"who it is: {h.self or 'nobody in particular'}",
+                  f"what {h.other.name} is to it now: {getattr(h, 'stance', '') or 'as it was'}", f"the count: {h.tally}",
                   "lessons:"]
         lines += [f"- {x} (because: {h.why.get(x, '?')})" for x in h.lessons] or ["- none"]
         lines.append("")

@@ -155,6 +155,33 @@ class FoodIsOwned(unittest.TestCase):
         self.assertNotIn(("say", "something to Tallow"), wick.possible()[0])
 
 
+class EatingAndRemembering(unittest.TestCase):
+    def test_a_root_being_eaten_cannot_be_taken(self):
+        hobs = pair()
+        wick, tallow = hobs
+        wick.shelf["cooked"], wick.hunger = 1, 20.0
+        (_, _), results = play({"Wick": [("eat", "cooked root")],
+                                "Tallow": [("look", "stove"), ("takefrom", "cooked root")]}, days=0.03, hobs=hobs)
+        self.assertTrue(results["Wick"][0].ok)
+        self.assertEqual(wick.meals["cooked"], 1)
+        self.assertFalse(results["Tallow"][1].ok)
+        self.assertIn("There is no cooked root on Wick's shelf.", results["Tallow"][1].text)
+        self.assertEqual((wick.shelf["cooked"], tallow.shelf["cooked"], wick.biting), (0, 0, None))
+        self.assertEqual(len(wick.ate_at), 1)
+
+    def test_a_hob_is_told_what_it_has_already_made(self):
+        hobs = pair()
+        wick, tallow = hobs
+        self.assertEqual(tallow.made_so_far(), "")
+        play({"Tallow": [("take", "broken basket"), ("take", "string"), ("join", "broken basket and string"),
+                         ("take", "stone")]}, days=0.05, hobs=hobs)
+        tallow.restless = 60.0                               # mending the basket had settled it
+        play({"Tallow": [("make", "something of your own", "a stone that hums")]}, days=0.05, hobs=hobs)
+        self.assertRegex(tallow.made_so_far(), r"You have already made: the basket at \d\d:\d\d; a stone that hums\. "
+                                               r"These are done\.")
+        self.assertEqual(wick.made_so_far(), "")
+
+
 class ARootInTwo(unittest.TestCase):
     def test_a_root_can_be_broken_in_two_and_both_eat_half(self):
         hobs = pair()
@@ -396,9 +423,11 @@ class TheMindForTwo(unittest.TestCase):
         self.assertNotIn("count your roots", prompts[0])
 
     def test_a_back_and_forth_stops_at_six_lines_and_takes_no_more_time(self):
+        points = iter(["Roots first.", "Wood matters more.", "Who chopped it?", "You never dig.", "I mended baskets."])
+
         def chatty(p, schema=None):
             if "is waiting to hear what you say" in p:
-                return 0.0, {"message": {"content": json.dumps({"thought": "hm", "reply": "And another thing."})}}
+                return 0.0, {"message": {"content": json.dumps({"thought": "hm", "reply": next(points)})}}
             lines = [x for x in p.splitlines() if re.match(r"\d+\. ", x)]
             say_ = [x for x in lines if "say something" in x]
             first = p.startswith("You are Wick") and "Your last actions" not in p
@@ -411,6 +440,52 @@ class TheMindForTwo(unittest.TestCase):
         self.assertEqual([who for _, who, _ in talk], ["Wick", "Tallow", "Wick", "Tallow", "Wick", "Tallow"])
         self.assertEqual(talk[-1][0] - talk[0][0], 5)         # the five minutes the first line took, and no more
         self.assertEqual(wick.r.answered, 5)
+
+    def test_saying_it_again_gets_no_answer(self):
+        from hob.mind2 import echo
+        talk = [(400, "Tallow", "Come and hold the basket steady for me, Wick!")]
+        self.assertTrue(echo(talk, "Tallow", "Wick! Come and hold the basket steady for me!", 430))
+        self.assertFalse(echo(talk, "Tallow", "Fine, I will mend it alone.", 430))
+        self.assertFalse(echo(talk, "Wick", "Come and hold the basket steady for me, Wick!", 430))   # the other one saying it
+        self.assertFalse(echo(talk, "Tallow", "Come and hold the basket steady for me, Wick!", 500))  # more than an hour on
+        replies = []
+
+        def parrot(p, schema=None):
+            if "is waiting to hear what you say" in p:
+                replies.append(p)
+                return 0.0, {"message": {"content": json.dumps({"thought": "hm", "reply": "No."})}}
+            lines = [x for x in p.splitlines() if re.match(r"\d+\. ", x)]
+            say_ = [x for x in lines if "say something" in x]
+            mine = p.startswith("You are Tallow") and say_
+            choice = int((say_ if mine else [x for x in lines if "wait" in x])[0].split(".")[0])
+            return 0.0, {"message": {"content": json.dumps({"thought": "t", "choice": choice, "goal": "g",
+                                                            "words": "Hold the basket for me, Wick!"})}}
+        wick, tallow = live(days=0.02, show=None, ask=parrot)
+        self.assertGreaterEqual(tallow.tally["said"], 3)
+        opened = [p for p in replies if p.startswith("You are Wick") and p.split("Just now, out loud:")[1].count('\n- ') == 1]
+        self.assertEqual(len(opened), 1)                     # asked to answer the first time, and not each time after
+
+    def test_looking_back_can_change_what_the_other_is_to_a_hob(self):
+        from hob.pair import pair
+
+        def ask(p, schema=None):
+            if "just woken" in p:
+                self.assertIn('Until now it was: "a light-fingered layabout until it proves otherwise"', p) \
+                    if p.startswith("You are Wick") else None
+                return 0.0, {"message": {"content": json.dumps(
+                    {"keep": [], "new": [], "stance": "the one who chops when I cannot."})}}
+            lines = [x for x in p.splitlines() if re.match(r"\d+\. ", x)]
+            choice = int([x for x in lines if "wait" in x][0].split(".")[0])
+            return 0.0, {"message": {"content": json.dumps({"thought": "t", "choice": choice, "words": "", "goal": "g"})}}
+        wick, tallow = live(days=0.1, show=None, ask=ask, look_back_at_end=True)
+        self.assertEqual(wick.stance, "the one who chops when I cannot")
+        self.assertIn("To you, Tallow is the one who chops when I cannot.", wick.self)
+        self.assertNotIn("layabout", wick.self)
+        self.assertIn("count your roots", wick.self)          # the rest of it is as it was
+        again = []
+        live(days=0.02, show=None, ask=lambda p, schema=None: (again.append(p), ask(p, schema))[1], hobs=pair(),
+             memory={"Wick": wick.memory})
+        self.assertTrue(any("To you, Tallow is the one who chops when I cannot." in p for p in again))
 
     def test_a_pair_that_only_talks_is_stopped_before_it_runs_away(self):
         def chatter(p, schema=None):

@@ -29,9 +29,14 @@ FILLS = {
 }
 
 
-def self_of(name, other, fills=FILLS):
-    """The hob's self in words, or nothing if it has none."""
+def self_of(name, other, fills=FILLS, stance=None):
+    """The hob's self in words, or nothing if it has none.
+
+    stance is what the other hob has become to it, in its own words. It starts as written here and the hob
+    rewrites it from what happens. A hob with no written self still has a stance once it has formed one.
+    """
     mine = fills.get(name)
     if not mine:
-        return ""
+        return f"To you, {other} is {stance}." if stance else ""
+    mine = dict(mine, stance=stance) if stance else mine
     return FRAME.format(other=other, **{k: v.format(other=other) for k, v in mine.items()})

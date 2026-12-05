@@ -54,6 +54,8 @@ class Mate(World):
         self.seen = []                               # what it saw or heard of the other since it last chose
         self.reach = {"raw": 0, "cooked": 0}         # food put in its hands while it could not get up
         self.asked = None                            # (when, words) the other said to it and it has not answered
+        self.biting = None                           # the kind of root it has picked up to eat and not yet eaten
+        self.ate_at = []                             # when it ate, for the reports
         self.tally = {"dug": 0, "chopped": 0, "lit": 0, "watered": 0, "gave": 0, "took": 0, "said": 0, "helped": 0,
                       "made": 0, "shared": 0}
         self.was_helped = None
@@ -85,6 +87,9 @@ class Mate(World):
         acts, blocked = super().possible()
         if self.dead:
             return acts, blocked
+        if self.biting and ("eat", f"{self.biting} root") not in acts:
+            acts.insert(0, ("eat", f"{self.biting} root"))    # it is in its hands, whatever the shelf says
+            blocked.pop("eating", None)
         if self.stage == 3:
             for kind in ("raw", "cooked"):                    # what was put in its hands comes first on the list
                 if self.reach[kind] and ("eat", f"{kind} root") not in acts:
@@ -157,9 +162,14 @@ class Mate(World):
     # ── what it does ─────────────────────────────────────────────────
     def _effect(self, verb, target, words):
         o, kind = self.other, target.split()[0]
-        if verb == "eat" and self.reach.get(kind) and not (kind == "raw" and self.carried):
+        if verb == "eat" and self.biting == kind:
+            self.shelf[kind] += 1                             # back through the shelf so the count is kept in one place
+            self.biting = None
+        elif verb == "eat" and self.reach.get(kind) and not (kind == "raw" and self.carried):
             self.reach[kind] -= 1
             self.shelf[kind] += 1                             # eaten from its hands; the count goes through the shelf
+        if verb == "eat":
+            self.ate_at.append(self.t)
         if verb == "give":
             if kind == "raw" and self.carried:
                 self.carried -= 1
@@ -190,6 +200,8 @@ class Mate(World):
                 h.hunger = min(100.0, h.hunger + half)
                 h.meals[kind] += 0.5
             self.tally["shared"] += 1
+            self.ate_at.append(self.t)
+            o.ate_at.append(self.t)
             o.notice(f"{self.name} broke a {kind} root in two and gave you half. You ate it.")
             return f"You broke a {kind} root in two, ate half and gave {o.name} the other half. {o.name} ate it."
         if verb == "say":
@@ -231,7 +243,18 @@ class Mate(World):
         if verb == "help":
             return (yield from self.helping(target))
         self.was_helped = None
-        r = yield from super().acting(verb, target, words)
+        kind = target.split()[0]
+        from_shelf = (verb == "eat" and (verb, target) in self.possible()[0] and self.shelf.get(kind, 0) > 0
+                      and not self.reach.get(kind) and not (kind == "raw" and self.carried))
+        if from_shelf:                                        # it picks the root up to eat it, so nobody can take it now
+            self.shelf[kind] -= 1
+            self.biting = kind
+        try:
+            r = yield from super().acting(verb, target, words)
+        finally:
+            if self.biting:                                   # it never got to eat it: back on the shelf
+                self.shelf[self.biting] += 1
+                self.biting = None
         if self.was_helped and r.ok:
             r = Result(True, r.text + f" {self.was_helped} lent a hand and it took half the time.", r.minutes)
         if verb not in ("give", "takefrom", "say", "make", "share") and not self.dead and r.minutes:
@@ -300,6 +323,14 @@ class Mate(World):
             "scrap": dict(self.scrap), "tools": list(self.r.tools), "cooking": self.r.cooking,
             "meals": dict(self.meals), "works": [list(w) for w in self.r.works], "helper": self.helper, "asked": self.asked[1] if self.waiting_words() else None}
 
+    def made_so_far(self):
+        """What this hob has already made, with when, so it does not set out to make it again."""
+        tools = [f"the {t} at {self.clock(self.made_at[t])[-5:]}" for t in self.made]
+        own = [name for who, name in self.r.works if who == self.name]
+        if not tools and not own:
+            return ""
+        return "You have already made: " + "; ".join(tools + own) + ". These are done."
+
     def now(self):
         o = self.other
         if o.dead:
@@ -334,6 +365,7 @@ class Mate(World):
 
 def pair():
     room = Room(hobs=2)
+    room.talk, room.answered, room.fault = [], 0, None        # every line spoken, how many were answers
     return [Mate(room, name) for name in NAMES]
 
 
