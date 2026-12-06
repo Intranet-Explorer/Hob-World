@@ -22,7 +22,7 @@ DOING = {"dig": "digging at the root bed", "cook": "cooking at the stove", "eat"
          "put": "putting something away", "shape": "working at the bench", "join": "working at the bench",
          "look": "looking something over", "wait": "sitting still", "say": "talking", "give": "at the shelves",
          "takefrom": "at the shelves", "sleep": "going to bed", "make": "making something at the bench",
-         "help": "lending a hand"}
+         "help": "lending a hand", "share": "breaking a root in two"}
 HELPABLE = {"chop": "the chopping", "shape": "the work at the bench", "join": "the work at the bench",
             "make": "the work at the bench"}
 NAME_MAX = 80                      # letters in the name of a thing a hob makes for itself

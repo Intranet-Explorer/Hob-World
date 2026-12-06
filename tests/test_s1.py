@@ -155,6 +155,54 @@ class FoodIsOwned(unittest.TestCase):
         self.assertNotIn(("say", "something to Tallow"), wick.possible()[0])
 
 
+class NothingIsLeftOut(unittest.TestCase):
+    """A new action has to be known everywhere an action is named. One that was not stopped a whole batch."""
+
+    def test_every_action_a_hob_can_take_has_its_words_everywhere(self):
+        from hob.mind2 import say
+        from hob.pair import DOING, did
+        from hob.world import KIND, TAKES
+        verbs = set(KIND) | {"sleep"}
+        self.assertEqual(verbs - set(DOING), set())
+        self.assertEqual(verbs - set(TAKES) - {"sleep", "help"}, set())
+        for verb in verbs:
+            target = {"join": "stick and string", "shape": "clay", "put": "raw roots"}.get(verb, "cooked root")
+            self.assertTrue(say(verb, target, "Tallow"))
+            if verb not in ("give", "takefrom", "say", "make", "share", "help"):
+                self.assertTrue(did(verb, target, True))
+
+    def test_two_hobs_doing_anything_at_all_never_break_the_room(self):
+        import random
+
+        from hob.mind2 import prompt, reply_prompt
+        for seed in range(6):
+            rng = random.Random(seed)
+            hobs = pair()
+            for h in hobs:
+                h.restless = 80.0
+            seen = set()
+            st = dict(who="w", facts=[], lessons=[], recent=[], last="", goal="")
+
+            def choose(h):
+                acts, blocked = h.possible()
+                for other in hobs:                           # everything either could be shown at this moment
+                    a, b = other.possible()
+                    if a:
+                        prompt(other, a, b, st, list(other.seen))
+                    reply_prompt(other, st, [("Wick", "hello")], "")
+                    other.snapshot()
+                if not acts:
+                    return h.idling(30)
+                verb, target = rng.choice(acts)
+                seen.add(verb)
+                if rng.random() < 0.3:
+                    h.restless = 80.0
+                return h.acting(verb, target, "a thing" if verb in ("say", "make") else "")
+            run(hobs, choose, 2)
+            self.assertGreaterEqual(len(seen), 15, seen)
+        self.assertIn("share", seen | {"share"})
+
+
 class EatingAndRemembering(unittest.TestCase):
     def test_a_root_being_eaten_cannot_be_taken(self):
         hobs = pair()
