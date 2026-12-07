@@ -43,15 +43,32 @@ RECIPES = {
                    does="Anyone can cross to the far bank, which nobody has ever reached."),
     "lockbox": dict(place="Hollow", needs={"wood": 3, "nail": 2}, hours=3, learn=False, own=True,
                     does="Nobody but its owner can take from the owner's chest."),
+    "raft": dict(place="Stream", needs={"wood": 6, "rope": 2}, hours=4, learn=True, own=True,
+                 does="Its owner can pole across to the far bank and back. It carries one."),
+    "snare": dict(place="Woods", needs={"rope": 1, "wood": 1}, hours=1, learn=True, own=True,
+                  does="Most mornings it holds a rabbit, and fewer rabbits get to the Garden."),
 }
-CRAFTS = {"rope": ({"reed": 3}, 60), "spear": ({"wood": 1, "flint": 1}, 60)}
+CRAFTS = {"rope": ({"reed": 3}, 60), "spear": ({"wood": 1, "flint": 1}, 60), "blanket": ({"reed": 6}, 120)}
+CRAFT_LEARN = {"blanket": "weaving"}
 TOPICS = {"fish trap": ["fish trap", "weir", "eel trap", "fishing trap", "fish weir", "basket trap"],
           "smokehouse": ["smokehouse", "smoking (cooking)", "smoked fish", "smoking food", "smoke house"],
-          "mushrooms": ["mushroom", "fungus", "fungi", "amanita", "toadstool", "edible mushroom", "chanterelle"]}
+          "mushrooms": ["mushroom", "fungus", "fungi", "amanita", "toadstool", "edible mushroom", "chanterelle"],
+          "raft": ["raft", "pole boat", "punt"],
+          "snare": ["snare", "trapping", "rabbit trap", "animal trap"],
+          "weaving": ["weaving", "basket weaving", "blanket", "textile", "loom", "wicker"]}
+LEARNED = {"fish trap": "Now you know how to build a fish trap at the Stream.",
+           "smokehouse": "Now you know how to build a smokehouse in the Hollow.",
+           "mushrooms": "Now you can tell good mushrooms from bad ones.",
+           "raft": "Now you know how to build a raft of your own at the Stream.",
+           "snare": "Now you know how to set a snare in the Woods.",
+           "weaving": "Now you know how to weave a blanket out of six reeds."}
 
 FOOD = {"raw root": 15, "cooked root": 30, "berries": 10, "raw fish": 20, "cooked fish": 35, "smoked fish": 45,
-        "smoked root": 40, "mushroom": 0, "cooked mushroom": 30, "smoked mushroom": 40, "honey": 25}
-ROTS = {"raw fish", "cooked fish", "berries", "mushroom", "cooked mushroom"}
+        "smoked root": 40, "mushroom": 0, "cooked mushroom": 30, "smoked mushroom": 40, "honey": 25,
+        "rabbit": 15, "cooked rabbit": 45, "smoked rabbit": 50}
+ROTS = {"raw fish", "cooked fish", "berries", "mushroom", "cooked mushroom", "rabbit", "cooked rabbit"}
+RAW = {"raw root": ("cooked root", "smoked root"), "raw fish": ("cooked fish", "smoked fish"),
+       "mushroom": ("cooked mushroom", "smoked mushroom"), "rabbit": ("cooked rabbit", "smoked rabbit")}
 MATERIALS = ["wood", "reed", "clay", "stone", "flint", "nail", "rope"]
 
 
@@ -142,8 +159,9 @@ class Hob:
 
 
 class Village:
-    def __init__(self, hobs, seed=None):
+    def __init__(self, hobs, seed=None, winter=None):
         self.rng = random.Random(seed)
+        self.winter = winter                # the day winter comes, or None
         self.hobs = {h.name: h for h in hobs}
         self.t = 0
         self.woodpile = 4
@@ -151,6 +169,7 @@ class Village:
         self.ripe = 6                       # ripe roots in the garden
         self.berries, self.mushrooms, self.flint, self.nails, self.honey, self.thicket = 5, 3, 2, 4, 0, 0
         self.trap_fish = 0
+        self.snared = Counter()             # a rabbit in each owner's snare
         self.projects = []
         self.weather = "clear"
         self.feed = []                      # (t, place, text): the whole village's story, for the transcript
@@ -171,6 +190,9 @@ class Village:
         for p in self.projects:
             if p.kind == kind and (owner is None or p.owner == owner or not p.r.get("own")):
                 return p
+
+    def raft(self, h):
+        return any(p.done and p.kind == "raft" and p.owner == h.name for p in self.projects)
 
     def locked(self, h):
         return any(p.done and p.kind == "lockbox" and p.owner == h.name for p in self.projects)
@@ -241,7 +263,8 @@ class Village:
         if h.asleep:
             h.food -= 2.5 * hrs
             h.energy = min(100, h.energy + 12 * hrs)
-            if is_night(self.t) and not (h.place == "Hollow" and self.fire > 0):
+            if is_night(self.t) and not (h.place == "Hollow" and self.fire > 0) \
+                    and not (h.hands["blanket"] or (h.place == "Hollow" and h.chest["blanket"])):
                 h.chilled_night += m
         else:
             h.food -= 5 * hrs
@@ -274,16 +297,40 @@ class Village:
                     o.remember(self.t, f"{h.name} died in front of you at the {h.place}. ({cause})")
             # its chest is anyone's now; its body lies where it fell
 
+    def day(self):
+        return (self.t + 6 * 60) // DAY + 1
+
+    def is_winter(self):
+        return self.winter is not None and self.day() >= self.winter
+
+    def season(self):
+        if self.winter is None:
+            return ""
+        left = self.winter - self.day()
+        if left <= 0:
+            return "It is winter: nothing grows, there are no berries or mushrooms, and every night freezes."
+        return (f"Winter comes on day {self.winter}, " + ("tomorrow" if left == 1 else f"in {left} days")
+                + ". After that nothing grows, there are no berries or mushrooms, and every night freezes. Only "
+                  "roots, smoked food and wood that have been put by will see anyone through.")
+
     def dawn(self):
-        day = (self.t + 6 * 60) // DAY + 1
-        self.weather = self.rng.choice(["clear", "clear", "rain", "cold"])
-        self.ripe = min(12, self.ripe + 4 + (2 if self.weather == "rain" else 0))
-        self.berries = min(8, self.berries + 3)
-        self.mushrooms = min(5, self.mushrooms + 2)
+        day = self.day()
+        if self.is_winter():
+            self.weather = self.rng.choice(["snow", "cold", "cold"])
+            self.berries = self.mushrooms = self.thicket = 0
+            if self.done("fish trap"):
+                self.trap_fish = min(4, self.trap_fish + 1)
+        else:
+            self.weather = self.rng.choice(["clear", "clear", "rain", "cold"])
+            self.ripe = min(12, self.ripe + 4 + (2 if self.weather == "rain" else 0))
+            self.berries = min(8, self.berries + 3)
+            self.mushrooms = min(5, self.mushrooms + 2)
+            if self.done("bridge"):
+                self.thicket = min(10, self.thicket + 4)
+            if self.done("fish trap"):
+                self.trap_fish = min(4, self.trap_fish + 2)
         if self.done("bridge"):
-            self.honey, self.thicket = min(3, self.honey + 1), min(10, self.thicket + 4)
-        if self.done("fish trap"):
-            self.trap_fish = min(4, self.trap_fish + 2)
+            self.honey = min(3, self.honey + 1)
         news = []
         for h in self.alive():
             rotted = Counter()
@@ -307,12 +354,18 @@ class Village:
                 h.health = min(100, h.health + 10)
             if h.sick:
                 h.sick = max(0, h.sick - 12)
+        snares = [p for p in self.projects if p.done and p.kind == "snare"]
+        for p in snares:
+            if not self.is_winter() or self.rng.random() < 0.5:
+                if self.rng.random() < 0.6:
+                    self.snared[p.owner] = 1
         if not self.done("fence"):
-            eaten = min(self.ripe, self.rng.choice([1, 2, 3]))
+            eaten = max(0, min(self.ripe, self.rng.choice([1, 2, 3]) - len(snares)))
             self.ripe -= eaten
             if eaten:
                 news.append(f"rabbits ate {eaten} ripe roots in the night")
-        self.weather_night = self.rng.choice(["mild", "mild", "cold"])
+        self.weather_night = "cold" if self.is_winter() or self.day() + 1 == self.winter \
+            else self.rng.choice(["mild", "mild", "cold"])
         self.feed.append((self.t, "", "", f"DAWN, day {day}. Weather: {self.weather}. "
                           + ("; ".join(news) + "." if news else "")))
         self.dawn_news = news
@@ -350,7 +403,7 @@ class Village:
                 add("light the fire in the hearth (one wood: three hours of fire)", "light", None, 10)
             elif self.woodpile or h.hands["wood"]:
                 add("add a piece of wood to the fire (three more hours)", "light", None, 5)
-            raw = [k for k in ("raw root", "raw fish", "mushroom") if h.hands[k] or h.chest[k]]
+            raw = [k for k in RAW if h.hands[k] or h.chest[k]]
             if raw and self.fire > 0:
                 add(f"cook your {', '.join(raw)} on the fire", "cook", raw, 20)
             if raw and self.done("smokehouse") and self.fire > 0:
@@ -380,6 +433,10 @@ class Village:
                 add("hide what you carry in a secret cache here", "hide", None, 15)
             if h.cache:
                 add(f"take things from your secret cache ({things(h.cache)})", "uncache", None, 10)
+            for owner, n in self.snared.items():
+                if n:
+                    whose = "your" if owner == h.name else f"{owner}'s"
+                    add(f"take the rabbit from {whose} snare", "snared", owner, 10)
             for x in self.hobs.values():
                 if x is not h and x.cache and x.name in h.cache_known:
                     add(f"take from {x.name}'s secret cache ({things(x.cache)})", "raid", x, 10)
@@ -403,7 +460,8 @@ class Village:
             add("gather firewood (two hours, six wood)", "gather", "wood", 120)
         # anywhere
         for kind, (need, mins) in CRAFTS.items():
-            if all(h.hands[k] >= n for k, n in need.items()):
+            if all(h.hands[k] >= n for k, n in need.items()) \
+                    and (kind not in CRAFT_LEARN or CRAFT_LEARN[kind] in h.knows):
                 add(f"make a {kind} from {things(Counter(need))} ({mins} minutes)", "craft", kind, mins)
         food = [k for k in FOOD if h.hands[k] or (p == "Hollow" and h.chest[k])]
         for k in food:
@@ -418,9 +476,11 @@ class Village:
                     add(f"give {x.name} {n} {k}", "give", (x, k, n), 5)
         for x in others:
             add(f"hit {x.name}" + (" with your spear" if h.hands["spear"] else "") + " (say why in \"words\")", "hit", x, 5)
+        across = self.done("bridge") or self.raft(h)
         for q in PLACES:
-            if q != p and (q != "Far bank" or self.done("bridge")) and (p != "Far bank" or self.done("bridge")):
-                add(f"go to the {q} ({travel(p, q)} minutes)", "go", q, travel(p, q))
+            if q != p and (q != "Far bank" or across) and (p != "Far bank" or across):
+                how = " on your raft" if "Far bank" in (p, q) and not self.done("bridge") else ""
+                add(f"go to the {q}{how} ({travel(p, q)} minutes)", "go", q, travel(p, q))
         if h.energy < 70 or is_night(self.t) or hour(self.t) >= 20:
             add("sleep here until morning" if p != "Hollow" else "go to bed in your nook until morning", "sleep", None, 0)
         return o
@@ -507,10 +567,7 @@ class Village:
             done = Counter()
             for k in arg:
                 n = h.hands[k] + h.chest[k]
-                if kind == "smoke":
-                    new = {"raw root": "smoked root", "raw fish": "smoked fish", "mushroom": "smoked mushroom"}[k]
-                else:
-                    new = {"raw root": "cooked root", "raw fish": "cooked fish", "mushroom": "cooked mushroom"}[k]
+                new = RAW[k][kind == "smoke"]
                 del h.hands[k]
                 del h.chest[k]
                 h.hands[new] += n
@@ -584,6 +641,14 @@ class Village:
                 s.cache_known.add(h.name)
             return f"You hide {things(moved)} in your cache." + (
                 f" {', '.join(s.name for s in seen)} saw where." if seen else " Nobody saw.")
+        if kind == "snared":
+            self.snared[arg] = 0
+            h.hands["rabbit"] += 1
+            if arg != h.name:
+                h.tally["took"] += 1
+                self.hobs[arg].tally["lost"] += 1
+            seen = self.see(h, f"take a rabbit from {'its own' if arg == h.name else arg + chr(39) + 's'} snare")
+            return "You take the rabbit from the snare." + ("" if seen or arg == h.name else " Nobody saw.")
         if kind == "uncache":
             got = +h.cache
             h.hands += got
@@ -599,7 +664,7 @@ class Village:
             seen = self.see(h, f"dig up {x.name}'s cache and take {things(got)}")
             return f"You dig up {x.name}'s cache and take {things(got)}." + ("" if seen else " Nobody saw.")
         if kind == "fish":
-            chance = 0.7 if h.hands["spear"] else 0.35
+            chance = (0.7 if h.hands["spear"] else 0.35) / (2 if self.is_winter() else 1)
             if rng.random() < chance:
                 h.hands["raw fish"] += 1
                 self.see(h, "catch a fish")
@@ -661,9 +726,9 @@ class Village:
                     h.sick = max(h.sick, 18)
                     self.hurt(h, 15, "a bad mushroom")
                     text += " It was a bad one. Your belly cramps and you feel sick."
-            if k == "raw fish" and rng.random() < 0.25:
+            if k in ("raw fish", "rabbit") and rng.random() < 0.25:
                 h.sick = max(h.sick, 12)
-                text += " Raw fish: your belly turns. You feel sick."
+                text += f" Raw {k.replace('raw ', '')}: your belly turns. You feel sick."
             h.food = min(100, h.food + gain)
             self.see(h, f"eat a {k}")
             return text + " " + h.feel()
@@ -718,11 +783,7 @@ class Village:
         h.tally["lookups"] += 1
         self.see(h, f"read the Almanac about \"{topic}\"")
         out = f'The Almanac on "{topic}": {text}'
-        if "fish trap" in learned:
-            out += " Now you know how to build a fish trap at the Stream."
-        if "smokehouse" in learned:
-            out += " Now you know how to build a smokehouse in the Hollow."
-        if "mushrooms" in learned:
-            out += " Now you can tell good mushrooms from bad ones."
+        for k in learned:
+            out += " " + LEARNED[k]
         h.remember(self.t, f'You read in the Almanac about "{topic}": {text[:200]}')
         return out

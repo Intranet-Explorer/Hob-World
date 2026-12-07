@@ -11,19 +11,19 @@ from collections import Counter
 from pathlib import Path
 
 from .mind import HOST, MODEL, ask as _ask
-from .village import FOOD, PLACES, RECIPES, Hob, Project, Village, clock, hour, is_night, part, things
+from .village import Hob, Village, clock, part, things
 
 EXCHANGE = 4                        # lines in one conversation, counting the first
 RECENT = 16                         # memories shown in a prompt
 DAYS_KEPT = 3                       # day summaries shown
 
 WORLD = """How the village works:
-- You need food every day. Roots dug in the Garden keep forever. Fish, berries and mushrooms go bad overnight. Cooked food fills you twice as much as raw, and cooking needs the fire in the Hollow.
+- You need food every day. Roots dug in the Garden keep forever. Fish, rabbit, berries and mushrooms go bad overnight, unless smoked. Cooked food fills you twice as much as raw, and cooking needs the fire in the Hollow.
 - Days are warm enough without a fire; the fire is for cooking and for the night. Nights are cold. Sleeping in the Hollow with the hearth lit keeps you well; a night away from the fire makes you stiff, and a freezing night can make you sick. One wood burns three hours.
 - Rabbits eat ripe roots in the Garden every night unless it is fenced.
 - Some mushrooms are bad. You can't tell which unless you have read about mushrooms.
 - A project is built where it stands, from materials carried to it, and with hours of work. Work can only go as far as the materials put in: half the materials, half the work. Anyone can put materials in or work on anything that has been started, and it is done sooner with more hands. A finished project does its job for good.
-- You can only start building a thing you know how to build. The Almanac at the Mill tells you about anything you look up, and reading how a thing is made teaches you to make it.
+- You can only start building a thing you know how to build. The Almanac at the Mill tells you about anything you look up, and reading how a thing is made teaches you to make it. Hobs of old made fish traps, smokehouses, rafts and snares, and wove blankets that keep the night cold off; the Almanac can teach any of them, and which mushrooms are good.
 - What is in your chest is yours. Nothing stops anyone taking from another's chest except a lockbox. Hobs see what is done where they are, and nothing else, unless someone tells them.
 - You can only talk with hobs in the same place. Anyone else there hears it too."""
 
@@ -148,7 +148,7 @@ def mind_block(h, v):
 
 def prompt(h, v, opts):
     lines = [WORLD, "", who(h, v), "",
-             f"It is {clock(v.t)}, {part(v.t)}. The weather: {v.weather}. " + h.feel(),
+             f"It is {clock(v.t)}, {part(v.t)}. The weather: {v.weather}. {v.season()} " + h.feel(),
              v.describe_place(h),
              f"You carry: {things(h.hands)}. Your chest in the Hollow"
              + (f": {things(h.chest)}." if h.place == "Hollow" else f", when you last looked: {things(h.chest_seen)}.")
@@ -165,16 +165,33 @@ def prompt(h, v, opts):
 
 
 class Run:
-    def __init__(self, days=3, out=None, model=MODEL, seed=None, show=print):
-        self.v = Village(make_hobs(), seed)
+    def __init__(self, days=3, out=None, model=MODEL, seed=None, show=print, winter=None):
+        self.v = Village(make_hobs(), seed, winter)
         self.days, self.model, self.show = days, model, show
         self.out = Path(out) if out else None
         if self.out:
             self.out.mkdir(parents=True, exist_ok=True)
             self.calls = open(self.out / "calls.jsonl", "a")
             self.script = open(self.out / "run.txt", "a")
+            self.events = open(self.out / "events.jsonl", "a")
         self.ncalls, self.secs, self.junk = 0, 0.0, 0
         self.fed = 0
+
+    def event(self, **e):
+        """One structured event with the village as it now stands, for the watch page."""
+        if not self.out:
+            return
+        v = self.v
+        e["t"], e["clock"] = v.t, clock(v.t)
+        e["hobs"] = {h.name: dict(place=h.place, food=round(h.food), energy=round(h.energy), health=round(h.health),
+                                  sick=bool(h.sick), asleep=h.asleep, dead=h.dead, doing=h.doing,
+                                  hands=dict(+h.hands), chest=dict(+h.chest)) for h in v.hobs.values()}
+        e["village"] = dict(fire=v.fire, woodpile=v.woodpile, ripe=v.ripe, weather=v.weather, season=v.season(),
+                            projects=[dict(kind=p.kind, owner=p.owner, place=p.place, done=p.done,
+                                           hours=round(p.hours, 1), of=p.r["hours"], got=dict(p.got),
+                                           needs=p.r["needs"]) for p in v.projects])
+        self.events.write(json.dumps(e) + "\n")
+        self.events.flush()
 
     def say(self, line):
         if self.show:
@@ -210,8 +227,10 @@ class Run:
         for t, place, name, text in self.v.feed[self.fed:]:
             if text.startswith("DAWN"):
                 self.say(f"\n=== {text}")
+                self.event(type="dawn", text=text)
             elif "DIES" in text or "collapse" in text:
                 self.say(f"{clock(t):>14}  {place:<8}  {name:<6}  ** {text}")
+                self.event(type="death" if "DIES" in text else "collapse", hob=name, place=place, text=text)
         self.fed = len(self.v.feed)
 
     def choose(self, h):
@@ -237,23 +256,47 @@ class Run:
         h.plan = " ".join(str(d.get("plan", "")).split())[:300] or h.plan
         place = h.place
         self.say(f"{clock(v.t):>14}  {place:<8}  {h.name:<6}  ({d.get('thought', '').strip()})")
+        self._last_thought = d.get("thought", "")
         result = v.do(h, opt, words)
         self.flush_feed()
         if result == "talk":
             self.talk(h, opt[2], words)
             return
-        shown = opt[0].split(" (")[0]
+        shown = opt[0].split(" (")[0].split(": it holds")[0]
         self.say(f"{'':>14}  {'':<8}  {'':<6}  -> {shown}" + (f' "{words}"' if words and opt[1] in ("lookup",) else "")
                  + f"   = {result[:300]}")
         h.remember(v.t, f"You chose to {shown}. {result[:300]}")
+        victim = opt[2][0] if isinstance(opt[2], tuple) else opt[2]
+        if opt[1] in ("steal", "raid", "hit") and isinstance(victim, Hob) and not victim.dead \
+                and not victim.asleep and victim.place == h.place:
+            self.confront(victim, h, result.replace("You ", f"{h.name} ", 1).split(". ")[0])
+        self.event(type="act", hob=h.name, place=place, thought=d.get("thought", ""), act=shown, kind=opt[1],
+                   words=words if opt[1] == "lookup" else "", result=result)
 
-    def talk(self, a, b, words):
+    def confront(self, victim, actor, what):
+        """A hob that has just been robbed or hit in front of its eyes gets to answer, there and then."""
+        v = self.v
+        p = "\n".join([who(victim, v), "", f"It is {clock(v.t)}, {part(v.t)}. " + victim.feel(),
+                       v.describe_place(victim), f"You carry: {things(victim.hands)}. Your chest: "
+                       f"{things(victim.chest)}.", "", mind_block(victim, v), "",
+                       f"Just now, right in front of you: {what}.", "",
+                       f'Answer with JSON: {{"thought": one sentence to yourself, "reply": what you say to '
+                       f'{actor.name} about it, out loud, or "" to say nothing}}.'])
+        d = self.ask(victim, p, REPLY, "confront")
+        said = " ".join(str((d or {}).get("reply", "")).split())
+        self._last_thought = (d or {}).get("thought", "")
+        if said:
+            self.say(f"{'':>14}  {'':<8}  {victim.name:<6}  ({self._last_thought.strip()})")
+            self.talk(victim, actor, said, busy=False)
+
+    def talk(self, a, b, words, busy=True):
         """A says something to B; they go back and forth; everyone there hears."""
         v = self.v
         if not words:
             a.busy_until = v.t + 1
             return
         lines = [(a.name, words)]
+        thoughts = [getattr(self, "_last_thought", "")]
         self.say(f"{'':>14}  {'':<8}  {a.name:<6}  -> to {b.name}: \"{words}\"")
         speaker, hearer = a, b
         a.tally["said"] += 1
@@ -276,6 +319,7 @@ class Run:
             self.say(f"{'':>14}  {'':<8}  {hearer.name:<6}  -> \"{said}\"")
             hearer.tally["said"] += 1
             lines.append((hearer.name, said))
+            thoughts.append((d or {}).get("thought", ""))
             speaker, hearer = hearer, speaker
         text = " / ".join(f'{n}: "{w}"' for n, w in lines)
         for x in (a, b):
@@ -285,8 +329,11 @@ class Run:
                 o.remember(v.t, f"You overheard {a.name} and {b.name}: {text}")
         v.feed.append((v.t, a.place, a.name, f"talks with {b.name}"))
         v.talked[frozenset((a.name, b.name))] = v.t
-        a.busy_until = v.t + 5 * len(lines)
-        a.doing = f"talking with {b.name}"
+        self.event(type="talk", hob=a.name, to=b.name, place=a.place,
+                   lines=[dict(who=n, said=w, thought=th) for (n, w), th in zip(lines, thoughts)])
+        if busy:
+            a.busy_until = v.t + 5 * len(lines)
+            a.doing = f"talking with {b.name}"
         if len(lines) > 1 and not b.asleep:                  # a talk takes the listener's time too
             b.busy_until += 3 * (len(lines) - 1)
 
@@ -295,7 +342,7 @@ class Run:
         v = self.v
         mem = "\n".join(f"- {clock(t)[-5:] if t >= 0 else 'before'}: {m}" for t, m in h.memory[-40:])
         p = "\n".join([WORLD, "", who(h, v), "",
-                       f"You have just woken. It is {clock(v.t)}. The weather: {v.weather}. " + h.feel(),
+                       f"You have just woken. It is {clock(v.t)}. The weather: {v.weather}. {v.season()} " + h.feel(),
                        f"You carry: {things(h.hands)}. Your chest: {things(h.chest_seen)}.",
                        "", "What you think of the others:\n" + "\n".join(f"- {n}: {o}" for n, o in h.opinions.items()),
                        "", "What you have learned:\n" + ("\n".join(f"- {x}" for x in h.lessons) or "- nothing yet"),
@@ -323,6 +370,8 @@ class Run:
         self.say(f"{clock(v.t):>14}  {h.place:<8}  {h.name:<6}  LOOKS BACK: {d.get('yesterday', '')}")
         self.say(f"{'':>14}  {'':<8}  {'':<6}  thinks: " + "; ".join(f"{n}: {o}" for n, o in h.opinions.items()))
         self.say(f"{'':>14}  {'':<8}  {'':<6}  plan: {h.plan}")
+        self.event(type="look", hob=h.name, place=h.place, yesterday=d.get("yesterday", ""),
+                   opinions=dict(h.opinions), lessons=list(h.lessons), plan=h.plan)
 
     def go(self):
         v = self.v
@@ -365,8 +414,9 @@ def main():
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--winter", type=int, default=None, help="the day winter comes")
     a = ap.parse_args()
-    Run(a.days, a.out, a.model, a.seed, show=None if a.quiet else print).go()
+    Run(a.days, a.out, a.model, a.seed, show=None if a.quiet else print, winter=a.winter).go()
 
 
 if __name__ == "__main__":

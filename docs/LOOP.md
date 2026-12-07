@@ -85,3 +85,19 @@ What was wrong, and the fix for each:
   and that days are warm without a fire.
 - Tallow said "ooh" in nearly every line. Now "now and then".
 - Calls averaged 9 s; a world day took about an hour, mostly talk.
+
+### Cycle 3: v3 running; built alongside it
+
+Built while v3 runs (none of this is in v3, all of it goes into v4):
+- **Winter** (`--winter N`): from day N nothing grows, there are no berries, fishing is half as good and every
+  night freezes. Every prompt counts the days down. A long arc that makes the smokehouse, the woodpile and stored
+  roots matter, and makes theft matter more as winter nears.
+- **The page** (`python3 -m hob.see`, http://localhost:8766, `hob/village.html`): a map of the six places with
+  the hobs in them, a card per hob, the projects, and the script beside it, "Everything" or "Between them".
+  It follows a run that is going and replays a finished one. Runs now write `events.jsonl` for it.
+- **Caught in the act**: a hob that sees its own chest robbed, or is hit, is asked at once what it says to the
+  one who did it, and a talk follows.
+- **More for the Almanac to teach**, each with a use: a raft (one hob's own way to the far bank, which is
+  Moss's secret want), a snare (a rabbit most mornings, fewer rabbits in the Garden, and a snare anyone can
+  empty), and weaving (a blanket of six reeds that keeps the night cold off, wherever you sleep). The prompt now
+  says what the hobs of old made, so a lookup has a reason.

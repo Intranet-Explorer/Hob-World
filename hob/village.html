@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hob Village</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --page: #eef0e8; --panel: #f8f9f4; --ink: #1f2a2e; --soft: #5d6a69; --line: #c9d0c3; --ember: #e2682b;
+    --woods: #cfdcc4; --water: #c5dbe4; --earth: #e2d6c2; --stone: #dcdad3; --home: #ecdcc4; --far: #d7e4c9;
+    --bad: #b8432c; --good: #3d7d4b;
+    --Wick: #2d7a80; --Tallow: #b07c12; --Moss: #4e7d36; --Pip: #8a4f9e;
+    --ui: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    --voice: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  body.night {
+    --page: #141c22; --panel: #1b252d; --ink: #e5eae6; --soft: #9aa7a8; --line: #2f3d47;
+    --woods: #23332a; --water: #1f3340; --earth: #352d24; --stone: #2d2f31; --home: #3a2f24; --far: #26352a;
+    --Wick: #5bb5bb; --Tallow: #e3b240; --Moss: #8cc06c; --Pip: #c48ed6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.45 var(--ui); transition: background .8s, color .8s; }
+  main { max-width: 1180px; margin: 0 auto; padding: 14px 16px 60px; }
+  header { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+  h1 { font: 600 24px/1.1 var(--ui); margin: 0; }
+  #clock { font: 600 18px var(--ui); font-variant-numeric: tabular-nums; }
+  #season { color: var(--soft); font-size: 14px; flex-basis: 100%; }
+  #pick { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  select, button { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--Wick); outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 18px; margin-top: 12px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .sticky { position: sticky; top: 8px; }
+  svg#map { width: 100%; height: auto; display: block; }
+  #map .place rect { stroke: var(--line); stroke-width: 1.5; }
+  #map .place text { font: 600 13px var(--ui); fill: var(--ink); }
+  #map .place .sub { font: 11px var(--ui); fill: var(--soft); font-weight: 400; }
+  #map .tok { transition: transform .8s cubic-bezier(.4,0,.2,1); }
+  #map .tok text { font: 700 12px var(--ui); fill: #fff; text-anchor: middle; }
+  #map .tok.asleep circle { opacity: .45; }
+  #map .tok.dead circle { fill: #777 !important; }
+  #map .zz { font: italic 11px var(--ui); fill: var(--soft); }
+  #glow { transition: opacity 1s; }
+  #scrub { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
+  #scrub input { flex: 1; min-width: 0; accent-color: var(--Wick); }
+  #scrub span { font-size: 13px; color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hobs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 8px; padding: 7px 10px; min-width: 0; font-size: 13px; }
+  .card b.n { font-size: 15px; color: var(--c); }
+  .card .doing { color: var(--soft); }
+  .bars { display: grid; grid-template-columns: auto 1fr; gap: 1px 6px; align-items: center; margin: 4px 0; font-size: 11px; color: var(--soft); }
+  .bars i { display: block; height: 5px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .bars i b { display: block; height: 100%; background: var(--c); transition: width .6s; }
+  .bars i b.low { background: var(--bad); }
+  .card .carry { color: var(--soft); overflow-wrap: anywhere; }
+  .card .op { margin-top: 4px; font: italic 13px/1.35 var(--voice); }
+  .projects { margin-top: 10px; font-size: 13px; }
+  .projects li { margin: 2px 0; }
+  .tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .tools h2 { font: 600 17px var(--ui); margin: 0 auto 0 0; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; background: transparent; font-size: 13px; padding: 5px 10px; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+  #script { list-style: none; margin: 0; padding: 0 4px 0 0; max-height: calc(100vh - 120px); overflow-y: auto; }
+  #script li { padding: 6px 0 6px 12px; border-left: 4px solid var(--c, var(--line)); margin-bottom: 8px; }
+  #script li.now { background: color-mix(in srgb, var(--c, var(--line)) 10%, transparent); }
+  #script time { font: 12px var(--ui); color: var(--soft); margin-right: 6px; font-variant-numeric: tabular-nums; }
+  .who { font: 600 14px var(--ui); color: var(--c); }
+  .where { font-size: 12px; color: var(--soft); }
+  .stage { font: 600 14px/1.4 var(--ui); margin: 2px 0 0; }
+  .res { font-size: 13px; color: var(--soft); margin: 2px 0 0; }
+  .aside { font: italic 14px/1.45 var(--voice); color: var(--soft); margin: 2px 0 0; }
+  .line { font: 17px/1.45 var(--voice); margin: 3px 0 0; }
+  .line .who { font-size: 13px; margin-right: 4px; }
+  .dawn { border-left: 0 !important; text-align: center; color: var(--soft); font: 600 13px var(--ui); letter-spacing: .04em; padding: 10px 0 !important; }
+  .look { background: var(--panel); border-radius: 0 8px 8px 0; padding: 8px 12px !important; }
+  .look ul { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
+  .death .stage { color: var(--bad); font-size: 16px; }
+  .empty { color: var(--soft); padding: 30px 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Hob Village</h1>
+    <span id="clock">—</span>
+    <span id="weather" class="where"></span>
+    <div id="pick"><select id="run" aria-label="Run"></select></div>
+    <div id="season"></div>
+  </header>
+  <div class="grid">
+    <div class="sticky">
+      <svg id="map" viewBox="0 0 640 360" role="img" aria-label="Map of the village and where each hob is">
+        <g id="places"></g>
+        <circle id="glow" cx="315" cy="150" r="70" fill="var(--ember)" opacity="0"></circle>
+        <g id="toks"></g>
+      </svg>
+      <div id="scrub">
+        <button id="play" aria-label="Play">▶</button>
+        <input id="pos" type="range" min="0" max="0" value="0" aria-label="Position in the run">
+        <span id="at">0 / 0</span>
+      </div>
+      <div class="hobs" id="cards"></div>
+      <ul class="projects" id="projects"></ul>
+    </div>
+    <div>
+      <div class="tools">
+        <h2>The script</h2>
+        <div class="seg" role="group" aria-label="Show">
+          <button data-f="all" aria-pressed="false">Everything</button>
+          <button data-f="them" aria-pressed="true">Between them</button>
+        </div>
+      </div>
+      <ol id="script"></ol>
+    </div>
+  </div>
+</main>
+<script>
+const PLACES = {
+  "Woods":    {x: 14,  y: 14,  w: 196, h: 330, fill: "--woods", sub: "wood, berries, flint"},
+  "Hollow":   {x: 224, y: 60,  w: 182, h: 170, fill: "--home",  sub: "hearth, chests, beds"},
+  "Garden":   {x: 224, y: 244, w: 182, h: 100, fill: "--earth", sub: "root beds"},
+  "Mill":     {x: 420, y: 14,  w: 206, h: 100, fill: "--stone", sub: "stone, nails, the Almanac"},
+  "Stream":   {x: 420, y: 128, w: 96,  h: 216, fill: "--water", sub: "reeds, clay, fish"},
+  "Far bank": {x: 530, y: 128, w: 96,  h: 216, fill: "--far",   sub: "?"},
+};
+const HOBS = ["Wick", "Tallow", "Moss", "Pip"];
+const THEM = new Set(["steal", "give", "hit", "raid", "trap", "start", "lookup", "hide", "craft"]);
+let events = [], pos = 0, run = "", filter = "them", timer = null, live = true;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+function drawPlaces() {
+  $("places").innerHTML = Object.entries(PLACES).map(([n, p]) =>
+    `<g class="place"><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="10" fill="var(${p.fill})"></rect>
+     <text x="${p.x + 10}" y="${p.y + 20}">${n}</text><text class="sub" x="${p.x + 10}" y="${p.y + 35}">${p.sub}</text></g>`).join("");
+  $("toks").innerHTML = HOBS.map(h => `<g class="tok" id="tok-${h}"><circle r="15" fill="var(--${h})"></circle>
+     <text y="4">${h[0]}</text><text class="zz" x="0" y="-19" text-anchor="middle"></text></g>`).join("");
+}
+
+function hourOf(clock) { const m = /(\d\d):(\d\d)/.exec(clock || ""); return m ? +m[1] + m[2] / 60 : 12; }
+
+function show() {
+  const e = events[pos];
+  if (!e) return;
+  $("clock").textContent = e.clock;
+  $("weather").textContent = e.village.weather;
+  $("season").textContent = e.village.season || "";
+  const h = hourOf(e.clock);
+  document.body.classList.toggle("night", h >= 21 || h < 6);
+  $("glow").setAttribute("opacity", e.village.fire > 0 ? 0.18 : 0);
+  const at = {};
+  for (const n of HOBS) {
+    const s = e.hobs[n]; if (!s) continue;
+    const p = PLACES[s.place], k = at[s.place] = (at[s.place] || 0) + 1;
+    const x = p.x + 28 + ((k - 1) % 3) * 40, y = p.y + 62 + Math.floor((k - 1) / 3) * 40;
+    const g = $("tok-" + n);
+    g.style.transform = `translate(${x}px, ${y}px)`;
+    g.classList.toggle("asleep", s.asleep); g.classList.toggle("dead", !!s.dead);
+    g.querySelector(".zz").textContent = s.dead ? "dead" : s.asleep ? "z z" : "";
+  }
+  $("cards").innerHTML = HOBS.filter(n => e.hobs[n]).map(n => {
+    const s = e.hobs[n], op = lastLook(n);
+    const bar = (label, v) => `<span>${label}</span><i><b style="width:${Math.max(0, Math.min(100, v))}%" class="${v < 25 ? "low" : ""}"></b></i>`;
+    const carry = Object.entries(s.hands).map(([k, v]) => `${v} ${k}`).join(", ");
+    return `<div class="card" style="--c: var(--${n})"><b class="n">${n}</b>
+      <span class="doing">${s.dead ? "dead: " + esc(s.dead) : esc(s.doing || "")}${s.sick ? " · sick" : ""}</span>
+      <div class="bars">${bar("food", s.food)}${bar("rest", s.energy)}${bar("health", s.health)}</div>
+      <div class="carry">${carry ? "carries " + esc(carry) : "empty-handed"}</div>
+      ${op ? `<div class="op">“${esc(op.plan)}”</div>` : ""}</div>`;
+  }).join("");
+  $("projects").innerHTML = e.village.projects.map(p => {
+    const got = Object.entries(p.needs).map(([k, n]) => `${p.got[k] || 0}/${n} ${k}`).join(", ");
+    return `<li>${p.done ? "✓" : "◌"} <b>${p.kind === "lockbox" ? p.owner + "'s lockbox" : "the " + p.kind}</b>${p.kind === "lockbox" ? "" : ` (${p.owner}'s idea)`} at the ${p.place}: ${p.done ? "finished" : `${got}, ${p.hours}/${p.of} h`}</li>`;
+  }).join("");
+  $("pos").max = Math.max(0, events.length - 1); $("pos").value = pos;
+  $("at").textContent = `${pos + 1} / ${events.length}`;
+  script();
+}
+
+function lastLook(n) {
+  for (let i = pos; i >= 0; i--) if (events[i].type === "look" && events[i].hob === n) return events[i];
+}
+
+function keep(e) {
+  if (filter === "all" || e.type !== "act") return true;
+  return THEM.has(e.kind) || /finish it/.test(e.result);
+}
+
+function item(e, i) {
+  const now = i === pos ? " now" : "";
+  if (e.type === "dawn") return `<li class="dawn">${esc(e.text.replace("DAWN, ", "— ").replace(/\.$/, ""))} —</li>`;
+  if (e.type === "death" || e.type === "collapse")
+    return `<li class="death${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="who">${e.hob}</span> <span class="where">at the ${esc(e.place)}</span><p class="stage">${esc(e.text.replace("DIES", "dies"))}</p></li>`;
+  if (e.type === "look") return `<li class="look${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="who">${e.hob} looks back</span>
+      <p class="aside" style="font-style:normal">${esc(e.yesterday)}</p>
+      <ul>${Object.entries(e.opinions).map(([k, v]) => `<li><b>${k}</b>: ${esc(v)}</li>`).join("")}</ul>
+      <p class="res">Today: ${esc(e.plan)}</p></li>`;
+  if (e.type === "talk") return `<li class="${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="where">at the ${esc(e.place)}</span>
+      ${e.lines.map(l => `<p class="line" style="--c: var(--${l.who})"><span class="who">${l.who}</span>“${esc(l.said)}”</p>${l.thought ? `<p class="aside">${esc(l.thought)}</p>` : ""}`).join("")}</li>`;
+  return `<li class="${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="who">${e.hob}</span> <span class="where">at the ${esc(e.place)}</span>
+      <p class="aside">${esc(e.thought)}</p><p class="stage">${esc(e.act)}${e.words ? `: “${esc(e.words)}”` : ""}</p><p class="res">${esc(e.result)}</p></li>`;
+}
+
+function script() {
+  const out = [];
+  for (let i = 0; i <= pos; i++) if (keep(events[i])) out.push(item(events[i], i));
+  const s = $("script"), atEnd = s.scrollHeight - s.scrollTop - s.clientHeight < 80;
+  s.innerHTML = out.length ? out.join("") : `<li class="empty">Nothing yet.</li>`;
+  if (atEnd || timer) s.scrollTop = s.scrollHeight;
+}
+
+async function runs() {
+  const list = await (await fetch("/runs")).json();
+  $("run").innerHTML = list.map(r => `<option>${esc(r.run)}</option>`).join("");
+  run = list[0]?.run || "";
+  load(true);
+}
+
+async function load(fresh) {
+  if (!run) return;
+  if (fresh) events = [];
+  const more = await (await fetch(`/events?run=${encodeURIComponent(run)}&from=${events.length}`)).json();
+  const wasEnd = pos >= events.length - 1;
+  events = events.concat(more);
+  if (fresh) pos = Math.max(0, events.length - 1);
+  else if (more.length && wasEnd && live && !timer) pos = events.length - 1;
+  show();
+}
+
+$("run").onchange = e => { run = e.target.value; load(true); };
+$("pos").oninput = e => { pos = +e.target.value; live = pos === events.length - 1; show(); };
+$("play").onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; $("play").textContent = "▶"; return; }
+  if (pos >= events.length - 1) pos = 0;
+  $("play").textContent = "❚❚";
+  timer = setInterval(() => {
+    if (pos < events.length - 1) { pos++; show(); }
+    else { clearInterval(timer); timer = null; $("play").textContent = "▶"; live = true; }
+  }, 1400);
+};
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  script();
+});
+drawPlaces();
+runs();
+setInterval(() => load(false), 4000);
+</script>
+</body>
+</html>
