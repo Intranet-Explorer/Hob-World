@@ -501,7 +501,7 @@ class Village:
                 add(f"cook your {', '.join(raw)} on the fire", "cook", raw, 20)
             if raw and self.done("smokehouse") and self.fire > 0:
                 add(f"smoke your {', '.join(raw)} in the smokehouse (never goes bad)", "smoke", raw, 60)
-            if h.hands:
+            if h.hands and self.t - getattr(h, "fetched", -999) >= 60:
                 add("put what you carry into your chest", "store", None, 5)
             away = [pr for pr in self.projects if not pr.done and pr.place != "Hollow"
                     and pr.missing().keys() & {k for k, n in h.chest.items() if n > 0}]
@@ -705,6 +705,7 @@ class Village:
             got = Counter({k: min(n, h.chest[k]) for k, n in arg.items() if h.chest[k] > 0})
             h.hands += got
             h.chest -= got
+            h.fetched = t
             h.chest_seen = +h.chest
             return f"You take {things(got)} out of your chest."
         if kind == "steal":

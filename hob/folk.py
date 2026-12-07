@@ -84,7 +84,7 @@ SELVES = {
                "being charming.",
         voice="You talk cheeky and quick, and you give everyone a nickname.",
         want="the fullest chest in the Hollow",
-        secret="Before any of this, you took two nails from Wick's chest, and Wick has never found out.",
+        secret="Long ago you cracked the lid of Wick's old chest prying at it, and you let Wick think it was the damp.",
         knows=set(),
         chest={"nail": 2, "raw root": 1},
         opinions={"Wick": "old Grumbles, easy to wind up", "Tallow": "a soft touch, believes anything",
