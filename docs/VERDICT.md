@@ -4,10 +4,20 @@ Kept current through the night of 6 to 7 December 2026. The loop itself is in [L
 
 ## Where it stands
 
-The one-room pair is replaced by a village (`python3 -m hob.folk --days 1`): four hobs, six places, chests,
-projects that take days, talk heard only by who is there, and the Almanac (Wikipedia). It is more interesting
-to watch than anything before it, from the first hour: thefts, lies about them, gossip, a lockbox built in
-answer to a theft, and a lone hob that will not be drawn into any of it.
+A village of four hobs (`python3 -m hob.folk`), six places, chests and lockboxes, projects that take days and
+that anyone can add to, winter, eggs and hatchlings, bodies that are found and buried. It can be watched on a
+pixel page in PetProject's style (`python3 -m hob.see`, then http://localhost:8766/art), live or afterwards.
+
+Two long runs tonight. **Saga2** (`docs/runs/saga2`, five days) is a whole story: a thief who empties every chest
+and lies the same lie every time, a smokehouse built by three, Moss dead of sickness, Wick starved by the Stream
+with food in Pip's chest, a fire lit by the dying Wick that kept Pip's egg warm, and the hatchling, Wake.
+**Saga3** (`runs/saga3`, going on toward day ten) started on everything learned from saga2: the smokehouse done on
+day 1 by three hobs, the bridge to the far bank started by Moss on day 2 and fed by everyone, and Pip sitting on
+thirty stone the bridge needs.
+
+The hobs are plainly different in what they do. Wick builds and refuses to lend; Tallow talks, carries news,
+shares food and (after its own look back) will not steal; Moss works alone and answers in five words; Pip steals,
+snatches, hoards, lies ("Found 'em") and gets others to do its work.
 
 ## What mattered most
 
