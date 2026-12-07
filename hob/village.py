@@ -367,7 +367,7 @@ class Village:
                 self.trap_fish = min(4, self.trap_fish + 1)
         else:
             self.weather = self.rng.choice(["clear", "clear", "rain", "cold"])
-            self.ripe = min(16, self.ripe + 8 + (2 if self.weather == "rain" else 0))
+            self.ripe = min(24, self.ripe + 12 + (2 if self.weather == "rain" else 0))
             self.berries = min(8, self.berries + 3)
             self.mushrooms = min(5, self.mushrooms + 2)
             if self.done("bridge"):
