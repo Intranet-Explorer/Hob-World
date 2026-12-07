@@ -284,3 +284,20 @@ those two nails"), because the old parse took the first capitalised word as the 
 by hand, and the code already wants "Name: words". The village is out of food: winter as written grew nothing,
 the Garden was empty and Tallow had 3 food. Now a few hardy roots (2 a night, up to 6) still swell in winter;
 the season text says so. A hatchling has no opinions of the dead. Day 6 replayed with Wake.
+
+#### Saga2 day 6, and the end of saga2
+
+Wake's first hour: it woke Pip ("Pip? Are you awake? It is cold. I want to see the far bank"), asked Tallow "Are
+the roots under the moss?" (Tallow: "no roots under the moss, only my dear Moss"), and was sent for wood by its
+parent. A hatchling could only go to the Hollow and the Garden, neither had wood, so it walked between them twelve
+times; Pip and Tallow, starving, did the same. Nobody had food. The village had become a famine with nothing to do
+in it, so saga2 ends here and is kept as `docs/runs/saga2` (watchable on both pages). Five days: a thief who
+emptied every chest, a smokehouse built by three, Moss dead of sickness, Wick starved with food in Pip's chest, an
+egg kept warm by the fire Wick lit, a hatchling.
+
+Changes: hatchlings may go anywhere (they are only "young" for laying). Winter now grows a few roots.
+
+### Cycle 6: saga3, a fresh village on everything from tonight
+
+`runs/saga3`, seed 5, winter on day 7 (two more days to put food by), twelve days asked for. Same plan: read each
+day, fix, go on from the saved morning.
