@@ -321,7 +321,7 @@ class Run:
                  + f"   = {result[:300]}")
         h.remember(v.t, f"You chose to {shown}. {result[:300]}")
         victim = opt[2][0] if isinstance(opt[2], tuple) else opt[2]
-        if opt[1] in ("steal", "raid", "hit", "snatch") and isinstance(victim, Hob) and not victim.dead \
+        if opt[1] in ("steal", "raid", "hit") and isinstance(victim, Hob) and not victim.dead \
                 and not victim.asleep and victim.place == h.place:
             self.confront(victim, h, result.replace("You ", f"{h.name} ", 1).split(". ")[0])
         self.event(type="act", hob=h.name, place=place, thought=d.get("thought", ""), act=shown, kind=opt[1],
