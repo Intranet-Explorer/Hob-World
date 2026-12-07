@@ -570,7 +570,7 @@ cut to 127 turns and read blind as X, Y and Z by five readers.
 
 | # | from | votes | kept |
 |---|---|---|---|
-| 14 | saga3 day 4 dawn | b1 0, **b2 5**, b3 0 | b2, as the trunk of saga4 (`docs/runs/saga4`) |
+| 14 | saga3 day 4 dawn | b1 0, **b2 5**, b3 0 | b2, as the trunk of saga4 (`docs/runs/saga4`; one `events.jsonl` for the village page, the winning day appended each time, and each day's transcript as `dayN.txt`) |
 
 Every reader said the same thing: b2 is "the only one where something irreversible happens". In b2 the secrets
 ring bit. Tallow knows Pip pried at Wick's chest. All day it held that over Pip ("I'm not saying, but..." to Moss
@@ -602,7 +602,8 @@ on day 5 only Pip knows where Tallow is.
 The debts came up in all five new runs, 2 to 5 times each, and never in the old ones: Tallow to Wick, "you owe me a
 root. Give it to me or I'll freeze"; Wick's lesson "Tallow owes me a root, I'll collect it later". Once, which way
 a debt ran got muddled ("Pip ... owes me nothing"). To pick it up again:
-`git checkout tried/things-owed -- hob && hob/ab.sh owed2`.
+`git diff tried/things-owed~1 tried/things-owed -- hob | git apply && hob/ab.sh owed2` (not a checkout of the
+branch's `hob`: it was cut before the sleeper fix and would undo it).
 
 Paused here on request, 7 December. Next were the owed rerun; then wants as plans v2 (no learn-only goals,
 learning only a step; a step that needs a thing names the hobs who have it); then saga4 day 5 by branch and pick
