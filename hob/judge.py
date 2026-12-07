@@ -1,12 +1,13 @@
 """The judge: two runs of the yardstick scene, unlabelled and in random order, for fresh readers to choose between.
 
-    python3 -m hob.judge pair runs/yard/old runs/yard/new        writes runs/judge/<n>/X.txt, Y.txt and key.json
-    python3 -m hob.judge tally runs/judge/<n> X Y X X Y           which run each vote went to
+    python3 -m hob.judge pair runs/ab/x/old-1 runs/ab/x/new-1     writes runs/judge/<n>/X.txt, Y.txt and ask.txt
+    python3 -m hob.judge pair a b c                                three runs, X, Y and Z, for branch-and-pick
+    python3 -m hob.judge tally runs/judge/<n> X                    which run each vote went to
 
-The yardstick scene: a fresh village, seed 7, winter on day 3, from dawn on day 1, stopped after 30 hob turns or
-ten minutes, whichever comes first:
-
-    python3 -m hob.folk --days 1 --seed 7 --winter 3 --turns 30 --minutes 10 --out runs/yard/<name> --quiet
+The yardstick scene: saga3 from dawn on day 4 (docs/yardstick/saga3-day4.pkl), the same world, random state
+included, for both sides, stopped after 30 hob turns or ten minutes. hob/ab.sh runs it five times on the old code
+and five on the new, and each of five readers reads its own pair. A change stays only at 5 of 5; 4 of 5 is
+"probably" and is run again; less is a loss.
 """
 import json
 import random
@@ -15,10 +16,10 @@ import sys
 from pathlib import Path
 
 HOME = Path(__file__).resolve().parent.parent
-ASK = ("Below are two transcripts, X and Y, of the same short scene from a village simulation in which small "
+ASK = ("Below are {n} transcripts, {names}, of the same short scene from a village simulation in which small "
        "creatures called hobs act on their own; each line is one hob's thought (in brackets) and what it did or said. "
-       "Read both. Which one would you rather keep reading, and why? Read nothing else. Answer with exactly "
-       "\"VOTE: X\" or \"VOTE: Y\" on the first line, then at most three sentences on why.")
+       "Read them all. Which one would you rather keep reading, and why? Read nothing else. Answer with exactly "
+       "{votes} on the first line, then at most three sentences on why.")
 
 
 def clean(run):
@@ -37,28 +38,29 @@ def cut(text, turns):
     return text if len(starts) <= turns else text[:starts[turns]]
 
 
-def pair(a, b):
-    runs = [a, b]
+def pair(*runs):
+    runs = list(runs)
     random.shuffle(runs)
+    labels = "XYZ"[:len(runs)]
     turns = min(len(TURN.findall(clean(r))) for r in runs)
     root = HOME / "runs" / "judge"
     n = 1 + max([int(p.name) for p in root.glob("[0-9]*")] or [0])
     out = root / str(n)
     out.mkdir(parents=True)
-    for label, run in zip("XY", runs):
-        (out / f"{label}.txt").write_text(cut(clean(run), turns))
     keys = root / "keys"                       # kept apart, so a reader never sees which run is which
     keys.mkdir(exist_ok=True)
-    (keys / f"{n}.json").write_text(json.dumps({"X": str(runs[0]), "Y": str(runs[1])}))
-    x, y = (cut(clean(r), turns) for r in runs)
-    (out / "ask.txt").write_text(f"{ASK}\n\n=== TRANSCRIPT X ===\n{x}\n=== TRANSCRIPT Y ===\n{y}")
+    (keys / f"{n}.json").write_text(json.dumps(dict(zip(labels, map(str, runs)))))
+    ask = ASK.format(n=["", "", "two", "three"][len(runs)], names=", ".join(labels[:-1]) + " and " + labels[-1],
+                     votes=" or ".join(f'"VOTE: {l}"' for l in labels))
+    for label, run in zip(labels, runs):
+        ask += f"\n\n=== TRANSCRIPT {label} ===\n{cut(clean(run), turns)}"
+    (out / "ask.txt").write_text(ask)
     print(out, f"({turns} turns each)")
 
 
 def tally(d, votes):
     key = json.loads((Path(d).parent / "keys" / f"{Path(d).name}.json").read_text())
-    count = {key["X"]: votes.count("X"), key["Y"]: votes.count("Y")}
-    print("; ".join(f"{Path(r).name} {n}" for r, n in count.items()))
+    print("; ".join(f"{run} {votes.count(label)}" for label, run in key.items()))
 
 
 if __name__ == "__main__":
