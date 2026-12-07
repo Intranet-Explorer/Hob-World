@@ -588,3 +588,9 @@ Almanac lookups that went nowhere.
 This is the strongest sign yet for the working guess. The same code, from the same moment, gives one day in
 three that readers want. Branch and pick doesn't change the hobs; it chooses which of their days to keep. It
 costs three times the GPU per day kept. Saga4 grows on from b2's `day5.pkl` the same way, a day at a time.
+
+A leak found by reading b2's next morning: Wick slept through the killing in its nook, but it woke with "Tallow is
+dead, struck down by Pip while I slept", and Pip thought "Wick knows I killed Tallow". `hurt()` told every hob in
+the room "died in front of you", awake or not (everything else a hob sees goes through `see()`, which skips
+sleepers). Fixed (a55255a). The line was also taken out of Wick's and Moss's memories in saga4's `day5.pkl`, so
+on day 5 only Pip knows where Tallow is.
