@@ -480,14 +480,21 @@ class Run:
         self.event(type="look", hob=h.name, place=h.place, yesterday=d.get("yesterday", ""),
                    opinions=dict(h.opinions), lessons=list(h.lessons), plan=h.plan)
 
-    def go(self):
+    def go(self, minutes=None, turns=None):
+        """Run to the end of the last day, or until `minutes` of wall time or `turns` hob choices, whichever first."""
         v = self.v
         end = self.days * 24 * 60
+        stop_at = time.time() + minutes * 60 if minutes else None
+        done = 0
         if self.resumed:
             self.say(f"\n=== GOING ON from {clock(v.t)}, with the code as it now is.")
         else:
             self.say(f"=== DAWN, day 1. Weather: {v.weather}.")
         while v.t < end and v.alive():
+            if (stop_at and time.time() > stop_at) or (turns and done >= turns):
+                self.say(f"\n=== STOPPED at {clock(v.t)}: " + ("the time limit" if stop_at and time.time() > stop_at
+                                                               else f"{turns} turns") + " reached.")
+                break
             h = min(v.alive(), key=lambda x: x.busy_until)
             v.advance(h.busy_until)
             self.flush_feed()
@@ -500,6 +507,7 @@ class Run:
                 h.slept_at = None
             if not h.asleep and not h.dead:
                 self.choose(h)
+                done += 1
                 if h.asleep:
                     h.slept_at = v.t
         self.finish()
@@ -526,9 +534,11 @@ def main():
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--winter", type=int, default=None, help="the day winter comes")
+    ap.add_argument("--minutes", type=float, default=None, help="stop after this much wall time")
+    ap.add_argument("--turns", type=int, default=None, help="stop after this many hob choices")
     ap.add_argument("--resume", help="a dayN.pkl saved by an earlier run: go on from that morning")
     a = ap.parse_args()
-    Run(a.days, a.out, a.model, a.seed, show=None if a.quiet else print, winter=a.winter, resume=a.resume).go()
+    Run(a.days, a.out, a.model, a.seed, show=None if a.quiet else print, winter=a.winter, resume=a.resume).go(a.minutes, a.turns)
 
 
 if __name__ == "__main__":
