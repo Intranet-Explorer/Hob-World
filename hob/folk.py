@@ -164,6 +164,8 @@ def prompt(h, v, opts):
              v.describe_place(h),
              f"You carry: {things(h.hands)}. Your chest in the Hollow"
              + (f": {things(h.chest)}." if h.place == "Hollow" else f", when you last looked: {things(h.chest_seen)}.")
+             + (" It has a lockbox: nobody but you can take from it." if v.locked(h) else
+                " It has no lock.")
              + (f" Your secret cache in the Woods: {things(h.cache)}." if h.cache else ""),
              "", mind_block(h, v)]
     if h.plan:
