@@ -96,8 +96,9 @@ SCHEMA = {"type": "object",
           "properties": {"thought": {"type": "string"}, "choice": {"type": "integer"}, "action": {"type": "string"},
                          "words": {"type": "string"}, "plan": {"type": "string"}},
           "required": ["thought", "choice", "action", "words", "plan"]}
-REPLY = {"type": "object", "properties": {"thought": {"type": "string"}, "reply": {"type": "string"}},
-         "required": ["thought", "reply"]}
+REPLY = {"type": "object", "properties": {"thought": {"type": "string"}, "reply": {"type": "string"},
+                                          "hand": {"type": "string"}},
+         "required": ["thought", "reply", "hand"]}
 LOOK = {"type": "object",
         "properties": {"yesterday": {"type": "string"},
                        "opinions": {"type": "object", "additionalProperties": {"type": "string"}},
@@ -351,7 +352,9 @@ class Run:
                            "", f"Just now, at the {hearer.place}" + (f" (with {', '.join(others)} listening)" if others else "") + ":",
                            convo, "",
                            f'Answer with JSON: {{"thought": one sentence to yourself, "reply": what you say back to '
-                           f'{speaker.name}, or "" to end the talk and get on}}.'])
+                           f'{speaker.name}, or "" to end the talk and get on, "hand": what you hand {speaker.name} '
+                           f'now from what you carry, like "2 wood", or "" for nothing}}.'
+                           + ("" if hearer.hands else " You carry nothing, so you can hand nothing.")])
             d = self.ask(hearer, p, REPLY, "reply")
             said = " ".join(str((d or {}).get("reply", "")).split())
             if not said:
@@ -360,6 +363,9 @@ class Run:
             self.say(f"{'':>14}  {'':<8}  {hearer.name:<6}  ({(d or {}).get('thought', '').strip()})")
             self.say(f"{'':>14}  {'':<8}  {hearer.name:<6}  -> \"{said}\"")
             hearer.tally["said"] += 1
+            gave = self.hand_over(hearer, speaker, str((d or {}).get("hand", "")))
+            if gave:
+                said += f" ({gave})"
             lines.append((hearer.name, said))
             thoughts.append((d or {}).get("thought", ""))
             speaker, hearer = hearer, speaker
@@ -378,6 +384,24 @@ class Run:
             a.doing = f"talking with {b.name}"
         if len(lines) > 1 and not b.asleep:                  # a talk takes the listener's time too
             b.busy_until += 3 * (len(lines) - 1)
+
+    def hand_over(self, a, b, what):
+        """A thing passed across in the middle of a talk: a promise kept on the spot."""
+        import re
+        if not what.strip() or not +a.hands:
+            return ""
+        k = self.v._pick(a.hands, what)
+        if k not in what.lower() and k.split()[-1] not in what.lower():
+            return ""
+        m = re.search(r"\d+", what)
+        n = min(a.hands[k], int(m.group()) if m else 1)
+        a.hands[k] -= n
+        b.hands[k] += n
+        a.hands = +a.hands
+        a.tally["gave"] += 1
+        b.remember(self.v.t, f"{a.name} handed you {n} {k}.")
+        self.say(f"{'':>14}  {'':<8}  {a.name:<6}  -> hands {b.name} {n} {k}")
+        return f"hands {b.name} {n} {k}"
 
     def look_back(self, h):
         """On waking: what yesterday was, what the others are to it now, what it learned, today's plan."""
