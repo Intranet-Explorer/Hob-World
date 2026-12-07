@@ -316,3 +316,15 @@ three times with Moss standing beside it, which Moss could only answer with word
 "stealing to its face" and mostly fails (30% plus the health difference); an owner standing awake by its chest
 stops a thief three times in four ("slams the lid on your paw"). Day 2 runs with the snatch change; the chest
 change comes in on day 3.
+
+#### Saga3 day 2 (kept)
+
+Moss started the bridge to the far bank (its secret: honey there) and fed it its own rope and wood; Wick, Tallow
+and Pip all dug stone at the Mill, Wick and Tallow gave theirs to Moss, Moss gave Wick rope. Pip finished
+Tallow's lockbox for it (and smoked seven roots for winter). Then, at night, Pip snatched stone from sleeping
+Moss's and Tallow's paws six times and went to bed with thirty stone in its chest: the bridge's stone, in a
+thief's lockbox. Wick woke on day 3 with no food at all, again.
+
+Change: the sums did not add up. Four hobs burn about 70 food a day each; the Garden gave six roots a day for all
+of them. Now it ripens eight a day (up to sixteen), a raw root is worth 20 and a cooked one 40, so hunger comes
+from theft and winter rather than from the baseline. Day 3 restarted on this.

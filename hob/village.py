@@ -64,7 +64,7 @@ LEARNED = {"fish trap": "Now you know how to build a fish trap at the Stream.",
            "weaving": "Now you know how to weave a blanket out of six reeds."}
 
 FOOD = {"raw root": 20, "cooked root": 40, "berries": 10, "raw fish": 20, "cooked fish": 35, "smoked fish": 45,
-        "smoked root": 40, "mushroom": 0, "cooked mushroom": 30, "smoked mushroom": 40, "honey": 25,
+        "smoked root": 45, "mushroom": 0, "cooked mushroom": 30, "smoked mushroom": 40, "honey": 25,
         "rabbit": 15, "cooked rabbit": 45, "smoked rabbit": 50}
 ROTS = {"raw fish", "cooked fish", "berries", "mushroom", "cooked mushroom", "rabbit", "cooked rabbit"}
 RAW = {"raw root": ("cooked root", "smoked root"), "raw fish": ("cooked fish", "smoked fish"),
