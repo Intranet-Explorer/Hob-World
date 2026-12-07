@@ -95,8 +95,8 @@ SELVES = {
 
 SCHEMA = {"type": "object",
           "properties": {"thought": {"type": "string"}, "choice": {"type": "integer"}, "action": {"type": "string"},
-                         "words": {"type": "string"}, "plan": {"type": "string"}},
-          "required": ["thought", "choice", "action", "words", "plan"]}
+                         "words": {"type": "string"}},
+          "required": ["thought", "choice", "action", "words"]}
 REPLY = {"type": "object", "properties": {"thought": {"type": "string"}, "reply": {"type": "string"},
                                           "hand": {"type": "string"}},
          "required": ["thought", "reply", "hand"]}
@@ -104,9 +104,10 @@ LOOK = {"type": "object",
         "properties": {"yesterday": {"type": "string"},
                        "opinions": {"type": "object", "additionalProperties": {"type": "string"}},
                        "lessons": {"type": "array", "items": {"type": "string"}, "maxItems": 5},
-                       "want": {"type": "string"},
-                       "plan": {"type": "string"}},
-        "required": ["yesterday", "opinions", "lessons", "want", "plan"]}
+},
+        "required": ["yesterday", "opinions", "lessons"]}
+PICK = {"type": "object", "properties": {"thought": {"type": "string"}, "choice": {"type": "integer"}},
+        "required": ["thought", "choice"]}
 
 
 def make_hobs(selves=SELVES):
@@ -159,6 +160,13 @@ def mind_block(h, v):
     return "\n\n".join(out)
 
 
+def goal_name(g, h, v):
+    what, k = g
+    if what == "build":
+        return f"build {'your own ' + k if RECIPES[k].get('own') else 'the ' + k} ({RECIPES[k]['does'].rstrip('.').lower()})"
+    return f"make a {k}" if what == "make" else f"learn about {k} from the Almanac"
+
+
 def prompt(h, v, opts):
     lines = [WORLD, "", who(h, v), "",
              f"It is {clock(v.t)}, {part(v.t)}. The weather: {v.weather}. {v.season()} " + h.feel(),
@@ -169,8 +177,8 @@ def prompt(h, v, opts):
                 " It has no lock.")
              + (f" Your secret cache in the Woods: {things(h.cache)}." if h.cache else ""),
              "", mind_block(h, v)]
-    if h.plan:
-        lines += ["", f"Your plan: {h.plan}"]
+    if getattr(h, "goal", None):
+        lines += ["", f"What you are working toward: {goal_name(h.goal, h, v)}. The next step: {h.step}."]
     if h.health < 45 or h.food < 12:
         lines += ["", "Your body comes before anything else now. " + h.feel() + " Hobs die of hunger, cold and "
                   "sickness, and you are close to it: food, a warm hearth and sleep will save you; work will not."]
@@ -178,8 +186,7 @@ def prompt(h, v, opts):
     lines += ["", 'Answer with JSON: {"thought": one short sentence to yourself, "choice": the number of what you do, '
                   '"action": that action\'s words from the list, '
                   '"words": what you say out loud if you talk, what you give if you give, what you take if you take, '
-                  'or what you look up if you read the Almanac, otherwise "", '
-                  '"plan": "" to keep your plan, or a new plan in one sentence if it has changed}.']
+                  'or what you look up if you read the Almanac, otherwise "",}.']
     return "\n".join(lines)
 
 
@@ -280,6 +287,7 @@ class Run:
         v = self.v
         if h.place == "Hollow":
             v._check_chest(h)                     # a hob at home sees its own chest, and notices what is gone
+        self.set_goal(h)
         opts = v.options(h)
         self.flush_feed()                         # a body found just now is a moment before anything else
         p = prompt(h, v, opts)
@@ -305,7 +313,6 @@ class Run:
                          f"-> raises a paw and lets it drop")
                 return
             opt = (f"hit {named[0].name}", "hit", named[0], opt[3])
-        h.plan = " ".join(str(d.get("plan", "")).split())[:300] or h.plan
         place = h.place
         self.say(f"{clock(v.t):>14}  {place:<8}  {h.name:<6}  ({d.get('thought', '').strip()})")
         self._last_thought = d.get("thought", "")
@@ -359,7 +366,7 @@ class Run:
             others = [o.name for o in v.here(hearer) if o is not speaker and not o.asleep]
             p = "\n".join([who(hearer, v), "", f"It is {clock(v.t)}, {part(v.t)}. " + hearer.feel(), v.describe_place(hearer),
                            f"You carry: {things(hearer.hands)}. Your chest: {things(hearer.chest_seen)}.", "", mind_block(hearer, v),
-                           "", f"Your plan: {hearer.plan}" if hearer.plan else "",
+                           "", f"What you are working toward: {goal_name(hearer.goal, hearer, v)}." if getattr(hearer, "goal", None) else "",
                            "", f"Just now, at the {hearer.place}" + (f" (with {', '.join(others)} listening)" if others else "") + ":",
                            convo, "",
                            f'Answer with JSON: {{"thought": one sentence to yourself, "reply": what you say back to '
@@ -434,6 +441,31 @@ class Run:
         self.say(f"{'':>14}  {'':<8}  {a.name:<6}  -> hands {b.name} {n} {k}")
         return f"hands {b.name} {n} {k}"
 
+    def set_goal(self, h):
+        """The next step toward the hob's goal; a new goal only when the old one is reached, blocked, or stuck a day."""
+        v = self.v
+        step = v.next_step(h) if getattr(h, "goal", None) else None
+        if step != getattr(h, "step", None):
+            h.step, h.step_since = step, v.t
+        if step and not step.startswith("blocked") and v.t - h.step_since < 24 * 60:
+            return
+        why = ("" if not getattr(h, "goal", None) else f"You have done it: {goal_name(h.goal, h, v)}." if not step
+               else f"You are stuck on {goal_name(h.goal, h, v)}: {step}." if step.startswith("blocked")
+               else f"You have been stuck on {goal_name(h.goal, h, v)} for a day: {step}.")
+        menu = [g for g in v.goals(h) if g != getattr(h, "goal", None)]
+        p = "\n".join([WORLD, "", who(h, v), "", f"It is {clock(v.t)}. " + h.feel(),
+                       f"You carry: {things(h.hands)}. Your chest: {things(h.chest_seen)}.", "", mind_block(h, v), "",
+                       why + " Choose the one thing you will work toward now, step by step, until it is done:"]
+                      + [f"{i}. {goal_name(g, h, v)}" for i, g in enumerate(menu, 1)]
+                      + ["", 'Answer with JSON: {"thought": one sentence to yourself on why, "choice": its number}.'])
+        d = self.ask(h, p, PICK, "goal") or {}
+        n = d.get("choice")
+        h.goal = menu[n - 1] if isinstance(n, int) and 1 <= n <= len(menu) else menu[0]
+        h.step, h.step_since = v.next_step(h), v.t
+        self.say(f"{clock(v.t):>14}  {h.place:<8}  {h.name:<6}  ({str(d.get('thought', '')).strip()}) "
+                 f"SETS OUT TO: {goal_name(h.goal, h, v)}")
+        self.event(type="want", hob=h.name, place=h.place, text=f"sets out to {goal_name(h.goal, h, v)}")
+
     def look_back(self, h):
         """On waking: what yesterday was, what the others are to it now, what it learned, today's plan."""
         v = self.v
@@ -444,15 +476,11 @@ class Run:
                        "", "Projects in the village, as they stand now:\n" + ("\n".join(f"- {x.state()}" for x in v.projects) or "- none"),
                        "", "What you think of the others:\n" + "\n".join(f"- {n}: {o}" for n, o in h.opinions.items()),
                        "", "What you have learned:\n" + ("\n".join(f"- {x}" for x in h.lessons) or "- nothing yet"),
-                       "", f"What you have wanted most: {h.self_text['want']}.",
                        "", "What happened since you last looked back, oldest first:", mem, "",
                        'Look back. Answer with JSON: {"yesterday": two sentences on what happened and what it meant to '
                        'you, "opinions": {each other hob\'s name: a few words on what it is to you now, from what it '
                        'actually did}, "lessons": up to five things you have learned and will act on, each from '
-                       'something that happened (keep old ones that still hold; drop any the projects above show are no longer true), "want": "" if what you have wanted most still lies '
-                       'ahead of you; if you have it already, or it can no longer be had, what you want most now: '
-                       'something new you could work toward over days, from what has happened to you, "plan": what you will do today and why, in '
-                       'a sentence or two}.'])
+                       'something that happened (keep old ones that still hold; drop any the projects above show are no longer true),}.'])
         d = self.ask(h, p, LOOK, "look back")
         if not d:
             return
@@ -465,20 +493,11 @@ class Run:
         ls = [str(x).strip()[:200] for x in d.get("lessons") or [] if str(x).strip()]
         if ls:
             h.lessons = ls[:5]
-        if isinstance(d.get("plan"), str) and d["plan"].strip():
-            h.plan = d["plan"].strip()[:300]
-        w = str(d.get("want") or "").strip().rstrip(".")[:200]
-        if w and w.lower() != h.self_text["want"].lower():
-            h.self_text = dict(h.self_text, want=w)
-            h.new_want = True
-            self.say(f"{'':>14}  {'':<8}  {h.name:<6}  NOW WANTS: {w}")
-            self.event(type="want", hob=h.name, place=h.place, text=f"now wants {w}")
         h.memory = h.memory[-4:]
         self.say(f"{clock(v.t):>14}  {h.place:<8}  {h.name:<6}  LOOKS BACK: {d.get('yesterday', '')}")
         self.say(f"{'':>14}  {'':<8}  {'':<6}  thinks: " + "; ".join(f"{n}: {o}" for n, o in h.opinions.items()))
-        self.say(f"{'':>14}  {'':<8}  {'':<6}  plan: {h.plan}")
         self.event(type="look", hob=h.name, place=h.place, yesterday=d.get("yesterday", ""),
-                   opinions=dict(h.opinions), lessons=list(h.lessons), plan=h.plan)
+                   opinions=dict(h.opinions), lessons=list(h.lessons))
 
     def go(self, minutes=None, turns=None):
         """Run to the end of the last day, or until `minutes` of wall time or `turns` hob choices, whichever first."""
