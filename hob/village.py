@@ -305,17 +305,17 @@ class Village:
     def _body(self, h, m):
         hrs = m / 60
         if h.asleep:
-            h.food -= 2.5 * hrs
+            h.food -= 1.5 * hrs
             h.energy = min(100, h.energy + 12 * hrs)
             if is_night(self.t) and not (h.place == "Hollow" and self.fire > 0) \
                     and not (h.hands["blanket"] or (h.place == "Hollow" and h.chest["blanket"])):
                 h.chilled_night += m
         else:
-            h.food -= 5 * hrs
+            h.food -= 3.5 * hrs
             h.energy -= 4 * hrs
         if h.food <= 0:
             h.food = 0
-            self.hurt(h, 4 * hrs, "starved")
+            self.hurt(h, 2 * hrs, "starved")
         if h.sick:
             self.hurt(h, 0.5 * hrs, "a sickness")
         if h.energy <= 0 and not h.asleep:
@@ -366,7 +366,7 @@ class Village:
                 self.trap_fish = min(4, self.trap_fish + 1)
         else:
             self.weather = self.rng.choice(["clear", "clear", "rain", "cold"])
-            self.ripe = min(12, self.ripe + 4 + (2 if self.weather == "rain" else 0))
+            self.ripe = min(12, self.ripe + 6 + (2 if self.weather == "rain" else 0))
             self.berries = min(8, self.berries + 3)
             self.mushrooms = min(5, self.mushrooms + 2)
             if self.done("bridge"):

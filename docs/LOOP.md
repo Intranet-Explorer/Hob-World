@@ -154,3 +154,21 @@ lines); on resume the founders get their current selves; taking from your chest 
 who sees; sleep after 18:00 is the night's sleep. Eggs (lineage) are in from day 2: a hob in good health in the
 Hollow can lay one; it hatches on the second morning if the hearth burned that night, with a habit and its
 parent's words.
+
+#### Saga day 2 (branch A, kept as `docs/runs/saga-a`)
+
+Good: real cooperation. Wick cut reeds for Moss's fish trap and finished it; Tallow fetched stone with Wick and gave
+it to him; Pip started a bridge and talked the others into working on it ("I'll save you a fish from the trap if
+you two finish my bridge"). Tallow looked up "nail" and got finger nails, then said so in its own thought.
+
+Then two deaths. Pip hit starving Moss three times in its nook, meaning to wake it ("Just one more tap, Mossy");
+Moss: "I'm dying, Pip. Give the fish. Now." It died; nobody saw; Pip walked off to the Stream. Wick, whose chest
+Pip had emptied and whose roots Pip had dug, ate nothing but a berry, a mushroom and a raw fish in two days and
+starved in its nook on the night of day 2. Each death has a cause in the world, but two in two days is not rare,
+and the first came from having no way to wake someone.
+
+Changes: a "wake" option; one "hit someone here" option aimed by name, which says blows can kill a weak hob;
+stealing is labelled "steal"; bodies lie where they fall, show how they died, are found, can be buried in the
+Garden; a killer's prompt says what it did. Hunger is gentler (awake 3.5/h, asleep 1.5/h, starving costs 2
+health an hour) and the Garden ripens 6 a day, so want comes from theft and winter rather than from the start.
+Replaying from the day 2 morning as `runs/saga2`.
