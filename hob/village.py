@@ -594,7 +594,9 @@ class Village:
         for q in PLACES:
             if q != p and (q != "Far bank" or across) and (p != "Far bank" or across):
                 how = " on your raft" if "Far bank" in (p, q) and not self.done("bridge") else ""
-                add(f"go to the {q}{how} ({travel(p, q)} minutes)", "go", q, travel(p, q))
+                back = getattr(h, "came", None) == (q, p) and self.t - getattr(h, "came_at", -999) < 60
+                add(f"go to the {q}{how} ({travel(p, q)} minutes"
+                    + ("; you only just came from there" if back else "") + ")", "go", q, travel(p, q))
         if p == "Hollow" and not h.young and h.health >= 70 and h.food >= 50 and self.day() >= 2 \
                 and not any(e["parent"] == h.name for e in self.nest()) \
                 and not any(x.parent == h.name for x in self.hobs.values()) and len(self.alive()) < MAX_HOBS:
@@ -617,6 +619,7 @@ class Village:
         h.doing = label.split(" (")[0].split(": it holds")[0].split(". Say")[0].replace("your ", "its ").replace("you ", "it ")
         rng = self.rng
         if kind == "go":
+            h.came, h.came_at = (h.place, arg), t
             h.place = arg
             h.doing = f"arriving at the {arg}"
             self.see(h, f"arrive")
