@@ -194,8 +194,8 @@ def pick(opts, n, action):
 
 
 class Run:
-    def __init__(self, days=3, out=None, model=MODEL, seed=None, show=print, winter=None, resume=None):
-        self.v = pickle.loads(Path(resume).read_bytes()) if resume else Village(make_hobs(), seed, winter)
+    def __init__(self, days=3, out=None, model=MODEL, seed=None, show=print, winter=None, resume=None, hobs=None):
+        self.v = pickle.loads(Path(resume).read_bytes()) if resume else Village(make_hobs({n: SELVES[n] for n in hobs} if hobs else SELVES), seed, winter)
         self.resumed = bool(resume)
         for h in self.v.hobs.values():                   # the founders' selves as the code now has them
             if h.name in SELVES:
@@ -534,11 +534,13 @@ def main():
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--winter", type=int, default=None, help="the day winter comes")
+    ap.add_argument("--hobs", help="which founders, e.g. Wick,Pip (default: all four)")
     ap.add_argument("--minutes", type=float, default=None, help="stop after this much wall time")
     ap.add_argument("--turns", type=int, default=None, help="stop after this many hob choices")
     ap.add_argument("--resume", help="a dayN.pkl saved by an earlier run: go on from that morning")
     a = ap.parse_args()
-    Run(a.days, a.out, a.model, a.seed, show=None if a.quiet else print, winter=a.winter, resume=a.resume).go(a.minutes, a.turns)
+    Run(a.days, a.out, a.model, a.seed, show=None if a.quiet else print, winter=a.winter, resume=a.resume,
+        hobs=a.hobs.split(",") if a.hobs else None).go(a.minutes, a.turns)
 
 
 if __name__ == "__main__":
