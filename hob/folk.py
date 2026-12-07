@@ -13,7 +13,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 from .mind import HOST, MODEL, ask as _ask
-from .village import RECIPES, Hob, Village, clock, part, things
+from .village import NUMBER, RECIPES, Hob, Village, clock, part, things
 
 EXCHANGE = 4                        # lines in one conversation, counting the first
 RECENT = 12                         # memories shown in a prompt
@@ -121,9 +121,9 @@ def make_hobs(selves=SELVES):
 
 def who(h, v):
     s = h.self_text
-    names = ", ".join(n for n in v.hobs)
-    return (f"You are {h.name}, a hob: a small furry villager about the size of a cat. Four hobs live in this "
-            f"village: {names}. {s['habits']} {VOICE} {s['voice']} What you want most: {s['want']}. "
+    n = len(v.alive())
+    return (f"You are {h.name}, a hob: a small furry villager about the size of a cat. {NUMBER[n].capitalize()} hobs "
+            f"live in this village: {', '.join(x.name for x in v.alive())}. {s['habits']} {VOICE} {s['voice']} What you want most: {s['want']}. "
             f"Your secret, which you keep: {s['secret']}")
 
 
@@ -248,9 +248,10 @@ class Run:
                 self.event(type="dawn", text=text)
                 if self.out:                             # each morning is kept, so a run can go on from it
                     (self.out / f"day{self.v.day()}.pkl").write_bytes(pickle.dumps(self.v))
-            elif "DIES" in text or "collapse" in text:
+            elif "DIES" in text or "collapse" in text or "HATCHES" in text or "EGG LOST" in text:
                 self.say(f"{clock(t):>14}  {place:<8}  {name:<6}  ** {text}")
-                self.event(type="death" if "DIES" in text else "collapse", hob=name, place=place, text=text)
+                self.event(type="death" if "DIES" in text else "hatch" if "HATCHES" in text
+                           else "egg" if "EGG" in text else "collapse", hob=name, place=place, text=text)
         self.fed = len(self.v.feed)
 
     def choose(self, h):

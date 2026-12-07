@@ -37,7 +37,6 @@
   #map .place rect { stroke: var(--line); stroke-width: 1.5; }
   #map .place text { font: 600 13px var(--ui); fill: var(--ink); }
   #map .place .sub { font: 11px var(--ui); fill: var(--soft); font-weight: 400; }
-  #map .tok { transition: transform .8s cubic-bezier(.4,0,.2,1); }
   #map .tok text { font: 700 12px var(--ui); fill: #fff; text-anchor: middle; }
   #map .tok.asleep circle { opacity: .45; }
   #map .tok.dead circle { fill: #777 !important; }
@@ -77,7 +76,8 @@
   .dawn { border-left: 0 !important; text-align: center; color: var(--soft); font: 600 13px var(--ui); letter-spacing: .04em; padding: 10px 0 !important; }
   .look { background: var(--panel); border-radius: 0 8px 8px 0; padding: 8px 12px !important; }
   .look ul { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
-  .death .stage { color: var(--bad); font-size: 16px; }
+  .death .stage, .egg .stage { color: var(--bad); font-size: 16px; }
+  .hatch .stage { color: var(--good); font-size: 16px; }
   .empty { color: var(--soft); padding: 30px 0; }
 </style>
 </head>
@@ -126,7 +126,8 @@ const PLACES = {
   "Stream":   {x: 420, y: 128, w: 96,  h: 216, fill: "--water", sub: "reeds, clay, fish"},
   "Far bank": {x: 530, y: 128, w: 96,  h: 216, fill: "--far",   sub: "?"},
 };
-const HOBS = ["Wick", "Tallow", "Moss", "Pip"];
+let HOBS = ["Wick", "Tallow", "Moss", "Pip"];
+const SPARE = ["#b5523b", "#3b6fb5", "#9a8a1c", "#2f8f6f", "#b53b7d", "#6b6b6b"];
 const THEM = new Set(["steal", "give", "hit", "raid", "trap", "start", "lookup", "hide", "craft"]);
 let events = [], pos = 0, run = "", filter = "them", timer = null, live = true;
 const $ = id => document.getElementById(id);
@@ -136,8 +137,16 @@ function drawPlaces() {
   $("places").innerHTML = Object.entries(PLACES).map(([n, p]) =>
     `<g class="place"><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="10" fill="var(${p.fill})"></rect>
      <text x="${p.x + 10}" y="${p.y + 20}">${n}</text><text class="sub" x="${p.x + 10}" y="${p.y + 35}">${p.sub}</text></g>`).join("");
-  $("toks").innerHTML = HOBS.map(h => `<g class="tok" id="tok-${h}"><circle r="15" fill="var(--${h})"></circle>
-     <text y="4">${h[0]}</text><text class="zz" x="0" y="-19" text-anchor="middle"></text></g>`).join("");
+  $("toks").innerHTML = "";
+  HOBS.forEach(tok);
+}
+
+function tok(h) {
+  if (document.getElementById("tok-" + h)) return;
+  if (!getComputedStyle(document.documentElement).getPropertyValue("--" + h).trim())
+    document.documentElement.style.setProperty("--" + h, SPARE[HOBS.indexOf(h) % SPARE.length]);
+  $("toks").insertAdjacentHTML("beforeend", `<g class="tok" id="tok-${h}"><circle r="15" fill="var(--${h})"></circle>
+     <text y="4">${h[0]}</text><text class="zz" x="0" y="-19" text-anchor="middle"></text></g>`);
 }
 
 function hourOf(clock) { const m = /(\d\d):(\d\d)/.exec(clock || ""); return m ? +m[1] + m[2] / 60 : 12; }
@@ -151,13 +160,14 @@ function show() {
   const h = hourOf(e.clock);
   document.body.classList.toggle("night", h >= 21 || h < 6);
   $("glow").setAttribute("opacity", e.village.fire > 0 ? 0.18 : 0);
+  for (const n of Object.keys(e.hobs)) if (!HOBS.includes(n)) { HOBS.push(n); tok(n); }
   const at = {};
   for (const n of HOBS) {
     const s = e.hobs[n]; if (!s) continue;
     const p = PLACES[s.place], k = at[s.place] = (at[s.place] || 0) + 1;
     const x = p.x + 28 + ((k - 1) % 3) * 40, y = p.y + 62 + Math.floor((k - 1) / 3) * 40;
     const g = $("tok-" + n);
-    g.style.transform = `translate(${x}px, ${y}px)`;
+    g.setAttribute("transform", `translate(${x} ${y})`);
     g.classList.toggle("asleep", s.asleep); g.classList.toggle("dead", !!s.dead);
     g.querySelector(".zz").textContent = s.dead ? "dead" : s.asleep ? "z z" : "";
   }
@@ -186,14 +196,14 @@ function lastLook(n) {
 
 function keep(e) {
   if (filter === "all" || e.type !== "act") return true;
-  return THEM.has(e.kind) || /finish it/.test(e.result);
+  return THEM.has(e.kind) || e.kind === "lay" || /finish it/.test(e.result);
 }
 
 function item(e, i) {
   const now = i === pos ? " now" : "";
   if (e.type === "dawn") return `<li class="dawn">${esc(e.text.replace("DAWN, ", "— ").replace(/\.$/, ""))} —</li>`;
-  if (e.type === "death" || e.type === "collapse")
-    return `<li class="death${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="who">${e.hob}</span> <span class="where">at the ${esc(e.place)}</span><p class="stage">${esc(e.text.replace("DIES", "dies"))}</p></li>`;
+  if (["death", "collapse", "hatch", "egg"].includes(e.type))
+    return `<li class="${e.type}${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="who">${e.hob}</span> <span class="where">at the ${esc(e.place)}</span><p class="stage">${esc(e.text.replace("DIES", "dies").replace("HATCHES:", "hatches,").replace("EGG LOST: ", ""))}</p></li>`;
   if (e.type === "look") return `<li class="look${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="who">${e.hob} looks back</span>
       <p class="aside" style="font-style:normal">${esc(e.yesterday)}</p>
       <ul>${Object.entries(e.opinions).map(([k, v]) => `<li><b>${k}</b>: ${esc(v)}</li>`).join("")}</ul>

@@ -41,7 +41,8 @@ class Village_(unittest.TestCase):
         v, wick, *_ = village()
         pr = Project("smokehouse", "Wick")
         v.projects.append(pr)
-        self.assertIsNone(opt(v, wick, "work", pr))           # nothing in it yet, nothing in hand
+        wick.chest.clear()
+        self.assertIsNone(opt(v, wick, "work", pr))           # nothing in it yet, nothing in hand or chest
         wick.hands = Counter(wood=4, stone=4)                  # 8 of 11 pieces: 8 of 11 parts of 8 hours
         for _ in range(4):
             o = opt(v, wick, "work", pr)
@@ -63,6 +64,49 @@ class Village_(unittest.TestCase):
             h.asleep, h.busy_until = True, 10 ** 9
         v.advance(6 * 24 * 60)
         self.assertEqual(wick.dead, "starved")
+
+
+class Learned(unittest.TestCase):
+    def test_a_blanket_keeps_the_cold_off(self):
+        v, wick, tallow, *_ = village()
+        wick.hands["blanket"] = 1
+        for h in (wick, tallow):
+            h.asleep, h.busy_until = True, 10 ** 9
+        v.advance(23 * 60)                                     # to 05:00, the night with no fire
+        self.assertEqual(wick.chilled_night, 0)
+        self.assertGreater(tallow.chilled_night, 5 * 60)
+
+    def test_only_the_raft_owner_crosses(self):
+        v, wick, tallow, moss, pip = village()
+        pr = Project("raft", "Moss")
+        pr.done = True
+        v.projects.append(pr)
+        moss.place = pip.place = "Stream"
+        self.assertTrue(any(o[1] == "go" and o[2] == "Far bank" for o in v.options(moss)))
+        self.assertFalse(any(o[1] == "go" and o[2] == "Far bank" for o in v.options(pip)))
+
+
+class Eggs(unittest.TestCase):
+    def test_a_warm_egg_hatches_with_its_parents_words(self):
+        v, wick, *_ = village()
+        v.advance(24 * 60)                                     # day 2
+        wick.food, wick.health = 90, 100
+        v.do(wick, opt(v, wick, "lay"), "Bramble: keep the fire in")
+        v.fire = 10 ** 6
+        v.advance(v.t + 2 * 24 * 60)
+        self.assertIn("Bramble", v.hobs)
+        self.assertIn("keep the fire in", v.hobs["Bramble"].self_text["habits"])
+        self.assertEqual(v.hobs["Bramble"].parent, "Wick")
+
+    def test_cold_egg(self):
+        v, wick, *_ = village()
+        v.advance(24 * 60)
+        wick.food, wick.health = 90, 100
+        v.do(wick, opt(v, wick, "lay"), "Nettle")
+        v.fire = 0
+        v.advance(v.t + 2 * 24 * 60)
+        self.assertNotIn("Nettle", v.hobs)
+        self.assertIn("went cold", " ".join(m for _, m in wick.memory))
 
 
 if __name__ == "__main__":

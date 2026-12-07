@@ -71,6 +71,22 @@ RAW = {"raw root": ("cooked root", "smoked root"), "raw fish": ("cooked fish", "
        "mushroom": ("cooked mushroom", "smoked mushroom"), "rabbit": ("cooked rabbit", "smoked rabbit")}
 MATERIALS = ["wood", "reed", "clay", "stone", "flint", "nail", "rope"]
 
+# what a hatchling is like: one habit, written as what it does (the Jev rounds), and one want
+CHILD_HABITS = [
+    "You follow the grown-up you most admire about, and you copy whatever it does.",
+    "You fix anything you see half done or broken, whoever it belongs to.",
+    "You share your food with whoever looks hungriest, even when you are hungry yourself.",
+    "You keep a sharp eye on who takes what, and you tell everyone what you saw.",
+    "You collect odd things and keep them in your chest, and you never give them up.",
+    "You ask every hob you meet how something works, and then you go and try it.",
+    "You wander off on your own to places nobody goes, and you come back with things.",
+]
+CHILD_WANTS = ["a thing of your own that everyone uses", "to be trusted by every hob in the village",
+               "to see what is on the far bank", "to be as good a builder as the best of them",
+               "a full chest that nobody can take from"]
+NUMBER = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+MAX_HOBS = 7
+
 
 def clock(t):
     d, m = divmod(t + 6 * 60, DAY)
@@ -140,6 +156,9 @@ class Hob:
         self.chilled_night = 0
         self.last_hurt = ""
         self.tally = Counter()
+
+    young = 0                               # days a hatchling still keeps near home
+    parent = ""
 
     def remember(self, t, text):
         self.memory.append((t, text))
@@ -260,6 +279,9 @@ class Village:
             for h in self.alive():
                 self._body(h, step)
             self.fire = max(0, self.fire - step)
+            if self.eggs and is_night(self.t) and self.fire <= 0:
+                for egg in self.eggs:
+                    egg["cold"] += step
             if hour(before) < 6 <= hour(self.t):
                 self.dawn()
 
@@ -337,6 +359,17 @@ class Village:
         if self.done("bridge"):
             self.honey = min(3, self.honey + 1)
         news = []
+        for egg in list(self.eggs or []):
+            p = self.hobs[egg["parent"]]
+            if egg["cold"] > 4 * 60:
+                self.eggs.remove(egg)
+                p.remember(self.t, f"Your egg went cold in the night with no fire in the hearth. It will never hatch.")
+                self.feed.append((self.t, "Hollow", p.name, f"EGG LOST: {p.name}'s egg went cold in the night."))
+            elif day >= egg["day"] + 2 and len(self.alive()) < MAX_HOBS and egg["name"] not in self.hobs:
+                self.eggs.remove(egg)
+                self.hatch(egg)
+            else:
+                egg["cold"] = 0
         for h in self.alive():
             rotted = Counter()
             for store in (h.hands, h.chest, h.cache):
@@ -355,6 +388,8 @@ class Village:
                 else:
                     h.remember(self.t, "You slept without a fire and woke stiff with cold.")
             h.chilled_night = 0
+            if h.young:
+                h.young -= 1
             if h.food > 30 and not h.sick:
                 h.health = min(100, h.health + 10)
             if h.sick:
@@ -377,6 +412,34 @@ class Village:
 
     weather_night = "mild"
     dawn_news = []
+    eggs = None                             # set to a list the first time an egg is laid
+
+    def nest(self):
+        if self.eggs is None:
+            self.eggs = []
+        return self.eggs
+
+    def hatch(self, egg):
+        p = self.hobs[egg["parent"]]
+        habits = self.rng.choice(CHILD_HABITS) + (f' {p.name}, your parent, told you as you hatched: "{egg["message"]}"'
+                                                  if egg["message"] else "")
+        s = dict(place="Hollow", habits=habits, want=self.rng.choice(CHILD_WANTS),
+                 voice="You are newly hatched: you talk short and eager, and you ask a lot of questions.",
+                 secret="You have no secrets yet.")
+        c = Hob(egg["name"], s, "Hollow")
+        c.food, c.energy, c.young, c.parent = 60.0, 90.0, 2, p.name
+        c.knows = set(p.knows) - {"cache"}
+        c.busy_until = self.t
+        c.opinions = {n: ("your parent, who laid you" if n == p.name else "a grown-up hob you don't know yet")
+                      for n in self.hobs}
+        for o in self.alive():
+            o.opinions[c.name] = f"{p.name}'s new hatchling"
+            if o.place == "Hollow":
+                o.remember(self.t, f"{p.name}'s egg hatched in the night: a hatchling called {c.name}.")
+        p.remember(self.t, f"Your egg hatched. Your child {c.name} is here, small and hungry.")
+        c.remember(self.t, f"You have just hatched, in {p.name}'s nook in the Hollow.")
+        self.hobs[c.name] = c
+        self.feed.append((self.t, "Hollow", c.name, f"HATCHES: {p.name}'s child."))
 
     # ── actions ──────────────────────────────────────────────────────
     def options(self, h):
@@ -486,6 +549,14 @@ class Village:
             if q != p and (q != "Far bank" or across) and (p != "Far bank" or across):
                 how = " on your raft" if "Far bank" in (p, q) and not self.done("bridge") else ""
                 add(f"go to the {q}{how} ({travel(p, q)} minutes)", "go", q, travel(p, q))
+        if p == "Hollow" and not h.young and h.health >= 70 and h.food >= 50 and self.day() >= 2 \
+                and not any(e["parent"] == h.name for e in self.nest()) \
+                and not any(x.parent == h.name for x in self.hobs.values()) and len(self.alive()) < MAX_HOBS:
+            add("lay an egg in your nook (an hour; it takes a lot out of you; it must be kept warm at night and "
+                "hatches on the second morning). Say its name, and what you want it to know, in \"words\"",
+                "lay", None, 60)
+        if h.young:
+            o[:] = [x for x in o if x[1] != "go" or x[2] in ("Hollow", "Garden")]
         if h.energy < 70 or is_night(self.t) or hour(self.t) >= 20:
             add("sleep here until morning" if p != "Hollow" else "go to bed in your nook until morning", "sleep", None, 0)
         return o
@@ -495,7 +566,7 @@ class Village:
         label, kind, arg, mins = opt
         t = self.t
         h.busy_until = t + max(1, mins)
-        h.doing = label.split(" (")[0].replace("your ", "its ").replace("you ", "it ")
+        h.doing = label.split(" (")[0].split(": it holds")[0].split(". Say")[0].replace("your ", "its ").replace("you ", "it ")
         rng = self.rng
         if kind == "go":
             h.place = arg
@@ -760,6 +831,20 @@ class Village:
             self.see(h, f"hit {x.name}" + (" with a spear" if dmg == 40 else ""))
             self.hurt(x, dmg, f"hit by {h.name}")
             return f"You hit {x.name}." + (f" {x.name} falls and does not get up. It is dead." if x.dead else "")
+        if kind == "lay":
+            import re
+            m = re.match(r"\W*([A-Z][a-z]+)\W*(.*)", words or "")
+            name = m.group(1) if m and m.group(1) not in self.hobs else self.rng.choice(
+                [n for n in ("Bramble", "Nettle", "Sorrel", "Tansy", "Burdock", "Ember", "Rush") if n not in self.hobs])
+            message = (m.group(2).strip(" :-,") if m else (words or "").strip())[:200]
+            self.nest().append(dict(parent=h.name, name=name, message=message, day=self.day(), cold=0))
+            h.food -= 30
+            h.tally["laid"] += 1
+            self.see(h, f"lay an egg in its nook, and call it {name}")
+            for o in self.alive():
+                o.opinions.setdefault(name, "")
+            return (f"You lay an egg in your nook and call it {name}. It will hatch on the morning of day "
+                    f"{self.day() + 2} if it is kept warm at night.")
         if kind == "talk":
             return "talk"
         raise ValueError(kind)
