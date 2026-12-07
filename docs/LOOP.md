@@ -372,3 +372,16 @@ Changes, in from day 6:
   on day 6 Pip still had "I must build a smokehouse before day 7" and "I need nails for a lockbox", both done on
   day 1, and Wick and Pip set out to build the finished smokehouse again.
 - The Almanac option names what the hob could still learn there (fish trap, mushrooms, raft, snare, weaving).
+
+#### Saga3 day 6 (kept)
+
+The last day before winter. Everyone dug and smoked roots; Moss gave Tallow four roots ("I keep to myself when I'm
+ill"); Pip moved the common woodpile into its own lockbox three wood at a time (sixteen by evening) and hit
+Tallow; Wick stood up for Tallow ("Tallow's ribs are bad enough. Leave him be, or I'll fix it.") and threatened
+Pip ("Back off, thief, or I'll finish the job myself."). At 17:38 Pip took three wood from sleeping Wick's paws
+with Tallow watching. At 19:04 Wick, full and well, thinking "ensure the hearth burns long enough to hatch a new
+worker", laid an egg and called it Cinder.
+
+First test of the new want on day 7: Wick woke wanting "To teach Cinder to guard the hearth so I can sleep
+safely". Pip's paraphrased want went back to its own ("the fullest chest in the Hollow"). The first take from a
+sleeper's paws on day 7 woke Moss: "Get your claw off my wood, Pip. We're done."
