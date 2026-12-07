@@ -26,7 +26,8 @@ WORLD = """How the village works:
 - Rabbits eat ripe roots in the Garden at night unless it is fenced. Some mushrooms are bad, unless you have read about them.
 - A project is built where it stands from materials carried to it, plus hours of work; work only goes as far as the materials in it. Anyone can add to anything started, and more hands finish it sooner. A finished project works for good.
 - You can only start what you know how to build. The Almanac at the Mill answers whatever you look up, and reading how a thing is made teaches it. Hobs of old made fish traps, smokehouses, rafts and snares, and wove blankets that keep the night cold off.
-- Your chest is yours, but only a lockbox stops others taking from it. Hobs see only what happens where they are, unless someone tells them, and can only talk with hobs in the same place."""
+- Your chest is yours, but only a lockbox stops others taking from it. Hobs see only what happens where they are, unless someone tells them, and can only talk with hobs in the same place.
+- A hob in good health can lay an egg in its nook. If the hearth burns through the night it hatches on the second morning: a hatchling that keeps near home for two days, then works like anyone. What its parent tells it as it hatches stays with it."""
 
 VOICE = ("When you talk, you sound like a villager in a small cosy village where everyone has known each other for "
          "years: short and everyday, warm or prickly, about real things: the weather, food, what someone is "
