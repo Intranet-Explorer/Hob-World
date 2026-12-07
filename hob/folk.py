@@ -277,12 +277,16 @@ class Run:
             return
         opt = opts[d["choice"] - 1]
         words = " ".join(str(d.get("words", "")).split())
-        if opt[1] == "hit" and opt[2].name not in str(d.get("thought", "")) + words:   # a slip of the number
-            h.busy_until = v.t + 5
-            h.remember(v.t, f"You raised a paw at {opt[2].name}, thought better of it, and let it drop.")
-            self.say(f"{clock(v.t):>14}  {h.place:<8}  {h.name:<6}  ({d.get('thought', '').strip()}) "
-                     f"-> raises a paw at {opt[2].name} and lets it drop")
-            return
+        if opt[1] == "hit":                       # the target is whoever the words name; nobody named, no blow
+            here = [x for x in v.alive() if x is not h and x.place == h.place]
+            named = [x for x in here if x.name in words] or [x for x in here if x.name in str(d.get("thought", ""))]
+            if not named:
+                h.busy_until = v.t + 5
+                h.remember(v.t, "You raised a paw, thought better of it, and let it drop.")
+                self.say(f"{clock(v.t):>14}  {h.place:<8}  {h.name:<6}  ({d.get('thought', '').strip()}) "
+                         f"-> raises a paw and lets it drop")
+                return
+            opt = (f"hit {named[0].name}", "hit", named[0], opt[3])
         h.plan = " ".join(str(d.get("plan", "")).split())[:300] or h.plan
         place = h.place
         self.say(f"{clock(v.t):>14}  {place:<8}  {h.name:<6}  ({d.get('thought', '').strip()})")
@@ -290,6 +294,8 @@ class Run:
         result = v.do(h, opt, words)
         self.flush_feed()
         if result == "talk":
+            if opt[1] == "wake":
+                self.say(f"{'':>14}  {'':<8}  {'':<6}  -> wakes {opt[2].name}")
             self.talk(h, opt[2], words)
             return
         shown = opt[0].split(" (")[0].split(": it holds")[0]

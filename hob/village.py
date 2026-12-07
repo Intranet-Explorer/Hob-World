@@ -486,7 +486,7 @@ class Village:
                 if watch else "nobody else is here: nobody will see"
             for x in self.hobs.values():
                 if x is not h and x.chest and not self.locked(x):
-                    add(f"take from {x.name}'s chest: it holds {things(x.chest)}. Say which thing in \"words\" "
+                    add(f"steal from {x.name}'s chest: it holds {things(x.chest)}. Say which thing in \"words\" "
                         f"({eyes})", "steal", x, 10)
             for k in ("wood",):
                 if self.woodpile and not h.hands[k]:
@@ -547,7 +547,11 @@ class Village:
                     n = 1 if k in FOOD else min(h.hands[k], 3)
                     add(f"give {x.name} {n} {k}", "give", (x, k, n), 5)
         for x in others:
-            add(f"hit {x.name}" + (" with your spear" if h.hands["spear"] else "") + " (say why in \"words\")", "hit", x, 5)
+            if x.asleep:
+                add(f"wake {x.name} (say what to it in \"words\")", "wake", x, 5)
+        if others:
+            add("hit someone here" + (" with your spear" if h.hands["spear"] else "")
+                + ": say who, and why, in \"words\"", "hit", None, 5)
         across = self.done("bridge") or self.raft(h)
         for q in PLACES:
             if q != p and (q != "Far bank" or across) and (p != "Far bank" or across):
@@ -849,6 +853,11 @@ class Village:
                 o.opinions.setdefault(name, "")
             return (f"You lay an egg in your nook and call it {name}. It will hatch on the morning of day "
                     f"{self.day() + 2} if it is kept warm at night.")
+        if kind == "wake":
+            arg.asleep, arg.busy_until = False, t
+            arg.remember(t, f"{h.name} woke you.")
+            self.see(h, f"wake {arg.name}")
+            return "talk"
         if kind == "talk":
             return "talk"
         raise ValueError(kind)
