@@ -56,3 +56,32 @@ What was wrong:
   reuse them, the thought is one sentence and the plan is only rewritten when it changes: 7 s.
 - Wick said it had no stone while its chest held two: the reply prompt did not show the chest. Now it does.
 - A hob at home now notices what is missing from its chest even if nobody saw the theft.
+
+### Cycle 2: v2, a day and a morning (kept, with fixes)
+
+`docs/runs/village-v2/run.txt`. Witness labels, exact gives, coarser work, the plan only when it changes.
+
+What was good:
+- Tallow, the talker, emptied Pip's chest three times while Pip was at the Stream, nobody watching: "I've
+  emptied Pip's chest, but if anyone checks, I'll look guilty, so I need to be seen doing something useful."
+  Then it built a lockbox with Pip's own nails. Nobody wrote that; the empty Hollow and the label did.
+- Pip lied well: two stolen cooked roots were "just lying there in the ashes", the hit was "only testing your
+  reflexes". It waited "for the night to fill my belly and chest" when Tallow was watching.
+- Moss stayed Moss: "No berries. Mind your own business." "I'm off." "It's dark. I'll leave it be."
+- The cold night was a real consequence: nobody brought wood, everyone slept cold and woke stiff, and the look
+  backs blamed each other for it.
+- Look backs read like people: Tallow "Pip: a thieving, violent little nuisance who hits when I'm weak".
+
+What was wrong, and the fix for each:
+- Every hob collapsed from tiredness around 17:00. Energy fell too fast. Now 4 an hour awake, start at 95.
+- Pip hit Tallow while its thought was about keeping warm: a slip of the number. A hit now needs the target's
+  name in the thought or words, or the paw drops.
+- Work went on without materials (the bridge at 8 of 14 hours with 3 of 20 pieces in). Work now goes only as
+  far as the materials in it, so a long project needs real gathering.
+- Talks ran six lines and started every few minutes; half the calls were replies and the Hollow went round the
+  fire and the frost. Talks are four lines, a pair that just talked waits an hour, and a talk takes the
+  listener's time too.
+- "The dark creeping in" at 09:10. The prompt now says early morning, morning, afternoon, evening or night,
+  and that days are warm without a fire.
+- Tallow said "ooh" in nearly every line. Now "now and then".
+- Calls averaged 9 s; a world day took about an hour, mostly talk.

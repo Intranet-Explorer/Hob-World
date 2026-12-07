@@ -11,26 +11,27 @@ from collections import Counter
 from pathlib import Path
 
 from .mind import HOST, MODEL, ask as _ask
-from .village import (FOOD, PLACES, RECIPES, Hob, Project, Village, clock, hour, is_night, things)
+from .village import FOOD, PLACES, RECIPES, Hob, Project, Village, clock, hour, is_night, part, things
 
-EXCHANGE = 6                        # lines in one conversation, counting the first
+EXCHANGE = 4                        # lines in one conversation, counting the first
 RECENT = 16                         # memories shown in a prompt
 DAYS_KEPT = 3                       # day summaries shown
 
 WORLD = """How the village works:
 - You need food every day. Roots dug in the Garden keep forever. Fish, berries and mushrooms go bad overnight. Cooked food fills you twice as much as raw, and cooking needs the fire in the Hollow.
-- Nights are cold. Sleeping in the Hollow with the hearth lit keeps you well; a night away from the fire makes you stiff, and a freezing night can make you sick. One wood burns three hours.
+- Days are warm enough without a fire; the fire is for cooking and for the night. Nights are cold. Sleeping in the Hollow with the hearth lit keeps you well; a night away from the fire makes you stiff, and a freezing night can make you sick. One wood burns three hours.
 - Rabbits eat ripe roots in the Garden every night unless it is fenced.
 - Some mushrooms are bad. You can't tell which unless you have read about mushrooms.
-- A project is built where it stands, from materials carried to it, and with hours of work. Anyone can put materials in or work on anything that has been started, and it is done sooner with more hands. A finished project does its job for good.
+- A project is built where it stands, from materials carried to it, and with hours of work. Work can only go as far as the materials put in: half the materials, half the work. Anyone can put materials in or work on anything that has been started, and it is done sooner with more hands. A finished project does its job for good.
 - You can only start building a thing you know how to build. The Almanac at the Mill tells you about anything you look up, and reading how a thing is made teaches you to make it.
 - What is in your chest is yours. Nothing stops anyone taking from another's chest except a lockbox. Hobs see what is done where they are, and nothing else, unless someone tells them.
 - You can only talk with hobs in the same place. Anyone else there hears it too."""
 
 VOICE = ("When you talk, you sound like a villager in a small cosy village where everyone has known each other for "
          "years: short and everyday, warm or prickly, about real things: the weather, food, what someone is "
-         "building, who did what, what you need. One or two sentences. No speeches, no grand words, and never "
-         "words like 'survival', 'resources' or 'efficient'.")
+         "building, who did what, what you need. One or two short sentences, never more than 25 words. Don't repeat "
+         "what was already said. No speeches, no grand words, and never words like 'survival', 'resources' or "
+         "'efficient'.")
 
 SELVES = {
     "Wick": dict(
@@ -51,7 +52,7 @@ SELVES = {
         habits="You talk. You go to whoever is nearest and tell them the latest thing you have seen or heard, and you ask "
                "everyone what they are up to. You trade favours for news. When you work, you work next to someone so "
                "you can chat.",
-        voice="You are warm and nosy, you exaggerate a little, and you start things with \"ooh\" or \"listen, listen\".",
+        voice="You are warm and nosy, you exaggerate a little, and now and then you start with \"ooh\" or \"listen, listen\".",
         want="to be the one everybody comes to first, for news and for help",
         secret="You are scared of the Woods after dark and never go there at night, though you say you are busy.",
         knows=set(),
@@ -147,7 +148,7 @@ def mind_block(h, v):
 
 def prompt(h, v, opts):
     lines = [WORLD, "", who(h, v), "",
-             f"It is {clock(v.t)}. The weather: {v.weather}. " + ("It is night. " if is_night(v.t) else "") + h.feel(),
+             f"It is {clock(v.t)}, {part(v.t)}. The weather: {v.weather}. " + h.feel(),
              v.describe_place(h),
              f"You carry: {things(h.hands)}. Your chest in the Hollow"
              + (f": {things(h.chest)}." if h.place == "Hollow" else f", when you last looked: {things(h.chest_seen)}.")
@@ -227,6 +228,12 @@ class Run:
             return
         opt = opts[d["choice"] - 1]
         words = " ".join(str(d.get("words", "")).split())
+        if opt[1] == "hit" and opt[2].name not in str(d.get("thought", "")) + words:   # a slip of the number
+            h.busy_until = v.t + 5
+            h.remember(v.t, f"You raised a paw at {opt[2].name}, thought better of it, and let it drop.")
+            self.say(f"{clock(v.t):>14}  {h.place:<8}  {h.name:<6}  ({d.get('thought', '').strip()}) "
+                     f"-> raises a paw at {opt[2].name} and lets it drop")
+            return
         h.plan = " ".join(str(d.get("plan", "")).split())[:300] or h.plan
         place = h.place
         self.say(f"{clock(v.t):>14}  {place:<8}  {h.name:<6}  ({d.get('thought', '').strip()})")
@@ -253,7 +260,7 @@ class Run:
         while len(lines) < EXCHANGE and not hearer.dead and not hearer.asleep:
             convo = "\n".join(f'{"You" if n == hearer.name else n}: "{w}"' for n, w in lines)
             others = [o.name for o in v.here(hearer) if o is not speaker and not o.asleep]
-            p = "\n".join([who(hearer, v), "", f"It is {clock(v.t)}. " + hearer.feel(), v.describe_place(hearer),
+            p = "\n".join([who(hearer, v), "", f"It is {clock(v.t)}, {part(v.t)}. " + hearer.feel(), v.describe_place(hearer),
                            f"You carry: {things(hearer.hands)}. Your chest: {things(hearer.chest_seen)}.", "", mind_block(hearer, v),
                            "", f"Your plan: {hearer.plan}" if hearer.plan else "",
                            "", f"Just now, at the {hearer.place}" + (f" (with {', '.join(others)} listening)" if others else "") + ":",
@@ -277,8 +284,11 @@ class Run:
             if o is not b and not o.asleep:
                 o.remember(v.t, f"You overheard {a.name} and {b.name}: {text}")
         v.feed.append((v.t, a.place, a.name, f"talks with {b.name}"))
+        v.talked[frozenset((a.name, b.name))] = v.t
         a.busy_until = v.t + 5 * len(lines)
         a.doing = f"talking with {b.name}"
+        if len(lines) > 1 and not b.asleep:                  # a talk takes the listener's time too
+            b.busy_until += 3 * (len(lines) - 1)
 
     def look_back(self, h):
         """On waking: what yesterday was, what the others are to it now, what it learned, today's plan."""

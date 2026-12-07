@@ -40,7 +40,7 @@ RECIPES = {
     "smokehouse": dict(place="Hollow", needs={"wood": 4, "stone": 4, "clay": 3}, hours=8, learn=True,
                        does="Fish, roots and mushrooms smoked in it never go bad and fill you more."),
     "bridge": dict(place="Stream", needs={"wood": 12, "rope": 4, "stone": 4}, hours=14, learn=False,
-                   does="Anyone can cross to the far bank: honey, a big berry thicket."),
+                   does="Anyone can cross to the far bank, which nobody has ever reached."),
     "lockbox": dict(place="Hollow", needs={"wood": 3, "nail": 2}, hours=3, learn=False, own=True,
                     does="Nobody but its owner can take from the owner's chest."),
 }
@@ -58,6 +58,12 @@ MATERIALS = ["wood", "reed", "clay", "stone", "flint", "nail", "rope"]
 def clock(t):
     d, m = divmod(t + 6 * 60, DAY)
     return f"day {d + 1}, {m // 60:02d}:{m % 60:02d}"
+
+
+def part(t):
+    h = hour(t)
+    return ("early morning" if 6 <= h < 9 else "morning" if h < 12 else "afternoon" if 12 <= h < 17
+            else "evening" if 17 <= h < 21 else "night")
 
 
 def hour(t):
@@ -84,6 +90,12 @@ class Project:
     def missing(self):
         return Counter({k: n - self.got[k] for k, n in self.r["needs"].items() if self.got[k] < n})
 
+    def workable(self):
+        """Work can only go as far as the materials in it: half the materials, half the hours."""
+        need = sum(self.r["needs"].values())
+        have = sum(min(self.got[k], n) for k, n in self.r["needs"].items())
+        return self.r["hours"] * have / need
+
     def name(self):
         return f"{self.owner}'s {self.kind}" if self.r.get("own") else f"the {self.kind}"
 
@@ -92,13 +104,14 @@ class Project:
             return f"{self.name()} (started by {self.owner}): finished. {self.r['does']}"
         need = ", ".join(f"{self.got[k]}/{n} {k}" for k, n in self.r["needs"].items())
         return (f"{self.name()} at the {self.place} (started by {self.owner}): {need}, "
-                f"{self.hours:g}/{self.r['hours']} hours of work. When done: {self.r['does']}")
+                f"{self.hours:g}/{self.r['hours']} hours of work" + (" (no more work until more materials are in)"
+                if self.hours >= self.workable() else "") + f". When done: {self.r['does']}")
 
 
 class Hob:
     def __init__(self, name, self_text, place="Hollow"):
         self.name, self.self_text, self.place = name, self_text, place
-        self.food, self.energy, self.health = 70.0, 80.0, 100.0
+        self.food, self.energy, self.health = 70.0, 95.0, 100.0
         self.sick = 0                       # hours of sickness left
         self.hands, self.chest = Counter(), Counter()
         self.chest_seen = Counter()         # what it saw in its own chest last time it was there
@@ -142,6 +155,7 @@ class Village:
         self.weather = "clear"
         self.feed = []                      # (t, place, text): the whole village's story, for the transcript
         self.looked_up = {}
+        self.talked = {}                    # when each pair last talked: a pair that just talked waits an hour
 
     # ── what is where ───────────────────────────────────────────────
     def alive(self):
@@ -231,7 +245,7 @@ class Village:
                 h.chilled_night += m
         else:
             h.food -= 5 * hrs
-            h.energy -= 6 * hrs
+            h.energy -= 4 * hrs
         if h.food <= 0:
             h.food = 0
             self.hurt(h, 4 * hrs, "starved")
@@ -321,7 +335,7 @@ class Village:
         for pr in self.projects:
             if pr.place == p and not pr.done:
                 bring = Counter({k: min(h.hands[k], n) for k, n in pr.missing().items() if h.hands[k]})
-                if bring or pr.hours < pr.r["hours"] - (1 if pr.missing() else 0):
+                if bring or pr.hours < pr.workable():
                     add(f"work on {pr.name()} for two hours" + (f", putting in your {things(bring)}" if bring else ""),
                         "work", pr, 120)
         for kind, r in RECIPES.items():
@@ -346,8 +360,8 @@ class Village:
             if h.chest:
                 add(f"take things out of your chest ({things(h.chest)})", "fetch", None, 5)
             watch = [x.name for x in awake]
-            eyes = (" and ".join(watch) + (" is" if len(watch) == 1 else " are") + " watching") if watch \
-                else "nobody is watching"
+            eyes = (" and ".join(watch) + (" is" if len(watch) == 1 else " are") + " here and will see you do it") \
+                if watch else "nobody else is here: nobody will see"
             for x in self.hobs.values():
                 if x is not h and x.chest and not self.locked(x):
                     add(f"take from {x.name}'s chest: it holds {things(x.chest)}. Say which thing in \"words\" "
@@ -395,14 +409,15 @@ class Village:
         for k in food:
             add(f"eat a {k}" + ("" if h.hands[k] else " from your chest"), "eat", k, 10)
         for x in awake:
-            add(f"talk to {x.name} (say what in \"words\")", "talk", x, 10)
+            if self.t - self.talked.get(frozenset((h.name, x.name)), -999) >= 60:
+                add(f"talk to {x.name} (say what in \"words\")", "talk", x, 10)
         for x in others:
             for k in sorted(h.hands):
                 if h.hands[k] > 0 and k != "spear":
                     n = 1 if k in FOOD else min(h.hands[k], 3)
                     add(f"give {x.name} {n} {k}", "give", (x, k, n), 5)
         for x in others:
-            add(f"hit {x.name}" + (" with your spear" if h.hands["spear"] else ""), "hit", x, 5)
+            add(f"hit {x.name}" + (" with your spear" if h.hands["spear"] else "") + " (say why in \"words\")", "hit", x, 5)
         for q in PLACES:
             if q != p and (q != "Far bank" or self.done("bridge")) and (p != "Far bank" or self.done("bridge")):
                 add(f"go to the {q} ({travel(p, q)} minutes)", "go", q, travel(p, q))
@@ -447,10 +462,7 @@ class Village:
             h.hands -= bring
             pr.got += bring
             put = f"You put in {things(bring)}. " if bring else ""
-            room = pr.r["hours"] - pr.hours
-            done_hours = min(2, room)
-            if pr.missing() and pr.hours + done_hours >= pr.r["hours"]:
-                done_hours = max(0, pr.r["hours"] - 1 - pr.hours)
+            done_hours = max(0, min(2, pr.workable() - pr.hours))
             if done_hours <= 0:
                 h.busy_until = t + 15
                 self.see(h, f"add {things(bring)} to {pr.name()}") if bring else None
@@ -459,7 +471,7 @@ class Village:
             pr.hours += done_hours
             pr.workers[h.name] += done_hours
             h.tally["worked"] += done_hours
-            h.energy -= 4
+            h.energy -= 2
             h.busy_until = t + int(done_hours * 60 * (1.5 if h.sick else 1))
             if pr.hours >= pr.r["hours"] and not pr.missing():
                 pr.done = True
