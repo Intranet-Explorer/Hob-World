@@ -268,3 +268,19 @@ cold. I carry nothing, so you've got nothing to take." Tallow fed the fire at 22
 Changes: a "go" option says when it goes straight back where the hob just came from (Wick went Garden, Hollow,
 Garden, Hollow five times in an hour); the same hob cannot wake a sleeper twice in two hours. Day 5, the first
 day of winter, resumed on this code.
+
+#### Saga2 day 5: the first day of winter (kept)
+
+Everyone stayed in the Hollow by the fire. Tallow went out for wood and to the fish trap, cooked three fish and,
+after holding on when Wick grabbed at them ("I am not Moss, and I have the strength to hold on"), gave Wick one.
+Pip snatched it from Wick's paws ("Found it in the smokehouse, Grumbles. You were looking the wrong way") and
+held on when Wick grabbed back. Wick struck Pip four times through the day, snatched Tallow's clay, and asked
+Tallow for food: "Feed me. I'm dying and Pip's a thief." / "I've got nothing, Grumbles." / "Right then. I'll dig
+my own grave." At 17:37 it starved at the Stream, fishing. Tallow found it, "thin as a twig". That night Pip fed
+the hearth alone, "can't let the little one freeze", and at dawn its egg hatched: Wake, the first hatchling.
+
+Wrong: the hatchling's "parent's words" were Pip's shout at Tallow ("up, Soft touch! Go to the Mill and steal
+those two nails"), because the old parse took the first capitalised word as the name; fixed in the saved morning
+by hand, and the code already wants "Name: words". The village is out of food: winter as written grew nothing,
+the Garden was empty and Tallow had 3 food. Now a few hardy roots (2 a night, up to 6) still swell in winter;
+the season text says so. A hatchling has no opinions of the dead. Day 6 replayed with Wake.
