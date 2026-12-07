@@ -535,3 +535,12 @@ Two 4-of-5s in a row. The rule says 4 is "probably, run again"; it does not say 
 8 of 10 independent pairs would come up by luck about one time in eighteen, and the readers named the secrets
 themselves (blackmail over the fence, Tallow and "the secrets"), so it is kept, marked provisional here and in
 VERDICT. Nothing older is made unnecessary by it: it is four sentences of the hobs' selves, no world rule.
+| 13 | wants as plans: each hob picks a goal from a menu (build, make, learn), sees the next step every turn, picks again only when done, blocked or stuck a day; the per-turn plan and the look-back's want removed | 0 of 5 | no, `tried/goals-as-plans` | for old, every time: "hobs talking to each other: Pip pestering Tallow, Wick and Tallow bargaining"; new: "three hobs all setting out to read the same Almanac entry", "mostly separate solo errands to the Mill" |
+
+The goals pulled the hobs apart. Most picked something to learn (it is the shortest goal on the menu), so the
+scene became walks to the Mill and reading, alone. The working guess holds again from the other side: a goal
+that a hob can reach without anybody else makes it leave the room. A goal worth trying next would be one the
+others stand in the way of (the same scarce nails, the one raft), not a step list.
+
+Found on the way: the Almanac answered "snare" with the snare drum, so a hob that set out to learn snares read
+about percussion. Fixed (`SAY` in almanac.py; "snare" now reads as animal trapping).

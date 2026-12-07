@@ -24,7 +24,9 @@ def clean(topic):
 # what a hob in a village has no use for: the world's bands, films, shows and celebrities
 NOT_FOR_HOBS = re.compile(r"band|album|song|singer|rapper|film|television|tv |series|show|novel|game|"
                           r"company|brand|footballer|politician|actor|actress|musician|born|disambiguation|"
-                          r"same term|beauty|medical condition|anatomy|keratin|bank|software|browser|password|cosmetic|polish|fashion", re.I)
+                          r"same term|beauty|medical condition|anatomy|keratin|bank|software|browser|password|cosmetic|polish|fashion|drum|percussion|instrument", re.I)
+
+SAY = {"snare": "snare trap animal"}          # the words a hob means, where the plain word finds a drum or a protein
 
 
 def look(topic, sentences=3):
@@ -35,7 +37,7 @@ def look(topic, sentences=3):
         return cache[key]
     try:
         good = []
-        for word in (topic, topic + "s"):                  # "nail" finds nail polish; "nails" finds the fastener
+        for word in (SAY.get(key, topic), topic + "s"):     # "nail" finds nail polish; "nails" finds the fastener
             q = urllib.parse.quote(word)
             r = _get("https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=8&prop=description|extracts"
                      f"&exintro=1&explaintext=1&exsentences={sentences}&format=json&gsrsearch={q}")
