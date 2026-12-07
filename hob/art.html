@@ -203,7 +203,7 @@ function drawGround() {
 }
 
 // ---- the state of the run ---------------------------------------------------------------------------------------------
-const THEM = new Set(["steal", "give", "hit", "raid", "trap", "start", "lookup", "hide", "craft"]);
+const THEM = new Set(["snatch", "steal", "give", "hit", "raid", "trap", "start", "lookup", "hide", "craft"]);
 let events = [], pos = 0, run = "", filter = "them", timer = null, live = true, ground = null, scale = 1;
 const hobs = {};      // name -> { x, y, legs: [{x0, y0, x1, y1, t0, t1}], face, at: its spot }
 let bubbles = [];     // { who, said, from, to } in performance.now() ms

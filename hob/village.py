@@ -581,6 +581,11 @@ class Village:
         for d in self.hobs.values():
             if d.dead and d.place == h.place:
                 add(f"carry {d.name}'s body to the Garden and bury it (an hour)", "bury", d, 60)
+        for x in others:
+            if +x.hands:
+                add(f"snatch from {x.name}'s paws: it carries {things(x.hands)}. Say which thing in \"words\" ("
+                    + ("it is asleep and may not wake" if x.asleep else "it will feel you and may hold on") + ")",
+                    "snatch", x, 5)
         if others:
             add("strike someone here hard enough to hurt" + (", with your spear" if h.hands["spear"] else "")
                 + ": say who, and why, in \"words\" (it is an attack, not a nudge: everyone who sees remembers it, "
@@ -731,6 +736,23 @@ class Village:
                 self.feed[-1] = self.feed[-1][:3] + (self.feed[-1][3] + " (nobody sees)",)
             who = ", ".join(s.name for s in seen)
             return f"You take {n} {want} from {x.name}'s chest." + (f" {who} saw you." if seen else " Nobody saw.")
+        if kind == "snatch":
+            x = arg
+            want = self._pick(x.hands, words)
+            if not x.asleep and rng.random() > 0.5 + (h.health - x.health) / 200:
+                self.see(h, f"try to snatch {want} from {x.name}'s paws, and fail")
+                x.remember(t, f"{h.name} tried to snatch your {want}. You held on.")
+                return f"You grab at {x.name}'s {want}, but {x.name} holds on."
+            n = min(x.hands[want], 3 if want in MATERIALS else 1)
+            x.hands[want] -= n
+            x.hands = +x.hands
+            h.hands[want] += n
+            h.tally["took"] += n
+            x.tally["lost"] += n
+            if not x.asleep:
+                x.remember(t, f"{h.name} snatched {n} {want} out of your paws.")
+            self.see(h, f"snatch {n} {want} from {x.name}'s paws")
+            return f"You snatch {n} {want} from {x.name}'s paws."
         if kind == "dig":
             n = min(2, self.ripe)
             self.ripe -= n

@@ -130,7 +130,7 @@ const PLACES = {
 };
 let HOBS = ["Wick", "Tallow", "Moss", "Pip"];
 const SPARE = ["#b5523b", "#3b6fb5", "#9a8a1c", "#2f8f6f", "#b53b7d", "#6b6b6b"];
-const THEM = new Set(["steal", "give", "hit", "raid", "trap", "start", "lookup", "hide", "craft"]);
+const THEM = new Set(["snatch", "steal", "give", "hit", "raid", "trap", "start", "lookup", "hide", "craft"]);
 let events = [], pos = 0, run = "", filter = "them", timer = null, live = true;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
