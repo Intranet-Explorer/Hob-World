@@ -576,7 +576,7 @@ class Village:
                     n = 1 if k in FOOD else min(h.hands[k], 3)
                     add(f"give {x.name} {n} {k}", "give", (x, k, n), 5)
         for x in others:
-            if x.asleep:
+            if x.asleep and self.t - self.talked.get(frozenset((h.name, x.name)), -999) >= 120:
                 add(f"wake {x.name} (say what to it in \"words\")", "wake", x, 5)
         for d in self.hobs.values():
             if d.dead and d.place == h.place:
