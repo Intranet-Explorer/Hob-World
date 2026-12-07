@@ -258,3 +258,13 @@ still be aimed by a name in the thought, not the words.
 Changes: "snatch from X's paws" (an awake hob may hold on; the weaker the snatcher, the likelier); a blow lands
 only on a hob named in the words; an egg's name is what comes before a colon ("Bramble: keep the fire in").
 Winter starts tomorrow, the woodpile is empty, and Pip's egg needs a fire through the night.
+
+End of day 4: the fire went out in the afternoon with the woodpile empty and winter a night away. Pip and Tallow
+went to bed in a cold Hollow. Wick, "very weak, close to dying", walked to the Woods in the rain, gathered six
+wood, stacked it, lit the hearth and kept it going: the fire that kept Pip's egg warm. Pip then woke Wick twice
+in twenty minutes to tell it to feed the fire ("I'll tell Soft touch you froze to death"); Wick: "Tell him I'm
+cold. I carry nothing, so you've got nothing to take." Tallow fed the fire at 22:43 and everyone slept warm.
+
+Changes: a "go" option says when it goes straight back where the hob just came from (Wick went Garden, Hollow,
+Garden, Hollow five times in an hour); the same hob cannot wake a sleeper twice in two hours. Day 5, the first
+day of winter, resumed on this code.
