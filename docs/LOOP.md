@@ -135,3 +135,22 @@ What was wrong:
 One village kept going all night, `runs/saga`, winter on day 5. Each morning is saved (`dayN.pkl`), so after
 reading a day I can fix things and go on from that morning with `--resume` instead of starting over. This is the
 only way to reach day ten tonight and see whether the hobs change.
+
+#### Saga day 1 (read at 00:00)
+
+24 minutes for the day. Good: Pip's lie under pressure ("Found 'em! Moss believes in ghosts"); Pip watched
+Moss hide its cache twice, dug it up, and Moss's whole answer was "You've got the nerve. I'm off."; Tallow
+fetched nails from the Mill for Pip's lockbox; Moss walked to the Mill at night alone, pried the last nails and
+looked up bridges. Pip emptied sleeping Wick's chest at night, then gave back the clay and flint "to keep up the
+innocent act".
+
+Wrong: Tallow (the talker) stole as much as Pip, so the hobs stopped being different in what they do. Wick
+never found stone (looked at the Stream; it is at the Mill). Pip took everything out of its chest and put it
+back. Moss hid and dug up its cache in front of Pip three times; the hide option did not say who was watching.
+Hobs went to bed at 18:48 and woke at 21:50 from a "nap".
+
+Changes for day 2 on: talker and builder never take from chests except to take back what is theirs (behaviour
+lines); on resume the founders get their current selves; taking from your chest gives only materials; hiding says
+who sees; sleep after 18:00 is the night's sleep. Eggs (lineage) are in from day 2: a hob in good health in the
+Hollow can lay one; it hatches on the second morning if the hearth burned that night, with a habit and its
+parent's words.
