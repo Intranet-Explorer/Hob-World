@@ -408,3 +408,26 @@ runs/saga3 (day7.pkl is the last dawn), not committed.
 
 Next: resume from day7.pkl (or day 8 once cut) to see whether Cinder hatches and what a hatchling does in winter;
 then whether a hob with a new want works toward it for days.
+
+### Paused again, 07:30: the morning reviewer's direction, not yet started
+
+The reviewer asked for a new way of judging before any more changes: one fixed yardstick scene run unchanged after
+every change (ten minutes at most), old and new transcripts shown unlabelled and in random order to five fresh
+subagents, a change kept only if it wins 3 of 5, votes logged here; timeouts on every call and run; free disk
+checked before any model pull; four hobs judged against two on the same scene. Then, best bets first: secrets
+and private knowledge, free actions with a referee, things owed, difference in what the hobs have, one line per
+pair, a director, a teller, and comparing models early. Working guess to test: it only gets interesting when two
+hobs want the same scarce thing and each can hurt the other's chances.
+
+Checked before pausing, nothing changed yet:
+- Model calls already time out (180 s per call in hob/folk.py, twice, then the turn is lost); a whole run has no
+  time limit yet.
+- 584 GB free. Models already pulled: qwen3.8:27b-mlx (in use), qwen3.8-27b-obliterated, qwen3:14b,
+  qwen3-14b-64k, qwen2.5:14b-instruct, mistral-nemo:12b, pet-brain.
+- Some of item 1 exists already: hobs see only what happens where they are, things done in an empty place go
+  unwitnessed, and what one hob tells another is remembered as said, true or not (Pip robbed "sleeping" Wick,
+  who was out, because Tallow said so). Missing: knowing who took what without having seen it, and a told
+  thing held as a belief that can be checked against the world.
+
+Planned order: the yardstick and the blind judge first, then models (item 8), then four against two, then
+the teller (needed for READ-THIS-FIRST.md), then things owed and different belongings.
