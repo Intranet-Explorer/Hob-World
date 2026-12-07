@@ -1,8 +1,23 @@
 # Verdict
 
-Kept current through the night of 6 to 7 December 2026. The loop itself is in [LOOP.md](LOOP.md).
+Kept current from the night of 6 to 7 December 2026 on. The loop itself is in [LOOP.md](LOOP.md); the best day,
+told and then shown raw, is in [READ-THIS-FIRST.md](READ-THIS-FIRST.md).
 
-## Where it stands
+## Day two (7 December): judged, not graded
+
+Every change is now put to a judge: the same ten-minute scene (seed 7, from dawn on day 1, 30 turns at most) run on
+the old code and the new side by side, cut to the same length, unlabelled and shuffled, read by five fresh readers
+who each say which they would rather keep reading. A change stays only with 3 of 5 (`hob/ab.sh`, `hob/judge.py`).
+
+- **Model:** qwen3.8:27b-mlx stays. It beat all six others on the Mac, the abliterated Qwen included, 5 to 0 each.
+- **Four hobs beat two**, 5 to 0.
+- **Taking from paws is gone**, deleted after three patches failed to settle it.
+- **The fire rut:** making one wood burn eight hours took fire out of the talk (20% to 0%) and the conflict with it;
+  it lost 0 to 5. The cold is what makes hobs want things from each other. The working guess ("it only gets
+  interesting when two hobs want the same scarce thing and each can hurt the other's chances") held in its first test.
+- **The teller** now tells a day without morals or invented deeds; its saga3 day 7 is in READ-THIS-FIRST.
+
+## Where it stood at the end of the first night
 
 Paused at 07:20 on 7 December, at day 7, 18:57 of saga3.
 
