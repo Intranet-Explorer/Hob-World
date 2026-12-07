@@ -501,3 +501,15 @@ Doubt about the judge: in rounds 8 and 9 the winner was whichever run had Tallow
 and both rounds went 5 to 0. One transcript a side may be measuring which run got lucky in its first hour, not the
 change. Next: the old code against itself (`runs/ab/null-1`). If that also comes out 5 to 0, a round needs more
 than one run a side.
+
+### The null test: the old code against itself went 5 to 0
+
+Round 10 was `runs/ab/null-1`: the same commit run twice, side by side. All five readers chose the same one ("Tallow
+and Pip actually build the lockbox together, and the later bickering over the unpaid berry has a real cause"; the
+other "loops", "Found 'em, Tallow!" twice word for word). The readers agree with each other; one run a side just
+does not say anything about the code. **Rounds 8 and 9 are void**, and the model rounds, which all reused one
+champion transcript, are weaker evidence than their 5 to 0s look (the losers' faults, repetition and thoughts
+that do not match actions, were named the same way every time, so the verdict there is probably right).
+
+From now on `hob/ab.sh` makes five fresh pairs, old against new, and each reader reads a different pair: five
+votes, five samples, still 3 of 5 to keep. A round takes about fifty minutes.
