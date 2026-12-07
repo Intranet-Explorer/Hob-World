@@ -214,3 +214,12 @@ comes first, that hobs die of hunger, cold and sickness, and that food, the hear
 work will not. Pip's secret no longer mentions nails; nothing goes back in a chest within the hour it came out.
 Day 3 replayed: Wick "I'm near death; work is suicide, I must warm up", went to the Garden, dug, cooked, slept by
 the fire; Moss "Body comes first. Dig, then Hollow." Pip gave weak Wick wood twice "to earn his trust".
+
+Rest of day 3 (replay): the smokehouse was started by Wick and finished by Tallow, with Pip's clay and stone: the
+first big thing built by several hobs. Moss died of sickness in the Garden at 10:41 (raw fish, a night in the
+rain, two days with almost no food); Wick found the body, too weak to bury it. Pip refused the dying Wick food it
+had ("I got nothing for you"), took its wood and rope, and handed both back with "found" stories. Wick and Tallow
+passed the same rope back and forth five times. Wick lived through the night by the fire.
+
+Changes: a hob cannot give a thing straight back to whoever gave it within two hours. The world rules now say
+eggs can be laid and what a hatchling is (nobody has laid one; the option alone was not enough). Day 4 resumed.
