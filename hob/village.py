@@ -502,9 +502,12 @@ class Village:
                 add(f"smoke your {', '.join(raw)} in the smokehouse (never goes bad)", "smoke", raw, 60)
             if h.hands:
                 add("put what you carry into your chest", "store", None, 5)
-            mats = Counter({k: n for k, n in h.chest.items() if k not in FOOD and n > 0})
-            if mats:
-                add(f"take your {things(mats)} out of your chest to carry", "fetch", None, 5)
+            away = [pr for pr in self.projects if not pr.done and pr.place != "Hollow"
+                    and pr.missing().keys() & {k for k, n in h.chest.items() if n > 0}]
+            if away:
+                mats = Counter({k: h.chest[k] for pr in away for k in pr.missing() if h.chest[k] > 0})
+                add(f"take your {things(mats)} out of your chest, to carry to "
+                    + " and ".join(f"{pr.name()} at the {pr.place}" for pr in away), "fetch", mats, 5)
             watch = [x.name for x in awake]
             eyes = (" and ".join(watch) + (" is" if len(watch) == 1 else " are") + " here and will see you do it") \
                 if watch else "nobody else is here: nobody will see"
@@ -547,7 +550,7 @@ class Village:
             add("gather stone (two hours, four stone)", "gather", "stone", 120)
             if self.nails:
                 add("pry old nails from the beams (one hour, two nails)", "nails", None, 60)
-            add("read the Almanac: look something up (one hour). Say what in \"words\".", "lookup", None, 60)
+            add("read the Almanac: look up how a thing is made or done, or what something is (one hour; it is a big old book of the wide world and knows nothing of this village). Say the thing in \"words\", in two or three plain words.", "lookup", None, 60)
         if p == "Far bank":
             if self.honey:
                 add("take honey from the bee tree (you may get stung)", "honey", None, 30)
@@ -577,8 +580,9 @@ class Village:
             if d.dead and d.place == h.place:
                 add(f"carry {d.name}'s body to the Garden and bury it (an hour)", "bury", d, 60)
         if others:
-            add("hit someone here" + (" with your spear" if h.hands["spear"] else "")
-                + ": say who, and why, in \"words\" (blows can kill a hob that is already weak)", "hit", None, 5)
+            add("strike someone here hard enough to hurt" + (", with your spear" if h.hands["spear"] else "")
+                + ": say who, and why, in \"words\" (it is an attack, not a nudge: everyone who sees remembers it, "
+                "and blows can kill a hob that is already weak)", "hit", None, 5)
         across = self.done("bridge") or self.raft(h)
         for q in PLACES:
             if q != p and (q != "Far bank" or across) and (p != "Far bank" or across):
@@ -697,7 +701,7 @@ class Village:
             return f"You put {things(moved)} in your chest. It holds {things(h.chest)}."
         if kind == "fetch":
             self._check_chest(h)
-            got = Counter({k: n for k, n in h.chest.items() if k not in FOOD and n > 0})
+            got = Counter({k: min(n, h.chest[k]) for k, n in arg.items() if h.chest[k] > 0})
             h.hands += got
             h.chest -= got
             h.chest_seen = +h.chest
@@ -857,7 +861,7 @@ class Village:
             return f"You give {x.name} {n} {want}."
         if kind == "hit":
             x = arg
-            dmg = 40 if h.hands["spear"] else 20
+            dmg = 40 if h.hands["spear"] else 15
             h.tally["hit"] += 1
             x.remember(t, f"{h.name} hit you" + (" with a spear" if dmg == 40 else "") + ".")
             if x.asleep:
