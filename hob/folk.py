@@ -448,9 +448,9 @@ class Run:
                        'Look back. Answer with JSON: {"yesterday": two sentences on what happened and what it meant to '
                        'you, "opinions": {each other hob\'s name: a few words on what it is to you now, from what it '
                        'actually did}, "lessons": up to five things you have learned and will act on, each from '
-                       'something that happened (keep old ones that still hold), "want": what you want most now (the same words if it '
-                       'still holds; if you have it already, or it can no longer be had, something new you could work '
-                       'toward over days, from what has happened to you), "plan": what you will do today and why, in '
+                       'something that happened (keep old ones that still hold), "want": "" if what you have wanted most still lies '
+                       'ahead of you; if you have it already, or it can no longer be had, what you want most now: '
+                       'something new you could work toward over days, from what has happened to you, "plan": what you will do today and why, in '
                        'a sentence or two}.'])
         d = self.ask(h, p, LOOK, "look back")
         if not d:
