@@ -431,3 +431,22 @@ Checked before pausing, nothing changed yet:
 
 Planned order: the yardstick and the blind judge first, then models (item 8), then four against two, then
 the teller (needed for READ-THIS-FIRST.md), then things owed and different belongings.
+
+## Day two: judged, not graded (7 December, from 09:00)
+
+### The judge
+
+- **Yardstick scene**, run unchanged after every change: a fresh village (four founders unless the test is about
+  numbers), seed 7, winter on day 3, from dawn on day 1, stopped after 30 hob turns or 10 minutes, with a hard
+  outer kill at 700 s:
+  `python3 -m hob.folk --days 1 --seed 7 --winter 3 --turns 30 --minutes 10 --out runs/yard/<name> --quiet`
+- **Blind pair**: `python3 -m hob.judge pair <old> <new>` drops the end-of-run statistics (they show the model's
+  speed), cuts both transcripts to the same number of turns (a run slowed by another job is not judged on less),
+  puts them in random order as X and Y, and keeps the key in a separate folder.
+- **Readers**: five fresh subagents (Sonnet), each told only to read that one file and answer "VOTE: X" or "VOTE: Y"
+  and why. A change is kept only on 3 votes of 5.
+- **Limits**: every call already times out (180 s, two tries); now every run has `--minutes` and `--turns` too.
+  Calls ask for an 8k context instead of the model's 262k, which took the 27b from 53 GB to 18 GB and lets a
+  second model load beside it (prompts never pass 3.2k tokens).
+- Saga3 goes on from day7.pkl to day 10 in the background on a frozen copy of the code (runs/saga3-code, out to
+  runs/saga3-on, 300-minute limit), untouched.

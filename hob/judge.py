@@ -17,7 +17,7 @@ from pathlib import Path
 HOME = Path(__file__).resolve().parent.parent
 ASK = ("Below are two transcripts, X and Y, of the same short scene from a village simulation in which small "
        "creatures called hobs act on their own; each line is one hob's thought (in brackets) and what it did or said. "
-       "Read both. Which one would you rather keep reading, and why? Do not use any tools. Answer with exactly "
+       "Read both. Which one would you rather keep reading, and why? Read nothing else. Answer with exactly "
        "\"VOTE: X\" or \"VOTE: Y\" on the first line, then at most three sentences on why.")
 
 
@@ -47,14 +47,16 @@ def pair(a, b):
     out.mkdir(parents=True)
     for label, run in zip("XY", runs):
         (out / f"{label}.txt").write_text(cut(clean(run), turns))
-    (out / "key.json").write_text(json.dumps({"X": str(runs[0]), "Y": str(runs[1])}))
+    keys = root / "keys"                       # kept apart, so a reader never sees which run is which
+    keys.mkdir(exist_ok=True)
+    (keys / f"{n}.json").write_text(json.dumps({"X": str(runs[0]), "Y": str(runs[1])}))
     x, y = (cut(clean(r), turns) for r in runs)
     (out / "ask.txt").write_text(f"{ASK}\n\n=== TRANSCRIPT X ===\n{x}\n=== TRANSCRIPT Y ===\n{y}")
     print(out, f"({turns} turns each)")
 
 
 def tally(d, votes):
-    key = json.loads((Path(d) / "key.json").read_text())
+    key = json.loads((Path(d).parent / "keys" / f"{Path(d).name}.json").read_text())
     count = {key["X"]: votes.count("X"), key["Y"]: votes.count("Y")}
     print("; ".join(f"{Path(r).name} {n}" for r, n in count.items()))
 
