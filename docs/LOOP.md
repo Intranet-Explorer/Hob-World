@@ -223,3 +223,22 @@ passed the same rope back and forth five times. Wick lived through the night by 
 
 Changes: a hob cannot give a thing straight back to whoever gave it within two hours. The world rules now say
 eggs can be laid and what a hatchling is (nobody has laid one; the option alone was not enough). Day 4 resumed.
+
+### Cycle 5: the pixel page
+
+A helper agent ported PetProject's hob drawing (petsprite.ts, by hand, to plain JS: `hob/hobsprite.js`) and built
+`hob/art.html`, served at `/art` by `python3 -m hob.see`: the six places as one outdoor map in Ninja Adventure
+tiles (CC0) and PetProject's own CC0 pieces, each hob drawn from a fixed genome (a hatchling from its name),
+walking between places, sleeping, lying dead; talk in speech bubbles; night tint; the hearth's glow; finished
+projects where they stand; the script beside it. Nothing from PixelLab, nothing personal; credits in
+`hob/art/CREDITS.md`. Rough: the map does not shrink on a phone, weather is not drawn.
+
+#### Saga2 day 4, first try (`runs/saga2/run-day4-first.txt`)
+
+Tallow and Pip each found Moss's body in the Garden and went straight on digging roots; Pip's thought called
+the dead hob "Grumbles", Wick's nickname. Wick, close to death but rested, answered "rest by the hearth" twice,
+which was not an option, and was muddled.
+
+Changes: finding a body stops the finder for a moment: it thinks and says something out loud, heard by whoever
+is there, and remembers it. In the Hollow with the fire lit, a hurt hob can rest by the hearth for an hour
+(+5 health if not starving). Day 4 replayed.
