@@ -470,3 +470,10 @@ turns in its ten minutes, so the pair was cut to 12 turns each.)
 A caution on all six rounds so far: the champion was the same single transcript every time, and readers kept
 naming the same moment in it (Pip slamming its lid on Tallow's paw). From here each test runs the old code fresh
 beside the new one, so a change is never judged against one lucky sample.
+
+### Taking from paws: removed (a deletion, not judged)
+
+Seventy-six grabs in saga3, Tallow's included, after three patches. Taken out: the option, the action and its
+place in the confront. Not put to the judge because the yardstick cannot see it (it ends mid-morning and the grab
+had been limited to sleepers); a deletion does not need to win, it only needs not to be missed, and saga runs
+will show whether theft still happens (Pip still robs chests).
