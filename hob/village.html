@@ -76,7 +76,7 @@
   .dawn { border-left: 0 !important; text-align: center; color: var(--soft); font: 600 13px var(--ui); letter-spacing: .04em; padding: 10px 0 !important; }
   .look { background: var(--panel); border-radius: 0 8px 8px 0; padding: 8px 12px !important; }
   .look ul { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
-  .death .stage, .egg .stage { color: var(--bad); font-size: 16px; }
+  .death .stage, .egg .stage, .found .stage { color: var(--bad); font-size: 16px; }
   .hatch .stage { color: var(--good); font-size: 16px; }
   .empty { color: var(--soft); padding: 30px 0; }
 </style>
@@ -196,14 +196,14 @@ function lastLook(n) {
 
 function keep(e) {
   if (filter === "all" || e.type !== "act") return true;
-  return THEM.has(e.kind) || e.kind === "lay" || /finish it/.test(e.result);
+  return THEM.has(e.kind) || e.kind === "lay" || e.kind === "bury" || e.kind === "wake" || /finish it/.test(e.result);
 }
 
 function item(e, i) {
   const now = i === pos ? " now" : "";
   if (e.type === "dawn") return `<li class="dawn">${esc(e.text.replace("DAWN, ", "— ").replace(/\.$/, ""))} —</li>`;
-  if (["death", "collapse", "hatch", "egg"].includes(e.type))
-    return `<li class="${e.type}${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="who">${e.hob}</span> <span class="where">at the ${esc(e.place)}</span><p class="stage">${esc(e.text.replace("DIES", "dies").replace("HATCHES:", "hatches,").replace("EGG LOST: ", ""))}</p></li>`;
+  if (["death", "collapse", "hatch", "egg", "found"].includes(e.type))
+    return `<li class="${e.type}${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="who">${e.hob}</span> <span class="where">at the ${esc(e.place)}</span><p class="stage">${esc(e.text.replace("DIES", "dies").replace("HATCHES:", "hatches,").replace("EGG LOST: ", "").replace("FINDS", "finds"))}</p></li>`;
   if (e.type === "look") return `<li class="look${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="who">${e.hob} looks back</span>
       <p class="aside" style="font-style:normal">${esc(e.yesterday)}</p>
       <ul>${Object.entries(e.opinions).map(([k, v]) => `<li><b>${k}</b>: ${esc(v)}</li>`).join("")}</ul>

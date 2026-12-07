@@ -109,5 +109,20 @@ class Eggs(unittest.TestCase):
         self.assertIn("went cold", " ".join(m for _, m in wick.memory))
 
 
+class Death(unittest.TestCase):
+    def test_a_body_is_found_and_can_be_buried(self):
+        v, wick, tallow, moss, pip = village()
+        moss.health, moss.place, tallow.place = 10, "Hollow", "Garden"
+        v.hurt(moss, 20, "hit by Pip")
+        self.assertEqual(moss.dead, "hit by Pip")
+        tallow.place = "Hollow"
+        o = opt(v, tallow, "bury", moss)                       # looking about the Hollow finds the body
+        self.assertIn("bruised", " ".join(m for _, m in tallow.memory))
+        self.assertNotIn("Moss", " ".join(m for _, m in pip.memory if "find" in m))
+        v.do(tallow, o)
+        self.assertIn("Moss", v.graves)
+        self.assertIsNone(opt(v, wick, "bury", moss))
+
+
 if __name__ == "__main__":
     unittest.main()

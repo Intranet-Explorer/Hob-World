@@ -88,6 +88,17 @@ NUMBER = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", 
 MAX_HOBS = 7
 
 
+def signs(cause):
+    """What a body shows of how it died."""
+    if cause.startswith("hit by"):
+        return "Its head is bruised, as if from blows."
+    if "starv" in cause:
+        return "It is thin as a twig."
+    if "cold" in cause or "froze" in cause:
+        return "It is stiff with frost."
+    return ""
+
+
 def clock(t):
     d, m = divmod(t + 6 * 60, DAY)
     return f"day {d + 1}, {m // 60:02d}:{m % 60:02d}"
@@ -259,6 +270,12 @@ class Village:
             out.append(f"Old nails still in the beams: {self.nails}.")
         if p == "Far bank":
             out.append(f"Honey in the bee tree: {self.honey}. Berries in the thicket: {self.thicket}.")
+        for d in self.hobs.values():
+            if d.dead and d.place == p:
+                out.append(f"{d.name}'s body lies here. {signs(d.dead)}")
+        for g in getattr(self, "graves", []):
+            if p == "Garden":
+                out.append(f"{g} is buried at the end of the root beds.")
         for o in self.here(h):
             out.append(f"{o.name} is here, " + ("asleep." if o.asleep else f"{o.doing or 'standing about'}."))
         for pr in self.projects:
@@ -315,7 +332,7 @@ class Village:
         h.health -= amount
         h.last_hurt = cause
         if h.health <= 0:
-            h.health, h.dead = 0, cause
+            h.health, h.dead, h.died_day = 0, cause, self.day()
             h.asleep = False
             h.doing = "dead"
             self.feed.append((self.t, h.place, h.name, f"DIES. Cause: {cause}."))
@@ -445,6 +462,13 @@ class Village:
     def options(self, h):
         """Every action open to this hob now: (label, kind, arg, minutes)."""
         o, p = [], h.place
+        for d in self.hobs.values():
+            found = h.__dict__.setdefault("found", set())
+            if d.dead and d.place == h.place and d.name not in found:
+                found.add(d.name)
+                if d.dead != f"hit by {h.name}":
+                    h.remember(self.t, f"You find {d.name} dead at the {h.place}. {signs(d.dead)}")
+                    self.feed.append((self.t, h.place, h.name, f"FINDS {d.name}'s body. {signs(d.dead)}"))
         others = [x for x in self.here(h)]
         awake = [x for x in others if not x.asleep]
         slow = 1.5 if h.sick or h.energy < 15 else 1.0
@@ -549,9 +573,12 @@ class Village:
         for x in others:
             if x.asleep:
                 add(f"wake {x.name} (say what to it in \"words\")", "wake", x, 5)
+        for d in self.hobs.values():
+            if d.dead and d.place == h.place:
+                add(f"carry {d.name}'s body to the Garden and bury it (an hour)", "bury", d, 60)
         if others:
             add("hit someone here" + (" with your spear" if h.hands["spear"] else "")
-                + ": say who, and why, in \"words\"", "hit", None, 5)
+                + ": say who, and why, in \"words\" (blows can kill a hob that is already weak)", "hit", None, 5)
         across = self.done("bridge") or self.raft(h)
         for q in PLACES:
             if q != p and (q != "Far bank" or across) and (p != "Far bank" or across):
@@ -853,6 +880,12 @@ class Village:
                 o.opinions.setdefault(name, "")
             return (f"You lay an egg in your nook and call it {name}. It will hatch on the morning of day "
                     f"{self.day() + 2} if it is kept warm at night.")
+        if kind == "bury":
+            arg.place = "buried"
+            self.graves = getattr(self, "graves", []) + [arg.name]
+            self.see(h, f"bury {arg.name} at the end of the root beds")
+            h.tally["buried"] += 1
+            return f"You carry {arg.name} to the Garden and bury it at the end of the root beds."
         if kind == "wake":
             arg.asleep, arg.busy_until = False, t
             arg.remember(t, f"{h.name} woke you.")

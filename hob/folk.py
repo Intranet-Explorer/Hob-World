@@ -126,7 +126,11 @@ def who(h, v):
     n = len(v.alive())
     return (f"You are {h.name}, a hob: a small furry villager about the size of a cat. {NUMBER[n].capitalize()} hobs "
             f"live in this village: {', '.join(x.name for x in v.alive())}. {s['habits']} {VOICE} {s['voice']} What you want most: {s['want']}. "
-            f"Your secret, which you keep: {s['secret']}")
+            f"Your secret, which you keep: {s['secret']}"
+            + "".join(f" And: you killed {d.name}. Your blow was the last it took, on day {getattr(d, 'died_day', '?')}. "
+                      for d in v.hobs.values() if d.dead == f"hit by {h.name}")
+            + "".join(f" {d.name} is dead ({d.dead}). " for d in v.hobs.values() if d.dead and d.dead != f"hit by {h.name}"
+                      and d.name in getattr(h, "found", ())))
 
 
 def mind_block(h, v):
@@ -253,10 +257,12 @@ class Run:
                 self.event(type="dawn", text=text)
                 if self.out:                             # each morning is kept, so a run can go on from it
                     (self.out / f"day{self.v.day()}.pkl").write_bytes(pickle.dumps(self.v))
-            elif "DIES" in text or "collapse" in text or "HATCHES" in text or "EGG LOST" in text:
-                self.say(f"{clock(t):>14}  {place:<8}  {name:<6}  ** {text}")
-                self.event(type="death" if "DIES" in text else "hatch" if "HATCHES" in text
-                           else "egg" if "EGG" in text else "collapse", hob=name, place=place, text=text)
+            else:
+                kind = next((k for w, k in (("DIES", "death"), ("HATCHES", "hatch"), ("EGG LOST", "egg"),
+                                            ("FINDS", "found"), ("collapse", "collapse")) if w in text), None)
+                if kind:
+                    self.say(f"{clock(t):>14}  {place:<8}  {name:<6}  ** {text}")
+                    self.event(type=kind, hob=name, place=place, text=text)
         self.fed = len(self.v.feed)
 
     def choose(self, h):
