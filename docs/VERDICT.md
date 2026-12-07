@@ -4,20 +4,25 @@ Kept current through the night of 6 to 7 December 2026. The loop itself is in [L
 
 ## Where it stands
 
+Paused at 07:20 on 7 December, at day 7, 18:57 of saga3.
+
 A village of four hobs (`python3 -m hob.folk`), six places, chests and lockboxes, projects that take days and
-that anyone can add to, winter, eggs and hatchlings, bodies that are found and buried. It can be watched on a
-pixel page in PetProject's style (`python3 -m hob.see`, then http://localhost:8766/art), live or afterwards.
+that anyone can add to, winter, eggs and hatchlings, bodies that are found and buried, an Almanac that teaches.
+It can be watched on a pixel page in PetProject's style (`python3 -m hob.see`, then http://localhost:8766/art),
+live or afterwards; on a phone the map now shrinks to fit.
 
-Two long runs tonight. **Saga2** (`docs/runs/saga2`, five days) is a whole story: a thief who empties every chest
-and lies the same lie every time, a smokehouse built by three, Moss dead of sickness, Wick starved by the Stream
-with food in Pip's chest, a fire lit by the dying Wick that kept Pip's egg warm, and the hatchling, Wake.
-**Saga3** (`runs/saga3`, going on toward day ten) started on everything learned from saga2: the smokehouse done on
-day 1 by three hobs, the bridge to the far bank started by Moss on day 2 and fed by everyone, and Pip sitting on
-thirty stone the bridge needs.
+Two long runs. **Saga2** (`docs/runs/saga2`, five days) is a whole story: a thief who empties every chest and lies
+the same lie every time, a smokehouse built by three, Moss dead of sickness, Wick starved by the Stream with food
+in Pip's chest, a fire lit by the dying Wick that kept Pip's egg warm, and the hatchling, Wake.
+**Saga3** (`docs/runs/saga3`, seven days) is the better village: seven projects finished by hobs working
+together (the smokehouse on day 1, four lockboxes, the bridge on day 3, the fence on day 4), Moss over the bridge
+to the honey it kept secret, Pip moving the common woodpile into its own lockbox, the first winter, a new want
+taken up by a hob whose old one was done, the first thing learned from the Almanac and used (Wick's blanket for
+its egg), and three eggs waiting to hatch.
 
-The hobs are plainly different in what they do. Wick builds and refuses to lend; Tallow talks, carries news,
-shares food and (after its own look back) will not steal; Moss works alone and answers in five words; Pip steals,
-snatches, hoards, lies ("Found 'em") and gets others to do its work.
+The hobs are plainly different in what they do. Wick builds, refuses to lend, and now guards its egg; Tallow
+talks, carries news, shares food and will not steal; Moss works alone, walks away when others come, and answers
+in five words; Pip steals, takes from sleepers, hoards, lies ("Found 'em") and gets others to do its work.
 
 ## What mattered most
 
@@ -36,20 +41,17 @@ snatches, hoards, lies ("Found 'em") and gets others to do its work.
 
 ## What still fails
 
-- Hunger ran every thought until the Garden was made generous before winter (saga3, day 5 on). With six roots a day
-  for four hobs, every hob was "starving" by noon and most talk was begging. Winter is meant to be the hunger now.
-- Taking from paws ("snatch") became the answer to everything: Pip snatched every few minutes, and the others
-  copied it, even the honest talker to "rally" the fence. Now a hob grabbed at keeps its paws close to the
-  grabber for three hours, an owner by its chest slams the lid, and the talker's habit covers paws.
-- Old beliefs stick: Pip kept planning a lockbox it finished on day 1. Each prompt now says whether the hob's own
-  chest is locked.
-- The Almanac rarely teaches anything used. Hobs look up what they already want (bridge, nails, lockbox), not
-  what they could learn (traps, snares, weaving).
-- Talk circles in the Hollow at night: the fire, a nail, a root.
+- Winter makes the village one room: in the Hollow the talk goes round the fire, the woodpile and the rat. Resting by
+  the hearth was what every hob did every hour on day 7 (now only for the hurt or sick; not yet run).
+- Old beliefs stuck: Pip planned a lockbox for five days after finishing it, and on day 6 two hobs set out to
+  build the finished smokehouse. Each prompt now says whether the hob's chest is locked, and the look back shows the
+  projects and drops lessons they contradict (from day 7; too soon to judge).
+- Grabbing from paws took over days 1 to 5; every hob reached for it, mostly to fail. Now only from a sleeper, which
+  may wake and catch the thief. Pip still reaches for "strike" when it means to steal from a sleeper.
+- Hunger ran every thought until the Garden ripened twelve roots a day before winter (saga3, day 6 on).
+- Wants: only Wick's has changed to something new so far; one day is too short to see a hob work toward it.
+- Not yet seen in saga3: a hatchling, a death, a hob on day ten.
 - About 10 s a call; a world day takes about 25 minutes.
-- Seen in saga3 now: five projects finished in four days by different hobs together (smokehouse, three lockboxes,
-  the bridge, the fence), the far bank reached, a hob that refuses to steal, and lies that stay the same lie.
-  Not yet seen in saga3: an egg, a death, winter.
 
 ## The three best exchanges so far
 
@@ -76,12 +78,28 @@ snatches, hoards, lies ("Found 'em") and gets others to do its work.
    The night before, the same Wick, "close to dying", had walked to the Woods in the rain for six wood and lit
    the hearth that kept Pip's egg warm.
 
-3. Tallow, the talker, too scared of the Woods to forage at night (v3, day 1, 22:11), takes two roots from
-   sleeping Pip's chest. On waking it writes, among its lessons:
-   > Pip's chest is unguarded, but stealing feels wrong even in the dark.
+3. The first thing learned and used (saga3, day 7). Wick laid an egg, Cinder, on the last night before winter,
+   telling it "keep the fire lit and guard the woodpile", and woke wanting "To teach Cinder to guard the hearth so
+   I can sleep safely". In the morning it read the Almanac at the Mill on weaving ("The frost is bitter; I must
+   learn to weave to keep Cinder warm"), cut six reeds at the Stream, and wove a blanket ("time to weave warmth
+   for the hatchling"). It gave the blanket to Tallow to keep by the fire, then sat by the hearth all afternoon,
+   starving, rather than leave the egg:
+   > Wick: "Tallow, the woodpile is empty. Go fetch wood, I'm too weak. I'll watch Cinder."
 
-   Two days later, after the honest line was added to its habits, Tallow refuses Pip three times: "I won't steal
-   from him twice in two days."
+   That evening Tallow, thinking "Wick's asleep and cold, so the blanket is more useful to him than in my paws",
+   gave it back to the sleeping Wick.
+
+Runners-up:
+- Saga3, day 1, the Mill. Tallow snatches Wick's nails:
+   > Tallow: "It's a loan! I'll trade you a favour later. I'm starving and building."
+   > Wick: "It's not a loan, Tallow. You took what's mine, and I don't do loans."
+
+   Ten minutes later Wick snatches them back, thinking "Tallow is a thief, but striking them would be worse."
+- Saga3, day 1, Moss to Pip, the only time it gave its secret away: "Cold heart keeps the honey safe." Two days
+  later it started the bridge alone, and on day 3 it crossed in the dark and slept by the bee tree.
+- Tallow, the talker, takes two roots from sleeping Pip's chest (v3, day 1) and on waking writes, among its
+  lessons: "Pip's chest is unguarded, but stealing feels wrong even in the dark." Two days later it refuses Pip
+  three times: "I won't steal from him twice in two days."
 
 The first killing (saga branch A, day 2, 13:02 to 13:16, the Hollow, nobody else there). Moss, starving because
 Pip had dug up its cache, has gone to its nook; Pip wants the fish trap finished and hits it to wake it:

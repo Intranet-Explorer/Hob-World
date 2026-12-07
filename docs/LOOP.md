@@ -385,3 +385,26 @@ worker", laid an egg and called it Cinder.
 First test of the new want on day 7: Wick woke wanting "To teach Cinder to guard the hearth so I can sleep
 safely". Pip's paraphrased want went back to its own ("the fullest chest in the Hollow"). The first take from a
 sleeper's paws on day 7 woke Moss: "Get your claw off my wood, Pip. We're done."
+
+#### Saga3 day 7, the first day of winter (paused at 18:57 on request)
+
+Learning used at last. Wick, with an egg due on the first winter night, went to the Mill, read the Almanac on
+"weaving" (the option now names what a hob could still learn) and on "blanket", cut six reeds at the Stream and
+wove a blanket "to weave warmth for the hatchling". It gave the blanket to Tallow to keep by the fire for Cinder,
+and in the evening Tallow gave it back to sleeping Wick: "the blanket is more useful to him than in my paws."
+Wick spent the afternoon starving by the hearth rather than leave the egg ("I'll guard the fire so Cinder
+hatches"). Two more eggs were laid: Pip's Ash (08:08) and Tallow's Rush (17:32), both due on day 9. Pip hit
+sleeping Moss ("You'll pay for that, Pip."), took wood from sleeping Wick's paws, and lied as ever.
+
+Changes made during day 7, not yet run:
+- A blanket in the parent's chest (or in its paws in the Hollow) keeps its egg warm on a night with no fire.
+- An egg can be named with a bare name ("Ember"); the old test had passed without testing anything.
+- Resting by the hearth only for a hob that is hurt (health under 60) or sick; on day 7 it was what every hob
+  did, every hour.
+
+State at the pause: four hobs alive (Wick hungry), three eggs (Cinder due day 8, Ash and Rush day 9), seven
+projects finished. Saved to docs/runs/saga3 (run.txt, events.jsonl). The pickles to resume from are in
+runs/saga3 (day7.pkl is the last dawn), not committed.
+
+Next: resume from day7.pkl (or day 8 once cut) to see whether Cinder hatches and what a hatchling does in winter;
+then whether a hob with a new want works toward it for days.
