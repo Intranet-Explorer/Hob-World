@@ -554,7 +554,11 @@ class Village:
             add("gather stone (two hours, four stone)", "gather", "stone", 120)
             if self.nails:
                 add("pry old nails from the beams (one hour, two nails)", "nails", None, 60)
-            add("read the Almanac: look up how a thing is made or done, or what something is (one hour; it is a big old book of the wide world and knows nothing of this village). Say the thing in \"words\", in two or three plain words.", "lookup", None, 60)
+            new = [k for k in TOPICS if k not in h.knows]
+            add("read the Almanac: look up how a thing is made or done, or what something is (one hour; it is a big old book "
+                "of the wide world and knows nothing of this village"
+                + (f"; things hobs of old knew that you do not yet: {', '.join(new)}" if new else "")
+                + "). Say the thing in \"words\", in two or three plain words.", "lookup", None, 60)
         if p == "Far bank":
             if self.honey:
                 add("take honey from the bee tree (you may get stung)", "honey", None, 30)
