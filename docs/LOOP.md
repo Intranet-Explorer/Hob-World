@@ -301,3 +301,18 @@ Changes: hatchlings may go anywhere (they are only "young" for laying). Winter n
 
 `runs/saga3`, seed 5, winter on day 7 (two more days to put food by), twelve days asked for. Same plan: read each
 day, fix, go on from the saved morning.
+
+#### Saga3 day 1 (kept)
+
+The best first day so far. The smokehouse was finished by 15:25: Wick started it at dawn, Tallow dug clay and
+handed it to Wick in the middle of a talk ("Fine, you carry it yourself, old grump"), Moss at the Mill gave
+Wick its four stone ("Take the lot. It's loose anyway." / "Good. Get gone."), Wick and Tallow worked it in.
+Pip finished its lockbox and stole from every chest; Moss let slip its secret to Pip ("Cold heart keeps the
+honey safe"). Tallow snatched Wick's nails at the Mill and Wick snatched them straight back: "It's not a loan,
+Tallow. You took what's mine, and I don't do loans."
+
+Wrong: snatching from paws was too easy and too common (Pip, four times in an hour), and Pip robbed Moss's chest
+three times with Moss standing beside it, which Moss could only answer with words. Changes: snatching is called
+"stealing to its face" and mostly fails (30% plus the health difference); an owner standing awake by its chest
+stops a thief three times in four ("slams the lid on your paw"). Day 2 runs with the snatch change; the chest
+change comes in on day 3.
