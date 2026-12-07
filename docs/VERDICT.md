@@ -34,8 +34,11 @@ answer to a theft, and a lone hob that will not be drawn into any of it.
 - About 10 s a call; a world day takes about 40 minutes.
 - Hobs neglect their bodies until too late. Moss, the lone wolf, died of sickness on day 3 of saga2 after raw
   fish and a night in the rain; the near-death warning came in time for Wick but not for Moss.
-- Not yet seen: a lookup that teaches something used, winter, an egg, and whether day five is different from
-  day one. Seen at last: a big project finished by several hobs (the smokehouse, saga2 day 3: Wick started it,
+- Winter makes the village one room again: everyone stays by the hearth, and the same wants (a nail, a root, the
+  fire) go round and round in talk.
+- Not yet seen: a lookup that teaches something used, and a hatchling. Seen: an egg (Pip's, day 4), winter (day
+  5), a burial (Tallow buried Moss), and a day five unlike day one: hobs that refuse, hoard and remember who
+  took what from them. Seen at last: a big project finished by several hobs (the smokehouse, saga2 day 3: Wick started it,
   Pip put in clay and stone, Tallow finished it).
 
 ## The three best exchanges so far
@@ -52,11 +55,16 @@ answer to a theft, and a lone hob that will not be drawn into any of it.
    keeps it. Then it steals Wick's rope while Wick sleeps, wakes it, and gives the rope back: "Here, warm your
    hands with this rope I 'found' by the hearth."
 
-2. Pip caught taking Tallow's berries (the saga, day 1, 06:09), the first scene from "caught in the act":
-   > Tallow: "Pip! Those are mine! Moss, come see what a friend does."
-   > Pip: "Found 'em! Moss saw? Moss believes in ghosts. Go warm yourself, Tallow."
-   > Tallow: "You little thief! Moss, you saw that! We are going to talk to Wick about this."
-   > Pip: "Go on, wake Grumbles. Bet he's snoring louder than that hearth."
+2. The first morning of winter (saga2, day 5, 11:09 to 11:28, the Hollow). Tallow has emptied the fish trap and
+   cooked three fish. Wick, starving, grabs at them and Tallow holds on, thinking "I am not Moss, and I have the
+   strength to hold on." Ten minutes later Tallow gives Wick a fish anyway, and Pip snatches it from Wick's paws:
+   > Wick: "You thief! I'll have it back, or I'll tear your throat out!"
+   > Pip: "Found it in the smokehouse, Grumbles. You were looking the wrong way."
+   > Wick: "Liar. Tallow gave it to me. I'll tear it back."
+   > Pip: "Catch me, Grumbles! Tally it up, Soft touch, and don't let him bite you!"
+
+   The night before, the same Wick, "close to dying", had walked to the Woods in the rain for six wood and lit
+   the hearth that kept Pip's egg warm.
 
 3. Tallow, the talker, too scared of the Woods to forage at night (v3, day 1, 22:11), takes two roots from
    sleeping Pip's chest. On waking it writes, among its lessons:
