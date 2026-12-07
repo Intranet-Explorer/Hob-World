@@ -478,8 +478,9 @@ class Village:
                 add(f"smoke your {', '.join(raw)} in the smokehouse (never goes bad)", "smoke", raw, 60)
             if h.hands:
                 add("put what you carry into your chest", "store", None, 5)
-            if h.chest:
-                add(f"take things out of your chest ({things(h.chest)})", "fetch", None, 5)
+            mats = Counter({k: n for k, n in h.chest.items() if k not in FOOD and n > 0})
+            if mats:
+                add(f"take your {things(mats)} out of your chest to carry", "fetch", None, 5)
             watch = [x.name for x in awake]
             eyes = (" and ".join(watch) + (" is" if len(watch) == 1 else " are") + " here and will see you do it") \
                 if watch else "nobody else is here: nobody will see"
@@ -498,7 +499,10 @@ class Village:
                 add("forage berries and mushrooms (one hour)", "forage", None, 60)
             add("dig for flint under the roots (one hour, maybe one)", "flint", None, 60)
             if h.hands:
-                add("hide what you carry in a secret cache here", "hide", None, 15)
+                seen = [x.name for x in awake]
+                add("hide what you carry in a secret cache here ("
+                    + (" and ".join(seen) + (" is" if len(seen) == 1 else " are") + " here and will see where"
+                       if seen else "nobody else is here") + ")", "hide", None, 15)
             if h.cache:
                 add(f"take things from your secret cache ({things(h.cache)})", "uncache", None, 10)
             for owner, n in self.snared.items():
@@ -578,7 +582,7 @@ class Village:
             wake = t + 60
             while not (6 <= hour(wake) < 7) or wake - t < 4 * 60:
                 wake += 60
-            if not is_night(t) and hour(t) < 20:
+            if not is_night(t) and hour(t) < 18:
                 wake = t + 3 * 60
             h.busy_until = wake
             h.doing = "asleep"
@@ -661,11 +665,11 @@ class Village:
             h.chest_seen = +h.chest
             return f"You put {things(moved)} in your chest. It holds {things(h.chest)}."
         if kind == "fetch":
-            got = +h.chest
             self._check_chest(h)
+            got = Counter({k: n for k, n in h.chest.items() if k not in FOOD and n > 0})
             h.hands += got
-            h.chest.clear()
-            h.chest_seen = Counter()
+            h.chest -= got
+            h.chest_seen = +h.chest
             return f"You take {things(got)} out of your chest."
         if kind == "steal":
             x = arg

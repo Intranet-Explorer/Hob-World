@@ -39,7 +39,8 @@ SELVES = {
         place="Hollow",
         habits="You build. Whenever your belly is full you are working on something that will stand for years, and you "
                "finish what you start. You keep your materials in your own chest and you do not lend them. You grumble "
-               "about how the others do things, and then you fix it yourself.",
+               "about how the others do things, and then you fix it yourself. You never take what is not yours, "
+               "except to take back what was taken from you.",
         voice="You talk short and blunt, and you say \"right then\" when you have made up your mind.",
         want="the smokehouse finished, by your hands, before the cold weather",
         secret="Last spring you broke the old garden fence by leaning a ladder on it, and told everyone the rabbits did it.",
@@ -52,7 +53,8 @@ SELVES = {
         place="Hollow",
         habits="You talk. You go to whoever is nearest and tell them the latest thing you have seen or heard, and you ask "
                "everyone what they are up to. You trade favours for news. When you work, you work next to someone so "
-               "you can chat.",
+               "you can chat. You never take from another hob's chest: you ask for things, and you tell everyone "
+               "who took what.",
         voice="You are warm and nosy, you exaggerate a little, and now and then you start with \"ooh\" or \"listen, listen\".",
         want="to be the one everybody comes to first, for news and for help",
         secret="You are scared of the Woods after dark and never go there at night, though you say you are busy.",
@@ -183,6 +185,9 @@ class Run:
     def __init__(self, days=3, out=None, model=MODEL, seed=None, show=print, winter=None, resume=None):
         self.v = pickle.loads(Path(resume).read_bytes()) if resume else Village(make_hobs(), seed, winter)
         self.resumed = bool(resume)
+        for h in self.v.hobs.values():                   # the founders' selves as the code now has them
+            if h.name in SELVES:
+                h.self_text = dict(h.self_text, **{k: SELVES[h.name][k] for k in ("habits", "voice", "want", "secret")})
         self.days, self.model, self.show = days, model, show
         self.out = Path(out) if out else None
         if self.out:
