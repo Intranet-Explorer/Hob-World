@@ -544,3 +544,21 @@ others stand in the way of (the same scarce nails, the one raft), not a step lis
 
 Found on the way: the Almanac answered "snare" with the snare drum, so a hob that set out to learn snares read
 about percussion. Fixed (`SAY` in almanac.py; "snare" now reads as animal trapping).
+
+## Saga3 to day ten (`docs/runs/saga3-on`, run untouched from day7.pkl on the frozen code)
+
+It stopped at its five-hour limit at day 10, 09:02. What it answered:
+
+- **The eggs hatched.** Cinder, Wick's, on day 8 (the blanket and the hearth held); Bramble, Pip's, on day 10.
+  Tallow's egg Rush did not: Tallow died before it was due.
+- **A want lasted for days, and grew.** Wick's went from "Cinder must hatch healthy" (day 7) to "keep the fire
+  burning through the freezing nights so Cinder grows strong" (day 8), and it acted on it all through day 8:
+  feeding the fire, finishing Cinder's lockbox, telling Cinder how to get a nail out of Pip. Cinder took up a want
+  of its own on its first morning: "to be as good a builder as the best of them, starting with learning Wick's
+  ways". Pip's kept "the fullest chest" for four days and added the blanket to it.
+- **The first death in saga3.** Tallow starved on day 8 at 16:42, in the Hollow, after asking the hatchling
+  ("Cinder, dearie, I'm fading. Please spare me a root?") and then waking Wick ("Give me a root or I'll not see
+  the morning"). Wick: "Fetch your own, you weakling. Cinder is shivering." Six minutes later Pip found the
+  body; an hour later Wick buried it at the end of the root beds while Pip, thinking "Grumbles is busy burying
+  Tallow, perfect time to snatch that nail", went for the nails.
+- Wick ended with 45 wood in its chest; Pip with 35 stone and 11 reed. Hoards, not a village.
