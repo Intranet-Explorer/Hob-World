@@ -201,3 +201,16 @@ four nails for four lockboxes. Wick, Tallow and Pip all asked the Almanac about 
 Changes: Pip's secret no longer says where the nails are; the Mill sheds a nail each night (up to four); the
 Almanac makes one request and skips bands, films, games, shows, people and the like ("nails" now gives Nail
 (fastener)). In a talk a hob can hand over something it carries, so "here, take these" can be true.
+
+#### Saga2 day 3
+
+First try (`runs/saga2/run-day3-first.txt`): Wick and Moss, who had slept out at the Stream in the rain, woke
+sick and starving, and went on working: Wick cut reeds and dug clay, Moss hid two berries in its cache "too weak
+to gather". By 11:00 both were near death. Pip, with phantom nails still in its plan, swapped reeds in and out of
+its chest. Moss to Pip in the Garden: "I am too weak to dig. Take what you want, then leave me be." / "Just leave."
+
+Change: when a hob's health is under 45 or its food under 12, its prompt says before the options that its body
+comes first, that hobs die of hunger, cold and sickness, and that food, the hearth and sleep will save it while
+work will not. Pip's secret no longer mentions nails; nothing goes back in a chest within the hour it came out.
+Day 3 replayed: Wick "I'm near death; work is suicide, I must warm up", went to the Garden, dug, cooked, slept by
+the fire; Moss "Body comes first. Dig, then Hollow." Pip gave weak Wick wood twice "to earn his trust".
