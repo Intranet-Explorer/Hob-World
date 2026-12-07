@@ -104,8 +104,9 @@ LOOK = {"type": "object",
         "properties": {"yesterday": {"type": "string"},
                        "opinions": {"type": "object", "additionalProperties": {"type": "string"}},
                        "lessons": {"type": "array", "items": {"type": "string"}, "maxItems": 5},
+                       "want": {"type": "string"},
                        "plan": {"type": "string"}},
-        "required": ["yesterday", "opinions", "lessons", "plan"]}
+        "required": ["yesterday", "opinions", "lessons", "want", "plan"]}
 
 
 def make_hobs(selves=SELVES):
@@ -198,7 +199,8 @@ class Run:
         self.resumed = bool(resume)
         for h in self.v.hobs.values():                   # the founders' selves as the code now has them
             if h.name in SELVES:
-                h.self_text = dict(h.self_text, **{k: SELVES[h.name][k] for k in ("habits", "voice", "want", "secret")})
+                keep = ("habits", "voice", "secret") + (() if getattr(h, "new_want", False) else ("want",))
+                h.self_text = dict(h.self_text, **{k: SELVES[h.name][k] for k in keep})
         self.days, self.model, self.show = days, model, show
         self.out = Path(out) if out else None
         if self.out:
@@ -441,12 +443,15 @@ class Run:
                        f"You carry: {things(h.hands)}. Your chest: {things(h.chest_seen)}.",
                        "", "What you think of the others:\n" + "\n".join(f"- {n}: {o}" for n, o in h.opinions.items()),
                        "", "What you have learned:\n" + ("\n".join(f"- {x}" for x in h.lessons) or "- nothing yet"),
+                       "", f"What you have wanted most: {h.self_text['want']}.",
                        "", "What happened since you last looked back, oldest first:", mem, "",
                        'Look back. Answer with JSON: {"yesterday": two sentences on what happened and what it meant to '
                        'you, "opinions": {each other hob\'s name: a few words on what it is to you now, from what it '
                        'actually did}, "lessons": up to five things you have learned and will act on, each from '
-                       'something that happened (keep old ones that still hold), "plan": what you will do today and '
-                       'why, in a sentence or two}.'])
+                       'something that happened (keep old ones that still hold), "want": what you want most now (the same words if it '
+                       'still holds; if you have it already, or it can no longer be had, something new you could work '
+                       'toward over days, from what has happened to you), "plan": what you will do today and why, in '
+                       'a sentence or two}.'])
         d = self.ask(h, p, LOOK, "look back")
         if not d:
             return
@@ -461,6 +466,12 @@ class Run:
             h.lessons = ls[:5]
         if isinstance(d.get("plan"), str) and d["plan"].strip():
             h.plan = d["plan"].strip()[:300]
+        w = str(d.get("want") or "").strip().rstrip(".")[:200]
+        if w and w.lower() != h.self_text["want"].lower():
+            h.self_text = dict(h.self_text, want=w)
+            h.new_want = True
+            self.say(f"{'':>14}  {'':<8}  {h.name:<6}  NOW WANTS: {w}")
+            self.event(type="want", hob=h.name, place=h.place, text=f"now wants {w}")
         h.memory = h.memory[-4:]
         self.say(f"{clock(v.t):>14}  {h.place:<8}  {h.name:<6}  LOOKS BACK: {d.get('yesterday', '')}")
         self.say(f"{'':>14}  {'':<8}  {'':<6}  thinks: " + "; ".join(f"{n}: {o}" for n, o in h.opinions.items()))

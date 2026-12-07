@@ -205,7 +205,7 @@ function keep(e) {
 function item(e, i) {
   const now = i === pos ? " now" : "";
   if (e.type === "dawn") return `<li class="dawn">${esc(e.text.replace("DAWN, ", "— ").replace(/\.$/, ""))} —</li>`;
-  if (["death", "collapse", "hatch", "egg", "found"].includes(e.type))
+  if (["death", "collapse", "hatch", "egg", "found", "want"].includes(e.type))
     return `<li class="${e.type}${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="who">${e.hob}</span> <span class="where">at the ${esc(e.place)}</span><p class="stage">${esc(e.text.replace("DIES", "dies").replace("HATCHES:", "hatches,").replace("EGG LOST: ", "").replace("FINDS", "finds"))}</p></li>`;
   if (e.type === "look") return `<li class="look${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="who">${e.hob} looks back</span>
       <p class="aside" style="font-style:normal">${esc(e.yesterday)}</p>
