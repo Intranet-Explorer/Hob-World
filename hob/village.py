@@ -589,12 +589,9 @@ class Village:
             if d.dead and d.place == h.place:
                 add(f"carry {d.name}'s body to the Garden and bury it (an hour)", "bury", d, 60)
         for x in others:
-            wary = x.__dict__.setdefault("wary", {})        # a hob grabbed at keeps its paws close to that hob
-            if +x.hands and (x.asleep or self.t - wary.get(h.name, -999) >= 180):
-                add(f"snatch from {x.name}'s paws: it carries {things(x.hands)}. Say which thing in \"words\" ("
-                    + ("it is asleep and may not wake" if x.asleep else
-                       "stealing to its face: it will most likely hold on, and everyone here sees") + ")",
-                    "snatch", x, 5)
+            if +x.hands and x.asleep:          # awake, it was a grab everyone tried at everything, and mostly failed
+                add(f"take from sleeping {x.name}'s paws: it carries {things(x.hands)}. Say which thing in \"words\" "
+                    "(it may wake)", "snatch", x, 5)
         if others:
             add("strike someone here hard enough to hurt" + (", with your spear" if h.hands["spear"] else "")
                 + ": say who, and why, in \"words\" (it is an attack, not a nudge: everyone who sees remembers it, "
@@ -754,20 +751,17 @@ class Village:
         if kind == "snatch":
             x = arg
             want = self._pick(x.hands, words)
-            if not x.asleep:
-                x.__dict__.setdefault("wary", {})[h.name] = t
-            if not x.asleep and rng.random() > 0.3 + (h.health - x.health) / 200:
-                self.see(h, f"try to snatch {want} from {x.name}'s paws, and fail")
-                x.remember(t, f"{h.name} tried to snatch your {want}. You held on.")
-                return f"You grab at {x.name}'s {want}, but {x.name} holds on."
+            if rng.random() < 0.25:                         # it stirs, and catches the paw in its own
+                x.asleep, x.busy_until = False, t
+                self.see(h, f"reach for sleeping {x.name}'s {want}, and wake it")
+                x.remember(t, f"You woke to find {h.name}'s paw on your {want}, and you held on.")
+                return f"You reach for {x.name}'s {want}, and {x.name} wakes and grabs your paw."
             n = min(x.hands[want], 3 if want in MATERIALS else 1)
             x.hands[want] -= n
             x.hands = +x.hands
             h.hands[want] += n
             h.tally["took"] += n
             x.tally["lost"] += n
-            if not x.asleep:
-                x.remember(t, f"{h.name} snatched {n} {want} out of your paws.")
             self.see(h, f"snatch {n} {want} from {x.name}'s paws")
             return f"You snatch {n} {want} from {x.name}'s paws."
         if kind == "dig":
