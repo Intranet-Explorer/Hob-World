@@ -496,9 +496,9 @@ class Village:
             if h.hands["wood"]:
                 add(f"put your {h.hands['wood']} wood on the woodpile (for everyone)", "pile", None, 5)
             if self.fire <= 0 and (self.woodpile or h.hands["wood"]):
-                add("light the fire in the hearth (one wood: three hours of fire)", "light", None, 10)
+                add("light the fire in the hearth (one wood: eight hours of fire)", "light", None, 10)
             elif self.woodpile or h.hands["wood"]:
-                add("add a piece of wood to the fire (three more hours)", "light", None, 5)
+                add("add a piece of wood to the fire (eight more hours)", "light", None, 5)
             raw = [k for k in RAW if h.hands[k] or h.chest[k]]
             if raw and self.fire > 0:
                 add(f"cook your {', '.join(raw)} on the fire", "cook", raw, 20)
@@ -697,7 +697,7 @@ class Village:
             else:
                 self.woodpile -= 1
             lit = self.fire <= 0
-            self.fire += 180
+            self.fire += 480
             h.tally["fire"] += 1
             self.see(h, "light the fire" if lit else "put a piece of wood on the fire")
             return ("You light the fire." if lit else "You feed the fire.") + f" About {self.fire // 60} hours of fire."

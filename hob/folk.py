@@ -21,7 +21,7 @@ DAYS_KEPT = 3                       # day summaries shown
 
 WORLD = """How the village works:
 - Everyone needs food daily. Roots keep forever; fish, rabbit, berries and mushrooms go bad overnight unless smoked. Cooked food fills twice as much as raw; cooking needs the Hollow's fire.
-- Days are warm. Nights are cold: sleep in the Hollow by a lit hearth, or wake stiff; a freezing night can make you sick. One wood burns three hours.
+- Days are warm. Nights are cold: sleep in the Hollow by a lit hearth, or wake stiff; a freezing night can make you sick. One wood burns eight hours, so one or two see a night through.
 - Where things are: roots in the Garden; wood, berries, mushrooms and flint in the Woods; reeds, clay and fish at the Stream; stone and a few old nails at the Mill. Rope is made from three reeds, anywhere.
 - Rabbits eat ripe roots in the Garden at night unless it is fenced. Some mushrooms are bad, unless you have read about them.
 - A project is built where it stands from materials carried to it, plus hours of work; work only goes as far as the materials in it. Anyone can add to anything started, and more hands finish it sooner. A finished project works for good.
