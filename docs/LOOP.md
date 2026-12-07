@@ -184,3 +184,20 @@ Changes: the strike option says it is an attack, not a nudge, that everyone who 
 can kill a weak hob; a blow does 15, not 20. Taking from your own chest is offered only for materials a project
 elsewhere still needs, and says which. The Almanac says it is a book of the wide world that knows nothing of the
 village. Day 2 restarted on this code.
+
+#### Saga2 day 2, on the new code (kept)
+
+Everyone lived. No blows until Wick, having paid Pip four stone for "found" nails that never came, struck Pip once:
+"You're lying, Pip. Those were mine. Now get out before I hit you again." The village helped each other: Moss,
+collapsing with tiredness, gave Wick reeds, rope and wood for the fish trap; Tallow put eight wood on the woodpile
+and fed the fire for all; Pip gave Tallow a root at dusk. Tallow refused, three times, to take from anyone's chest
+("I won't steal from him twice in two days"), a line it took from its own look back. Wick woke Moss with the new
+option instead of hitting it.
+
+What went wrong: Pip's secret said Wick's nails "are in your chest now", but they had been gone since day 1, so
+Pip spent the afternoon trying to "slip the nails into Wick's box" with nails it did not have. The Mill had only
+four nails for four lockboxes. Wick, Tallow and Pip all asked the Almanac about nails and got Nine Inch Nails.
+
+Changes: Pip's secret no longer says where the nails are; the Mill sheds a nail each night (up to four); the
+Almanac makes one request and skips bands, films, games, shows, people and the like ("nails" now gives Nail
+(fastener)). In a talk a hob can hand over something it carries, so "here, take these" can be true.
