@@ -477,3 +477,18 @@ Seventy-six grabs in saga3, Tallow's included, after three patches. Taken out: t
 place in the confront. Not put to the judge because the yardstick cannot see it (it ends mid-morning and the grab
 had been limited to sleepers); a deletion does not need to win, it only needs not to be missed, and saga runs
 will show whether theft still happens (Pip still robs chests).
+| 6 | qwen3.8:27b-mlx (a fresh run) | qwen3.8-27b-obliterated | 5 to 0 | the challenger "mostly hobs feeding a fire and bossing each other with no consequences"; the champion "Wick catches Pip with his nails, Tallow steals them and Wick sees him do it" |
+
+The model stays qwen3.8:27b-mlx: it beat all six others, each 5 to 0. Every loser was faulted for the same things:
+repeated lines, thoughts that did not match actions, polite errands with nothing at stake.
+
+## Changes, each judged (old code and new run fresh side by side with `hob/ab.sh`, five readers, keep at 3 of 5)
+
+| # | change | votes for new | kept? | what the readers said |
+|---|---|---|---|---|
+| 8 | one wood burns eight hours, not three (against the fire rut) | 0 of 5 | no, `tried/fire-8h` | new: "mostly hobs quietly doing chores (lighting the fire, eating roots) with little tension"; old: "Pip's failed theft, the slammed lid, the accusations and threats of snitching" |
+
+Round 8 is the first evidence on the working guess. Fire talk in the scene fell from 20% to 0%, and the conflict
+went with it: when wood was no longer short nobody had a reason to go into anybody's chest. The fire rut is not
+fixed by taking the fire away; the cold is what makes the hobs want something from each other. The rut has to be
+fixed by giving them other things to want, not by giving them less need.
