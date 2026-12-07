@@ -529,3 +529,9 @@ The secret was used in one of five new runs out loud ("I am too scared to [go to
 answering Pip, its own secret, now known to Moss) and in two looks-back (Moss: "I know Tallow fears the dark
 Woods"; Pip planning to "find that ladder Wick broke"). Three earlier pairs of the stopped day-1 round
 (`runs/judge/11` to `13`) were never read.
+| 12 | the secrets ring, run again | 4 of 5 | **kept, provisionally** (8 of 10 over two rounds) | for new: "Pip blackmails Wick over the broken fence, Wick refuses to be bullied"; "Pip cons Tallow with a promised fish ... Tallow ends up wanting to control the secrets"; against: "Moss asks Wick for food and gets stonewalled, then Pip tries to con Moss" |
+
+Two 4-of-5s in a row. The rule says 4 is "probably, run again"; it does not say what a second "probably" is.
+8 of 10 independent pairs would come up by luck about one time in eighteen, and the readers named the secrets
+themselves (blackmail over the fence, Tallow and "the secrets"), so it is kept, marked provisional here and in
+VERDICT. Nothing older is made unnecessary by it: it is four sentences of the hobs' selves, no world rule.
