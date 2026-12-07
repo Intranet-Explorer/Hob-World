@@ -492,3 +492,12 @@ Round 8 is the first evidence on the working guess. Fire talk in the scene fell 
 went with it: when wood was no longer short nobody had a reason to go into anybody's chest. The fire rut is not
 fixed by taking the fire away; the cold is what makes the hobs want something from each other. The rut has to be
 fixed by giving them other things to want, not by giving them less need.
+| 9 | each hob knows one other hob's secret (a ring: Pip knows Wick's fence, Tallow knows Pip's lid, Moss knows Tallow's fear, Wick has seen honey on Moss) | 0 of 5 | no, `tried/secrets-known` | old: "Tallow's failed theft, Pip's 'damp' cover story and the nails changing hands all build on each other"; new: "mostly solitary chores and stashing", "stalls on 'show me that root first'" |
+
+Pip used the secret it was given once, as a jab: "Mind the ladder's leaning wrong, old Grumbles would blame the
+rabbits." Nobody told a third hob in 21 turns.
+
+Doubt about the judge: in rounds 8 and 9 the winner was whichever run had Tallow's early theft and the slammed lid,
+and both rounds went 5 to 0. One transcript a side may be measuring which run got lucky in its first hour, not the
+change. Next: the old code against itself (`runs/ab/null-1`). If that also comes out 5 to 0, a round needs more
+than one run a side.
