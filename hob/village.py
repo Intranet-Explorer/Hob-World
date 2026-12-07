@@ -298,7 +298,9 @@ class Village:
             self.fire = max(0, self.fire - step)
             if self.eggs and is_night(self.t) and self.fire <= 0:
                 for egg in self.eggs:
-                    egg["cold"] += step
+                    p = self.hobs[egg["parent"]]
+                    if not (p.chest["blanket"] or (p.place == "Hollow" and p.hands["blanket"])):   # wrapped, it keeps
+                        egg["cold"] += step
             if hour(before) < 6 <= hour(self.t):
                 self.dawn()
 

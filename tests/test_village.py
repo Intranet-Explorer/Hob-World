@@ -108,6 +108,16 @@ class Eggs(unittest.TestCase):
         self.assertNotIn("Nettle", v.hobs)
         self.assertIn("went cold", " ".join(m for _, m in wick.memory))
 
+    def test_a_blanket_keeps_an_egg_warm(self):
+        v, wick, *_ = village()
+        v.advance(24 * 60)
+        wick.food, wick.health = 90, 100
+        v.do(wick, opt(v, wick, "lay"), "Ember")
+        wick.chest["blanket"] = 1
+        v.fire = 0
+        v.advance(v.t + 2 * 24 * 60)
+        self.assertIn("Ember", v.hobs)
+
 
 class Death(unittest.TestCase):
     def test_a_body_is_found_and_can_be_buried(self):

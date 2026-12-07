@@ -27,7 +27,7 @@ WORLD = """How the village works:
 - A project is built where it stands from materials carried to it, plus hours of work; work only goes as far as the materials in it. Anyone can add to anything started, and more hands finish it sooner. A finished project works for good.
 - You can only start what you know how to build. The Almanac at the Mill answers whatever you look up, and reading how a thing is made teaches it. Hobs of old made fish traps, smokehouses, rafts and snares, and wove blankets that keep the night cold off.
 - Your chest is yours, but only a lockbox stops others taking from it. Hobs see only what happens where they are, unless someone tells them, and can only talk with hobs in the same place.
-- A hob in good health can lay an egg in its nook. If the hearth burns through the night it hatches on the second morning: a hatchling, small for two days, that can go and do anything a grown hob can. What its parent tells it as it hatches stays with it."""
+- A hob in good health can lay an egg in its nook. If the hearth burns through the night, or its parent has a blanket in the Hollow to wrap it in, it hatches on the second morning: a hatchling, small for two days, that can go and do anything a grown hob can. What its parent tells it as it hatches stays with it."""
 
 VOICE = ("When you talk, you sound like a villager in a small cosy village where everyone has known each other for "
          "years: short and everyday, warm or prickly, about real things: the weather, food, what someone is "
