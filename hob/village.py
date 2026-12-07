@@ -919,10 +919,10 @@ class Village:
             return f"You hit {x.name}." + (f" {x.name} falls and does not get up. It is dead." if x.dead else "")
         if kind == "lay":
             import re
-            m = re.match(r"\W*([A-Z][a-z]+)\s*:\s*(.*)", words or "")   # "Bramble: keep the fire in"
+            m = re.match(r"\W*([A-Z][a-z]+)\s*(?::\s*(.*)|\W*$)", words or "")   # "Bramble: keep the fire in", "Bramble"
             name = m.group(1) if m and m.group(1) not in self.hobs else self.rng.choice(
                 [n for n in ("Bramble", "Nettle", "Sorrel", "Tansy", "Burdock", "Ember", "Rush") if n not in self.hobs])
-            message = (m.group(2).strip() if m else (words or "").strip())[:200]
+            message = ((m.group(2) or "").strip() if m else (words or "").strip())[:200]
             self.nest().append(dict(parent=h.name, name=name, message=message, day=self.day(), cold=0))
             h.food -= 30
             h.tally["laid"] += 1
