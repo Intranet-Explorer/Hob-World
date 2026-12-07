@@ -10,7 +10,24 @@ grew into a twelve-room house where everything worked except the creatures: a sc
 and the model only narrated. Hob World starts from the other end. One hob, called Wick, in a lab. Nothing else
 gets built until Wick can keep itself alive and then do something nobody told it to.
 
-## Where it stands
+## The village (now)
+
+Four hobs (Wick builds, Tallow talks, Moss keeps to itself, Pip steals), six places (the Hollow with its hearth
+and chests, the Garden, the Woods, the Stream, the Mill with the Almanac, and the far bank), projects that take
+days and anyone can add to, winter, eggs and hatchlings, and death with a cause. Every choice is the model's.
+How it got here, night by night, is [docs/LOOP.md](docs/LOOP.md); where it stands and the best scenes so far
+are in [docs/VERDICT.md](docs/VERDICT.md).
+
+```sh
+python3 -m hob.folk --days 3 --winter 5 --out runs/mine      # a village; each morning is saved as dayN.pkl
+python3 -m hob.folk --resume runs/mine/day3.pkl --days 6 --out runs/mine   # go on from a morning
+python3 -m hob.see        # then open http://localhost:8766/art (pixel village) or http://localhost:8766 (plain)
+```
+
+The pages list every run under `runs/` and `docs/runs/`, follow one that is still going, and scrub back through
+any of them. `docs/runs/saga2` is a whole five-day story.
+
+## Where it stood before the village
 
 The world is built and checked, and the model now chooses. The lab page is next.
 
