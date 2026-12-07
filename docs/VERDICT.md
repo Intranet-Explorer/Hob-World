@@ -36,20 +36,20 @@ snatches, hoards, lies ("Found 'em") and gets others to do its work.
 
 ## What still fails
 
-- Little gets finished. In v3 four lockboxes stalled for nails nobody knew the Mill had, and the builder never
-  started the smokehouse it talked about all day. The prompt now says where materials are and what each thing
-  needs; the saga will show whether that is enough.
-- Talk drifts toward the fire and the frost, and promises are made that the world has no action for.
-- Facts slip: Pip robbed "sleeping" Wick, who was out in the Woods, because Tallow had said so.
-- About 10 s a call; a world day takes about 40 minutes.
-- Hobs neglect their bodies until too late. Moss, the lone wolf, died of sickness on day 3 of saga2 after raw
-  fish and a night in the rain; the near-death warning came in time for Wick but not for Moss.
-- Winter makes the village one room again: everyone stays by the hearth, and the same wants (a nail, a root, the
-  fire) go round and round in talk.
-- Not yet seen: a lookup that teaches something used, and a hatchling. Seen: an egg (Pip's, day 4), winter (day
-  5), a burial (Tallow buried Moss), and a day five unlike day one: hobs that refuse, hoard and remember who
-  took what from them. Seen at last: a big project finished by several hobs (the smokehouse, saga2 day 3: Wick started it,
-  Pip put in clay and stone, Tallow finished it).
+- Hunger ran every thought until the Garden was made generous before winter (saga3, day 5 on). With six roots a day
+  for four hobs, every hob was "starving" by noon and most talk was begging. Winter is meant to be the hunger now.
+- Taking from paws ("snatch") became the answer to everything: Pip snatched every few minutes, and the others
+  copied it, even the honest talker to "rally" the fence. Now a hob grabbed at keeps its paws close to the
+  grabber for three hours, an owner by its chest slams the lid, and the talker's habit covers paws.
+- Old beliefs stick: Pip kept planning a lockbox it finished on day 1. Each prompt now says whether the hob's own
+  chest is locked.
+- The Almanac rarely teaches anything used. Hobs look up what they already want (bridge, nails, lockbox), not
+  what they could learn (traps, snares, weaving).
+- Talk circles in the Hollow at night: the fire, a nail, a root.
+- About 10 s a call; a world day takes about 25 minutes.
+- Seen in saga3 now: five projects finished in four days by different hobs together (smokehouse, three lockboxes,
+  the bridge, the fence), the far bank reached, a hob that refuses to steal, and lies that stay the same lie.
+  Not yet seen in saga3: an egg, a death, winter.
 
 ## The three best exchanges so far
 
