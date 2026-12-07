@@ -24,6 +24,7 @@
   #weather { font: 15px var(--px); color: #c9c1a8; }
   #pick { margin-left: auto; display: flex; gap: 8px; align-items: center; min-width: 0; max-width: 100%; }
   #pick a { color: #c9c1a8; font-size: 13px; }
+  #pick select { min-width: 0; max-width: 60vw; }
   select, button { font: 15px var(--px); color: var(--ink); background: var(--panel); border: 2px solid var(--frame); border-radius: 0; padding: 4px 9px; max-width: 100%; }
   button { cursor: pointer; }
   :focus-visible { outline: 2px solid #f0c060; outline-offset: 2px; }
@@ -32,7 +33,6 @@
 
   /* the map: a canvas at the art's own size, shown at a whole-number scale */
   #mapwrap { border: 4px solid var(--frame); background: var(--frame); }
-  #scroll { overflow-x: auto; }   /* narrower than the map at 1x: it scrolls inside its frame, never scaled by a fraction */
   #stage { position: relative; margin: 0 auto; }
   #map { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
   #over { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -361,7 +361,7 @@ function overlay(now, e) {
 
 function fit() {
   const room = $("mapwrap").clientWidth;
-  scale = Math.max(1, Math.min(4, Math.floor(room / W)));
+  scale = room < W ? room / W : Math.min(4, Math.floor(room / W));   // whole steps when it fits, shrunk on a phone
   $("stage").style.width = W * scale + "px"; $("stage").style.height = H * scale + "px";
 }
 
