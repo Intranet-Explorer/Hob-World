@@ -328,3 +328,16 @@ thief's lockbox. Wick woke on day 3 with no food at all, again.
 Change: the sums did not add up. Four hobs burn about 70 food a day each; the Garden gave six roots a day for all
 of them. Now it ripens eight a day (up to sixteen), a raw root is worth 20 and a cooked one 40, so hunger comes
 from theft and winter rather than from the baseline. Day 3 restarted on this.
+
+#### Saga3 day 3 (kept)
+
+The bridge is finished, the first big project nobody planned for each other. Moss started it on day 2 for its
+secret (honey on the far bank); Pip, of all hobs, carried its hoarded rope and stone to it ("Mossy, here's the rope
+and wood. You get the stone."); Wick gave Moss wood in the Woods ("Don't let Pip steal 'em again." / "Aye, that's
+enough. Mind Pip."), finished Moss's lockbox with its own nail, and at 20:20 worked the last two hours on the bridge
+alone in the dark. Moss crossed at 21:36 and slept out on the far bank by the bees. Pip read the Almanac for "nail"
+and got nail polish (the cache had no entry; "nails" works). Wick snatched stone from Tallow for the bridge and
+called it "Not a steal".
+
+Wrong: Pip still snatched every few minutes from whoever held anything. Change: a hob that has been grabbed at
+keeps its paws close to that hob for three hours (the option is gone until then). Day 4 restarted on it.
