@@ -167,6 +167,9 @@ def prompt(h, v, opts):
              "", mind_block(h, v)]
     if h.plan:
         lines += ["", f"Your plan: {h.plan}"]
+    if h.health < 45 or h.food < 12:
+        lines += ["", "Your body comes before anything else now. " + h.feel() + " Hobs die of hunger, cold and "
+                  "sickness, and you are close to it: food, a warm hearth and sleep will save you; work will not."]
     lines += ["", "What you can do now:"] + [f"{i}. {o[0]}" for i, o in enumerate(opts, 1)]
     lines += ["", 'Answer with JSON: {"thought": one short sentence to yourself, "choice": the number of what you do, '
                   '"action": that action\'s words from the list, '
