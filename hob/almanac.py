@@ -24,7 +24,7 @@ def clean(topic):
 # what a hob in a village has no use for: the world's bands, films, shows and celebrities
 NOT_FOR_HOBS = re.compile(r"band|album|song|singer|rapper|film|television|tv |series|show|novel|game|"
                           r"company|brand|footballer|politician|actor|actress|musician|born|disambiguation|"
-                          r"same term|beauty|medical condition|anatomy|keratin|bank|software|browser|password", re.I)
+                          r"same term|beauty|medical condition|anatomy|keratin|bank|software|browser|password|cosmetic|polish|fashion", re.I)
 
 
 def look(topic, sentences=3):
@@ -34,12 +34,16 @@ def look(topic, sentences=3):
     if key in cache:
         return cache[key]
     try:
-        q = urllib.parse.quote(topic)
-        r = _get("https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=8&prop=description|extracts"
-                 f"&exintro=1&explaintext=1&exsentences={sentences}&format=json&gsrsearch={q}")
-        hits = sorted(r.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
-        good = [p for p in hits if not NOT_FOR_HOBS.search(p.get("description", "") + " " + p["title"])
-                and "may refer to" not in p.get("extract", "")]
+        good = []
+        for word in (topic, topic + "s"):                  # "nail" finds nail polish; "nails" finds the fastener
+            q = urllib.parse.quote(word)
+            r = _get("https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=8&prop=description|extracts"
+                     f"&exintro=1&explaintext=1&exsentences={sentences}&format=json&gsrsearch={q}")
+            hits = sorted(r.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+            good = [p for p in hits if not NOT_FOR_HOBS.search(p.get("description", "") + " " + p["title"])
+                    and "may refer to" not in p.get("extract", "")]
+            if good:
+                break
         text = (f"{good[0]['title']}. {good[0].get('extract', '').strip()}" if good
                 else "The Almanac has nothing on that a hob could use.")
     except Exception:
