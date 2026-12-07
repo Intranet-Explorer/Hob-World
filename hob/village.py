@@ -339,7 +339,7 @@ class Village:
             h.doing = "dead"
             self.feed.append((self.t, h.place, h.name, f"DIES. Cause: {cause}."))
             for o in self.alive():
-                if o.place == h.place:
+                if o.place == h.place and not o.asleep:
                     o.remember(self.t, f"{h.name} died in front of you at the {h.place}. ({cause})")
             # its chest is anyone's now; its body lies where it fell
 
