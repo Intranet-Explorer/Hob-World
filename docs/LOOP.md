@@ -594,3 +594,16 @@ dead, struck down by Pip while I slept", and Pip thought "Wick knows I killed Ta
 the room "died in front of you", awake or not (everything else a hob sees goes through `see()`, which skips
 sleepers). Fixed (a55255a). The line was also taken out of Wick's and Moss's memories in saga4's `day5.pkl`, so
 on day 5 only Pip knows where Tallow is.
+
+| # | change | votes for new | kept? | what the readers said |
+|---|---|---|---|---|
+| 15 | things owed: a gift sets up a debt the other way, and paying back clears it first; each hob's mind lists "Given and not yet given back: Tallow owes you 1 wood..." | 4 of 5 | probably: the rerun (`owed2`) was stopped at pair 2 when work was paused; code on `tried/things-owed`, not on main | for new: "Wick ends up giving Tallow a root to settle a debt", "Pip offers a root in a trade, tries blackmail on Wick"; for old: "sharper cause and effect: Tallow's begging, Wick's debt, the fence deal" |
+
+The debts came up in all five new runs, 2 to 5 times each, and never in the old ones: Tallow to Wick, "you owe me a
+root. Give it to me or I'll freeze"; Wick's lesson "Tallow owes me a root, I'll collect it later". Once, which way
+a debt ran got muddled ("Pip ... owes me nothing"). To pick it up again:
+`git checkout tried/things-owed -- hob && hob/ab.sh owed2`.
+
+Paused here on request, 7 December. Next were the owed rerun; then wants as plans v2 (no learn-only goals,
+learning only a step; a step that needs a thing names the hobs who have it); then saga4 day 5 by branch and pick
+from `docs/runs/saga4/day5.pkl`.
