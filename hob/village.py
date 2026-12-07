@@ -168,7 +168,7 @@ class Hob:
         self.last_hurt = ""
         self.tally = Counter()
 
-    young = 0                               # days a hatchling still keeps near home
+    young = 0                               # days before a hatchling is grown (and can lay)
     parent = ""
 
     def remember(self, t, text):
@@ -604,8 +604,6 @@ class Village:
             add("lay an egg in your nook (an hour; it takes a lot out of you; it must be kept warm at night and "
                 "hatches on the second morning). In \"words\" write its name, a colon, then what you want it to know, like \"Bramble: keep the fire in\"",
                 "lay", None, 60)
-        if h.young:
-            o[:] = [x for x in o if x[1] != "go" or x[2] in ("Hollow", "Garden")]
         if p == "Hollow" and self.fire > 0 and h.health < 80:
             add("rest by the hearth for an hour (warmth mends you a little, if you are not starving)", "rest", None, 60)
         if h.energy < 70 or is_night(self.t) or hour(self.t) >= 20:
