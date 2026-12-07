@@ -63,7 +63,7 @@ LEARNED = {"fish trap": "Now you know how to build a fish trap at the Stream.",
            "snare": "Now you know how to set a snare in the Woods.",
            "weaving": "Now you know how to weave a blanket out of six reeds."}
 
-FOOD = {"raw root": 15, "cooked root": 30, "berries": 10, "raw fish": 20, "cooked fish": 35, "smoked fish": 45,
+FOOD = {"raw root": 20, "cooked root": 40, "berries": 10, "raw fish": 20, "cooked fish": 35, "smoked fish": 45,
         "smoked root": 40, "mushroom": 0, "cooked mushroom": 30, "smoked mushroom": 40, "honey": 25,
         "rabbit": 15, "cooked rabbit": 45, "smoked rabbit": 50}
 ROTS = {"raw fish", "cooked fish", "berries", "mushroom", "cooked mushroom", "rabbit", "cooked rabbit"}
@@ -367,7 +367,7 @@ class Village:
                 self.trap_fish = min(4, self.trap_fish + 1)
         else:
             self.weather = self.rng.choice(["clear", "clear", "rain", "cold"])
-            self.ripe = min(12, self.ripe + 6 + (2 if self.weather == "rain" else 0))
+            self.ripe = min(16, self.ripe + 8 + (2 if self.weather == "rain" else 0))
             self.berries = min(8, self.berries + 3)
             self.mushrooms = min(5, self.mushrooms + 2)
             if self.done("bridge"):
