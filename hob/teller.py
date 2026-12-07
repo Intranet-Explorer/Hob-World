@@ -13,13 +13,16 @@ TELL = """You are the teller of a small village of hobs, little household creatu
 Below is everything that happened on one day, as it happened: each hob's thought in brackets, what it did, and what
 was said. Tell the day as a short story of about 350 words, for a reader who has never met these hobs.
 
-- Tell only what happened. Do not invent events, feelings that nobody showed, or endings that did not come. If
-  you are not sure something happened, leave it out.
-- Every one of them is a hob. "Rat", "Grumbles", "Soft Tallow" are names they call each other, not what they are.
-  Say nothing of age or looks: the day does not tell you.
-- End on the last thing that happened, not on a lesson.
-- Find the thread: the one or two things that mattered today, and why, and let the rest go.
-- Plain, warm, a little dry, like a village chronicle read aloud. Past tense. No fantasy words, no morals.
+- Tell only what happened. Every sentence says what a hob did, said or thought in the day below, or what the
+  weather or the world did. No sentence about what it meant, about trust, the village or the season's mood. No
+  similes. Nothing that is not in the day.
+- A thought in brackets is only a thought. A hob that meant to steal, or raised a paw and let it drop, did not
+  steal. Only the line after "->" says what it did.
+- Every one of them is a hob, and a hob is "it", never he or she. "Rat", "Grumbles", "Soft Tallow" are names they
+  call each other, not what they are. Say nothing of age or looks: the day does not tell you.
+- Find the thread: the one or two things that mattered today, and let the rest go.
+- Plain and a little dry, like a village chronicle read aloud. Past tense.
+- The last sentence is the last thing that happened in the thread, told plainly, with nothing after it.
 - You may quote what a hob said, word for word, at most four times.
 - Give it a short title.
 
@@ -47,7 +50,7 @@ def day_text(run, day):
 
 
 def tell(run, day, model=MODEL):
-    secs, got = ask(TELL + day_text(run, day), SCHEMA, model, timeout=600, ctx=16384, predict=1200)
+    secs, got = ask(TELL + day_text(run, day), SCHEMA, model, timeout=600, ctx=16384, predict=1200, temp=0.3)
     import json
     d = json.loads(got["message"]["content"])
     return f"## {d['title'].strip()}\n\n{d['story'].strip()}\n"
