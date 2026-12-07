@@ -52,4 +52,16 @@ answer to a theft, and a lone hob that will not be drawn into any of it.
    > (I've emptied Pip's chest, but if anyone checks, I'll look guilty, so I need to be seen doing something
    > useful while I digest my 'finds'.) -> start building your own lockbox
 
+The first killing (saga branch A, day 2, 13:02 to 13:16, the Hollow, nobody else there). Moss, starving because
+Pip had dug up its cache, has gone to its nook; Pip wants the fish trap finished and hits it to wake it:
+   > Moss: "Stop it, Pip. I can't take more."
+   > Pip: "Just one more tap, Mossy. I promise I won't bite again."
+   > Moss: "I'm dying, Pip. Give the fish. Now."
+   > Pip: "Tallow owes me a favour. He'll bring the nail to you when he comes by. Go rest, Mossy."
+
+   Pip hits it once more and it dies. Pip's next thought: "Mossy's gone, so I need to get that trap finished
+   myself before the freeze hits." That night Wick, whose roots Pip had taken, starved in its nook. Both deaths
+   had causes; there were too many of them, and the first came from a hob with no way to wake another, so the
+   run was replayed from that morning with fixes (see LOOP.md).
+
 Runner-up, Moss in its entirety (v2): "No berries. Mind your own business." "I'm off." "It's dark. I'll leave it be."
