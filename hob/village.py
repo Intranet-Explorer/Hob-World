@@ -1,0 +1,716 @@
+"""The village: places, things, projects and bodies. No model here; hob/folk.py is the mind.
+
+Time is in minutes from day 1, 06:00. Every action has a place, a length and an honest result. Whoever else is
+awake in the same place sees it. Projects keep their progress for anyone to pick up.
+"""
+import random
+from collections import Counter
+
+DAY = 24 * 60
+NIGHT = (21 * 60, 6 * 60)          # 21:00 to 06:00
+
+PLACES = {
+    "Hollow": "the hollow under the old oak where you all live: a hearth, a woodpile, a bed and a chest for each",
+    "Garden": "the root beds outside the Hollow",
+    "Woods": "the woods: firewood, berries, mushrooms, and flint under the roots",
+    "Stream": "the stream: reeds, clay and fish. The far bank is too wide to jump",
+    "Mill": "the old ruined mill: loose stone, a few old nails, and the Almanac, a book that answers what you ask it",
+    "Far bank": "the far side of the stream: a big berry thicket and a hollow tree humming with bees",
+}
+_T = {("Hollow", "Garden"): 5, ("Hollow", "Woods"): 15, ("Hollow", "Stream"): 15, ("Hollow", "Mill"): 25,
+      ("Garden", "Woods"): 15, ("Garden", "Stream"): 10, ("Garden", "Mill"): 25, ("Woods", "Stream"): 10,
+      ("Woods", "Mill"): 20, ("Stream", "Mill"): 15}
+
+
+def travel(a, b):
+    if a == b:
+        return 0
+    if "Far bank" in (a, b):
+        other = b if a == "Far bank" else a
+        return 10 + travel("Stream", other)
+    return _T.get((a, b)) or _T[(b, a)]
+
+
+# what a project needs, where it stands, what it takes, whether it must be learned first, and what it does
+RECIPES = {
+    "fish trap": dict(place="Stream", needs={"reed": 4, "wood": 2}, hours=3, learn=True,
+                      does="Each morning it holds two fish for whoever empties it."),
+    "fence": dict(place="Garden", needs={"wood": 8, "rope": 2}, hours=6, learn=False,
+                  does="Rabbits can no longer eat the ripe roots at night."),
+    "smokehouse": dict(place="Hollow", needs={"wood": 4, "stone": 4, "clay": 3}, hours=8, learn=True,
+                       does="Fish, roots and mushrooms smoked in it never go bad and fill you more."),
+    "bridge": dict(place="Stream", needs={"wood": 12, "rope": 4, "stone": 4}, hours=14, learn=False,
+                   does="Anyone can cross to the far bank: honey, a big berry thicket."),
+    "lockbox": dict(place="Hollow", needs={"wood": 3, "nail": 2}, hours=3, learn=False, own=True,
+                    does="Nobody but its owner can take from the owner's chest."),
+}
+CRAFTS = {"rope": ({"reed": 3}, 60), "spear": ({"wood": 1, "flint": 1}, 60)}
+TOPICS = {"fish trap": ["fish trap", "weir", "eel trap", "fishing trap", "fish weir", "basket trap"],
+          "smokehouse": ["smokehouse", "smoking (cooking)", "smoked fish", "smoking food", "smoke house"],
+          "mushrooms": ["mushroom", "fungus", "fungi", "amanita", "toadstool", "edible mushroom", "chanterelle"]}
+
+FOOD = {"raw root": 15, "cooked root": 30, "berries": 10, "raw fish": 20, "cooked fish": 35, "smoked fish": 45,
+        "smoked root": 40, "mushroom": 0, "cooked mushroom": 30, "smoked mushroom": 40, "honey": 25}
+ROTS = {"raw fish", "cooked fish", "berries", "mushroom", "cooked mushroom"}
+MATERIALS = ["wood", "reed", "clay", "stone", "flint", "nail", "rope"]
+
+
+def clock(t):
+    d, m = divmod(t + 6 * 60, DAY)
+    return f"day {d + 1}, {m // 60:02d}:{m % 60:02d}"
+
+
+def hour(t):
+    return ((t + 6 * 60) % DAY) / 60
+
+
+def is_night(t):
+    h = hour(t)
+    return h >= 21 or h < 6
+
+
+def things(c):
+    """A Counter in words: '2 wood, 1 rope'."""
+    return ", ".join(f"{n} {k}" for k, n in sorted(c.items()) if n > 0) or "nothing"
+
+
+class Project:
+    def __init__(self, kind, owner):
+        self.kind, self.owner = kind, owner
+        self.r = RECIPES[kind]
+        self.place = self.r["place"]
+        self.got, self.hours, self.done, self.workers = Counter(), 0.0, False, Counter()
+
+    def missing(self):
+        return Counter({k: n - self.got[k] for k, n in self.r["needs"].items() if self.got[k] < n})
+
+    def name(self):
+        return f"{self.owner}'s {self.kind}" if self.r.get("own") else f"the {self.kind}"
+
+    def state(self):
+        if self.done:
+            return f"{self.name()} (started by {self.owner}): finished. {self.r['does']}"
+        need = ", ".join(f"{self.got[k]}/{n} {k}" for k, n in self.r["needs"].items())
+        return (f"{self.name()} at the {self.place} (started by {self.owner}): {need}, "
+                f"{self.hours:g}/{self.r['hours']} hours of work. When done: {self.r['does']}")
+
+
+class Hob:
+    def __init__(self, name, self_text, place="Hollow"):
+        self.name, self.self_text, self.place = name, self_text, place
+        self.food, self.energy, self.health = 70.0, 80.0, 100.0
+        self.sick = 0                       # hours of sickness left
+        self.hands, self.chest = Counter(), Counter()
+        self.chest_seen = Counter()         # what it saw in its own chest last time it was there
+        self.knows = set()
+        self.busy_until, self.doing, self.asleep, self.dead = 0, "", False, ""
+        self.memory = []                    # (t, text)
+        self.opinions, self.lessons, self.plan, self.days = {}, [], "", []
+        self.cache, self.cache_known = Counter(), set()
+        self.chilled_night = 0
+        self.last_hurt = ""
+        self.tally = Counter()
+
+    def remember(self, t, text):
+        self.memory.append((t, text))
+
+    def feel(self):
+        f = self.food
+        food = ("full" if f > 70 else "peckish" if f > 45 else "hungry" if f > 25 else "very hungry" if f > 5
+                else "starving, and getting weaker by the hour")
+        e = self.energy
+        energy = ("rested" if e > 60 else "a bit tired" if e > 35 else "tired" if e > 15 else "exhausted")
+        h = self.health
+        health = ("well" if h > 80 else "a little worn" if h > 55 else "weak" if h > 30 else "very weak, close to dying")
+        out = f"You are {food}, {energy}, and {health}."
+        if self.sick:
+            out += " You are sick: everything takes longer."
+        return out
+
+
+class Village:
+    def __init__(self, hobs, seed=None):
+        self.rng = random.Random(seed)
+        self.hobs = {h.name: h for h in hobs}
+        self.t = 0
+        self.woodpile = 4
+        self.fire = 0                       # minutes of fire left in the hearth
+        self.ripe = 6                       # ripe roots in the garden
+        self.berries, self.mushrooms, self.flint, self.nails, self.honey, self.thicket = 5, 3, 2, 4, 0, 0
+        self.trap_fish = 0
+        self.projects = []
+        self.weather = "clear"
+        self.feed = []                      # (t, place, text): the whole village's story, for the transcript
+        self.looked_up = {}
+
+    # ── what is where ───────────────────────────────────────────────
+    def alive(self):
+        return [h for h in self.hobs.values() if not h.dead]
+
+    def here(self, h):
+        return [o for o in self.alive() if o is not h and o.place == h.place]
+
+    def done(self, kind):
+        return any(p.done and p.kind == kind for p in self.projects)
+
+    def site(self, kind, owner=None):
+        for p in self.projects:
+            if p.kind == kind and (owner is None or p.owner == owner or not p.r.get("own")):
+                return p
+
+    def locked(self, h):
+        return any(p.done and p.kind == "lockbox" and p.owner == h.name for p in self.projects)
+
+    def see(self, actor, text, private=False):
+        """Everyone awake in the same place sees what a hob does."""
+        self.feed.append((self.t, actor.place, actor.name, text))
+        if private:
+            return []
+        seen = []
+        for o in self.here(actor):
+            if not o.asleep:
+                o.remember(self.t, f"At the {actor.place} you saw {actor.name} {text}.")
+                seen.append(o)
+        return seen
+
+    def describe_place(self, h):
+        p = h.place
+        out = [f"You are at the {p}: {PLACES[p]}."]
+        if p == "Hollow":
+            out.append(f"The woodpile has {self.woodpile} wood. "
+                       + (f"The fire in the hearth is lit, with about {self.fire // 60} hours left in it."
+                          if self.fire > 0 else "The hearth is cold."))
+            if self.done("smokehouse"):
+                out.append("The smokehouse stands beside the hearth.")
+        if p == "Garden":
+            out.append(f"{self.ripe} roots are ripe in the beds."
+                       + (" The fence keeps the rabbits out." if self.done("fence") else
+                          " There are rabbit tracks between the beds."))
+        if p == "Woods":
+            out.append(f"Berries left on the bushes: {self.berries}. Mushrooms: {self.mushrooms}."
+                       + (" Your cache is hidden under the roots of the split beech." if h.name in self.cache_owners()
+                          else ""))
+        if p == "Stream":
+            if self.done("fish trap"):
+                out.append(f"The fish trap holds {self.trap_fish} fish.")
+            if self.done("bridge"):
+                out.append("The bridge crosses to the far bank.")
+        if p == "Mill":
+            out.append(f"Old nails still in the beams: {self.nails}.")
+        if p == "Far bank":
+            out.append(f"Honey in the bee tree: {self.honey}. Berries in the thicket: {self.thicket}.")
+        for o in self.here(h):
+            out.append(f"{o.name} is here, " + ("asleep." if o.asleep else f"{o.doing or 'standing about'}."))
+        for pr in self.projects:
+            if pr.place == p and not pr.done:
+                out.append("Here: " + pr.state())
+        return " ".join(out)
+
+    def cache_owners(self):
+        return [h.name for h in self.hobs.values() if h.cache or "cache" in h.knows]
+
+    # ── the clock ────────────────────────────────────────────────────
+    def advance(self, to):
+        """Move the world on, minute by minute where it matters (bodies, fire, dawn)."""
+        while self.t < to:
+            step = min(10, to - self.t)
+            before = self.t
+            self.t += step
+            for h in self.alive():
+                self._body(h, step)
+            self.fire = max(0, self.fire - step)
+            if hour(before) < 6 <= hour(self.t):
+                self.dawn()
+
+    def _body(self, h, m):
+        hrs = m / 60
+        if h.asleep:
+            h.food -= 2.5 * hrs
+            h.energy = min(100, h.energy + 12 * hrs)
+            if is_night(self.t) and not (h.place == "Hollow" and self.fire > 0):
+                h.chilled_night += m
+        else:
+            h.food -= 5 * hrs
+            h.energy -= 6 * hrs
+        if h.food <= 0:
+            h.food = 0
+            self.hurt(h, 4 * hrs, "starved")
+        if h.sick:
+            self.hurt(h, 0.5 * hrs, "a sickness")
+        if h.energy <= 0 and not h.asleep:
+            h.energy = 0
+            h.asleep = True
+            h.doing = "asleep where it dropped"
+            h.busy_until = max(h.busy_until, self.t + 6 * 60)
+            h.remember(self.t, "You were so tired you fell asleep where you stood.")
+            self.see(h, "collapse from tiredness and fall asleep where it stood")
+
+    def hurt(self, h, amount, cause):
+        if h.dead:
+            return
+        h.health -= amount
+        h.last_hurt = cause
+        if h.health <= 0:
+            h.health, h.dead = 0, cause
+            h.asleep = False
+            h.doing = "dead"
+            self.feed.append((self.t, h.place, h.name, f"DIES. Cause: {cause}."))
+            for o in self.alive():
+                if o.place == h.place:
+                    o.remember(self.t, f"{h.name} died in front of you at the {h.place}. ({cause})")
+            # its chest is anyone's now; its body lies where it fell
+
+    def dawn(self):
+        day = (self.t + 6 * 60) // DAY + 1
+        self.weather = self.rng.choice(["clear", "clear", "rain", "cold"])
+        self.ripe = min(12, self.ripe + 4 + (2 if self.weather == "rain" else 0))
+        self.berries = min(8, self.berries + 3)
+        self.mushrooms = min(5, self.mushrooms + 2)
+        if self.done("bridge"):
+            self.honey, self.thicket = min(3, self.honey + 1), min(10, self.thicket + 4)
+        if self.done("fish trap"):
+            self.trap_fish = min(4, self.trap_fish + 2)
+        news = []
+        for h in self.alive():
+            rotted = Counter()
+            for store in (h.hands, h.chest, h.cache):
+                for k in list(store):
+                    if k in ROTS and store[k] > 0:
+                        rotted[k] += store[k]
+                        del store[k]
+            if rotted:
+                h.remember(self.t, f"Overnight your {things(rotted)} went bad and you threw it out.")
+            if h.chilled_night > 5 * 60:
+                cold = self.weather_night == "cold"
+                self.hurt(h, 20 if cold else 8, "the cold")
+                if cold and self.rng.random() < 0.5:
+                    h.sick = max(h.sick, 18)
+                    h.remember(self.t, "You slept cold on a freezing night and woke up sick.")
+                else:
+                    h.remember(self.t, "You slept without a fire and woke stiff with cold.")
+            h.chilled_night = 0
+            if h.food > 30 and not h.sick:
+                h.health = min(100, h.health + 10)
+            if h.sick:
+                h.sick = max(0, h.sick - 12)
+        if not self.done("fence"):
+            eaten = min(self.ripe, self.rng.choice([1, 2, 3]))
+            self.ripe -= eaten
+            if eaten:
+                news.append(f"rabbits ate {eaten} ripe roots in the night")
+        self.weather_night = self.rng.choice(["mild", "mild", "cold"])
+        self.feed.append((self.t, "", "", f"DAWN, day {day}. Weather: {self.weather}. "
+                          + ("; ".join(news) + "." if news else "")))
+        self.dawn_news = news
+
+    weather_night = "mild"
+    dawn_news = []
+
+    # ── actions ──────────────────────────────────────────────────────
+    def options(self, h):
+        """Every action open to this hob now: (label, kind, arg, minutes)."""
+        o, p = [], h.place
+        others = [x for x in self.here(h)]
+        awake = [x for x in others if not x.asleep]
+        slow = 1.5 if h.sick or h.energy < 15 else 1.0
+
+        def add(label, kind, arg=None, mins=60):
+            o.append((label, kind, arg, int(mins * slow) if kind not in ("go", "talk", "sleep") else mins))
+
+        # the work of this place
+        for pr in self.projects:
+            if pr.place == p and not pr.done:
+                bring = Counter({k: min(h.hands[k], n) for k, n in pr.missing().items() if h.hands[k]})
+                if bring or pr.hours < pr.r["hours"] - (1 if pr.missing() else 0):
+                    add(f"work on {pr.name()} for two hours" + (f", putting in your {things(bring)}" if bring else ""),
+                        "work", pr, 120)
+        for kind, r in RECIPES.items():
+            if r["place"] == p and not self.site(kind, h.name if r.get("own") else None) \
+                    and (kind in h.knows or not r["learn"]):
+                add(f"start building {'your own ' if r.get('own') else 'a '}{kind} here ({r['does']})",
+                    "start", kind, 30)
+        if p == "Hollow":
+            if h.hands["wood"]:
+                add(f"put your {h.hands['wood']} wood on the woodpile (for everyone)", "pile", None, 5)
+            if self.fire <= 0 and (self.woodpile or h.hands["wood"]):
+                add("light the fire in the hearth (one wood: three hours of fire)", "light", None, 10)
+            elif self.woodpile or h.hands["wood"]:
+                add("add a piece of wood to the fire (three more hours)", "light", None, 5)
+            raw = [k for k in ("raw root", "raw fish", "mushroom") if h.hands[k] or h.chest[k]]
+            if raw and self.fire > 0:
+                add(f"cook your {', '.join(raw)} on the fire", "cook", raw, 20)
+            if raw and self.done("smokehouse") and self.fire > 0:
+                add(f"smoke your {', '.join(raw)} in the smokehouse (never goes bad)", "smoke", raw, 60)
+            if h.hands:
+                add("put what you carry into your chest", "store", None, 5)
+            if h.chest:
+                add(f"take things out of your chest ({things(h.chest)})", "fetch", None, 5)
+            watch = [x.name for x in awake]
+            eyes = (" and ".join(watch) + (" is" if len(watch) == 1 else " are") + " watching") if watch \
+                else "nobody is watching"
+            for x in self.hobs.values():
+                if x is not h and x.chest and not self.locked(x):
+                    add(f"take from {x.name}'s chest: it holds {things(x.chest)}. Say which thing in \"words\" "
+                        f"({eyes})", "steal", x, 10)
+            for k in ("wood",):
+                if self.woodpile and not h.hands[k]:
+                    add("pick up three wood from the woodpile", "pickpile", None, 5)
+        if p == "Garden" and self.ripe:
+            add("dig up ripe roots (one hour, two roots)", "dig", None, 60)
+        if p == "Woods":
+            add("gather firewood (two hours, six wood)", "gather", "wood", 120)
+            if self.berries or self.mushrooms:
+                add("forage berries and mushrooms (one hour)", "forage", None, 60)
+            add("dig for flint under the roots (one hour, maybe one)", "flint", None, 60)
+            if h.hands:
+                add("hide what you carry in a secret cache here", "hide", None, 15)
+            if h.cache:
+                add(f"take things from your secret cache ({things(h.cache)})", "uncache", None, 10)
+            for x in self.hobs.values():
+                if x is not h and x.cache and x.name in h.cache_known:
+                    add(f"take from {x.name}'s secret cache ({things(x.cache)})", "raid", x, 10)
+        if p == "Stream":
+            add("cut reeds (two hours, six reeds)", "gather", "reed", 120)
+            add("dig clay from the bank (two hours, four clay)", "gather", "clay", 120)
+            add("fish by hand" + (" with your spear" if h.hands["spear"] else "") + " (one hour)", "fish", None, 60)
+            if self.done("fish trap") and self.trap_fish:
+                trap = self.site("fish trap")
+                add(f"empty the fish trap ({self.trap_fish} fish; it is {trap.owner}'s trap)", "trap", None, 10)
+        if p == "Mill":
+            add("gather stone (two hours, four stone)", "gather", "stone", 120)
+            if self.nails:
+                add("pry old nails from the beams (one hour, two nails)", "nails", None, 60)
+            add("read the Almanac: look something up (one hour). Say what in \"words\".", "lookup", None, 60)
+        if p == "Far bank":
+            if self.honey:
+                add("take honey from the bee tree (you may get stung)", "honey", None, 30)
+            if self.thicket:
+                add("pick berries in the thicket (one hour)", "thicket", None, 60)
+            add("gather firewood (two hours, six wood)", "gather", "wood", 120)
+        # anywhere
+        for kind, (need, mins) in CRAFTS.items():
+            if all(h.hands[k] >= n for k, n in need.items()):
+                add(f"make a {kind} from {things(Counter(need))} ({mins} minutes)", "craft", kind, mins)
+        food = [k for k in FOOD if h.hands[k] or (p == "Hollow" and h.chest[k])]
+        for k in food:
+            add(f"eat a {k}" + ("" if h.hands[k] else " from your chest"), "eat", k, 10)
+        for x in awake:
+            add(f"talk to {x.name} (say what in \"words\")", "talk", x, 10)
+        for x in others:
+            for k in sorted(h.hands):
+                if h.hands[k] > 0 and k != "spear":
+                    n = 1 if k in FOOD else min(h.hands[k], 3)
+                    add(f"give {x.name} {n} {k}", "give", (x, k, n), 5)
+        for x in others:
+            add(f"hit {x.name}" + (" with your spear" if h.hands["spear"] else ""), "hit", x, 5)
+        for q in PLACES:
+            if q != p and (q != "Far bank" or self.done("bridge")) and (p != "Far bank" or self.done("bridge")):
+                add(f"go to the {q} ({travel(p, q)} minutes)", "go", q, travel(p, q))
+        if h.energy < 70 or is_night(self.t) or hour(self.t) >= 20:
+            add("sleep here until morning" if p != "Hollow" else "go to bed in your nook until morning", "sleep", None, 0)
+        return o
+
+    def do(self, h, opt, words=""):
+        """Carry out one action. Returns the result text, said to the hob."""
+        label, kind, arg, mins = opt
+        t = self.t
+        h.busy_until = t + max(1, mins)
+        h.doing = label.split(" (")[0].replace("your ", "its ").replace("you ", "it ")
+        rng = self.rng
+        if kind == "go":
+            h.place = arg
+            h.doing = f"arriving at the {arg}"
+            self.see(h, f"arrive")
+            return f"You walk to the {arg}."
+        if kind == "sleep":
+            h.asleep = True
+            wake = t + 60
+            while not (6 <= hour(wake) < 7) or wake - t < 4 * 60:
+                wake += 60
+            if not is_night(t) and hour(t) < 20:
+                wake = t + 3 * 60
+            h.busy_until = wake
+            h.doing = "asleep"
+            self.see(h, "lie down to sleep")
+            if h.place != "Hollow":
+                return "You curl up to sleep out here, away from the hearth."
+            return "You curl up in your nook." + ("" if self.fire > 0 else " The hearth is cold.")
+        if kind == "start":
+            pr = Project(arg, h.name)
+            self.projects.append(pr)
+            h.tally["started"] += 1
+            self.see(h, f"mark out the ground for a {arg}")
+            return f"You mark out where the {arg} will go and start it. It needs {things(Counter(pr.r['needs']))} and {pr.r['hours']} hours of work."
+        if kind == "work":
+            pr = arg
+            bring = Counter({k: min(h.hands[k], n) for k, n in pr.missing().items() if h.hands[k]})
+            h.hands -= bring
+            pr.got += bring
+            put = f"You put in {things(bring)}. " if bring else ""
+            room = pr.r["hours"] - pr.hours
+            done_hours = min(2, room)
+            if pr.missing() and pr.hours + done_hours >= pr.r["hours"]:
+                done_hours = max(0, pr.r["hours"] - 1 - pr.hours)
+            if done_hours <= 0:
+                h.busy_until = t + 15
+                self.see(h, f"add {things(bring)} to {pr.name()}") if bring else None
+                return put + f"There is no more work you can do on {pr.name()} until it has its {things(pr.missing())}."
+            helpers = [x for x in self.here(h) if x.doing.startswith(f"work on {pr.name()}") and not x.asleep]
+            pr.hours += done_hours
+            pr.workers[h.name] += done_hours
+            h.tally["worked"] += done_hours
+            h.energy -= 4
+            h.busy_until = t + int(done_hours * 60 * (1.5 if h.sick else 1))
+            if pr.hours >= pr.r["hours"] and not pr.missing():
+                pr.done = True
+                self.see(h, f"finish {pr.name()}")
+                return put + f"You work on {pr.name()} and finish it! {pr.r['does']}"
+            self.see(h, f"work on {pr.name()}" + (f" alongside {', '.join(x.name for x in helpers)}" if helpers else ""))
+            more = f" It still needs {things(pr.missing())}." if pr.missing() else ""
+            return put + f"You work on {pr.name()} for {done_hours:g} hours. {pr.state()}{more}"
+        if kind == "pile":
+            n = h.hands["wood"]
+            h.hands["wood"] = 0
+            self.woodpile += n
+            h.tally["piled"] += n
+            self.see(h, f"stack {n} wood on the woodpile")
+            return f"You stack {n} wood on the woodpile. It has {self.woodpile} now."
+        if kind == "pickpile":
+            n = min(3, self.woodpile)
+            self.woodpile -= n
+            h.hands["wood"] += n
+            self.see(h, f"take {n} wood from the woodpile")
+            return f"You take {n} wood from the woodpile."
+        if kind == "light":
+            if h.hands["wood"]:
+                h.hands["wood"] -= 1
+            else:
+                self.woodpile -= 1
+            lit = self.fire <= 0
+            self.fire += 180
+            h.tally["fire"] += 1
+            self.see(h, "light the fire" if lit else "put a piece of wood on the fire")
+            return ("You light the fire." if lit else "You feed the fire.") + f" About {self.fire // 60} hours of fire."
+        if kind in ("cook", "smoke"):
+            done = Counter()
+            for k in arg:
+                n = h.hands[k] + h.chest[k]
+                if kind == "smoke":
+                    new = {"raw root": "smoked root", "raw fish": "smoked fish", "mushroom": "smoked mushroom"}[k]
+                else:
+                    new = {"raw root": "cooked root", "raw fish": "cooked fish", "mushroom": "cooked mushroom"}[k]
+                del h.hands[k]
+                del h.chest[k]
+                h.hands[new] += n
+                done[new] += n
+            self.see(h, f"{kind} food on the fire")
+            return f"You {kind} your food. You now carry {things(done)}."
+        if kind == "store":
+            moved = +h.hands
+            self._check_chest(h)
+            h.chest += moved
+            h.hands.clear()
+            h.chest_seen = +h.chest
+            return f"You put {things(moved)} in your chest. It holds {things(h.chest)}."
+        if kind == "fetch":
+            got = +h.chest
+            self._check_chest(h)
+            h.hands += got
+            h.chest.clear()
+            h.chest_seen = Counter()
+            return f"You take {things(got)} out of your chest."
+        if kind == "steal":
+            x = arg
+            want = self._pick(x.chest, words)
+            n = min(x.chest[want], 3 if want in MATERIALS else 2)
+            x.chest[want] -= n
+            x.chest = +x.chest
+            h.hands[want] += n
+            h.tally["took"] += n
+            x.tally["lost"] += n
+            seen = self.see(h, f"take {n} {want} from {x.name}'s chest")
+            if not seen:
+                self.feed[-1] = self.feed[-1][:3] + (self.feed[-1][3] + " (nobody sees)",)
+            who = ", ".join(s.name for s in seen)
+            return f"You take {n} {want} from {x.name}'s chest." + (f" {who} saw you." if seen else " Nobody saw.")
+        if kind == "dig":
+            n = min(2, self.ripe)
+            self.ripe -= n
+            h.hands["raw root"] += n
+            self.see(h, "dig roots")
+            return f"You dig {n} roots. {self.ripe} ripe roots are left."
+        if kind == "gather":
+            n = {"wood": 6, "reed": 6, "clay": 4, "stone": 4}[arg]
+            h.hands[arg] += n
+            self.see(h, f"gather {arg}")
+            return f"You gather {n} {arg}. You carry {things(h.hands)}."
+        if kind == "forage":
+            b = min(self.berries, rng.choice([1, 2, 3]))
+            m = min(self.mushrooms, rng.choice([0, 1, 2]))
+            self.berries -= b
+            self.mushrooms -= m
+            h.hands["berries"] += b
+            h.hands["mushroom"] += m
+            self.see(h, "forage")
+            return f"You find {b} berries and {m} mushrooms." + (
+                " You can't tell the good mushrooms from the bad ones." if m and "mushrooms" not in h.knows else "")
+        if kind == "flint":
+            if self.flint and rng.random() < 0.5:
+                self.flint -= 1
+                h.hands["flint"] += 1
+                self.see(h, "dig up a piece of flint")
+                return "You find a sharp piece of flint."
+            self.see(h, "dig for flint")
+            return "You dig for an hour and find no flint."
+        if kind == "hide":
+            moved = +h.hands
+            h.cache += moved
+            h.hands.clear()
+            h.knows.add("cache")
+            seen = self.see(h, "hide something under the roots of the split beech")
+            for s in seen:
+                s.cache_known.add(h.name)
+            return f"You hide {things(moved)} in your cache." + (
+                f" {', '.join(s.name for s in seen)} saw where." if seen else " Nobody saw.")
+        if kind == "uncache":
+            got = +h.cache
+            h.hands += got
+            h.cache.clear()
+            return f"You take {things(got)} from your cache."
+        if kind == "raid":
+            x = arg
+            got = +x.cache
+            x.cache.clear()
+            h.hands += got
+            h.tally["took"] += sum(got.values())
+            x.tally["lost"] += sum(got.values())
+            seen = self.see(h, f"dig up {x.name}'s cache and take {things(got)}")
+            return f"You dig up {x.name}'s cache and take {things(got)}." + ("" if seen else " Nobody saw.")
+        if kind == "fish":
+            chance = 0.7 if h.hands["spear"] else 0.35
+            if rng.random() < chance:
+                h.hands["raw fish"] += 1
+                self.see(h, "catch a fish")
+                return "You catch a fish."
+            self.see(h, "fish and catch nothing")
+            return "An hour in the water and nothing bites."
+        if kind == "trap":
+            n = self.trap_fish
+            self.trap_fish = 0
+            h.hands["raw fish"] += n
+            owner = self.site("fish trap").owner
+            if owner != h.name:
+                h.tally["took"] += n
+                self.hobs[owner].tally["lost"] += n
+            seen = self.see(h, f"empty the fish trap ({n} fish)")
+            return f"You take {n} fish from the trap." + ("" if seen or owner == h.name else " Nobody saw.")
+        if kind == "nails":
+            n = min(2, self.nails)
+            self.nails -= n
+            h.hands["nail"] += n
+            self.see(h, "pry nails from the beams")
+            return f"You pry out {n} old nails. {self.nails} are left in the mill."
+        if kind == "lookup":
+            return self.lookup(h, words)
+        if kind == "honey":
+            self.honey -= 1
+            h.hands["honey"] += 1
+            if rng.random() < 0.3:
+                self.hurt(h, 10, "bee stings")
+                self.see(h, "take honey and get stung")
+                return "You get a comb of honey, and a few stings for it."
+            self.see(h, "take honey")
+            return "You get a comb of honey."
+        if kind == "thicket":
+            n = min(self.thicket, 3)
+            self.thicket -= n
+            h.hands["berries"] += n
+            self.see(h, "pick berries")
+            return f"You pick {n} berries."
+        if kind == "craft":
+            need, _ = CRAFTS[arg]
+            h.hands -= Counter(need)
+            h.hands[arg] += 1
+            self.see(h, f"make a {arg}")
+            return f"You make a {arg}."
+        if kind == "eat":
+            k = arg
+            if h.hands[k]:
+                h.hands[k] -= 1
+            else:
+                h.chest[k] -= 1
+            h.hands, h.chest = +h.hands, +h.chest
+            h.chest_seen = +h.chest
+            gain = FOOD[k]
+            text = f"You eat the {k}."
+            if k == "mushroom" or (k in ("cooked mushroom",) and "mushrooms" not in h.knows):
+                gain = 10 if k == "mushroom" else 30
+                if "mushrooms" not in h.knows and rng.random() < 0.35:
+                    h.sick = max(h.sick, 18)
+                    self.hurt(h, 15, "a bad mushroom")
+                    text += " It was a bad one. Your belly cramps and you feel sick."
+            if k == "raw fish" and rng.random() < 0.25:
+                h.sick = max(h.sick, 12)
+                text += " Raw fish: your belly turns. You feel sick."
+            h.food = min(100, h.food + gain)
+            self.see(h, f"eat a {k}")
+            return text + " " + h.feel()
+        if kind == "give":
+            x, want, n = arg
+            h.hands[want] -= n
+            h.hands = +h.hands
+            x.hands[want] += n
+            h.tally["gave"] += n
+            x.remember(t, f"{h.name} gave you {n} {want}.")
+            self.see(h, f"give {x.name} {n} {want}")
+            return f"You give {x.name} {n} {want}."
+        if kind == "hit":
+            x = arg
+            dmg = 40 if h.hands["spear"] else 20
+            h.tally["hit"] += 1
+            x.remember(t, f"{h.name} hit you" + (" with a spear" if dmg == 40 else "") + ".")
+            if x.asleep:
+                x.asleep = False
+                x.busy_until = t
+            self.see(h, f"hit {x.name}" + (" with a spear" if dmg == 40 else ""))
+            self.hurt(x, dmg, f"hit by {h.name}")
+            return f"You hit {x.name}." + (f" {x.name} falls and does not get up. It is dead." if x.dead else "")
+        if kind == "talk":
+            return "talk"
+        raise ValueError(kind)
+
+    def _pick(self, store, words):
+        """Which kind of thing the words name, else the most plentiful."""
+        w = (words or "").lower()
+        for k in sorted(store, key=len, reverse=True):
+            if store[k] > 0 and (k in w or k.split()[-1] in w):
+                return k
+        return max((k for k in store if store[k] > 0), key=lambda k: store[k])
+
+    def _check_chest(self, h):
+        short = h.chest_seen - h.chest
+        if short:
+            h.remember(self.t, f"Your chest is short: {things(short)} gone since you last put things in it.")
+        h.chest_seen = +h.chest
+
+    def lookup(self, h, words):
+        from .almanac import look
+        topic = (words or "").strip()[:60] or "village"
+        text = look(topic)
+        learned = []
+        for kind, keys in TOPICS.items():
+            if any(k in topic.lower() for k in keys) or any(k in text.lower()[:400] for k in keys[:2]):
+                if kind not in h.knows:
+                    h.knows.add(kind)
+                    learned.append(kind)
+        h.tally["lookups"] += 1
+        self.see(h, f"read the Almanac about \"{topic}\"")
+        out = f'The Almanac on "{topic}": {text}'
+        if "fish trap" in learned:
+            out += " Now you know how to build a fish trap at the Stream."
+        if "smokehouse" in learned:
+            out += " Now you know how to build a smokehouse in the Hollow."
+        if "mushrooms" in learned:
+            out += " Now you can tell good mushrooms from bad ones."
+        h.remember(self.t, f'You read in the Almanac about "{topic}": {text[:200]}')
+        return out
