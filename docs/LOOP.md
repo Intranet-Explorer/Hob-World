@@ -355,3 +355,20 @@ from paws (its habit only forbade chests). Pip still thought its chest had no lo
 twelve roots a day before winter (autumn plenty, so winter is the hunger); Tallow's habit covers paws too; every
 prompt says whether the hob's chest has a lockbox. The Almanac now drops cosmetics and tries the plural when a
 word finds nothing ("nail" had given nail polish). The pixel page shrinks the map to fit a phone.
+
+#### Saga3 day 5 (changes kept, the day itself dull)
+
+The dullest day of saga3: everyone in the Hollow or the Woods, the woodpile and the fire the only subject, and the
+grab from paws (now everyone's habit, not only Pip's) tried about four times an hour and nearly always failing.
+Moss ate a bad mushroom and fell sick; Moss crossed to the far bank and came back with honey.
+
+Changes, in from day 6:
+- Taking from paws only from a hob that is asleep ("take from sleeping X's paws"), and a quarter of the time it
+  wakes, catches the paw, and is asked what it says. Awake, it was a grab tried at everything.
+- When a hob looks back it may take up a new want if it has its old one or can no longer have it (Wick's was the
+  smokehouse, Moss's the far bank: both done). A founder's want from SELVES no longer overwrites one the hob
+  changed. An empty want keeps the old one (the first try took Wick's paraphrase, "by my hands", as a new want).
+- The look back now shows the projects as they stand and asks the hob to drop lessons that are no longer true:
+  on day 6 Pip still had "I must build a smokehouse before day 7" and "I need nails for a lockbox", both done on
+  day 1, and Wick and Pip set out to build the finished smokehouse again.
+- The Almanac option names what the hob could still learn there (fish trap, mushrooms, raft, snare, weaving).
