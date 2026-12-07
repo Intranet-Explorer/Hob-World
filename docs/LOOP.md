@@ -242,3 +242,19 @@ which was not an option, and was muddled.
 Changes: finding a body stops the finder for a moment: it thinks and says something out loud, heard by whoever
 is there, and remembers it. In the Hollow with the fire lit, a hurt hob can rest by the hearth for an hour
 (+5 health if not starving). Day 4 replayed.
+
+#### Saga2 day 4 (replay, kept)
+
+Tallow found Moss's body: "ooh, Moss... quiet as a stone. And look at these roots! I'm taking these for my
+breakfast". An hour later it buried Moss at the end of the root beds ("I can't leave Moss out in the rain").
+Pip laid the village's first egg (it took "Wake" from its words as the name). Wick, close to death, rested by the
+hearth hour after hour and lived.
+
+Then a brawl in the Hollow: eight blows in two hours, none deadly. Pip struck Tallow three times "to swipe the
+nail from Soft touch's pocket"; Wick struck Pip twice to get its cooked root ("Now feed me, or I'll dig the dirt
+out from under you"). Two causes: a hob could not take what another holds except by hitting it, and a blow could
+still be aimed by a name in the thought, not the words.
+
+Changes: "snatch from X's paws" (an awake hob may hold on; the weaker the snatcher, the likelier); a blow lands
+only on a hob named in the words; an egg's name is what comes before a colon ("Bramble: keep the fire in").
+Winter starts tomorrow, the woodpile is empty, and Pip's egg needs a fire through the night.
