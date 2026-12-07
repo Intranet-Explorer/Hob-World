@@ -611,7 +611,7 @@ class Village:
             add("lay an egg in your nook (an hour; it takes a lot out of you; it must be kept warm at night and "
                 "hatches on the second morning). In \"words\" write its name, a colon, then what you want it to know, like \"Bramble: keep the fire in\"",
                 "lay", None, 60)
-        if p == "Hollow" and self.fire > 0 and h.health < 80:
+        if p == "Hollow" and self.fire > 0 and (h.health < 60 or h.sick):
             add("rest by the hearth for an hour (warmth mends you a little, if you are not starving)", "rest", None, 60)
         if h.energy < 70 or is_night(self.t) or hour(self.t) >= 20:
             add("sleep here until morning" if p != "Hollow" else "go to bed in your nook until morning", "sleep", None, 0)
