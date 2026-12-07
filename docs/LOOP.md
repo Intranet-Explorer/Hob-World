@@ -450,3 +450,23 @@ the teller (needed for READ-THIS-FIRST.md), then things owed and different belon
   second model load beside it (prompts never pass 3.2k tokens).
 - Saga3 goes on from day7.pkl to day 10 in the background on a frozen copy of the code (runs/saga3-code, out to
   runs/saga3-on, 300-minute limit), untouched.
+
+### Models on the yardstick (champion against each challenger, five blind votes)
+
+| round | champion | challenger | votes | why, in the readers' words |
+|---|---|---|---|---|
+| 1 | qwen3.8:27b-mlx | mistral-nemo:12b | 5 to 0 | the challenger "repetitive", "the same 'keep your paws off' exchange", "thoughts contradicting actions"; the champion's wants "collide in dialogue that keeps escalating" |
+| 2 | qwen3.8:27b-mlx | qwen2.5:14b-instruct | 5 to 0 | the challenger "loops the same steal, scold, hand back exchange three times", "dialogue gets generic"; the champion "distinct character voices", "scheming, bluffing and refusing" |
+| 3 | qwen3.8:27b-mlx | qwen3:14b | 5 to 0 | the challenger "repeat identical lines", "odd non-sequiturs", "cooperate blandly"; the champion "real conflicting motives", "actions follow from the thoughts" |
+| 4 | qwen3.8:27b-mlx | qwen3-14b-64k (same weights as qwen3:14b) | 5 to 0 | the challenger "polite stalling", "loops on the same stubborn I will be fine exchanges"; the champion "real conflict and personality", "plots carry across scenes" |
+| 5 | qwen3.8:27b-mlx | pet-brain | 5 to 0 | the challenger "reads more like logistics", "loops on the same lockbox and nail errands"; the champion "schemes visibly tangled", "a running rivalry" |
+
+### Four hobs against two (same yardstick, Wick and Pip only)
+
+Four won 5 to 0: "a wider cast and more going on at once", "real tension and misdirection"; two was "a single
+Wick/Pip feud", "repeats the old Grumbles jabs". Four stays. (The two-hob run was slowed by the other jobs to 12
+turns in its ten minutes, so the pair was cut to 12 turns each.)
+
+A caution on all six rounds so far: the champion was the same single transcript every time, and readers kept
+naming the same moment in it (Pip slamming its lid on Tallow's paw). From here each test runs the old code fresh
+beside the new one, so a change is never judged against one lucky sample.
