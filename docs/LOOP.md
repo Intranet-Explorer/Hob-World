@@ -513,3 +513,19 @@ that do not match actions, were named the same way every time, so the verdict th
 
 From now on `hob/ab.sh` makes five fresh pairs, old against new, and each reader reads a different pair: five
 votes, five samples, still 3 of 5 to keep. A round takes about fifty minutes.
+
+### New rules from the morning reviewer (11:15)
+
+Keep only at 5 of 5; 4 of 5 is "probably" and is run again. The yardstick now starts from one saved moment,
+saga3's dawn on day 4 (`docs/yardstick/saga3-day4.pkl`, random state and all), so both sides begin in the same
+place. Next to try: branch and pick (three continuations of a saved morning, keep the one the readers prefer),
+then wants as plans.
+
+| # | change | votes for new | kept? | what the readers said |
+|---|---|---|---|---|
+| 11 | the secrets ring, again, on the day-4 yardstick, five pairs | 4 of 5 | probably: run again | for new: "Pip's fake-friendly manipulation of Tallow, Tallow's deflection ('my legs are jelly')"; for old: "Pip tries to charm Tallow ... then lays an egg called Nettle" |
+
+The secret was used in one of five new runs out loud ("I am too scared to [go to the Woods] after dark", Tallow
+answering Pip, its own secret, now known to Moss) and in two looks-back (Moss: "I know Tallow fears the dark
+Woods"; Pip planning to "find that ladder Wick broke"). Three earlier pairs of the stopped day-1 round
+(`runs/judge/11` to `13`) were never read.
