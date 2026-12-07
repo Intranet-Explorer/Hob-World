@@ -16,6 +16,12 @@ who each say which they would rather keep reading. A change stays only with 3 of
   it lost 0 to 5. The cold is what makes hobs want things from each other. The working guess ("it only gets
   interesting when two hobs want the same scarce thing and each can hurt the other's chances") held in its first test.
 - **The teller** now tells a day without morals or invented deeds; its saga3 day 7 is in READ-THIS-FIRST.
+- **The judge was wrong at first.** The old code against itself also went 5 to 0: with one run a side, readers
+  agree on which run got lucky, not on which code is better. Now each reader reads its own fresh pair, from one
+  saved morning (saga3, day 4), and a change needs 5 of 5. The eight-hour fire and the first secrets verdict were
+  made the old way and are void.
+- **Secrets that bite (provisional):** each hob now knows one other hob's secret. 4 of 5 twice; readers named
+  "Pip blackmails Wick over the broken fence". Kept, short of the 5-of-5 bar.
 
 ## Where it stood at the end of the first night
 
