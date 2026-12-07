@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hob Village, Drawn</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: "Pixelify"; src: url("/art/pixelify/PixelifySans-latin-400.woff2") format("woff2"); font-display: swap; }
+  :root {
+    --page: #1f2b22; --frame: #3a2c1f; --panel: #f4eedf; --ink: #2a241c; --soft: #6e6555; --line: #d8cdb4; --light: #f1ead6;
+    --bad: #b8432c; --good: #3d7d4b;
+    --Wick: #2d7a80; --Tallow: #b07c12; --Moss: #4e7d36; --Pip: #8a4f9e;
+    --px: "Pixelify", ui-monospace, monospace;
+    --ui: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    --voice: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--light); font: 15px/1.45 var(--ui); }
+  main { max-width: 1320px; margin: 0 auto; padding: 12px 16px 40px; }
+  header { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+  h1 { font: 26px/1.1 var(--px); margin: 0; letter-spacing: .02em; }
+  #clock { font: 20px var(--px); }
+  #weather { font: 15px var(--px); color: #c9c1a8; }
+  #pick { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  #pick a { color: #c9c1a8; font-size: 13px; }
+  select, button { font: 15px var(--px); color: var(--ink); background: var(--panel); border: 2px solid var(--frame); border-radius: 0; padding: 4px 9px; max-width: 100%; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid #f0c060; outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 318px; gap: 16px; margin-top: 10px; align-items: start; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+
+  /* the map: a canvas at the art's own size, shown at a whole-number scale */
+  #mapwrap { overflow-x: auto; border: 4px solid var(--frame); background: var(--frame); }
+  #stage { position: relative; margin: 0 auto; }
+  #map { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+  #over { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .name { position: absolute; transform: translate(-50%, 0); font: 12px/1 var(--px); color: #fff; background: color-mix(in srgb, var(--c) 82%, black); padding: 1px 4px 2px; white-space: nowrap; }
+  .name.dead { background: #555; }
+  .bubble { position: absolute; transform: translate(-50%, -100%); max-width: min(230px, 46vw); width: max-content; background: #fffdf5; color: var(--ink);
+    border: 2px solid #2a241c; box-shadow: 2px 2px 0 rgba(0,0,0,.35); padding: 4px 7px 5px; font: 13px/1.25 var(--px); animation: pop .18s steps(3); }
+  .bubble::after { content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -5px; border: 5px solid transparent; border-top: 6px solid #2a241c; border-bottom: 0; }
+  .bubble b { color: var(--c); font-weight: 400; }
+  @keyframes pop { from { transform: translate(-50%, -100%) scale(.6); } }
+  .place { position: absolute; font: 11px/1 var(--px); color: #fffbe8; text-shadow: 1px 1px 0 #2a241c, -1px 1px 0 #2a241c, 1px -1px 0 #2a241c, -1px -1px 0 #2a241c; opacity: .85; }
+  #caption { margin: 0; padding: 6px 10px; background: var(--frame); font: 14px/1.35 var(--px); color: var(--light); min-height: 2.7em; }
+  #caption .who { color: var(--c); filter: brightness(1.6); }
+  #caption .res { color: #c9c1a8; }
+
+  #scrub { display: flex; gap: 8px; align-items: center; margin: 10px 0 6px; }
+  #scrub input { flex: 1; min-width: 0; accent-color: #e2a23b; }
+  #scrub span { font: 14px var(--px); color: #c9c1a8; white-space: nowrap; }
+  #projects { margin: 6px 0 0; padding: 0; list-style: none; font: 13px/1.5 var(--px); color: #c9c1a8; }
+
+  /* the script, as in village.html */
+  aside { background: var(--panel); color: var(--ink); border: 4px solid var(--frame); padding: 8px 10px; }
+  .tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+  .tools h2 { font: 18px var(--px); margin: 0 auto 0 0; }
+  .seg { display: inline-flex; }
+  .seg button { font-size: 13px; padding: 3px 7px; background: transparent; border-width: 2px; }
+  .seg button + button { border-left: 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+  #script { list-style: none; margin: 0; padding: 0 4px 0 0; max-height: calc(100vh - 110px); overflow-y: auto; }
+  @media (max-width: 1000px) { #script { max-height: 60vh; } }
+  #script li { padding: 5px 0 5px 10px; border-left: 4px solid var(--c, var(--line)); margin-bottom: 7px; }
+  #script li.now { background: color-mix(in srgb, var(--c, var(--line)) 14%, transparent); }
+  #script time { font: 12px var(--ui); color: var(--soft); margin-right: 6px; font-variant-numeric: tabular-nums; }
+  .who { font: 600 13px var(--ui); color: var(--c); }
+  .where { font-size: 12px; color: var(--soft); }
+  .stage { font: 600 13px/1.4 var(--ui); margin: 2px 0 0; }
+  .res { font-size: 12px; color: var(--soft); margin: 2px 0 0; }
+  .aside { font: italic 13px/1.4 var(--voice); color: var(--soft); margin: 2px 0 0; }
+  .line { font: 15px/1.4 var(--voice); margin: 3px 0 0; }
+  .line .who { font-size: 12px; margin-right: 4px; }
+  .dawn { border-left: 0 !important; text-align: center; color: var(--soft); font: 14px var(--px); padding: 8px 0 !important; }
+  .look { background: #ebe3cf; padding: 6px 10px !important; }
+  .look ul { margin: 4px 0 0; padding-left: 18px; font-size: 12px; }
+  .death .stage, .egg .stage, .found .stage { color: var(--bad); font-size: 15px; }
+  .hatch .stage { color: var(--good); font-size: 15px; }
+  .empty { color: var(--soft); padding: 30px 0; }
+  footer { margin-top: 14px; font-size: 12px; color: #8f8873; }
+  footer a { color: #b5ad94; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Hob Village</h1>
+    <span id="clock">—</span>
+    <span id="weather"></span>
+    <div id="pick"><a href="/">plain view</a><select id="run" aria-label="Run"></select></div>
+  </header>
+  <div class="grid">
+    <div>
+      <div id="mapwrap">
+        <div id="stage">
+          <canvas id="map" width="448" height="272" role="img" aria-label="The village, drawn: where each hob is and what is built"></canvas>
+          <div id="over"></div>
+        </div>
+        <p id="caption" aria-live="polite"></p>
+      </div>
+      <div id="scrub">
+        <button id="play" aria-label="Play">▶</button>
+        <input id="pos" type="range" min="0" max="0" value="0" aria-label="Position in the run">
+        <span id="at">0 / 0</span>
+      </div>
+      <ul id="projects"></ul>
+    </div>
+    <aside>
+      <div class="tools">
+        <h2>The script</h2>
+        <div class="seg" role="group" aria-label="Show">
+          <button data-f="all" aria-pressed="false">All</button>
+          <button data-f="them" aria-pressed="true">Between them</button>
+        </div>
+      </div>
+      <ol id="script"></ol>
+    </aside>
+  </div>
+  <footer>Art: Ninja Adventure by Pixel-boy and AAA (CC0), and pieces drawn for PetProject (CC0). Type: Pixelify Sans (OFL). Hobs drawn from a genome, after PetProject's petsprite. See <a href="/art/CREDITS.md">credits</a>.</footer>
+</main>
+<script src="/hobsprite.js"></script>
+<script>
+"use strict";
+// ---- the pictures ---------------------------------------------------------------------------------------------------
+const T = "ninja_adventure/Backgrounds/Tilesets/";
+const FILES = { nature: T + "TilesetNature.png", water: T + "TilesetWater.png", house: T + "TilesetHouse.png", floor: T + "TilesetFloor.png", camp: T + "tileset_camp.png",
+  fixtures: "own/fixtures.png", bits: "own/bits.png", fx: "own/fx.png", kinds: "own/kinds.png", building: "own/building.png" };
+const SPR = {   // name: [file, x, y, w, h]
+  grass: ["floor", 0, 192, 16, 16], grass1: ["floor", 16, 192, 16, 16], grass2: ["floor", 32, 192, 16, 16], grass3: ["floor", 64, 192, 16, 16],
+  waterW: ["water", 0, 112, 16, 16], waterC: ["water", 16, 112, 16, 16], waterE: ["water", 32, 112, 16, 16],
+  bedL: ["floor", 0, 160, 16, 16], bedM: ["floor", 16, 160, 16, 16], bedR: ["floor", 32, 160, 16, 16],
+  tree: ["nature", 0, 0, 32, 32], pine: ["nature", 32, 0, 32, 32], pines: ["nature", 0, 32, 64, 48], trees: ["nature", 64, 32, 64, 48],
+  bigtree: ["nature", 48, 288, 48, 48], lone: ["nature", 96, 128, 32, 32], bush: ["nature", 16, 160, 16, 16], tuft: ["nature", 64, 160, 16, 16],
+  fred: ["nature", 48, 176, 16, 16], fsun: ["nature", 0, 176, 16, 16], fwhite: ["nature", 96, 176, 16, 16], rock: ["nature", 240, 144, 16, 16], reeds: ["nature", 112, 160, 16, 16],
+  mound: ["house", 48, 116, 48, 44], mill: ["house", 416, 0, 48, 48], kiln: ["house", 496, 192, 32, 32], sack: ["house", 481, 257, 14, 15], barrel: ["house", 288, 234, 16, 22],
+  logs: ["house", 498, 288, 13, 16], fence: ["house", 176, 80, 16, 16],
+  hearth: ["camp", 160, 48, 32, 32], trunk: ["camp", 65, 129, 14, 14], basket: ["camp", 81, 80, 15, 16],
+  chest: ["kinds", 0, 64, 16, 16], site: ["building", 0, 0, 16, 16], half: ["building", 16, 0, 16, 24], bridge: ["building", 192, 0, 48, 16],
+  sprout: ["bits", 0, 128, 16, 16], leaves: ["bits", 16, 128, 16, 16], ripe: ["bits", 32, 128, 16, 16], reed: ["bits", 80, 64, 16, 16],
+  berries: ["fixtures", 128, 64, 16, 16], stepping: ["fixtures", 144, 112, 16, 16],
+  zzz0: ["fx", 64, 0, 16, 16], zzz1: ["fx", 80, 0, 16, 16], zzz2: ["fx", 96, 0, 16, 16], glow: ["fx", 80, 16, 32, 32],
+};
+const IMG = {};
+const loadImg = (k) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = "/art/" + FILES[k]; IMG[k] = i; });
+function spr(c, name, x, y, flip = false) {
+  const [f, sx, sy, w, h] = SPR[name], im = IMG[f];
+  if (!im || !im.complete || !im.naturalWidth) return;
+  if (!flip) return c.drawImage(im, sx, sy, w, h, Math.round(x), Math.round(y), w, h);
+  c.save(); c.translate(Math.round(x) + w, Math.round(y)); c.scale(-1, 1); c.drawImage(im, sx, sy, w, h, 0, 0, w, h); c.restore();
+}
+
+// ---- the map: 28 x 17 tiles of 16 pixels ------------------------------------------------------------------------------
+const TW = 28, TH = 17, W = TW * 16, H = TH * 16, WATER = [19, 20, 21];   // the stream's columns (x 304 to 352)
+// Where each place's hobs stand: a row of spots (feet), filled left to right. `label`: where its name is written.
+const PLACES = {
+  "Woods":    { spots: [[40, 150], [66, 160], [30, 186], [58, 196], [86, 182], [44, 222]], label: [8, 128] },
+  "Hollow":   { spots: [[128, 112], [150, 116], [172, 112], [194, 116], [138, 132], [182, 132]], label: [116, 4] },
+  "Garden":   { spots: [[124, 188], [150, 190], [176, 188], [202, 190], [138, 252], [188, 252]], label: [116, 146] },
+  "Mill":     { spots: [[236, 96], [258, 100], [280, 96], [246, 116], [270, 118]], label: [232, 4] },
+  "Stream":   { spots: [[250, 166], [276, 172], [256, 214], [282, 222], [262, 252]], label: [236, 146] },
+  "Far bank": { spots: [[384, 170], [410, 176], [394, 214], [420, 220], [404, 250]], label: [366, 146] },
+};
+const BRIDGE = { y: 184, near: [296, 184], far: [362, 184] };
+const COLOURS = { Wick: "#2d7a80", Tallow: "#b07c12", Moss: "#4e7d36", Pip: "#8a4f9e" };
+const SPARE = ["#b5523b", "#3b6fb5", "#9a8a1c", "#2f8f6f", "#b53b7d", "#6b6b6b"];
+const colour = (n) => COLOURS[n] || (COLOURS[n] = SPARE[Object.keys(COLOURS).length % SPARE.length]);
+
+function rnd(x, y) { let h = (x * 374761393 + y * 668265263) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return (h ^ (h >>> 16)) / 4294967296; }
+
+/** Everything that never changes: grass, the stream, the trees, the buildings. */
+function drawGround() {
+  const g = document.createElement("canvas"); g.width = W; g.height = H;
+  const c = g.getContext("2d");
+  for (let ty = 0; ty < TH; ty++) for (let tx = 0; tx < TW; tx++) {
+    const r = rnd(tx, ty);
+    spr(c, r < 0.08 ? "grass1" : r < 0.14 ? "grass2" : r < 0.18 ? "grass3" : "grass", tx * 16, ty * 16);
+    const i = WATER.indexOf(tx);
+    if (i >= 0) spr(c, ["waterW", "waterC", "waterE"][i], tx * 16, ty * 16);
+  }
+  // the Garden's root beds: three long rows of tilled earth
+  for (const y of [160, 208, 224 + 16]) if (y < H - 16) { spr(c, "bedL", 128, y); for (let x = 144; x < 192; x += 16) spr(c, "bedM", x, y); spr(c, "bedR", 192, y); }
+  // the Woods: trees behind, then nearer ones
+  for (const [n, x, y] of [["pines", -8, -14], ["tree", 50, -4], ["pine", 80, 20], ["trees", -22, 34], ["pine", 62, 60], ["bigtree", 70, 92],
+    ["pine", -6, 92], ["tree", 6, 228], ["pines", 36, 226], ["pine", 84, 236], ["lone", -4, 132]]) spr(c, n, x, y);
+  spr(c, "berries", 92, 150); spr(c, "bush", 10, 200); spr(c, "tuft", 100, 208); spr(c, "rock", 16, 168);
+  // the Hollow: the mound, the hearth's stones, the hobs' chests
+  spr(c, "mound", 146, 22);
+  spr(c, "hearth", 196, 50);
+  for (let i = 0; i < 4; i++) spr(c, "chest", 112 + (i % 2) * 16, 40 + Math.floor(i / 2) * 16);
+  spr(c, "barrel", 198, 24);
+  // the Mill
+  spr(c, "mill", 240, 14); spr(c, "sack", 226, 46); spr(c, "sack", 288, 48); spr(c, "rock", 282, 64);
+  // the Stream's bank: reeds; stepping stones between the places
+  for (const [x, y] of [[290, 132], [292, 200], [288, 246], [354, 236], [356, 130]]) spr(c, "reeds", x, y);
+  for (const [x, y] of [[100, 120], [210, 132], [222, 150], [104, 248]]) spr(c, "stepping", x, y);
+  // the Far bank: flowers and a tree; nobody has been there yet
+  for (const [n, x, y] of [["tree", 392, 16], ["lone", 360, 54], ["tree", 414, 70], ["bush", 372, 112], ["fred", 400, 128], ["fsun", 428, 190], ["fwhite", 370, 232],
+    ["fred", 424, 246], ["rock", 432, 140], ["tuft", 382, 196], ["bush", 430, 110], ["fsun", 380, 150]]) spr(c, n, x, y);
+  spr(c, "tuft", 140, 150); spr(c, "fsun", 220, 220); spr(c, "fwhite", 236, 134);
+  return g;
+}
+
+// ---- the state of the run ---------------------------------------------------------------------------------------------
+const THEM = new Set(["steal", "give", "hit", "raid", "trap", "start", "lookup", "hide", "craft"]);
+let events = [], pos = 0, run = "", filter = "them", timer = null, live = true, ground = null, scale = 1;
+const hobs = {};      // name -> { x, y, path: [[x, y]...], face, since }
+let bubbles = [];     // { who, said, from, to } in performance.now() ms
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hourOf = (clock) => { const m = /(\d\d):(\d\d)/.exec(clock || ""); return m ? +m[1] + m[2] / 60 : 12; };
+const hatched = new Set();
+
+/** Where a hob stands in a place: its own spot by its order among those there. */
+function spotFor(e, name) {
+  const s = e.hobs[name], here = Object.keys(e.hobs).filter((n) => e.hobs[n].place === s.place), p = PLACES[s.place] || PLACES.Hollow;
+  return p.spots[Math.max(0, here.indexOf(name)) % p.spots.length];
+}
+/** The way from one place to another: across the bridge if the stream is between them. */
+function route(from, to) {
+  const far = (p) => p[0] > 352;
+  if (far(from) === far(to)) return [to];
+  return far(from) ? [BRIDGE.far, BRIDGE.near, to] : [BRIDGE.near, BRIDGE.far, to];
+}
+
+/** The event at `pos` has come: hobs set off for where it says, talk goes up in bubbles. `walk`: false to jump there. */
+function arrive(walk) {
+  const e = events[pos];
+  if (!e) return;
+  for (const n of Object.keys(e.hobs)) {
+    const to = spotFor(e, n), h = hobs[n];
+    if (!h || !walk) { hobs[n] = { x: to[0], y: to[1], path: [], face: "down", at: to }; continue; }
+    if (h.at[0] !== to[0] || h.at[1] !== to[1]) { h.path = route(h.path.length ? h.path[h.path.length - 1] : [h.x, h.y], to); h.at = to; }
+  }
+  for (const n of Object.keys(hobs)) if (!e.hobs[n]) delete hobs[n];
+  if (e.type === "hatch") hatched.add(e.hob);
+  bubbles = [];
+  if (e.type === "talk") {
+    const t0 = performance.now();
+    e.lines.forEach((l, i) => bubbles.push({ who: l.who, said: l.said, from: t0 + i * 2300, to: t0 + i * 2300 + 3400 }));
+  } else if (e.type === "act" && e.words) {
+    const t0 = performance.now(); bubbles.push({ who: e.hob, said: e.words, from: t0, to: t0 + 3600 });
+  }
+}
+
+// ---- drawing each frame ----------------------------------------------------------------------------------------------
+function frame(now) {
+  requestAnimationFrame(frame);
+  const c = $("map").getContext("2d"), e = events[pos], t = now / 1000;
+  c.imageSmoothingEnabled = false;
+  if (ground) c.drawImage(ground, 0, 0); else { c.fillStyle = "#6a9a4a"; c.fillRect(0, 0, W, H); }
+  if (!e) return;
+  const v = e.village;
+  // what has been built, or is being built, where it stands
+  const lock = v.projects.filter((p) => p.kind === "lockbox");
+  lock.forEach((p, i) => p.done ? spr(c, "trunk", 115 + i * 15, 76) : spr(c, "site", 114 + i * 15, 74));
+  for (const p of v.projects) {
+    if (p.kind === "fish trap") p.done ? spr(c, "basket", 312, 222) : spr(c, "site", 284, 226);
+    else if (p.kind === "bridge" && !p.done) spr(c, "half", 284, 168);
+    else if (p.kind === "smokehouse") p.done ? spr(c, "kiln", 112, 4) : spr(c, "half", 116, 14);
+    else if (p.kind === "fence") { if (p.done) for (let x = 112; x < 224; x += 16) spr(c, "fence", x, 140); else spr(c, "site", 206, 140); }
+    else if (!["lockbox", "fish trap", "bridge", "smokehouse", "fence"].includes(p.kind)) spr(c, p.done ? "barrel" : "site", 0, 0);   // ponytail: an unknown project has no place of its own yet
+  }
+  if (v.projects.some((p) => p.kind === "bridge" && p.done)) spr(c, "bridge", 304, BRIDGE.y - 12);
+  for (let i = 0; i < Math.min(v.woodpile || 0, 6); i++) spr(c, "logs", 182 + (i % 3) * 7, 70 - Math.floor(i / 3) * 5);
+  // the root beds: so many ripe, the rest still growing
+  const beds = []; for (const y of [160, 208, 240]) for (let x = 128; x <= 192; x += 16) beds.push([x, y - 4]);
+  beds.forEach(([x, y], i) => spr(c, i < (v.ripe || 0) ? "ripe" : i % 3 ? "leaves" : "sprout", x, y));
+  // the hearth's fire
+  const fire = v.fire || 0;
+  if (fire > 0) flames(c, 212, 66, fire, t);
+  // the hobs, back to front
+  const names = Object.keys(hobs).sort((a, b) => hobs[a].y - hobs[b].y), dt = Math.min(0.1, (now - (frame.last || now)) / 1000);
+  frame.last = now;
+  for (const n of names) {
+    const h = hobs[n], s = e.hobs[n];
+    if (!s) continue;
+    const walking = step(h, dt);
+    const g = HobSprite.genomeFor(n), stage = hatched.has(n) || !COLOURS_FIXED.has(n) ? "hatchling" : "adult";
+    const sh = HobSprite.sheet(g, stage, { sick: !!s.sick });
+    let pic;
+    const talking = bubbles.some((b) => b.who === n && now >= b.from && now < b.to);
+    if (s.dead) pic = sh.dead;
+    else if (walking) pic = pick(sh, "walk." + h.face, t);
+    else if (s.asleep) pic = pick(sh, "sleep", t);
+    else if (talking) pic = pick(sh, "talk.down", t);
+    else if (/eat|cook/.test(s.doing || "")) pic = pick(sh, "eat", t);
+    else if (/make|build|work|craft|dig/.test(s.doing || "")) pic = pick(sh, "make", t);
+    else pic = pick(sh, "idle", t + n.length * 0.37);
+    c.drawImage(pic, Math.round(h.x - 12), Math.round(h.y - 24));
+    if (s.asleep && !s.dead && !walking) spr(c, "zzz" + Math.min(2, Math.floor(t * 2) % 4), h.x + 4, h.y - 30);
+  }
+  // night, and the fire's light through it
+  const hr = hourOf(e.clock), dark = hr >= 21 || hr < 6 ? 1 : hr >= 20 ? (hr - 20) : hr < 7 ? (7 - hr) : 0;
+  if (dark > 0) { c.fillStyle = `rgba(14, 22, 58, ${0.52 * dark})`; c.fillRect(0, 0, W, H); }
+  if (fire > 0) {
+    const [, gx, gy] = SPR.glow, k = 3 + Math.sin(t * 7) * 0.08;
+    c.save(); c.globalCompositeOperation = "lighter"; c.globalAlpha = Math.min(1, 0.35 + fire / 120) * (dark > 0 ? 1 : 0.3);
+    c.drawImage(IMG.fx, gx, gy, 32, 32, Math.round(212 - 16 * k), Math.round(64 - 16 * k), Math.round(32 * k), Math.round(32 * k));
+    c.restore();
+    if (dark > 0) flames(c, 212, 66, fire, t);
+  }
+  overlay(now, e);
+}
+const COLOURS_FIXED = new Set(Object.keys(COLOURS));
+function pick(sh, anim, t) { const f = sh.frames[anim]; return f[Math.floor(t * sh.fps[anim]) % f.length]; }
+/** Walk along the path: about 70 pixels a second. Returns whether it is still on its way. */
+function step(h, dt) {
+  if (!h.path.length) return false;
+  const [tx, ty] = h.path[0], dx = tx - h.x, dy = ty - h.y, d = Math.hypot(dx, dy), go = 70 * dt;
+  h.face = Math.abs(dx) >= Math.abs(dy) ? (dx < 0 ? "left" : "right") : dy < 0 ? "up" : "down";
+  if (d <= go) { h.x = tx; h.y = ty; h.path.shift(); } else { h.x += (dx / d) * go; h.y += (dy / d) * go; }
+  return true;
+}
+/** The hearth's flames, pixel by pixel: taller the more fire there is. */
+function flames(c, x, y, fire, t) {
+  const tall = 3 + Math.round(Math.min(100, fire) / 20), f = Math.floor(t * 8) % 3;
+  const cols = ["#e46d3a", "#ffad5d", "#ffe18d"];
+  for (let i = -3; i <= 3; i++) {
+    const hgt = Math.max(1, tall - Math.abs(i) * 1.4 + ((i + f) % 2 ? 1 : -1));
+    for (let j = 0; j < hgt; j++) {
+      const k = j < hgt * 0.4 ? 0 : j < hgt * 0.8 ? 1 : 2;
+      c.fillStyle = cols[Math.abs(i) > 1 ? Math.min(k, 1) : k];
+      c.fillRect(x + i, y - j, 1, 1);
+    }
+  }
+}
+
+/** The names under the hobs and the speech bubbles over them, in the page's own type. */
+function overlay(now, e) {
+  const o = $("over"), out = [];
+  for (const [n, p] of Object.entries(PLACES)) out.push(`<span class="place" style="left:${p.label[0] * scale}px;top:${p.label[1] * scale}px">${n}</span>`);
+  for (const [n, h] of Object.entries(hobs)) {
+    const s = e.hobs[n];
+    if (!s) continue;
+    out.push(`<span class="name${s.dead ? " dead" : ""}" style="--c:${colour(n)};left:${h.x * scale}px;top:${(h.y + 1) * scale}px">${esc(n)}</span>`);
+  }
+  for (const b of bubbles) {
+    const h = hobs[b.who];
+    if (!h || now < b.from || now >= b.to) continue;
+    const x = Math.min(Math.max(h.x * scale, 90), W * scale - 90);
+    out.push(`<div class="bubble" style="--c:${colour(b.who)};left:${x}px;top:${(h.y - 27) * scale}px"><b>${esc(b.who)}</b> ${esc(b.said)}</div>`);
+  }
+  const html = out.join("");
+  if (o._html !== html) { o.innerHTML = html; o._html = html; }
+}
+
+function fit() {
+  const room = $("mapwrap").clientWidth;
+  scale = Math.max(1, Math.min(4, Math.floor(room / W)));
+  $("stage").style.width = W * scale + "px"; $("stage").style.height = H * scale + "px";
+}
+
+// ---- the page around the map ------------------------------------------------------------------------------------------
+function show(walk = false) {
+  const e = events[pos];
+  if (!e) return;
+  $("clock").textContent = e.clock;
+  $("weather").textContent = e.village.weather || "";
+  arrive(walk);
+  let a = null;
+  for (let i = pos; i >= 0 && !a; i--) if (events[i].type === "act") a = events[i];
+  $("caption").innerHTML = a ? `<span class="who" style="--c:${colour(a.hob)}">${esc(a.hob)}</span> at the ${esc(a.place)}, ${esc(a.clock.slice(-5))}: ${esc(a.act)}${a.result ? ` <span class="res">· ${esc(a.result)}</span>` : ""}` : "";
+  $("projects").innerHTML = e.village.projects.map((p) => {
+    const got = Object.entries(p.needs).map(([k, n]) => `${p.got[k] || 0}/${n} ${k}`).join(", ");
+    return `<li>${p.done ? "✓" : "◌"} ${p.kind === "lockbox" ? esc(p.owner) + "'s lockbox" : "the " + esc(p.kind)} at the ${esc(p.place)}: ${p.done ? "finished" : `${got}, ${p.hours}/${p.of} h`}</li>`;
+  }).join("");
+  $("pos").max = Math.max(0, events.length - 1); $("pos").value = pos;
+  $("at").textContent = `${pos + 1} / ${events.length}`;
+  script();
+}
+
+function keep(e) {
+  if (filter === "all" || e.type !== "act") return true;
+  return THEM.has(e.kind) || e.kind === "lay" || e.kind === "bury" || e.kind === "wake" || /finish it/.test(e.result);
+}
+function item(e, i) {   // as village.html draws it
+  const now = i === pos ? " now" : "", c = (n) => `--c: ${colour(n)}`;
+  if (e.type === "dawn") return `<li class="dawn">${esc(e.text.replace("DAWN, ", "— ").replace(/\.$/, ""))} —</li>`;
+  if (["death", "collapse", "hatch", "egg", "found"].includes(e.type))
+    return `<li class="${e.type}${now}" style="${c(e.hob)}"><time>${e.clock.slice(-5)}</time><span class="who">${esc(e.hob)}</span> <span class="where">at the ${esc(e.place)}</span><p class="stage">${esc(e.text.replace("DIES", "dies").replace("HATCHES:", "hatches,").replace("EGG LOST: ", "").replace("FINDS", "finds"))}</p></li>`;
+  if (e.type === "look") return `<li class="look${now}" style="${c(e.hob)}"><time>${e.clock.slice(-5)}</time><span class="who">${esc(e.hob)} looks back</span>
+      <p class="aside" style="font-style:normal">${esc(e.yesterday)}</p>
+      <ul>${Object.entries(e.opinions).map(([k, v]) => `<li><b>${esc(k)}</b>: ${esc(v)}</li>`).join("")}</ul>
+      ${e.lessons && e.lessons.length ? `<p class="res">Learned: ${e.lessons.map(esc).join(" · ")}</p>` : ""}
+      <p class="res">Today: ${esc(e.plan)}</p></li>`;
+  if (e.type === "talk") return `<li class="${now}" style="${c(e.hob)}"><time>${e.clock.slice(-5)}</time><span class="where">at the ${esc(e.place)}</span>
+      ${e.lines.map((l) => `<p class="line" style="${c(l.who)}"><span class="who">${esc(l.who)}</span>“${esc(l.said)}”</p>${l.thought ? `<p class="aside">${esc(l.thought)}</p>` : ""}`).join("")}</li>`;
+  return `<li class="${now}" style="${c(e.hob)}"><time>${e.clock.slice(-5)}</time><span class="who">${esc(e.hob)}</span> <span class="where">at the ${esc(e.place)}</span>
+      <p class="aside">${esc(e.thought)}</p><p class="stage">${esc(e.act)}${e.words ? `: “${esc(e.words)}”` : ""}</p><p class="res">${esc(e.result)}</p></li>`;
+}
+function script() {
+  const out = [];
+  for (let i = 0; i <= pos; i++) if (keep(events[i])) out.push(item(events[i], i));
+  const s = $("script"), atEnd = s.scrollHeight - s.scrollTop - s.clientHeight < 80;
+  s.innerHTML = out.length ? out.join("") : `<li class="empty">Nothing yet.</li>`;
+  if (atEnd || timer) s.scrollTop = s.scrollHeight;
+}
+
+async function runs() {
+  const list = await (await fetch("/runs")).json();
+  $("run").innerHTML = list.map((r) => `<option>${esc(r.run)}</option>`).join("");
+  const want = new URLSearchParams(location.search).get("run");
+  run = list.some((r) => r.run === want) ? want : list[0]?.run || "";
+  $("run").value = run;
+  load(true);
+}
+async function load(fresh) {
+  if (!run) return;
+  if (fresh) { events = []; for (const n in hobs) delete hobs[n]; hatched.clear(); }
+  const more = await (await fetch(`/events?run=${encodeURIComponent(run)}&from=${events.length}`)).json();
+  const wasEnd = pos >= events.length - 1;
+  events = events.concat(more);
+  for (const e of more) if (e.type === "hatch") hatched.add(e.hob);
+  if (fresh) {
+    const at = +new URLSearchParams(location.search).get("at");   // ?at=N: open on the Nth event (from 1)
+    pos = at > 0 && at <= events.length ? at - 1 : Math.max(0, events.length - 1);
+    live = pos === events.length - 1; show(false);
+  }
+  else if (more.length && wasEnd && live && !timer) { pos = events.length - 1; show(true); }
+  else if (more.length) show(false);
+}
+/** Playing: one event after another, waiting for a talk to be heard out. */
+function tick() {
+  if (pos >= events.length - 1) { stop(); live = true; return; }
+  pos++; show(true);
+  const e = events[pos];
+  timer = setTimeout(tick, e.type === "talk" ? 1200 + e.lines.length * 2300 : e.type === "dawn" ? 2200 : 1400);
+}
+function stop() { clearTimeout(timer); timer = null; $("play").textContent = "▶"; $("play").setAttribute("aria-label", "Play"); }
+
+$("run").onchange = (e) => { run = e.target.value; stop(); load(true); };
+$("pos").oninput = (e) => { const was = pos; pos = +e.target.value; live = pos === events.length - 1; show(Math.abs(pos - was) === 1); };
+$("play").onclick = () => {
+  if (timer) return stop();
+  if (pos >= events.length - 1) { pos = 0; show(false); }
+  $("play").textContent = "❚❚"; $("play").setAttribute("aria-label", "Pause");
+  timer = setTimeout(tick, 600);
+};
+document.querySelectorAll(".seg button").forEach((b) => b.onclick = () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  script();
+});
+addEventListener("resize", fit);
+fit();
+Promise.all([...Object.keys(FILES).map(loadImg), HobSprite.loadBody("/art/own/parts/body.png")]).then(() => { ground = drawGround(); });
+requestAnimationFrame(frame);
+runs();
+setInterval(() => load(false), 4000);
+</script>
+</body>
+</html>

@@ -571,7 +571,8 @@ class Village:
                 add(f"talk to {x.name} (say what in \"words\")", "talk", x, 10)
         for x in others:
             for k in sorted(h.hands):
-                if h.hands[k] > 0 and k != "spear":
+                if h.hands[k] > 0 and k != "spear" \
+                        and self.t - getattr(self, "given", {}).get((x.name, h.name, k), -999) >= 120:
                     n = 1 if k in FOOD else min(h.hands[k], 3)
                     add(f"give {x.name} {n} {k}", "give", (x, k, n), 5)
         for x in others:
@@ -859,6 +860,7 @@ class Village:
             x.hands[want] += n
             h.tally["gave"] += n
             x.remember(t, f"{h.name} gave you {n} {want}.")
+            self.__dict__.setdefault("given", {})[(h.name, x.name, want)] = t
             self.see(h, f"give {x.name} {n} {want}")
             return f"You give {x.name} {n} {want}."
         if kind == "hit":

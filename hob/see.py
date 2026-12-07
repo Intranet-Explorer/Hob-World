@@ -1,6 +1,6 @@
 """The village page: a window onto a run, live or finished. It reads events.jsonl and changes nothing.
 
-    python3 -m hob.see                   then open http://localhost:8766
+    python3 -m hob.see                   then open http://localhost:8766 (or /art for the pixel-art view)
 
 It lists every village run under runs/ and docs/runs/, newest first, follows one that is still going, and lets
 you drag back through any of them.
@@ -9,10 +9,14 @@ import argparse
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 HOME = Path(__file__).resolve().parent.parent
 PAGE = Path(__file__).with_name("village.html")
+ART = Path(__file__).with_name("art.html")          # the pixel-art view, at /art
+SPRITE = Path(__file__).with_name("hobsprite.js")
+PICS = Path(__file__).with_name("art")              # its pictures, licences and font, at /art/...
+KINDS = {".png": "image/png", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8", ".md": "text/markdown; charset=utf-8"}
 ROOTS = [HOME / "runs", HOME / "docs" / "runs"]
 
 
@@ -47,6 +51,14 @@ class Page(BaseHTTPRequestHandler):
         try:
             if u.path == "/":
                 return self.send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+            if u.path == "/art":
+                return self.send(200, ART.read_bytes(), "text/html; charset=utf-8")
+            if u.path == "/hobsprite.js":
+                return self.send(200, SPRITE.read_bytes(), "text/javascript; charset=utf-8")
+            if u.path.startswith("/art/"):
+                f = (PICS / unquote(u.path[5:])).resolve()
+                if PICS.resolve() in f.parents and f.is_file() and f.suffix in KINDS:
+                    return self.send(200, f.read_bytes(), KINDS[f.suffix])
             if u.path == "/runs":
                 return self.send(200, runs())
             if u.path == "/events":
