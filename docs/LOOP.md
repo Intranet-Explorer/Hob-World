@@ -172,3 +172,15 @@ stealing is labelled "steal"; bodies lie where they fall, show how they died, ar
 Garden; a killer's prompt says what it did. Hunger is gentler (awake 3.5/h, asleep 1.5/h, starving costs 2
 health an hour) and the Garden ripens 6 a day, so want comes from theft and winter rather than from the start.
 Replaying from the day 2 morning as `runs/saga2`.
+
+#### Saga2, first try at day 2 (stopped after three hours of world time)
+
+With gentler hunger nobody was starving, but Tallow hit Wick twice and Pip three times in an hour ("Ooh, just a
+friendly nudge!"). Once a pair has talked they wait an hour before talking again, so "hit" was the only option
+left that reached the other hob. Pip took everything out of its chest and put it back three times. Tallow asked
+the Almanac "Where are Moss's nails?" and got Nine Inch Nails.
+
+Changes: the strike option says it is an attack, not a nudge, that everyone who sees remembers it, and that blows
+can kill a weak hob; a blow does 15, not 20. Taking from your own chest is offered only for materials a project
+elsewhere still needs, and says which. The Almanac says it is a book of the wide world that knows nothing of the
+village. Day 2 restarted on this code.
