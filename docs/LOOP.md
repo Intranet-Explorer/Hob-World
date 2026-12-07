@@ -341,3 +341,17 @@ called it "Not a steal".
 
 Wrong: Pip still snatched every few minutes from whoever held anything. Change: a hob that has been grabbed at
 keeps its paws close to that hob for three hours (the option is gone until then). Day 4 restarted on it.
+
+#### Saga3 day 4 (kept)
+
+Moss woke on the far bank by its honey tree, came home cold, and the fence was the day's work: Wick started it
+at 07:59, Tallow put in wood, Moss carried nine wood from its chest and put in six (it walked away from the Garden
+first because Tallow was there: the lone-wolf line), handed Wick three more, and Wick twisted the last rope and
+finished it at 16:37. Four projects done in four days. That night Moss, starving, snatched Wick's last cooked
+root from its paws while Wick slept, ate it, and hid wood in its Woods cache.
+
+Wrong: hunger ran every thought again; four hobs emptied the Garden by 08:42. Tallow, the honest one, snatched
+from paws (its habit only forbade chests). Pip still thought its chest had no lock. Changes: the Garden ripens
+twelve roots a day before winter (autumn plenty, so winter is the hunger); Tallow's habit covers paws too; every
+prompt says whether the hob's chest has a lockbox. The Almanac now drops cosmetics and tries the plural when a
+word finds nothing ("nail" had given nail polish). The pixel page shrinks the map to fit a phone.
