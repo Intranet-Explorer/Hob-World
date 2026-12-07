@@ -441,6 +441,7 @@ class Run:
         p = "\n".join([WORLD, "", who(h, v), "",
                        f"You have just woken. It is {clock(v.t)}. The weather: {v.weather}. {v.season()} " + h.feel(),
                        f"You carry: {things(h.hands)}. Your chest: {things(h.chest_seen)}.",
+                       "", "Projects in the village, as they stand now:\n" + ("\n".join(f"- {x.state()}" for x in v.projects) or "- none"),
                        "", "What you think of the others:\n" + "\n".join(f"- {n}: {o}" for n, o in h.opinions.items()),
                        "", "What you have learned:\n" + ("\n".join(f"- {x}" for x in h.lessons) or "- nothing yet"),
                        "", f"What you have wanted most: {h.self_text['want']}.",
@@ -448,7 +449,7 @@ class Run:
                        'Look back. Answer with JSON: {"yesterday": two sentences on what happened and what it meant to '
                        'you, "opinions": {each other hob\'s name: a few words on what it is to you now, from what it '
                        'actually did}, "lessons": up to five things you have learned and will act on, each from '
-                       'something that happened (keep old ones that still hold), "want": "" if what you have wanted most still lies '
+                       'something that happened (keep old ones that still hold; drop any the projects above show are no longer true), "want": "" if what you have wanted most still lies '
                        'ahead of you; if you have it already, or it can no longer be had, what you want most now: '
                        'something new you could work toward over days, from what has happened to you, "plan": what you will do today and why, in '
                        'a sentence or two}.'])
