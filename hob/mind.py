@@ -64,9 +64,11 @@ LOOKING_BACK = {
 }
 
 
-def ask(prompt, schema=SCHEMA, model=MODEL, host=HOST, timeout=120):
+def ask(prompt, schema=SCHEMA, model=MODEL, host=HOST, timeout=120, ctx=8192, predict=500):
+    """One call. The hobs' prompts stay under 3.2k tokens, so 8k of context is plenty; the teller asks for more."""
     body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}], "format": schema,
-                       "stream": False, "think": False, "options": {"temperature": 0.8, "num_predict": 500, "num_ctx": 8192}}).encode()   # prompts stay under 3.2k tokens
+                       "stream": False, "think": False,
+                       "options": {"temperature": 0.8, "num_predict": predict, "num_ctx": ctx}}).encode()
     req = urllib.request.Request(host + "/api/chat", data=body, headers={"Content-Type": "application/json"})
     t0 = time.perf_counter()
     with urllib.request.urlopen(req, timeout=timeout) as r:
