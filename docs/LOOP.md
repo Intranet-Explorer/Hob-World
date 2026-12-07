@@ -562,3 +562,29 @@ It stopped at its five-hour limit at day 10, 09:02. What it answered:
   body; an hour later Wick buried it at the end of the root beds while Pip, thinking "Grumbles is busy burying
   Tallow, perfect time to snatch that nail", went for the nails.
 - Wick ended with 45 wood in its chest; Pip with 35 stone and 11 reed. Hoards, not a village.
+
+## Branch and pick (`hob/branch.sh`): three continuations of one morning, the readers keep one
+
+From saga3's dawn on day 4, the same code run three times to the next dawn (`runs/branch/d4/b1` to `b3`), all three
+cut to 127 turns and read blind as X, Y and Z by five readers.
+
+| # | from | votes | kept |
+|---|---|---|---|
+| 14 | saga3 day 4 dawn | b1 0, **b2 5**, b3 0 | b2, as the trunk of saga4 (`docs/runs/saga4`) |
+
+Every reader said the same thing: b2 is "the only one where something irreversible happens". In b2 the secrets
+ring bit. Tallow knows Pip pried at Wick's chest. All day it held that over Pip ("I'm not saying, but..." to Moss
+at 09:00). In the evening, by the fire, Pip hit it again and again, and Tallow answered each time with the threat:
+> Tallow: "Ooh, keep it up and I'll tell Wick about that chest. Goodnight."
+> Tallow: "Ooh, stop it, you brute! I am shivering, not sleeping. I'll tell Wick about that chest."
+> Pip (thinks): "She's too weak to fight, but that threat about the chest is making me sweat."
+
+At 20:50 Pip hit it once more and Tallow died. Pip carried the body to the Garden and buried it at the end of the
+root beds. The next morning it looked back: "I buried Soft Tallow in the Garden after she collapsed from my paws, a
+heavy secret now rotting in the soil." Earlier the same day Pip laid an egg, Bramble. Wick was asleep in its nook
+and saw none of it. In b1 and b3, readers said, it was "hunger, fire upkeep and 'mind your own'", and b1 had
+Almanac lookups that went nowhere.
+
+This is the strongest sign yet for the working guess. The same code, from the same moment, gives one day in
+three that readers want. Branch and pick doesn't change the hobs; it chooses which of their days to keep. It
+costs three times the GPU per day kept. Saga4 grows on from b2's `day5.pkl` the same way, a day at a time.
