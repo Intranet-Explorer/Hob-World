@@ -268,6 +268,8 @@ class Run:
                 if kind:
                     self.say(f"{clock(t):>14}  {place:<8}  {name:<6}  ** {text}")
                     self.event(type=kind, hob=name, place=place, text=text)
+                if kind == "found":
+                    self.mourn(self.v.hobs[name], self.v.hobs[text.split("FINDS ")[1].split("'s body")[0]])
         self.fed = len(self.v.feed)
 
     def choose(self, h):
@@ -275,6 +277,7 @@ class Run:
         if h.place == "Hollow":
             v._check_chest(h)                     # a hob at home sees its own chest, and notices what is gone
         opts = v.options(h)
+        self.flush_feed()                         # a body found just now is a moment before anything else
         p = prompt(h, v, opts)
         d = self.ask(h, p, SCHEMA, "choose")
         if d and isinstance(d.get("action"), str):
@@ -388,6 +391,26 @@ class Run:
             a.doing = f"talking with {b.name}"
         if len(lines) > 1 and not b.asleep:                  # a talk takes the listener's time too
             b.busy_until += 3 * (len(lines) - 1)
+
+    def mourn(self, h, dead):
+        """Finding a body: what goes through the finder, and what it says, heard by whoever is there."""
+        v = self.v
+        others = [o.name for o in v.here(h) if not o.asleep]
+        p = "\n".join([who(h, v), "", f"It is {clock(v.t)}, {part(v.t)}. " + h.feel(), v.describe_place(h), "",
+                       mind_block(h, v), "",
+                       f"Just now you found {dead.name} lying dead here." + (f" {', '.join(others)} is here too."
+                                                                             if others else " You are alone."), "",
+                       'Answer with JSON: {"thought": what goes through you, in one sentence, "reply": what you say '
+                       'out loud, to whoever is here or to yourself, or "" to say nothing, "hand": ""}.'])
+        d = self.ask(h, p, REPLY, "mourn") or {}
+        th, said = d.get("thought", "").strip(), " ".join(str(d.get("reply", "")).split())
+        self.say(f"{'':>14}  {'':<8}  {h.name:<6}  ({th})" + (f' -> "{said}"' if said else " -> says nothing"))
+        h.remember(v.t, f"You found {dead.name} dead at the {h.place}. You thought: {th}" + (f' You said: "{said}"' if said else ""))
+        for o in v.here(h):
+            if not o.asleep and said:
+                o.remember(v.t, f"{h.name} found {dead.name}'s body and said: \"{said}\"")
+        self.event(type="talk", hob=h.name, to=dead.name, place=h.place,
+                   lines=[dict(who=h.name, said=said or "…", thought=th)])
 
     def hand_over(self, a, b, what):
         """A thing passed across in the middle of a talk: a promise kept on the spot."""

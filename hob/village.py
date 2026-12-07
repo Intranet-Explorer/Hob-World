@@ -598,6 +598,8 @@ class Village:
                 "lay", None, 60)
         if h.young:
             o[:] = [x for x in o if x[1] != "go" or x[2] in ("Hollow", "Garden")]
+        if p == "Hollow" and self.fire > 0 and h.health < 80:
+            add("rest by the hearth for an hour (warmth mends you a little, if you are not starving)", "rest", None, 60)
         if h.energy < 70 or is_night(self.t) or hour(self.t) >= 20:
             add("sleep here until morning" if p != "Hollow" else "go to bed in your nook until morning", "sleep", None, 0)
         return o
@@ -614,6 +616,12 @@ class Village:
             h.doing = f"arriving at the {arg}"
             self.see(h, f"arrive")
             return f"You walk to the {arg}."
+        if kind == "rest":
+            if h.food > 10:
+                h.health = min(100, h.health + 5)
+            h.energy = min(100, h.energy + 6)
+            self.see(h, "rest by the hearth")
+            return "You rest by the fire. " + h.feel()
         if kind == "sleep":
             h.asleep = True
             wake = t + 60
