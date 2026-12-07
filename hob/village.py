@@ -515,8 +515,10 @@ class Village:
                 if watch else "nobody else is here: nobody will see"
             for x in self.hobs.values():
                 if x is not h and x.chest and not self.locked(x):
+                    guard = x in awake
                     add(f"steal from {x.name}'s chest: it holds {things(x.chest)}. Say which thing in \"words\" "
-                        f"({eyes})", "steal", x, 10)
+                        f"({eyes}" + (f"; {x.name} is standing right by it and will most likely stop you" if guard else "")
+                        + ")", "steal", x, 10)
             for k in ("wood",):
                 if self.woodpile and not h.hands[k]:
                     add("pick up three wood from the woodpile", "pickpile", None, 5)
@@ -728,6 +730,11 @@ class Village:
         if kind == "steal":
             x = arg
             want = self._pick(x.chest, words)
+            if x.place == h.place and not x.asleep and rng.random() > 0.25:
+                self.see(h, f"reach into {x.name}'s chest, and get its paw slapped away")
+                x.remember(t, f"{h.name} reached into your chest for your {want}, and you stopped it.")
+                return f"You reach into {x.name}'s chest for its {want}, but {x.name} slams the lid on your paw."
+
             n = min(x.chest[want], 3 if want in MATERIALS else 2)
             x.chest[want] -= n
             x.chest = +x.chest
