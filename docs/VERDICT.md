@@ -5,9 +5,10 @@ told and then shown raw, is in [READ-THIS-FIRST.md](READ-THIS-FIRST.md).
 
 ## Day two (7 December): judged, not graded
 
-Every change is now put to a judge: the same ten-minute scene (seed 7, from dawn on day 1, 30 turns at most) run on
-the old code and the new side by side, cut to the same length, unlabelled and shuffled, read by five fresh readers
-who each say which they would rather keep reading. A change stays only with 3 of 5 (`hob/ab.sh`, `hob/judge.py`).
+Every change is now put to a judge (`hob/ab.sh`, `hob/judge.py`). Both sides start from one saved moment,
+saga3's dawn on day 4. Old code and new each run for ten minutes, five fresh pairs, and every pair is cut to the
+same length, unlabelled and shuffled. Each of five readers reads a different pair and says which side it would
+rather keep reading. A change stays only at 5 of 5; 4 of 5 is "probably" and is run again.
 
 - **Model:** qwen3.8:27b-mlx stays. It beat all six others on the Mac, the abliterated Qwen included, 5 to 0 each.
 - **Four hobs beat two**, 5 to 0.
@@ -22,6 +23,11 @@ who each say which they would rather keep reading. A change stays only with 3 of
   made the old way and are void.
 - **Secrets that bite (provisional):** each hob now knows one other hob's secret. 4 of 5 twice; readers named
   "Pip blackmails Wick over the broken fence". Kept, short of the 5-of-5 bar.
+- **Branch and pick, 5 of 5.** From the same morning, the same code was run three times to the next dawn. Every
+  reader chose the one day where something could not be undone: Tallow kept threatening to tell Wick that Pip
+  had pried at its chest, so Pip beat Tallow to death by the fire and buried it in the Garden. The other two
+  days were hunger and errands. That day is now the start of saga4 (`docs/runs/saga4`). The secrets ring made the
+  killing, which is more evidence for it than its 8 of 10.
 
 ## Where it stood at the end of the first night
 
