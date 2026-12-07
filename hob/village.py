@@ -73,7 +73,7 @@ MATERIALS = ["wood", "reed", "clay", "stone", "flint", "nail", "rope"]
 
 # what a hatchling is like: one habit, written as what it does (the Jev rounds), and one want
 CHILD_HABITS = [
-    "You follow the grown-up you most admire about, and you copy whatever it does.",
+    "You follow the grown-up you most admire, and you copy whatever it does.",
     "You fix anything you see half done or broken, whoever it belongs to.",
     "You share your food with whoever looks hungriest, even when you are hungry yourself.",
     "You keep a sharp eye on who takes what, and you tell everyone what you saw.",
@@ -352,9 +352,9 @@ class Village:
             return ""
         left = self.winter - self.day()
         if left <= 0:
-            return "It is winter: nothing grows, there are no berries or mushrooms, and every night freezes."
+            return "It is winter: only a few hardy roots still swell in the Garden, there are no berries or mushrooms, and every night freezes."
         return (f"Winter comes on day {self.winter}, " + ("tomorrow" if left == 1 else f"in {left} days")
-                + ". After that nothing grows, there are no berries or mushrooms, and every night freezes. Only "
+                + ". After that only a few hardy roots grow, there are no berries or mushrooms, and every night freezes. Only "
                   "roots, smoked food and wood that have been put by will see anyone through.")
 
     def dawn(self):
@@ -362,6 +362,7 @@ class Village:
         if self.is_winter():
             self.weather = self.rng.choice(["snow", "cold", "cold"])
             self.berries = self.mushrooms = self.thicket = 0
+            self.ripe = min(6, self.ripe + 2)    # a few frost-hardy roots still swell under the snow
             if self.done("fish trap"):
                 self.trap_fish = min(4, self.trap_fish + 1)
         else:
@@ -449,7 +450,7 @@ class Village:
         c.knows = set(p.knows) - {"cache"}
         c.busy_until = self.t
         c.opinions = {n: ("your parent, who laid you" if n == p.name else "a grown-up hob you don't know yet")
-                      for n in self.hobs}
+                      for n in self.hobs if not self.hobs[n].dead}
         for o in self.alive():
             o.opinions[c.name] = f"{p.name}'s new hatchling"
             if o.place == "Hollow":
