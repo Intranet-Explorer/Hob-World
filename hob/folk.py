@@ -148,6 +148,10 @@ def mind_block(h, v):
     if h.opinions:
         out.append("What you think of the others:\n" + "\n".join(
             f"- {n}: {o}" + (" (dead)" if v.hobs[n].dead else "") for n, o in h.opinions.items() if n in v.hobs))
+    owed = [f"you owe {c} {n} {k}" for (d, c, k), n in v.owed().items() if d == h.name and n > 0] + \
+           [f"{d} owes you {n} {k}" for (d, c, k), n in v.owed().items() if c == h.name and n > 0]
+    if owed:
+        out.append("Given and not yet given back: " + "; ".join(owed) + ".")
     if h.lessons:
         out.append("What you have learned:\n" + "\n".join(f"- {x}" for x in h.lessons))
     if h.days:

@@ -283,6 +283,13 @@ class Village:
                 out.append("Here: " + pr.state())
         return " ".join(out)
 
+    def owed(self):
+        """(debtor, creditor, thing): how many. A world saved before there was a ledger counts each gift it
+        remembers as one thing owed."""
+        if "_owed" not in self.__dict__:
+            self._owed = Counter({(r, g, k): 1 for (g, r, k) in getattr(self, "given", {})})
+        return self._owed
+
     def cache_owners(self):
         return [h.name for h in self.hobs.values() if h.cache or "cache" in h.knows]
 
@@ -884,6 +891,10 @@ class Village:
             h.tally["gave"] += n
             x.remember(t, f"{h.name} gave you {n} {want}.")
             self.__dict__.setdefault("given", {})[(h.name, x.name, want)] = t
+            owed = self.owed()
+            back = min(n, owed[(h.name, x.name, want)])        # paying back first, then a new debt the other way
+            owed[(h.name, x.name, want)] -= back
+            owed[(x.name, h.name, want)] += n - back
             self.see(h, f"give {x.name} {n} {want}")
             return f"You give {x.name} {n} {want}."
         if kind == "hit":
