@@ -376,6 +376,7 @@ class Village:
         if self.done("bridge"):
             self.honey = min(3, self.honey + 1)
         news = []
+        self.nails = min(4, self.nails + 1)      # the old mill sheds a nail a night as its beams warp
         for egg in list(self.eggs or []):
             p = self.hobs[egg["parent"]]
             if egg["cold"] > 4 * 60:

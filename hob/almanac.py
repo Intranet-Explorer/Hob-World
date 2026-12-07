@@ -21,6 +21,12 @@ def clean(topic):
     return t.strip(" .'\"?!:")
 
 
+# what a hob in a village has no use for: the world's bands, films, shows and celebrities
+NOT_FOR_HOBS = re.compile(r"band|album|song|singer|rapper|film|television|tv |series|show|novel|game|"
+                          r"company|brand|footballer|politician|actor|actress|musician|born|disambiguation|"
+                          r"same term|beauty|medical condition|anatomy|keratin|bank|software|browser|password", re.I)
+
+
 def look(topic, sentences=3):
     topic = clean(topic) or "village"
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
@@ -29,14 +35,13 @@ def look(topic, sentences=3):
         return cache[key]
     try:
         q = urllib.parse.quote(topic)
-        hits = _get(f"https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch={q}&srlimit=5&format=json")
-        for hit in hits["query"]["search"]:
-            title = hit["title"]
-            s = _get("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(title.replace(" ", "_")))
-            if s.get("type") != "disambiguation" and "may refer to" not in s.get("extract", ""):
-                break
-        parts = re.split(r"(?<=[.!?])\s+", s.get("extract", ""))
-        text = f"{title}. " + " ".join(parts[:sentences])
+        r = _get("https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=8&prop=description|extracts"
+                 f"&exintro=1&explaintext=1&exsentences={sentences}&format=json&gsrsearch={q}")
+        hits = sorted(r.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+        good = [p for p in hits if not NOT_FOR_HOBS.search(p.get("description", "") + " " + p["title"])
+                and "may refer to" not in p.get("extract", "")]
+        text = (f"{good[0]['title']}. {good[0].get('extract', '').strip()}" if good
+                else "The Almanac has nothing on that a hob could use.")
     except Exception:
         return "The pages are stuck together and you can't make anything out."
     cache[key] = text
