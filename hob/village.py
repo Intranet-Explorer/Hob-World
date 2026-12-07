@@ -585,7 +585,8 @@ class Village:
         for x in others:
             if +x.hands:
                 add(f"snatch from {x.name}'s paws: it carries {things(x.hands)}. Say which thing in \"words\" ("
-                    + ("it is asleep and may not wake" if x.asleep else "it will feel you and may hold on") + ")",
+                    + ("it is asleep and may not wake" if x.asleep else
+                       "stealing to its face: it will most likely hold on, and everyone here sees") + ")",
                     "snatch", x, 5)
         if others:
             add("strike someone here hard enough to hurt" + (", with your spear" if h.hands["spear"] else "")
@@ -741,7 +742,7 @@ class Village:
         if kind == "snatch":
             x = arg
             want = self._pick(x.hands, words)
-            if not x.asleep and rng.random() > 0.5 + (h.health - x.health) / 200:
+            if not x.asleep and rng.random() > 0.3 + (h.health - x.health) / 200:
                 self.see(h, f"try to snatch {want} from {x.name}'s paws, and fail")
                 x.remember(t, f"{h.name} tried to snatch your {want}. You held on.")
                 return f"You grab at {x.name}'s {want}, but {x.name} holds on."
