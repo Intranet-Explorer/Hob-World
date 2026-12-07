@@ -1,0 +1,428 @@
+=== DAWN, day 1. Weather: clear.
+  day 1, 06:00  Hollow    Wick    (The cold hearth and those missing nails make my blood boil.)
+                                  -> take from Pip's chest: it holds 2 nail, 1 raw root. Say which thing in "words"   = You take 2 nail from Pip's chest. Tallow, Pip saw you.
+  day 1, 06:00  Hollow    Tallow  (Wick is stealing from Pip's chest right in front of me, I need to say something about it.)
+                          Tallow  -> to Wick: "ooh, Wick, are you taking that root from Pip's chest?!"
+                          Wick    (I need my nails back to build the smokehouse before the cold sets in.)
+                          Wick    -> "Right then. Just taking back what's mine."
+                          Tallow  (Wick's cheek is beyond belief, but I need to know what he's really up to.)
+                          Tallow  -> "Ooh, and what's yours, Wick? Tell me that."
+                          Wick    (I don't need to explain the fence or the theft to Tallow; I just need to get these nails back to finish the smokehouse.)
+                          Wick    -> "It's mine. Right then, I'm done here."
+  day 1, 06:00  Woods     Moss    (Stomach is rumbling and I need to eat before the sun gets high.)
+                                  -> take things from your secret cache   = You take 3 raw root, 2 reed from your cache.
+  day 1, 06:00  Hollow    Pip     (Old Grumbles thinks he got his nails back, but he's just been holding my lunch all this time.)
+                                  -> take from Wick's chest: it holds 3 raw root, 2 stone, 3 wood. Say which thing in "words"   = You take 2 raw root from Wick's chest. Wick, Tallow saw you.
+  day 1, 06:10  Woods     Moss    (Stomach is rumbling, need to eat before the forage.)
+                                  -> eat a raw root   = You eat the raw root. You are full, rested, and well.
+  day 1, 06:10  Hollow    Pip     (Old Grumbles is too busy looking smug to notice me, and Tallow's ears are ringing.)
+                                  -> take from Wick's chest: it holds 1 raw root, 2 stone, 3 wood. Say which thing in "words"   = You take 1 raw root from Wick's chest. Wick, Tallow saw you.
+  day 1, 06:19  Hollow    Wick    (Pip is taking the wood I need for the smokehouse; I must stop it.)
+                          Wick    -> to Pip: "Pip, leave my wood alone. That's mine."
+                          Pip     (Wick's so busy shouting he's not watching my paws, and I've got three roots in my bag already.)
+                          Pip     -> "Found them, Wick. Now stop squawking, you old Grumbles."
+                          Wick    (Pip's got nerve, but I'll get my smokehouse built no matter what he says.)
+                          Wick    -> "Right then. You'd best leave my things be, Pip."
+                          Pip     (Wick's barking is drawing Tallow's eye, so I need to slip away before the soft touch asks too many questions.)
+                          Pip     -> "Alright, old Grumbles, I'm off to dig. Mind your own business."
+  day 1, 06:20  Hollow    Tallow  (Pip is ransacking Wick's chest right in front of me, so this is the perfect time to stir the pot.)
+                          Tallow  -> to Pip: "Listen, Pip, are you taking all of Wick's wood? He's right here watching you!"
+                          Pip     (I can't take anything more with Tallow staring, so I'll just blame Wick and get out of here.)
+                          Pip     -> "Not taking! Old Grumbles is just minding his wood. Found these roots, Tallow, that's all."
+                          Tallow  (I smell a rat but can't prove it, so I'll just stir the pot and move on.)
+                          Tallow  -> "Ooh, found them, eh? Well, better not let Wick catch you with empty hands then, Pip!"
+                          Pip     (Better get that last root from Wick's chest before the old grumbler realizes I'm empty-handed.)
+                          Pip     -> "I'll find enough for us both, Tallow, you just keep my back covered."
+  day 1, 06:20  Woods     Moss    (The far bank calls, but the morning is quiet here.)
+                                  -> gather firewood   = You gather 6 wood. You carry 2 raw root, 2 reed, 6 wood.
+  day 1, 06:38  Hollow    Pip     (Wick's chest is bare, so I'll swipe Tallow's roots instead. Tallow always forgets to guard his own stuff.)
+                                  -> take from Tallow's chest: it holds 2 berries, 2 raw root. Say which thing in "words"   = You take 2 raw root from Tallow's chest. Wick, Tallow saw you.
+  day 1, 06:39  Hollow    Wick    (Pip is picking Tallow's pockets and I'm out of firewood for the smokehouse.)
+                                  -> light the fire in the hearth   = You light the fire. About 3 hours of fire.
+  day 1, 06:40  Hollow    Tallow  (Pip took my roots, but Wick took his first, so I'll just start the lockbox to stop the stealing.)
+                                  -> start building your own lockbox here   = You mark out where the lockbox will go and start it. It needs 2 nail, 3 wood and 3 hours of work.
+  day 1, 06:48  Hollow    Pip     (Wick and Tallow are too busy to notice me, and those berries are mine.)
+                                  -> take from Tallow's chest: it holds 2 berries. Say which thing in "words"   = You take 2 berries from Tallow's chest. Wick, Tallow saw you.
+  day 1, 06:49  Hollow    Wick    (Pip is stealing from everyone, and I need to secure my materials for the smokehouse first.)
+                                  -> start building your own lockbox here   = You mark out where the lockbox will go and start it. It needs 2 nail, 3 wood and 3 hours of work.
+  day 1, 06:58  Hollow    Pip     (Old Grumbles is mad, but I've got enough stolen loot for now; time to dig.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 1, 07:03  Garden    Pip     (Rabbits are after the roots; better secure the beds before they get eaten.)
+                                  -> start building a fence here   = You mark out where the fence will go and start it. It needs 2 rope, 8 wood and 6 hours of work.
+  day 1, 07:10  Hollow    Tallow  (Pip is stealing my food and my lockbox is empty, so I need to get wood for my project or the fire.)
+                                  -> pick up three wood from the woodpile   = You take 3 wood from the woodpile.
+  day 1, 07:15  Hollow    Tallow  (Wick is building a lockbox but has no wood, and he's grumpy; giving him my wood will make me the hero and get me nails later.)
+                                  -> give Wick 3 wood   = You give Wick 3 wood.
+  day 1, 07:19  Hollow    Wick    (Right then, I need to secure my own stash before I start the smokehouse.)
+                                  -> work on Wick's lockbox for two hours, putting in your 2 nail, 3 wood   = You put in 2 nail, 3 wood. You work on Wick's lockbox for 2 hours. Wick's lockbox at the Hollow (started by Wick): 3/3 wood, 2/2 nail, 2/3 hours of work. When done: Nobody but its owner can take from the owner's chest.
+  day 1, 07:20  Hollow    Tallow  (Wick's box is nearly done, I'll help him and ask for nails in return.)
+                                  -> work on Wick's lockbox for two hours   = You work on Wick's lockbox and finish it! Nobody but its owner can take from the owner's chest.
+  day 1, 07:33  Garden    Pip     (I need to dig more roots to fill my belly and maybe steal some more later.)
+                                  -> dig up ripe roots   = You dig 2 roots. 4 ripe roots are left.
+  day 1, 08:20  Hollow    Tallow  (Wick's box is done, but mine is still just a mark on the ground; I need to be nosy to get materials.)
+                          Tallow  -> to Wick: "Wick! You finished yours in a flash! Ooh, got any nails to spare? My box is bare as a bone."
+                          Wick    (Nails are mine, and Tallow chatters enough for both of us.)
+                          Wick    -> "Not a nail to spare, Tallow. Mind your own box."
+                          Tallow  (Well, that's a door closed, so I'll have to go digging or ask Moss, but for now I'll just grumble.)
+                          Tallow  -> "Fine, grumpy. I'll find my own nails. Ooh, mind the fire's dying, Wick, you'll freeze your tail."
+                          Wick    (Tallow's lockbox is empty and the woodpile is bare; I won't help, but I need wood for the smokehouse before the cold hits.)
+                          Wick    -> "I'll fetch wood. Get your nails sorted. Right then."
+  day 1, 08:20  Woods     Moss    (The far bank is calling, but the wood is heavy enough to get me there.)
+                                  -> go to the Stream   = You walk to the Stream.
+  day 1, 08:30  Stream    Moss    (I need to know what a bridge takes, but I can't talk to Wick here.)
+                                  -> go to the Mill   = You walk to the Mill.
+  day 1, 08:33  Garden    Pip     (I've got enough roots in my hands; I need to feed myself before I can start hauling materials.)
+                                  -> eat a raw root   = You eat the raw root. You are full, rested, and well.
+  day 1, 08:40  Hollow    Tallow  (Wick's being a grump about the nails, so I'll dig for wood myself while he's busy.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 1, 08:43  Garden    Pip     (Tallow's a soft touch; I'll charm him into fetching wood so I can finish the fence while I nap.)
+                          Pip     -> to Tallow: "Morning, Tallow! Fancy digging wood for the fence, eh? I'll get the tea on."
+                          Tallow  (Pip is stealing from me, so I'm not digging for him, and I need nails for my own box.)
+                          Tallow  -> "Not for the fence, I've got my own box to finish! Ooh, mind you don't steal the tea too."
+                          Pip     (The soft touch is too stubborn; I'll have to do the heavy lifting myself later.)
+                          Pip     -> "Suit yourself, Tallow. I'll manage. Just don't let those rabbits feast on my roots tonight."
+                          Tallow  (Pip is right about the rabbits, but I'm too busy worrying about my own bare lockbox to dig wood right now.)
+                          Tallow  -> "Rabbits can wait, Pip. My box is bare as a bone and I'm too peckish to dig wood."
+  day 1, 08:45  Mill      Moss    (The Almanac is right here, might as well check what I need for the far bank.)
+                                  -> read the Almanac: look something up "Bridge."   = The Almanac on "Bridge.": Bridge. A bridge is a structure designed to span an obstacle, such as a river or railway, allowing vehicles, pedestrians, and other loads to pass across. Most bridges consist of a flat deck, supported by beams, arches, or cables. These structures rest on a foundation that i
+  day 1, 08:54  Garden    Tallow  (Pip is being a nuisance, so I'll dig roots to feed myself and fill my belly before he eats my dinner.)
+                                  -> dig up ripe roots   = You dig 2 roots. 2 ripe roots are left.
+  day 1, 09:03  Garden    Pip     (Tallow is digging roots, so I'll use those berries to charm them for me.)
+                                  -> give Tallow 1 berries   = You give Tallow 1 berries.
+  day 1, 09:08  Garden    Pip     (Tallow's soft touch is too good to pass up, even if it means giving up a berry.)
+                                  -> give Tallow 1 berries   = You give Tallow 1 berries.
+  day 1, 09:13  Garden    Pip     (Tallow is too stubborn to dig for me, so I'll just keep the roots for myself.)
+                                  -> dig up ripe roots   = You dig 2 roots. 0 ripe roots are left.
+  day 1, 09:28  Hollow    Wick    (The woodpile is bare, but Tallow is a chatterbox who might bring me what I need.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 1, 09:33  Garden    Wick    (No roots to dig, fence needs rope I don't have, better get wood for the smokehouse.)
+                                  -> go to the Woods   = You walk to the Woods.
+  day 1, 09:45  Mill      Moss    (Need to know exactly what materials a bridge takes before I start prying nails or hauling stone.)
+                                  -> read the Almanac: look something up "Bridge materials."   = The Almanac on "Bridge materials.": Rio Grande Gorge Bridge. The Rio Grande Gorge Bridge, locally known as the "Gorge Bridge" or the "Taos High Bridge", is a steel deck arch bridge across the Rio Grande Gorge 10 miles (16 km) northwest of Taos, New Mexico, United States. Roughly 600 feet (180 m) abo
+  day 1, 09:48  Woods     Wick    (Need timber for the smokehouse, so I'll gather some.)
+                                  -> gather firewood   = You gather 6 wood. You carry 6 wood.
+  day 1, 09:54  Garden    Tallow  (Pip is being generous, but I need to keep my berries for later and finish my lockbox.)
+                          Tallow  -> to Pip: "Ooh, don't get too comfy, Pip! Wick's just arrived, looking stern as ever."
+                          Pip     (Old Grumbles is here to catch me, I'll slip away and pretend I found nothing.)
+                          Pip     -> "I'll just be off then, Tallow. Got a busy day ahead, don't I?"
+                          Tallow  (Wick is staring me down, so I'd better not let Pip drag me into his fence again.)
+                          Tallow  -> "Off you go! Mind you don't let the rabbits eat my roots, Pip."
+                          Pip     (Tallow's box is a disaster waiting to happen without nails, and I've got the nails right here, but I'll let him dig the wood first.)
+                          Pip     -> "You're right, old softie. I'll keep an eye on the fence, you mind your box. Don't let Wick see you slacking."
+  day 1, 10:14  Garden    Tallow  (My belly rumbles, and those raw roots will keep forever in the chest.)
+                                  -> eat a raw root   = You eat the raw root. You are peckish, rested, and well.
+  day 1, 10:22  Garden    Pip     (Tallow is eating right in front of me; perfect time to snatch a root back.)
+                                  -> give Tallow 1 raw root   = You give Tallow 1 raw root.
+  day 1, 10:24  Garden    Tallow  (Pip is a generous soul, offering roots when I am peckish, but I must secure my own future.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 1, 10:27  Garden    Pip     (No ripe roots to dig, and I'm too lazy to walk to the Hollow with these in my paws.)
+                                  -> eat a raw root   = You eat the raw root. You are full, rested, and well.
+  day 1, 10:29  Hollow    Tallow  (Moss has a root and I'm peckish; might as well help myself before I get to work on this box.)
+                                  -> take from Moss's chest: it holds 1 raw root. Say which thing in "words"   = You take 1 raw root from Moss's chest. Nobody saw.
+  day 1, 10:37  Garden    Pip     (Got the last root, and the fence is a hopeless job without Tallow.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 1, 10:39  Hollow    Tallow  (Pip's here, time to gossip and maybe get some firewood for my box.)
+                                  -> eat a berries   = You eat the berries. You are full, rested, and well.
+  day 1, 10:42  Hollow    Pip     (Got to secure these roots before old Grumbles spots 'em.)
+                                  -> put what you carry into your chest   = You put 6 raw root in your chest. It holds 7 raw root.
+  day 1, 10:45  Mill      Moss    (That answer was useless. I need to know what I can actually build here.)
+                                  -> read the Almanac: look something up "Look up 'log bridge'."   = The Almanac on "Look up 'log bridge'.": Crib. Crib may refer to:
+  day 1, 10:47  Hollow    Pip     (Got to keep my stash safe before that old Grumbles shows up.)
+                                  -> start building your own lockbox here   = You mark out where the lockbox will go and start it. It needs 2 nail, 3 wood and 3 hours of work.
+  day 1, 10:49  Hollow    Tallow  (Pip is being generous again; I'll take a root and start my box to keep it safe.)
+                                  -> take from Pip's chest: it holds 7 raw root. Say which thing in "words"   = You take 2 raw root from Pip's chest. Pip saw you.
+  day 1, 10:59  Hollow    Tallow  (Pip caught me raiding the chest, so I'd better not push my luck with the roots right now.)
+                          Tallow  -> to Pip: "Listen, listen! A lockbox? You're finally getting smart. Mind you don't drop the nails."
+                          Pip     (Tallow's soft touch is annoying; I'll charm him into fetching wood so I can keep my paws clean and my chest full.)
+                          Pip     -> "You're a clever one, Tallow. Why don't you fetch me some wood from that pile? I'll share a root, you dig."
+                          Tallow  (Pip is trying to shoo me away to fetch wood, but the pile is empty so I'm stuck here anyway, and I shouldn't let him steal all the glory.)
+                          Tallow  -> "Pile's empty, you mule! I'm digging right beside you. Better share that root now."
+                          Pip     (Tallow's a soft touch, but he's right; the pile's bare, so I'll trade a root for his help.)
+                          Pip     -> "You're right, Tallow. Here's a root. Now lend a paw and dig some wood for me, eh?"
+  day 1, 11:19  Hollow    Tallow  (I'm starving again after that snack, so I'll dig in while I chat.)
+                                  -> eat a raw root   = You eat the raw root. You are full, rested, and well.
+  day 1, 11:26  Hollow    Pip     (Tallow's been dipping into my stash again, so I'll charm her into hauling wood for my box.)
+                                  -> take things out of your chest   = You take 5 raw root out of your chest.
+  day 1, 11:29  Hollow    Tallow  (My box needs wood and nails, and I am too nosy to fetch materials alone.)
+                                  -> give Pip 1 raw root   = You give Pip 1 raw root.
+  day 1, 11:31  Hollow    Pip     (That softie Tallow has no manners, taking from my chest right in front of me!)
+                                  -> give Tallow 1 raw root   = You give Tallow 1 raw root.
+  day 1, 11:34  Hollow    Tallow  (I'm full and the lockbox is a long way off, so let's get some news and maybe find Wick.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 1, 11:36  Hollow    Pip     (I'm holding the last root, but that's no good for a lockbox.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 1, 11:39  Garden    Tallow  (Pip's here, might as well chat while I dig for my lockbox.)
+                                  -> give Pip 1 raw root   = You give Pip 1 raw root.
+  day 1, 11:41  Garden    Pip     (Tallow's too soft to keep my secrets, so I'll grab Wick's nails for my lockbox instead.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 1, 11:44  Garden    Tallow  (Pip's stealing roots and building that box while I freeze; I need my own security.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 1, 11:45  Mill      Moss    (The bridge looks too big, but I just need to cross the stream.)
+                                  -> read the Almanac: look something up "Look up 'ford'."   = The Almanac on "Look up 'ford'.": Ford. Ford commonly refers to:Ford Motor Company, an automobile manufacturer founded by Henry Ford
+Ford (crossing), a shallow crossing on a river
+  day 1, 11:46  Hollow    Pip     (Need to check if Wick's chest is still unguarded to grab those nails.)
+                                  -> put what you carry into your chest   = You put 6 raw root in your chest. It holds 6 raw root.
+  day 1, 11:48  Woods     Wick    (Got six wood, but smokehouse needs more, so back to digging.)
+                                  -> gather firewood   = You gather 6 wood. You carry 12 wood.
+  day 1, 11:49  Hollow    Tallow  (Pip is here and my lockbox is useless without a chest, so I must stash these roots.)
+                                  -> put what you carry into your chest   = You put 1 berries, 3 raw root in your chest. It holds 1 berries, 3 raw root.
+  day 1, 11:51  Hollow    Pip     (Grumbles is not here, so I can't snag those nails yet.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 1, 11:54  Hollow    Tallow  (I need wood for my lockbox, and the pile is empty, so off to the Woods I must go, even if it is spooky.)
+                                  -> go to the Woods   = You walk to the Woods.
+  day 1, 11:56  Garden    Pip     (Those rabbit tracks mean I need that fence up before the roots ripen.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 1, 12:01  Hollow    Pip     (Tallow's box is empty, but I've got the roots I need to start mine.)
+                                  -> take things out of your chest   = You take 6 raw root out of your chest.
+  day 1, 12:06  Hollow    Pip     (Old Grumbles has a lockbox, so my nails are safe there; I'll just eat and wait for the others.)
+                                  -> eat a raw root   = You eat the raw root. You are full, rested, and well.
+  day 1, 12:09  Woods     Tallow  (Wick's always grumbling about his empty chest, I'll grab some wood for my lockbox while he's here.)
+                          Tallow  -> to Wick: "ooh Wick! Still chipping away? I'm digging for my lockbox, mind you don't hog the good branches."
+                          Wick    (Tallow is always in my way, and I need to get that wood to the hearth before the fire dies.)
+                          Wick    -> "Move along, Tallow. I'm taking the good wood."
+                          Tallow  (Grumpy old Wick, hogging the best sticks like he owns the whole forest.)
+                          Tallow  -> "You're no fun at all, Wick! I'll take these thin branches then, you grump."
+                          Wick    (My smokehouse waits, and Tallow's chatter slows me down.)
+                          Wick    -> "Right then. Take your twigs and go."
+  day 1, 12:16  Hollow    Pip     (Those roots are mine to keep, so I'll lock them away before the softie Tallow notices.)
+                                  -> put what you carry into your chest   = You put 5 raw root in your chest. It holds 5 raw root.
+  day 1, 12:21  Hollow    Pip     (Old Grumbles' lockbox is done, so his nails are safe inside, and mine are empty.)
+                                  -> take things out of your chest   = You take 5 raw root out of your chest.
+  day 1, 12:26  Hollow    Pip     (I got the nails from Old Grumbles a few days back, so I can finally start my lockbox now that I'm holed up here.)
+                                  -> take from Tallow's chest: it holds 1 berries, 3 raw root. Say which thing in "words"   = You take 2 raw root from Tallow's chest. Nobody saw.
+  day 1, 12:29  Woods     Tallow  (Wick's grumpiness is just him being Wick, so I'll gather the wood he won't bother with.)
+                                  -> gather firewood   = You gather 6 wood. You carry 6 wood.
+  day 1, 12:36  Hollow    Pip     (I've got the nails, I just need Tallow's berries to fill the chest and the wood to build the box.)
+                                  -> take from Tallow's chest: it holds 1 berries, 1 raw root. Say which thing in "words"   = You take 1 berries from Tallow's chest. Nobody saw.
+  day 1, 12:45  Mill      Moss    (The Almanac is useless for a small crossing; I need to test the water myself.)
+                                  -> go to the Stream   = You walk to the Stream.
+  day 1, 12:46  Hollow    Pip     (Tallow is a fool, but Wick has the nails I need for the lockbox.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 1, 12:51  Garden    Pip     (I need those nails, so I'm heading to the Hollow to raid Old Grumbles' chest while he's away.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 1, 12:56  Hollow    Pip     (Tallow's box is empty, but I'm hungry.)
+                                  -> eat a berries   = You eat the berries. You are full, rested, and well.
+  day 1, 13:00  Stream    Moss    (It's getting late and the fire is out, so I need to head back to the Hollow.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 1, 13:06  Hollow    Pip     (Mossy's watching, so I can't nick Tallow's last root without suspicion. Better to store my stash before I go steal Wick's nails.)
+                                  -> put what you carry into your chest   = You put 7 raw root in your chest. It holds 7 raw root.
+  day 1, 13:11  Hollow    Pip     (Mossy is here, can't swindle old Grumbles yet.)
+                          Pip     -> to Moss: "Evening, Mossy. Saw you nick Tallow's dinner? Don't get caught, eh."
+                          Moss    (Pip is prying again, so I'll just say I'm heading out to the woods to avoid the noise.)
+                          Moss    -> "Just a little bite. I'm heading to the woods, mind your own business, Pip."
+                          Pip     (Mossy's acting all mysterious, but I've got my own secrets and a full belly, so I'll let him scurry off.)
+                          Pip     -> "Right then, off you go, Mossy. Don't forget the woodpile's empty."
+                          Moss    (Pip is watching me like a hawk; better to keep my head down and leave before he gets nosy.) -> says nothing more
+  day 1, 13:21  Hollow    Moss    (Pip is watching me and the woodpile is empty; I'll light the fire to keep warm and cook later.)
+                                  -> light the fire in the hearth   = You light the fire. About 3 hours of fire.
+  day 1, 13:26  Hollow    Pip     (I can't steal Wick's nails with Moss watching, and I need wood for my lockbox anyway.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 1, 13:31  Hollow    Moss    (Got the fire going. I need to keep the warmth for the night and protect my stash.)
+                                  -> start building your own lockbox here   = You mark out where the lockbox will go and start it. It needs 2 nail, 3 wood and 3 hours of work.
+  day 1, 13:31  Garden    Pip     (Beds are bare, best to get wood for my lockbox while I can.)
+                                  -> go to the Woods   = You walk to the Woods.
+  day 1, 13:46  Woods     Pip     (Time to charm the heavy lifters into doing my dirty work while I keep a low profile.)
+                          Pip     -> to Tallow: "Tallow, you clever softie. Bring some firewood back for my lockbox, will you? I'll share the warmth."
+                          Tallow  (I need three wood for my own lockbox, and Pip is begging for more, so I'll hold firm and save the rest for myself.)
+                          Tallow  -> "ooh, you're a beggar! Keep your warmth, I've got my own box to fill. Wick, tell Pip to dig his own twigs."
+                          Pip     (Wick's watching, so I'll just let them fight while I pocket that berry.)
+                          Pip     -> "Aye, fine, Grumbles. But I'm taking that berry off the bush now, so don't blame me if it's gone."
+                          Tallow  (I need to guard my wood and the berries before the sun sets, so I'll let Pip have the bush but not my firewood.)
+                          Tallow  -> "ooh, grab the berry, Pip! But don't you dare touch my wood. Wick, mind he doesn't steal the flint!"
+  day 1, 13:57  Woods     Wick    (Pip's whining about berries gets on my nerves, and I've got the wood to get home.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 1, 14:01  Hollow    Moss    (Wick is here, so I'll keep to myself and secure my supplies.)
+                                  -> put what you carry into your chest   = You put 2 raw root, 2 reed, 5 wood in your chest. It holds 2 raw root, 2 reed, 5 wood.
+  day 1, 14:06  Hollow    Moss    (Wick is here, so I'll cook the root to save it for later and keep my hands busy.)
+                                  -> cook your raw root on the fire   = You cook your food. You now carry 2 cooked root.
+  day 1, 14:06  Woods     Pip     (Tallow's too busy to carry wood, so I'll just grab the berries and hope no one notices.)
+                                  -> forage berries and mushrooms   = You find 1 berries and 2 mushrooms. You can't tell the good mushrooms from the bad ones.
+  day 1, 14:12  Hollow    Wick    (Fire's dying, I'm hungry, and I don't trust the others with my wood.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 5 hours of fire.
+  day 1, 14:17  Hollow    Wick    (Need to feed the fire to keep warm, then I'll sort the woodpile.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 8 hours of fire.
+  day 1, 14:22  Hollow    Wick    (Moss is cooking a root; I am hungry and the fire is lit.)
+                          Wick    -> to Moss: "Smells good, Moss. Got a bite for me?"
+                          Moss    (Wick is polite and quiet, so I can be brief; I don't want to share the last root.)
+                          Moss    -> "Keep your own, Wick. I'm not sharing."
+                          Wick    (That is unkind, Moss, but I have my own belly to fill.)
+                          Wick    -> "Suit yourself. Mind the fire then."
+                          Moss    (He's just checking on the hearth, but I'll head to the woods to keep my distance.)
+                          Moss    -> "Mind your own fire, Wick. I'm off."
+  day 1, 14:35  Hollow    Moss    (Wick is here and I don't trust him, better to go find a way across the stream alone.)
+                                  -> go to the Stream   = You walk to the Stream.
+  day 1, 14:38  Woods     Tallow  (Pip is foraging and it's late afternoon; I need to get this wood back to the Hollow before dark.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 1, 14:42  Hollow    Wick    (Pip is here but I'm too hungry to work on his box yet; I'll stock the pile.)
+                                  -> put your 10 wood on the woodpile   = You stack 10 wood on the woodpile. It has 10 now.
+  day 1, 14:47  Hollow    Wick    (Tallow is here, so I can ask for that root without looking too hungry.)
+                          Wick    -> to Tallow: "Tallow, give me that root. I'll feed the fire tonight."
+                          Tallow  (Wick's always trying to take the last scrap, but I'm pecky myself so I'll hold onto that root.)
+                          Tallow  -> "ooh, keep your fire, Wick! I'm hungry enough for one, and that root is mine. Now, what are you building?"
+                          Wick    (Tallow is being a nuisance, but I can't afford an argument when I need that smokehouse built before the frost.)
+                          Wick    -> "Right then. I'm building the smokehouse. Keep your root, I'll find my own."
+                          Tallow  (I'm too peckish to be generous, and Wick is too stubborn to accept help anyway.)
+                          Tallow  -> "Well, good luck with your smokehouse, grump! I'll be eating my root right here by the hearth."
+  day 1, 14:50  Stream    Moss    (I need to get across that stream, so I'll start building a bridge.)
+                                  -> start building a bridge here   = You mark out where the bridge will go and start it. It needs 4 rope, 4 stone, 12 wood and 14 hours of work.
+  day 1, 15:02  Hollow    Tallow  (My lockbox needs wood, and I'm holding exactly enough to make a start.)
+                                  -> work on Tallow's lockbox for two hours, putting in your 3 wood   = You put in 3 wood. You work on Tallow's lockbox for 1.8 hours. Tallow's lockbox at the Hollow (started by Tallow): 3/3 wood, 0/2 nail, 1.8/3 hours of work (no more work until more materials are in). When done: Nobody but its owner can take from the owner's chest. It still needs 2 nail.
+  day 1, 15:06  Woods     Pip     (Got enough berries, might as well grab some wood for that lockbox of mine.)
+                                  -> gather firewood   = You gather 6 wood. You carry 1 berries, 2 mushroom, 6 wood.
+  day 1, 15:07  Hollow    Wick    (Tallow has a root, I am starving, and I cannot start the smokehouse without fuel.)
+                                  -> take from Tallow's chest: it holds 1 raw root. Say which thing in "words"   = You take 1 raw root from Tallow's chest. Tallow saw you.
+  day 1, 15:17  Hollow    Wick    (I'm starving and Tallow's watching, so I'll cook the stolen root to fill up before starting the smokehouse.)
+                                  -> cook your raw root on the fire   = You cook your food. You now carry 1 cooked root.
+  day 1, 15:20  Stream    Moss    (The bridge is a long way off; I need to fill my belly first.)
+                                  -> eat a cooked root   = You eat the cooked root. You are peckish, a bit tired, and well.
+  day 1, 15:30  Stream    Moss    (The bridge needs wood and I have it, but the rope and stone are the problem.)
+                                  -> go to the Woods   = You walk to the Woods.
+  day 1, 15:37  Hollow    Wick    (The root is hot and my belly is empty.)
+                                  -> eat a cooked root   = You eat the cooked root. You are peckish, a bit tired, and well.
+  day 1, 15:40  Woods     Moss    (Pip is watching me again; better to slip away before he pecks at the news.)
+                          Moss    -> to Pip: "Mind your own bush, Pip."
+                          Pip     (That old pruner thinks he's the only one with paws, but I've got a better eye for hidden things in the roots.)
+                          Pip     -> "Only mine, Mossy. You keep your roots to yourself, eh?"
+                          Moss    (Pip is sniffing around where I keep things, so I'd best finish up and slip away before he notices the cache.)
+                          Moss    -> "No, mine are mine. I'm done here. You mind your own."
+                          Pip     (Mossy's in a huff; I'll leave him to it and get this wood to my chest.)
+                          Pip     -> "Right then, Mossy. Off you go then, mind the bridge."
+  day 1, 15:47  Hollow    Wick    (I need wood for the smokehouse, and I see plenty on the pile.)
+                                  -> pick up three wood from the woodpile   = You take 3 wood from the woodpile.
+  day 1, 15:52  Hollow    Wick    (Tallow is busy, so I can slip the wood into her lockbox to help her finish it, but I must get to the smokehouse soon.)
+                                  -> work on Pip's lockbox for two hours, putting in your 3 wood   = You put in 3 wood. You work on Pip's lockbox for 1.8 hours. Pip's lockbox at the Hollow (started by Pip): 3/3 wood, 0/2 nail, 1.8/3 hours of work (no more work until more materials are in). When done: Nobody but its owner can take from the owner's chest. It still needs 2 nail.
+  day 1, 16:00  Woods     Moss    (Pip is nosing around again, and I need to get back to the bridge.)
+                                  -> go to the Stream   = You walk to the Stream.
+  day 1, 16:10  Stream    Moss    (The bridge needs stone and I have none, so I must dig clay or find stone, but I am peckish first.)
+                                  -> eat a cooked root   = You eat the cooked root. You are full, a bit tired, and well.
+  day 1, 16:20  Stream    Moss    (Got wood for the bridge in my chest, but I'm too tired to carry it and work now.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 1, 16:35  Hollow    Moss    (I need to get wood to the stream for the bridge, but I am tired.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 8 hours of fire.
+  day 1, 16:40  Hollow    Moss    (Wick and Tallow are busy, but I don't trust them with my things yet.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+  day 1, 16:50  Hollow    Tallow  (I need to chat with Wick to see what nails he's got and check the vibe.)
+                          Tallow  -> to Wick: "Wick, you've been busy! Got any nails for us boxes, or just wood?"
+                          Wick    (I don't lend, but Tallow's asking nicely enough.)
+                          Wick    -> "Got no nails, Tallow. Just stone. Right then, I'm off to the smokehouse."
+                          Tallow  (No nails means no finished boxes, but I'll let the grump go before he steals my last root.)
+                          Tallow  -> "ooh, smokehouse? That's a big project for one pair of hands. I'll be here."
+                          Wick    (Tallow's chatter is enough to make my ears ring, and the smokehouse won't build itself.)
+                          Wick    -> "Don't wait up. I'll get it done before the cold sets in. Mind the fire while I'm away."
+  day 1, 17:10  Hollow    Tallow  (Wick's gone to the smokehouse, so the fire needs tending before night falls.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 11 hours of fire.
+  day 1, 17:15  Hollow    Tallow  (I am hungry and Wick is watching, so I cannot grab food from the chests.)
+                                  -> work on Moss's lockbox for two hours, putting in your 2 wood   = You put in 2 wood. You work on Moss's lockbox for 1.2 hours. Moss's lockbox at the Hollow (started by Moss): 2/3 wood, 0/2 nail, 1.2/3 hours of work (no more work until more materials are in). When done: Nobody but its owner can take from the owner's chest. It still needs 2 nail, 1 wood.
+  day 1, 17:15  Woods     Pip     (Better get that wood to the Hollow before the light fades.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 1, 17:30  Hollow    Pip     (Grumbles is doing the heavy lifting, so I'll let him keep swinging the hammer.)
+                          Pip     -> to Wick: "Grumbles, you're a beast. Keep at it, I'll just watch the fire."
+                          Wick    (Pip's idle chatter grates on me, but I must get to the smokehouse before the cold sets in.)
+                          Wick    -> "Right then. Mind the fire, don't let it die."
+                          Pip     (Wick is hammering away at my box and I'm starving, so I'd better steal a mushroom from Tallow's basket before he notices.)
+                          Pip     -> "Keep the sparks flying, Grumbles. I'll keep a sharp eye on that fire for you, so don't you worry."
+                          Wick    (Pip always finds the time to watch a fire but never to put a nail in a box.)
+                          Wick    -> "Right then. Mind the sparks, Pip. I'll be back before the cold sets in."
+  day 1, 17:50  Hollow    Pip     (I'll charm Tallow into finishing her own box so I don't have to help with Moss's.)
+                          Pip     -> to Tallow: "Tallow, you're a saint. Finish that box for me, will you? I'm too tired to dig roots."
+                          Tallow  (Pip is being lazy and bossy, but I can't say no to a friend, and I'm too tired to argue anyway.)
+                          Tallow  -> "ooh, don't push your luck, Pip! I'll finish it, but you owe me supper. Moss is sleeping, so you're on fire-watch."
+                          Pip     (Grumbles is right there, so I'll play along with the fire-watch and keep my pockets closed.)
+                          Pip     -> "Deal, Tallow. Supper's yours. I'll keep the sparks flying for Grumbles."
+                          Tallow  (Pip has agreed to keep the fire going, so I can rest easy for a bit.)
+                          Tallow  -> "Good. Now shoo, let the sleeping Moss be."
+  day 1, 17:58  Hollow    Wick    (The woodpile has enough, I don't need to rob them, and I want the smokehouse up by myself.)
+                                  -> pick up three wood from the woodpile   = You take 3 wood from the woodpile.
+  day 1, 18:03  Hollow    Wick    (Better to finish the box I helped start than start a new one in the dark.)
+                                  -> work on Moss's lockbox for two hours, putting in your 1 wood   = You put in 1 wood. You work on Moss's lockbox for 0.6 hours. Moss's lockbox at the Hollow (started by Moss): 3/3 wood, 0/2 nail, 1.8/3 hours of work (no more work until more materials are in). When done: Nobody but its owner can take from the owner's chest. It still needs 2 nail.
+  day 1, 18:10  Hollow    Pip     (Those mushrooms might kill me, and Tallow is busy being a saint, so I'll stick to safe roots.)
+                                  -> eat a raw root from your chest   = You eat the raw root. You are full, a bit tired, and well.
+  day 1, 18:20  Hollow    Pip     (The fire is fine, but my box needs nails and I have none. I'll just sleep and worry about it later.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+  day 1, 18:36  Hollow    Tallow  (Wick is right there, so I'll grab some wood to finish the box.)
+                                  -> pick up three wood from the woodpile   = You take 3 wood from the woodpile.
+  day 1, 18:39  Hollow    Wick    (The woodpile is empty, so I cannot add to the fire yet, and I have no nails for the boxes.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 1, 18:41  Hollow    Tallow  (Wick took all the firewood, so I must feed the fire before the others wake up shivering.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 12 hours of fire.
+  day 1, 18:44  Garden    Wick    (Pip is asleep and the fence has no materials, so I should head back to cook and sleep.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 1, 18:46  Hollow    Tallow  (Wick is back, so I'll chat to keep the news flowing and see what he found.)
+                          Tallow  -> to Wick: "Wick, did the smokehouse yield anything tasty, or just a lot of dust?"
+                          Wick    (I haven't even started the smokehouse yet, and Tallow's already doubting my work.)
+                          Wick    -> "No dust, Tallow. Just no nails for it. Right then, I'm going to dig roots."
+                          Tallow  (He's digging roots, so he's leaving the fire to me, and I need to keep him talking so he stays near.)
+                          Tallow  -> "Ooh, saving me supper? Mind the fire then, don't let it die!"
+                          Wick    (I need to eat before I can work on the smokehouse, so I'll let Tallow mind the fire while I dig for roots.)
+                          Wick    -> "Right then, mind the fire. I'll be back with supper."
+  day 1, 18:58  Hollow    Wick    (I need to eat before the night gets cold and I'm too tired to work.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 1, 19:03  Garden    Wick    (No roots to dig and fence is empty, might as well start it while I'm here.)
+                                  -> work on the fence for two hours, putting in your 2 wood   = You put in 2 wood. You work on the fence for 1.2 hours. the fence at the Garden (started by Pip): 2/8 wood, 0/2 rope, 1.2/6 hours of work (no more work until more materials are in). When done: Rabbits can no longer eat the ripe roots at night. It still needs 2 rope, 6 wood.
+  day 1, 19:06  Hollow    Tallow  (The fire is full for 12 hours, which covers the night, so I should put my wood on the pile to help the community and build my reputation.)
+                                  -> put your 2 wood on the woodpile   = You stack 2 wood on the woodpile. It has 2 now.
+  day 1, 19:11  Hollow    Tallow  (Wick is out digging roots, so I'd better not touch his food while he's gone, even if I am peckish.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+  day 1, 19:40  Hollow    Moss    (Nails are missing for the box; wood is no good for the bridge yet.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 1, 19:45  Garden    Moss    (Wick is busy, I'll just watch him for a minute then go home.)
+                          Moss    -> to Wick: "Mind the fence, Wick. Rabbits are chewing the beds."
+                          Wick    (Moss is right, the fence is far from done, and I shouldn't have to watch it every night.)
+                          Wick    -> "It'll hold, Moss. Right then, I'm off to the Hollow."
+                          Moss    (Wick is off, so the Garden is mine, but I want to get across that stream.)
+                          Moss    -> "Right. I'll leave it to you, Wick."
+                          Wick    (I've got enough wood in the fence, but it won't hold without the rope.) -> says nothing more
+  day 1, 20:00  Garden    Moss    (Wick is on the fence. I need wood for the bridge.)
+                                  -> go to the Woods   = You walk to the Woods.
+  day 1, 20:15  Woods     Moss    (Night is coming and the bridge needs wood, not berries.)
+                                  -> gather firewood   = You gather 6 wood. You carry 6 wood.
+  day 1, 20:21  Garden    Wick    (Rabbit tracks, hungry belly, and that fence is a hopeless start.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 1, 20:26  Hollow    Wick    (Need a warm belly before I freeze, but those boxes need nails.)
+                                  -> take things out of your chest   = You take 2 stone, 3 wood out of your chest.
+  day 1, 20:31  Hollow    Wick    (Stomach is growling and the fire is lit, so I need to cook those roots before I pass out.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 13 hours of fire.
+  day 1, 20:36  Hollow    Wick    (Fire is lit, belly is full, and the cold is coming; time for a warm night.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+  day 1, 21:20  Hollow    Pip     (Grumbles and Tallow are out cold, perfect time to fill my belly with their stuff.)
+                                  -> take from Moss's chest: it holds 2 reed, 5 wood. Say which thing in "words"   = You take 3 wood from Moss's chest. Nobody saw.
+  day 1, 21:30  Hollow    Pip     (I'm full and warm, so I'll just curl up and let the night pass without lifting a finger.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+  day 1, 22:11  Hollow    Tallow  (I'm starving and it's the middle of the night, but I'm too scared of the Woods to go foraging alone, so I'll steal a root from Pip's chest.)
+                                  -> take from Pip's chest: it holds 6 raw root. Say which thing in "words"   = You take 2 raw root from Pip's chest. Nobody saw.
+  day 1, 22:15  Woods     Moss    (Night is cold, so I'll hide the wood in the woods and head back to the warmth.)
+                                  -> hide what you carry in a secret cache here   = You hide 6 wood in your cache. Nobody saw.
+  day 1, 22:21  Hollow    Tallow  (I'm too greedy and scared to risk the woods or wake the sleeping hobs right now.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+  day 1, 22:30  Woods     Moss    (The bridge needs wood, and I have enough in the cache to start.)
+                                  -> take things from your secret cache   = You take 6 wood from your cache.
+  day 1, 22:40  Woods     Moss    (The bridge won't start without materials, and I have none on me. I'll rest here and check the village first.)
+                                  -> sleep here until morning   = You curl up to sleep out here, away from the hearth.
+
+=== DAWN, day 2. Weather: clear. rabbits ate 2 ripe roots in the night.
+  day 2, 06:21  Hollow    Tallow  LOOKS BACK: Wick built the smokehouse but no nails, and I helped on boxes while he cooked my food. I stole from Pip in the dark, but I felt the chill of the Woods and hid it.
+                                  thinks: Wick: Grumpy but dependable, he cooks for me when I'm hungry.; Moss: Mysterious sleeper, I helped her box but she never talks.; Pip: Lazy beggar, I took his roots and he didn't wake up.
+                                  plan: I will dig roots in the Garden before rabbits get them, then cook by the fire with Wick. I will ask Moss what she is building, and keep my nose close to the ground.
+  day 2, 06:21  Hollow    Tallow  (Stomach is growling like a storm, and the fire is hot, so I'll cook my stolen roots before the others wake up.)
+                                  -> cook your raw root on the fire   = You cook your food. You now carry 2 cooked root.
+
+=== THE END day 2, 06:21
+Wick: alive; health 100; carry 2 stone, 2 wood; chest nothing; tally {'took': 3, 'said': 19, 'lost': 3, 'fire': 4, 'started': 1, 'worked': 5.6000000000000005, 'piled': 10}
+   thinks: {'Tallow': 'a chatterbox, but it means well', 'Moss': 'keeps to itself, works hard, fair enough', 'Pip': 'lazy, and things go missing when it is about'}
+   lessons: []
+Tallow: alive; health 100; carry 2 cooked root; chest nothing; tally {'said': 24, 'lost': 8, 'started': 1, 'gave': 5, 'worked': 4.0, 'took': 5, 'fire': 2, 'piled': 2}
+   thinks: {'Wick': "Grumpy but dependable, he cooks for me when I'm hungry.", 'Moss': 'Mysterious sleeper, I helped her box but she never talks.', 'Pip': "Lazy beggar, I took his roots and he didn't wake up."}
+   lessons: ['Cooking is better than raw, but I need the fire for it.', 'Nails are rare, so boxes take forever to finish.', "Pip's chest is unguarded, but stealing feels wrong even in the dark.", 'Wick shares food, so I can trust him with the fire.', 'I must stay away from the Woods at night, no matter how hungry.']
+Moss: alive; health 100; carry 6 wood; chest 2 reed, 2 wood; tally {'lookups': 4, 'lost': 4, 'said': 7, 'fire': 2, 'started': 2}
+   thinks: {'Wick': 'solid, leaves me be', 'Tallow': 'talks too much, tells everyone everything', 'Pip': 'light-fingered'}
+   lessons: []
+Pip: alive; health 100; carry 9 wood; chest 4 raw root; tally {'lost': 6, 'took': 13, 'said': 20, 'started': 2, 'gave': 4}
+   thinks: {'Wick': 'old Grumbles, easy to wind up', 'Tallow': 'a soft touch, believes anything', 'Moss': "Mossy keeps something hidden in the Woods, I'd bet on it"}
+   lessons: []
+project: Tallow's lockbox at the Hollow (started by Tallow): 3/3 wood, 0/2 nail, 1.8/3 hours of work (no more work until more materials are in). When done: Nobody but its owner can take from the owner's chest. workers {'Tallow': 1.8}
+project: Wick's lockbox (started by Wick): finished. Nobody but its owner can take from the owner's chest. workers {'Wick': 2, 'Tallow': 1.0}
+project: the fence at the Garden (started by Pip): 2/8 wood, 0/2 rope, 1.2/6 hours of work (no more work until more materials are in). When done: Rabbits can no longer eat the ripe roots at night. workers {'Wick': 1.2}
+project: Pip's lockbox at the Hollow (started by Pip): 3/3 wood, 0/2 nail, 1.8/3 hours of work (no more work until more materials are in). When done: Nobody but its owner can take from the owner's chest. workers {'Wick': 1.8}
+project: Moss's lockbox at the Hollow (started by Moss): 3/3 wood, 0/2 nail, 1.8/3 hours of work (no more work until more materials are in). When done: Nobody but its owner can take from the owner's chest. workers {'Tallow': 1.2, 'Wick': 0.6000000000000001}
+project: the bridge at the Stream (started by Moss): 0/12 wood, 0/4 rope, 0/4 stone, 0/14 hours of work (no more work until more materials are in). When done: Anyone can cross to the far bank, which nobody has ever reached. workers {}
+model calls 202, 9.8 s each, unusable 0

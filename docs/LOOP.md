@@ -101,3 +101,37 @@ Built while v3 runs (none of this is in v3, all of it goes into v4):
   Moss's secret want), a snare (a rabbit most mornings, fewer rabbits in the Garden, and a snare anyone can
   empty), and weaving (a blanket of six reeds that keeps the night cold off, wherever you sleep). The prompt now
   says what the hobs of old made, so a lookup has a reason.
+
+### Cycle 3, result: v3, one day (kept)
+
+`docs/runs/village-v3/run.txt`. 202 calls in 40 minutes, 9.8 s each, none unusable. Changes in it: witness labels
+reworded ("Wick and Tallow are here and will see you do it"), four-line talks, a pair waits an hour between talks,
+work needs materials, energy for a whole day, hits need a named target, morning/afternoon words.
+
+What was better:
+- **The thief became a thief.** Pip held off when watched ("Mossy's watching, so I can't nick Tallow's last root
+  without suspicion") and stole when the Hollow was empty or asleep: Moss's wood at 21:20, "Nobody saw."
+- **A lie told the same way every time**: "Found them, Wick." Then "Found these roots, Tallow, that's all."
+- **The talker went bad in the dark.** Tallow, too scared of the Woods to forage at night, took two roots from
+  sleeping Pip's chest, then wrote on waking: "Pip's chest is unguarded, but stealing feels wrong even in the
+  dark." Its own lesson, from its own act.
+- **Everyone built a lockbox**: four started in one morning, in answer to Pip.
+- Moss answered in five words or fewer all day, went to the Almanac alone, looked up bridges, and hid its wood in
+  its cache at night.
+- Nobody collapsed; everyone went to bed by 22:40; Tallow kept the fire going for all.
+
+What was wrong:
+- Nothing big got built. Four lockboxes stalled at 0/2 nails; nobody knew the Mill has nails. Wick spoke of the
+  smokehouse all day and never started it ("no nails for it": it needs none). Fixed: the prompt says where each
+  material is, what each thing a hob can build needs, and a start option says what it needs.
+- Churn: a chest filled and emptied five times in an hour. Fixed: work in the Hollow draws on the builder's chest.
+- Moss's Almanac lookups were wasted ("Bridge materials" gave the Rio Grande Gorge Bridge, "ford" gave Ford Motor
+  Company). Fixed: lookups drop "look up" and quotes and skip disambiguation pages. Moss did not know of the raft.
+- Some picks did not match their thought ("perfect time to snatch a root back" -> give a root). Fixed: the answer
+  also names the action in words; if the words plainly name another option, that one is done.
+
+### Cycle 4: the saga (running)
+
+One village kept going all night, `runs/saga`, winter on day 5. Each morning is saved (`dayN.pkl`), so after
+reading a day I can fix things and go on from that morning with `--resume` instead of starting over. This is the
+only way to reach day ten tonight and see whether the hobs change.

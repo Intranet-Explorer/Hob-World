@@ -15,18 +15,27 @@ def _get(url):
         return json.load(r)
 
 
+def clean(topic):
+    """What a hob asks, without the asking: 'Look up \'log bridge\'.' is log bridge."""
+    t = re.sub(r"^\s*(look up|read about|about|how to)\s*", "", topic.strip(), flags=re.I)
+    return t.strip(" .'\"?!:")
+
+
 def look(topic, sentences=3):
+    topic = clean(topic) or "village"
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     key = topic.lower().strip()
     if key in cache:
         return cache[key]
     try:
         q = urllib.parse.quote(topic)
-        hits = _get(f"https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch={q}&srlimit=1&format=json")
-        title = hits["query"]["search"][0]["title"]
-        s = _get("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(title.replace(" ", "_")))
-        text = " ".join(re.split(r"(?<=[.!?])\s+", s.get("extract", "")))
-        parts = re.split(r"(?<=[.!?])\s+", text)
+        hits = _get(f"https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch={q}&srlimit=5&format=json")
+        for hit in hits["query"]["search"]:
+            title = hit["title"]
+            s = _get("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(title.replace(" ", "_")))
+            if s.get("type") != "disambiguation" and "may refer to" not in s.get("extract", ""):
+                break
+        parts = re.split(r"(?<=[.!?])\s+", s.get("extract", ""))
         text = f"{title}. " + " ".join(parts[:sentences])
     except Exception:
         return "The pages are stuck together and you can't make anything out."

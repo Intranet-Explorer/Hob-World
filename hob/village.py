@@ -191,6 +191,11 @@ class Village:
             if p.kind == kind and (owner is None or p.owner == owner or not p.r.get("own")):
                 return p
 
+    def bring(self, h, pr):
+        """What a hob has to put into a project: from its hands, and from its chest when the work is in the Hollow."""
+        have = h.hands + (h.chest if pr.place == "Hollow" else Counter())
+        return Counter({k: min(have[k], n) for k, n in pr.missing().items() if have[k]})
+
     def raft(self, h):
         return any(p.done and p.kind == "raft" and p.owner == h.name for p in self.projects)
 
@@ -387,15 +392,15 @@ class Village:
         # the work of this place
         for pr in self.projects:
             if pr.place == p and not pr.done:
-                bring = Counter({k: min(h.hands[k], n) for k, n in pr.missing().items() if h.hands[k]})
+                bring = self.bring(h, pr)
                 if bring or pr.hours < pr.workable():
-                    add(f"work on {pr.name()} for two hours" + (f", putting in your {things(bring)}" if bring else ""),
+                    add(f"work on {pr.name()} for two hours" + (f", putting in {things(bring)} of yours" if bring else ""),
                         "work", pr, 120)
         for kind, r in RECIPES.items():
             if r["place"] == p and not self.site(kind, h.name if r.get("own") else None) \
                     and (kind in h.knows or not r["learn"]):
-                add(f"start building {'your own ' if r.get('own') else 'a '}{kind} here ({r['does']})",
-                    "start", kind, 30)
+                add(f"start building {'your own ' if r.get('own') else 'a '}{kind} here ({r['does']} "
+                    f"It needs {things(Counter(r['needs']))} and {r['hours']} hours of work.)", "start", kind, 30)
         if p == "Hollow":
             if h.hands["wood"]:
                 add(f"put your {h.hands['wood']} wood on the woodpile (for everyone)", "pile", None, 5)
@@ -518,8 +523,11 @@ class Village:
             return f"You mark out where the {arg} will go and start it. It needs {things(Counter(pr.r['needs']))} and {pr.r['hours']} hours of work."
         if kind == "work":
             pr = arg
-            bring = Counter({k: min(h.hands[k], n) for k, n in pr.missing().items() if h.hands[k]})
-            h.hands -= bring
+            bring = self.bring(h, pr)
+            from_hands = bring & h.hands
+            h.hands -= from_hands
+            h.chest -= bring - from_hands
+            h.chest_seen = +h.chest
             pr.got += bring
             put = f"You put in {things(bring)}. " if bring else ""
             done_hours = max(0, min(2, pr.workable() - pr.hours))
@@ -771,8 +779,8 @@ class Village:
         h.chest_seen = +h.chest
 
     def lookup(self, h, words):
-        from .almanac import look
-        topic = (words or "").strip()[:60] or "village"
+        from .almanac import clean, look
+        topic = clean(words or "")[:60] or "village"
         text = look(topic)
         learned = []
         for kind, keys in TOPICS.items():

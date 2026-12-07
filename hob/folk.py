@@ -6,26 +6,27 @@ hob looks back and rewrites what it thinks of the others, what it has learned an
 """
 import argparse
 import json
+import pickle
 import time
 from collections import Counter
+from difflib import SequenceMatcher
 from pathlib import Path
 
 from .mind import HOST, MODEL, ask as _ask
-from .village import Hob, Village, clock, part, things
+from .village import RECIPES, Hob, Village, clock, part, things
 
 EXCHANGE = 4                        # lines in one conversation, counting the first
-RECENT = 16                         # memories shown in a prompt
+RECENT = 12                         # memories shown in a prompt
 DAYS_KEPT = 3                       # day summaries shown
 
 WORLD = """How the village works:
-- You need food every day. Roots dug in the Garden keep forever. Fish, rabbit, berries and mushrooms go bad overnight, unless smoked. Cooked food fills you twice as much as raw, and cooking needs the fire in the Hollow.
-- Days are warm enough without a fire; the fire is for cooking and for the night. Nights are cold. Sleeping in the Hollow with the hearth lit keeps you well; a night away from the fire makes you stiff, and a freezing night can make you sick. One wood burns three hours.
-- Rabbits eat ripe roots in the Garden every night unless it is fenced.
-- Some mushrooms are bad. You can't tell which unless you have read about mushrooms.
-- A project is built where it stands, from materials carried to it, and with hours of work. Work can only go as far as the materials put in: half the materials, half the work. Anyone can put materials in or work on anything that has been started, and it is done sooner with more hands. A finished project does its job for good.
-- You can only start building a thing you know how to build. The Almanac at the Mill tells you about anything you look up, and reading how a thing is made teaches you to make it. Hobs of old made fish traps, smokehouses, rafts and snares, and wove blankets that keep the night cold off; the Almanac can teach any of them, and which mushrooms are good.
-- What is in your chest is yours. Nothing stops anyone taking from another's chest except a lockbox. Hobs see what is done where they are, and nothing else, unless someone tells them.
-- You can only talk with hobs in the same place. Anyone else there hears it too."""
+- Everyone needs food daily. Roots keep forever; fish, rabbit, berries and mushrooms go bad overnight unless smoked. Cooked food fills twice as much as raw; cooking needs the Hollow's fire.
+- Days are warm. Nights are cold: sleep in the Hollow by a lit hearth, or wake stiff; a freezing night can make you sick. One wood burns three hours.
+- Where things are: roots in the Garden; wood, berries, mushrooms and flint in the Woods; reeds, clay and fish at the Stream; stone and a few old nails at the Mill. Rope is made from three reeds, anywhere.
+- Rabbits eat ripe roots in the Garden at night unless it is fenced. Some mushrooms are bad, unless you have read about them.
+- A project is built where it stands from materials carried to it, plus hours of work; work only goes as far as the materials in it. Anyone can add to anything started, and more hands finish it sooner. A finished project works for good.
+- You can only start what you know how to build. The Almanac at the Mill answers whatever you look up, and reading how a thing is made teaches it. Hobs of old made fish traps, smokehouses, rafts and snares, and wove blankets that keep the night cold off.
+- Your chest is yours, but only a lockbox stops others taking from it. Hobs see only what happens where they are, unless someone tells them, and can only talk with hobs in the same place."""
 
 VOICE = ("When you talk, you sound like a villager in a small cosy village where everyone has known each other for "
          "years: short and everyday, warm or prickly, about real things: the weather, food, what someone is "
@@ -90,9 +91,9 @@ SELVES = {
 }
 
 SCHEMA = {"type": "object",
-          "properties": {"thought": {"type": "string"}, "choice": {"type": "integer"}, "words": {"type": "string"},
-                         "plan": {"type": "string"}},
-          "required": ["thought", "choice", "words", "plan"]}
+          "properties": {"thought": {"type": "string"}, "choice": {"type": "integer"}, "action": {"type": "string"},
+                         "words": {"type": "string"}, "plan": {"type": "string"}},
+          "required": ["thought", "choice", "action", "words", "plan"]}
 REPLY = {"type": "object", "properties": {"thought": {"type": "string"}, "reply": {"type": "string"}},
          "required": ["thought", "reply"]}
 LOOK = {"type": "object",
@@ -128,8 +129,11 @@ def who(h, v):
 
 def mind_block(h, v):
     out = []
-    if h.knows - {"cache"}:
-        out.append("You know how to build or tell: " + ", ".join(sorted(h.knows - {"cache"})) + ".")
+    can = [f"{k} (at the {r['place']}: {things(Counter(r['needs']))}, {r['hours']} hours)" for k, r in RECIPES.items()
+           if not r["learn"] or k in h.knows]
+    can += ["a blanket (six reeds, two hours, anywhere)"] if "weaving" in h.knows else []
+    can += ["which mushrooms are good"] if "mushrooms" in h.knows else []
+    out.append("You know how to make: " + "; ".join(can) + ".")
     if v.projects:
         out.append("Projects in the village:\n" + "\n".join(f"- {p.state()}" for p in v.projects))
     if h.opinions:
@@ -142,7 +146,7 @@ def mind_block(h, v):
     mem = h.memory[-RECENT:]
     if mem:
         out.append("Lately, oldest first:\n" + "\n".join(
-            f"- {clock(t)[-5:] if t >= 0 else 'before'}: {m}" for t, m in mem))
+            f"- {clock(t)[-5:] if t >= 0 else 'before'}: {m if len(m) < 260 else m[:257] + '...'}" for t, m in mem))
     return "\n\n".join(out)
 
 
@@ -158,15 +162,27 @@ def prompt(h, v, opts):
         lines += ["", f"Your plan: {h.plan}"]
     lines += ["", "What you can do now:"] + [f"{i}. {o[0]}" for i, o in enumerate(opts, 1)]
     lines += ["", 'Answer with JSON: {"thought": one short sentence to yourself, "choice": the number of what you do, '
+                  '"action": that action\'s words from the list, '
                   '"words": what you say out loud if you talk, what you give if you give, what you take if you take, '
                   'or what you look up if you read the Almanac, otherwise "", '
                   '"plan": "" to keep your plan, or a new plan in one sentence if it has changed}.']
     return "\n".join(lines)
 
 
+def pick(opts, n, action):
+    """The number a hob gave, unless the words it gave name a different action plainly: a slip of the number."""
+    def like(i):
+        label = opts[i][0].split(" (")[0].split(": it holds")[0].lower()
+        return SequenceMatcher(None, label, action.lower().split(" (")[0][:80]).ratio()
+    best = max(range(len(opts)), key=like)
+    mine = like(n - 1) if isinstance(n, int) and 1 <= n <= len(opts) else 0
+    return best + 1 if like(best) >= 0.75 and like(best) - mine > 0.1 else n
+
+
 class Run:
-    def __init__(self, days=3, out=None, model=MODEL, seed=None, show=print, winter=None):
-        self.v = Village(make_hobs(), seed, winter)
+    def __init__(self, days=3, out=None, model=MODEL, seed=None, show=print, winter=None, resume=None):
+        self.v = pickle.loads(Path(resume).read_bytes()) if resume else Village(make_hobs(), seed, winter)
+        self.resumed = bool(resume)
         self.days, self.model, self.show = days, model, show
         self.out = Path(out) if out else None
         if self.out:
@@ -174,8 +190,8 @@ class Run:
             self.calls = open(self.out / "calls.jsonl", "a")
             self.script = open(self.out / "run.txt", "a")
             self.events = open(self.out / "events.jsonl", "a")
-        self.ncalls, self.secs, self.junk = 0, 0.0, 0
-        self.fed = 0
+        self.ncalls, self.secs, self.junk, self.repicked = 0, 0.0, 0, 0
+        self.fed = len(self.v.feed)
 
     def event(self, **e):
         """One structured event with the village as it now stands, for the watch page."""
@@ -215,7 +231,9 @@ class Run:
                 d = None
             if self.out:
                 self.calls.write(json.dumps(dict(t=self.v.t, hob=h.name, kind=kind, secs=round(secs, 2),
-                                                 tin=got.get("prompt_eval_count"), prompt=p, answer=text)) + "\n")
+                                                 tin=got.get("prompt_eval_count"),
+                                                 pe=round(got.get("prompt_eval_duration", 0) / 1e9, 2),
+                                                 ev=round(got.get("eval_duration", 0) / 1e9, 2), prompt=p, answer=text)) + "\n")
                 self.calls.flush()
             if isinstance(d, dict):
                 return d
@@ -228,6 +246,8 @@ class Run:
             if text.startswith("DAWN"):
                 self.say(f"\n=== {text}")
                 self.event(type="dawn", text=text)
+                if self.out:                             # each morning is kept, so a run can go on from it
+                    (self.out / f"day{self.v.day()}.pkl").write_bytes(pickle.dumps(self.v))
             elif "DIES" in text or "collapse" in text:
                 self.say(f"{clock(t):>14}  {place:<8}  {name:<6}  ** {text}")
                 self.event(type="death" if "DIES" in text else "collapse", hob=name, place=place, text=text)
@@ -240,6 +260,10 @@ class Run:
         opts = v.options(h)
         p = prompt(h, v, opts)
         d = self.ask(h, p, SCHEMA, "choose")
+        if d and isinstance(d.get("action"), str):
+            n = pick(opts, d.get("choice"), d["action"])
+            self.repicked += n != d.get("choice")
+            d["choice"] = n
         if not d or not isinstance(d.get("choice"), int) or not 1 <= d["choice"] <= len(opts):
             h.busy_until = v.t + 10
             h.remember(v.t, "You stood a moment, muddled, and nothing came of it.")
@@ -376,7 +400,10 @@ class Run:
     def go(self):
         v = self.v
         end = self.days * 24 * 60
-        self.say(f"=== DAWN, day 1. Weather: {v.weather}.")
+        if self.resumed:
+            self.say(f"\n=== GOING ON from {clock(v.t)}, with the code as it now is.")
+        else:
+            self.say(f"=== DAWN, day 1. Weather: {v.weather}.")
         while v.t < end and v.alive():
             h = min(v.alive(), key=lambda x: x.busy_until)
             v.advance(h.busy_until)
@@ -404,7 +431,8 @@ class Run:
             self.say(f"   lessons: {h.lessons}")
         for p in v.projects:
             self.say("project: " + p.state() + f" workers {dict(p.workers)}")
-        self.say(f"model calls {self.ncalls}, {self.secs / max(1, self.ncalls):.1f} s each, unusable {self.junk}")
+        self.say(f"model calls {self.ncalls}, {self.secs / max(1, self.ncalls):.1f} s each, unusable {self.junk}, "
+                 f"number corrected by the action's words {self.repicked}")
 
 
 def main():
@@ -415,8 +443,9 @@ def main():
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--winter", type=int, default=None, help="the day winter comes")
+    ap.add_argument("--resume", help="a dayN.pkl saved by an earlier run: go on from that morning")
     a = ap.parse_args()
-    Run(a.days, a.out, a.model, a.seed, show=None if a.quiet else print, winter=a.winter).go()
+    Run(a.days, a.out, a.model, a.seed, show=None if a.quiet else print, winter=a.winter, resume=a.resume).go()
 
 
 if __name__ == "__main__":
