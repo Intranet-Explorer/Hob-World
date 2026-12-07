@@ -293,7 +293,7 @@ class Run:
         words = " ".join(str(d.get("words", "")).split())
         if opt[1] == "hit":                       # the target is whoever the words name; nobody named, no blow
             here = [x for x in v.alive() if x is not h and x.place == h.place]
-            named = [x for x in here if x.name in words] or [x for x in here if x.name in str(d.get("thought", ""))]
+            named = [x for x in here if x.name in words]      # the words must name who: a thought is not aim
             if not named:
                 h.busy_until = v.t + 5
                 h.remember(v.t, "You raised a paw, thought better of it, and let it drop.")

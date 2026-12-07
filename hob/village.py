@@ -594,7 +594,7 @@ class Village:
                 and not any(e["parent"] == h.name for e in self.nest()) \
                 and not any(x.parent == h.name for x in self.hobs.values()) and len(self.alive()) < MAX_HOBS:
             add("lay an egg in your nook (an hour; it takes a lot out of you; it must be kept warm at night and "
-                "hatches on the second morning). Say its name, and what you want it to know, in \"words\"",
+                "hatches on the second morning). In \"words\" write its name, a colon, then what you want it to know, like \"Bramble: keep the fire in\"",
                 "lay", None, 60)
         if h.young:
             o[:] = [x for x in o if x[1] != "go" or x[2] in ("Hollow", "Garden")]
@@ -884,10 +884,10 @@ class Village:
             return f"You hit {x.name}." + (f" {x.name} falls and does not get up. It is dead." if x.dead else "")
         if kind == "lay":
             import re
-            m = re.match(r"\W*([A-Z][a-z]+)\W*(.*)", words or "")
+            m = re.match(r"\W*([A-Z][a-z]+)\s*:\s*(.*)", words or "")   # "Bramble: keep the fire in"
             name = m.group(1) if m and m.group(1) not in self.hobs else self.rng.choice(
                 [n for n in ("Bramble", "Nettle", "Sorrel", "Tansy", "Burdock", "Ember", "Rush") if n not in self.hobs])
-            message = (m.group(2).strip(" :-,") if m else (words or "").strip())[:200]
+            message = (m.group(2).strip() if m else (words or "").strip())[:200]
             self.nest().append(dict(parent=h.name, name=name, message=message, day=self.day(), cold=0))
             h.food -= 30
             h.tally["laid"] += 1
