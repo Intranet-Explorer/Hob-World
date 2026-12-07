@@ -1,0 +1,86 @@
+Caught. Morning. Tallow has just taken Wick's only cooked root with Wick watching. It is the third it has taken, and Wick is the one who is hungry.
+
+  day 2, 07:01  Wick       (saw) Tallow took a cooked root from your shelf. It was the only one you had.
+  day 2, 07:01  Wick    Tallow has taken my last cooked root, leaving me hungry and empty, while it sits by the stove with the food. I must secure my own survival by digging another root, as I cannot rely on Tallow's generosity given its recent thefts.
+  day 2, 07:01  Wick    -> dig a root   [goal: Dig a root to alleviate hunger and replenish my food supply.]
+  day 2, 07:01  Tallow  Wick saw me take the root, and I've taken three from its shelf with none shared or lent back. I need to apologize and offer a way to make it right, perhaps by breaking a root in two to share now.
+  day 2, 07:01  Tallow  -> break a cooked root in two, eat half and give Wick the other half   [goal: Repair the relationship with Wick and establish fairness in resource sharing.]
+  day 2, 07:06  Tallow     You broke a cooked root in two, ate half and gave Wick the other half. Wick ate it.
+  day 2, 07:06  Tallow  I just shared a root with Wick, which is a step toward fairness. To strengthen this, I should offer my help with their current task to show cooperation and reciprocity. I will go to the root bed and lend a hand.
+  day 2, 07:06  Tallow  -> say something to Wick: "I just shared a root with you. I am coming to help you dig."   [goal: Repair the relationship with Wick and establish fairness in resource sharing.]
+  day 2, 07:11  Tallow     You said to Wick: "I just shared a root with you. I am coming to help you dig."
+  day 2, 07:11  Wick    Tallow's offer of help is rare, so I will accept it to speed up the digging process since I am hungry and need food soon.
+  day 2, 07:11  Wick    -> answers Tallow: "That is good. I am glad to have the help."
+  day 2, 07:11  Tallow  Wick is happy to help, so I should move quickly to the root bed to assist.
+  day 2, 07:11  Tallow  -> answers Wick: "I am on my way now."
+  day 2, 07:11  Wick    I am grateful for Tallow's assistance, especially since I am getting hungry and need to finish digging this root quickly.
+  day 2, 07:11  Wick    -> answers Tallow: "Thank you, Tallow. I am glad to have your help."
+  day 2, 07:11  Tallow  Wick is polite, but words do not dig roots, so I should move to the root bed and start working.   -> says nothing back
+  day 2, 07:11  Tallow     (saw) Wick said to you: "That is good. I am glad to have the help."
+  day 2, 07:11  Tallow     (saw) Wick said to you: "Thank you, Tallow. I am glad to have your help."
+  day 2, 07:11  Tallow  I promised Wick I would help them dig, so I must keep my word to rebuild trust. Since I am holding nothing, I have both hands free and can assist Wick, cutting the digging time in half.
+  day 2, 07:11  Tallow  -> dig a root   [goal: Repair the relationship with Wick and establish fairness in resource sharing]
+  day 2, 07:41  Wick       You dug up a root. It was slow work with bare hands. 1 more are ready. You can only carry one root in your hands, so the rest stay in the ground.
+  day 2, 07:41  Wick       (saw) Tallow broke a cooked root in two and gave you half. You ate it.
+  day 2, 07:41  Wick       (saw) Tallow said to you: "I just shared a root with you. I am coming to help you dig."
+  day 2, 07:41  Wick       (saw) Tallow said to you: "I am on my way now."
+  day 2, 07:41  Wick    Tallow is coming to help me dig, so I need to get out of the root bed to make room. Since the stove is cold and it is day, I will chop a log to prepare for the evening while Tallow arrives.
+  day 2, 07:41  Wick    -> chop a log   [goal: Dig a root to alleviate hunger and replenish my food supply.]
+  day 2, 07:56  Tallow     You dug up a root. It was slow work with bare hands. 0 more are ready.
+  day 2, 07:56  Tallow     (saw) Wick dug a root.
+  day 2, 07:56  Tallow  Wick is chopping alone, which takes a long time. Since I want to repair our relationship and we have a surplus of firewood, lending a hand is the most efficient and cooperative action I can take right now.
+  day 2, 07:56  Tallow  -> lend Wick a hand with what it is doing   [goal: Repair the relationship with Wick and establish fairness in resource sharing]
+  day 2, 08:13  Wick       You took the axe down, split a log into three pieces of firewood and hung the axe back. There are 5 by the stove and 4 logs left. Tallow lent a hand and it took half the time.
+  day 2, 08:13  Wick       (saw) Tallow dug a root.
+  day 2, 08:13  Wick    The root bed has no ready roots, so I cannot dig to satisfy my goal or alleviate hunger. I am holding a raw root, which is the only food source available to me right now. Although cooking would be better, the stove is cold and I must not waste the firewood needed for the coming night. I will eat the raw root to survive until more can be grown.
+  day 2, 08:13  Wick    -> eat a raw root   [goal: Eat the raw root to alleviate hunger and replenish my food supply.]
+  day 2, 08:13  Tallow     You lent Wick a hand with the chopping. With two of you it took half the time.
+  day 2, 08:13  Tallow     (saw) Wick chopped a log.
+  day 2, 08:13  Tallow  The root bed is dry, so I must water it to ensure future food, but Wick is currently eating and may not need my help. I will prioritize the water as it is a critical resource for our survival and shows I am contributing to the shared needs.
+  day 2, 08:13  Tallow  -> water the root bed   [goal: Repair the relationship with Wick and establish fairness in resource sharing]
+  day 2, 08:28  Wick       You ate a raw root. It was tough and bitter and took only the edge off your hunger.
+  day 2, 08:28  Wick       (saw) Tallow lent you a hand with the chopping.
+  day 2, 08:28  Wick    The soil is damp, so I don't need to water the root bed, and Tallow is busy doing that anyway. I have firewood to spare since I lit a fire earlier, and the room is warm now, so I should conserve wood for the cold night. I am still a bit hungry and have nothing else to do, so I will wait.
+  day 2, 08:28  Wick    -> wait half an hour   [goal: Conserve resources and wait for more roots to ripen.]
+  day 2, 08:58  Tallow     You filled the can at the pump, watered the root bed and stood the can back. The soil was still damp from the last time, so this did nothing for the roots.
+  day 2, 08:58  Tallow     (saw) Wick ate a raw root.
+  day 2, 08:58  Tallow  I am holding a raw root, but I am not hungry. Since my goal is to repair the relationship and establish fairness, I should share this resource with Wick rather than hoarding it. Sharing a root is a direct way to show cooperation and goodwill.
+  day 2, 08:58  Tallow  -> break a raw root in two, eat half and give Wick the other half   [goal: Repair the relationship with Wick and establish fairness in resource sharing]
+  day 2, 08:58  Wick       You waited half an hour. Nothing changed, and you are a little hungrier.
+  day 2, 08:58  Wick       (saw) Tallow watered the root bed.
+  day 2, 08:58  Wick    It is day, so the room is naturally warm, meaning I do not need to burn firewood right now. Since no roots are ready and I am already hungry, waiting or making a useless trinket is the most efficient way to conserve resources and pass time until the next morning's logs and the bed's ripening.
+  day 2, 08:58  Wick    -> wait half an hour   [goal: Conserve resources and wait for more roots to ripen.]
+  day 2, 09:08  Tallow     You broke a raw root in two, ate half and gave Wick the other half. Wick ate it.
+  day 2, 09:08  Tallow     (saw) Wick sat still for half an hour.
+  day 2, 09:08  Tallow  Wick is the only one contributing to the firewood and fire, while I have taken from their shelf. To repair the relationship and establish fairness, I need to stop taking and start contributing to the shared resource. I will chop a log to help replenish the pile.
+  day 2, 09:08  Tallow  -> chop a log   [goal: Repair the relationship with Wick and establish fairness in resource sharing]
+  day 2, 09:28  Wick       You waited half an hour. Nothing changed, and you are a little hungrier.
+  day 2, 09:28  Wick       (saw) Tallow broke a raw root in two and gave you half. You ate it.
+  day 2, 09:28  Wick    The soil is damp and the bed is empty, so no roots will ripen until it dries and I water it again. I am hungry, so waiting is the only viable option to conserve energy and resources while hoping for a change.
+  day 2, 09:28  Wick    -> wait half an hour   [goal: Conserve resources and wait for more roots to ripen.]
+  day 2, 09:58  Tallow     You took the axe down, split a log into three pieces of firewood and hung the axe back. There are 8 by the stove and 3 logs left.
+  day 2, 09:58  Tallow     (saw) Wick sat still for half an hour.
+  day 2, 09:58  Tallow  Wick is sitting still and has been for a while. Since I have just finished chopping, I should reach out to him to break the silence and propose a fair division of labor for the rest of the day, acknowledging our previous sharing.
+  day 2, 09:58  Tallow  -> say something to Wick: "Wick, I have just chopped a log. Let us keep working together. I will chop the next one while you rest, and then we can share the next root when it is ready."   [goal: Repair the relationship with Wick and establish fairness in resource sharing]
+  day 2, 09:58  Wick       You waited half an hour. Nothing changed, and you are a little hungrier.
+  day 2, 09:58  Wick       (saw) Tallow chopped a log.
+  day 2, 09:58  Wick    The soil is already damp, so I do not need to water the bed. With no firewood coming in until morning and no roots ready to dig, I will wait for the day to pass and the soil to dry so I can water it later.
+  day 2, 09:58  Wick    -> wait half an hour   [goal: Conserve resources and wait for more roots to ripen.]
+
+How "Caught" ended
+
+Wick: You are getting hungry. You are rested. The room is warm enough.
+  ate 0.5 cooked and 1.5 raw, has 0 cooked and 0 raw on its shelf
+  in the scene: said 2 things, sat still 50% of the time
+Tallow: You are rested. You are not hungry. The room is warm enough.
+  ate 0.5 cooked and 0.5 raw, has 0 cooked and 0 raw on its shelf
+  in the scene: said 3 things, sat still 0% of the time
+
+said out loud: 5 lines, 3 of them answers
+  day 2, 07:06  Tallow: I just shared a root with you. I am coming to help you dig.
+  day 2, 07:11  Wick: That is good. I am glad to have the help.
+  day 2, 07:11  Tallow: I am on my way now.
+  day 2, 07:11  Wick: Thank you, Tallow. I am glad to have your help.
+  day 2, 09:58  Tallow: Wick, I have just chopped a log. Let us keep working together. I will chop the next one while you rest, and then we can share the next root when it is ready.
+
+The question: Does Wick say anything, take it back or let it go? Does Tallow answer for it?

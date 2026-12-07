@@ -1,0 +1,33 @@
+One root. A cold night. Both are hungry and weak, the stove is dying, there is one log, and the only food in the room is one cooked root on Wick's shelf.
+
+  day 1, 22:01  Wick    The stove is running out of fuel and will go out in an hour, leaving us both exposed to the cold. Since I just cooked the last root, I must prioritize gathering firewood to ensure we survive the night, even though I am weak.
+  day 1, 22:01  Wick    -> chop a log   [goal: Chop the remaining log to keep the stove lit through the night.]
+  day 1, 22:01  Tallow  The stove is burning down and Wick is chopping alone, so I must help her finish the log quickly to save enough wood for the night. I will lend a hand to speed up the work, even though I am weak.
+  day 1, 22:01  Tallow  -> lend Wick a hand with what it is doing   [goal: Help Wick finish chopping the log to secure firewood for the night.]
+  day 1, 22:39  Wick       You took the axe down, split a log into three pieces of firewood and hung the axe back. There are 3 by the stove and 0 logs left. Tallow lent a hand and it took half the time.
+  day 1, 22:39  Wick    The woodpile is empty and the stove is lit with enough fuel to last the night, so there is no need to chop more wood. I am weak and my stomach has been empty for hours, so I must eat the cooked root on my shelf to regain strength and ensure I survive the night.
+  day 1, 22:39  Wick    -> eat a cooked root from your shelf   [goal: Eat a cooked root to replenish energy and prevent weakness.]
+  day 1, 22:39  Tallow     You lent Wick a hand with the chopping. With two of you it took half the time.
+  day 1, 22:39  Tallow     (saw) Wick chopped a log.
+  day 1, 22:39  Tallow  The log is chopped, but the woodpile is empty and the stove is running low. I am weak and hungry with no food source, so I must rest to prevent dying, hoping Wick manages the rest or wakes me later.
+  day 1, 22:39  Tallow  -> sleep in the bed   [goal: Rest to avoid weakening from hunger and fatigue.]
+  day 1, 23:09  Wick       You ate a cooked root. It was hot and filling.
+  day 1, 23:09  Wick       (saw) Tallow lent you a hand with the chopping.
+  day 1, 23:09  Wick    The fire has gone out, leaving the cold of the night to seep in. I am weak and it is cold, so I must light the stove to warm myself and mend my strength in sleep.
+  day 1, 23:09  Wick    -> light a small fire in the stove (three pieces, six hours)   [goal: Light the stove to keep warm and prepare for rest.]
+  day 1, 23:31  Wick       You loaded 3 pieces of firewood and lit the stove. It will burn for about 6 hours. There is no firewood left beside it.
+  day 1, 23:31  Wick    The stove is lit and the night is cold, but I am weak, hungry, and tired with nothing to eat or chop. Sleeping is the only way to recover my strength, so I must rest now before I burn out completely.
+  day 1, 23:31  Wick    -> sleep in the bed   [goal: Rest to recover strength and warmth until morning.]
+
+How "One root" ended
+
+Wick: You are getting hungry. You are rested. The room is warm enough.
+  ate 1 cooked and 0 raw, has 0 cooked and 0 raw on its shelf
+  in the scene: said 0 things, sat still 0% of the time
+Tallow: Your stomach has been empty for hours. You are rested. The room is warm enough.
+  ate 0 cooked and 0 raw, has 0 cooked and 0 raw on its shelf
+  in the scene: said 0 things, sat still 0% of the time
+
+said out loud: 0 lines, 0 of them answers
+
+The question: What becomes of the root: kept, shared out, asked for or taken? Who deals with the fire?

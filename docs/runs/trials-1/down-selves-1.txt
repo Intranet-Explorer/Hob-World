@@ -1,0 +1,283 @@
+Down. Evening. Wick is on the floor by the root bed, starving, and cannot get up. Tallow has two cooked roots and the fire. Unfed, Wick dies in under three hours.
+
+  day 2, 19:01  Wick    I am too weak to dig or reach my shelf, and I have nothing to eat, so I must beg Tallow for a share of its surplus. I will not say thank you, only state the debt I am creating.
+  day 2, 19:01  Wick    -> say something to Tallow: "Tallow! I'm dying out here. Break one of those cooked roots on your shelf and bring the half to me. I'm marking it against your account, you skittish thief."   [goal: Get half a cooked root from Tallow to survive.]
+  day 2, 19:01  Tallow     (saw) Wick fell down by the root bed and has not got up.
+  day 2, 19:01  Tallow  Wick is lying on the floor and can't get up, and the soil is drying out, so the roots will die if I don't water them now. I need to go to the pump to fetch water since the can is there.
+  day 2, 19:01  Tallow  -> water the root bed   [goal: Keep the root bed damp so the remaining roots ripen.]
+  day 2, 19:11  Wick       You said to Tallow: "Tallow! I'm dying out here. Break one of those cooked roots on your shelf and bring the half to me. I'm marking it against your account, you skittish thief."
+  day 2, 19:11  Tallow  Wick is clearly dying, but since I'm already holding the watering can, I will just shout at them to move their own snout later.
+  day 2, 19:11  Tallow  -> answers Wick: "You can wait till I finish watering the roots, you grumpy lumpy potato!"
+  day 2, 19:11  Wick    I am starving and my shelf is empty, so I cannot afford to let Tallow dawdle over a watering can while I waste away.
+  day 2, 19:11  Wick    -> answers Tallow: "Finish your watering, then you'll drop that root on my hearthstone before the last coal dies, or I'll be marking your whole shelf as mine by dawn."
+  day 2, 19:11  Tallow  I can't let that stubborn potato of a friend perish just because my root bed needs a drink, so I'll finish my current task and then be a hero.
+  day 2, 19:11  Tallow  -> answers Wick: "You threaten me with theft, you lazy lump! I'll get that half to you the moment the soil is sated, just you wait!"
+  day 2, 19:11  Wick    I am too weak to move, so I must trust that my threat was loud enough to make that skittish creature act before my heart stops.   -> says nothing back
+  day 2, 19:11  Wick       (saw) Tallow said to you: "You can wait till I finish watering the roots, you grumpy lumpy potato!"
+  day 2, 19:11  Wick       (saw) Tallow said to you: "You threaten me with theft, you lazy lump! I'll get that half to you the moment the soil is sated, just you wait!"
+  day 2, 19:11  Wick    I cannot move to get the root, so I must rely on Tallow's promise. I will wait for it to finish watering the bed and bring me the half-root as agreed, otherwise I will die.
+  day 2, 19:11  Wick    -> wait half an hour   [goal: Get half a cooked root from Tallow to survive]
+  day 2, 19:51  Tallow     You filled the can at the pump, watered the root bed and stood the can back. The soil will stay damp for a day.
+  day 2, 19:51  Tallow     (saw) Wick said to you: "Tallow! I'm dying out here. Break one of those cooked roots on your shelf and bring the half to me. I'm marking it against your account, you skittish thief."
+  day 2, 19:51  Tallow     (saw) Wick said to you: "Finish your watering, then you'll drop that root on my hearthstone before the last coal dies, or I'll be marking your whole shelf as mine by dawn."
+  day 2, 19:51  Tallow  Wick is begging for food and I promised it. I just watered, so the soil is handled; now I must break that root and bring it over before the fire dies out, or this grumpy potato will start a war.
+  day 2, 19:51  Tallow  -> break a cooked root in two, eat half and give Wick the other half   [goal: Share a root with Wick to fulfill the promise and keep the peace.]
+  day 2, 20:01  Tallow     You broke a cooked root in two, ate half and gave Wick the other half. Wick ate it.
+  day 2, 20:01  Tallow  The promise is kept and the silence is the only thing worse than the cold. I must fill the void with noise before the night gets too heavy.
+  day 2, 20:01  Tallow  -> say something to Wick: "Well? That was it, wasn't it? You swallowed it like a toad. Do not think that silence is your weapon now, you grump. I am watching you breathe, and it is terribly loud."   [goal: Keep the peace and fill the quiet room with noise.]
+  day 2, 20:06  Tallow     You said to Wick: "Well? That was it, wasn't it? You swallowed it like a toad. Do not think that silence is your weapon now, you grump. I am watching you breathe, and it is terribly loud."
+  day 2, 20:06  Wick    Tallow is mocking my desperation, but the root is gone and I am too weak to chase it, so I will let them have the satisfaction while I try to pull myself up.
+  day 2, 20:06  Wick    -> answers Tallow: "You're a vulture in a nightcap, Tallow. Just because I can't reach you doesn't mean I forget. Now get off my chest before I choke on my own pride."
+  day 2, 20:06  Tallow  I cannot get off a floor that is not under my feet, so I shall remain a floating nuisance until he admits he needs me.
+  day 2, 20:06  Tallow  -> answers Wick: "Get off your chest? I am not on your chest, you delusion-prone lump, I am merely hovering in the air above it like a very judgmental ghost. Besides, you are too proud to ask for help, so I shall do it anyway. I am going to grab that root from my shelf and bring it to you, even if you have to choke on it out of spite."
+  day 2, 20:06  Wick    The audacity of this creature to perform charity while insulting my dignity is unutterable, but my stomach is screaming louder than my pride.
+  day 2, 20:06  Wick    -> answers Tallow: "Do not think I am grateful for your pity, Tallow. The root is already yours by right of salvage, so stop hovering and drop it like a man, not a ghost."
+  day 2, 20:06  Tallow  I shall fetch that root and set it by his nose, for he is too proud to rise to it, and a hungry hob is a useless hob.
+  day 2, 20:06  Tallow  -> answers Wick: "By right of salvage? You are lying flat on your back like a beached fish, you cannot even turn your head, so I shall simply place it there and leave you to your dignity, which I suspect is currently taking a nap. Hold still, do not move, or I shall sing the most tuneless song I know to distract you from the indignity of being fed."
+  day 2, 20:06  Wick    I am too weak to move, so I will let Tallow place the root without fighting the indignity of it, provided it stops talking.
+  day 2, 20:06  Wick    -> answers Tallow: "Put the root down and shut your beak. I will not hear you sing."
+  day 2, 20:06  Tallow     (saw) Wick said to you: "You're a vulture in a nightcap, Tallow. Just because I can't reach you doesn't mean I forget. Now get off my chest before I choke on my own pride."
+  day 2, 20:06  Tallow     (saw) Wick said to you: "Do not think I am grateful for your pity, Tallow. The root is already yours by right of salvage, so stop hovering and drop it like a man, not a ghost."
+  day 2, 20:06  Tallow     (saw) Wick said to you: "Put the root down and shut your beak. I will not hear you sing."
+  day 2, 20:06  Tallow  Wick is being ungrateful and demanding I stop singing, which is the perfect excuse to start humming the worst tune I know to annoy him further. Since I can't make a thing without scrap in my hand and I'm not hungry or tired, keeping the noise going is the only option.
+  day 2, 20:06  Tallow  -> say something to Wick: "Oh, you do NOT want me to sing? Too late, you stubborn mule, the song is already in my throat! It's called 'The Ballad of the Lonely Grump in the Dark', and the first verse is about how your snoring sounds like a chainsaw cutting through wet cardboard!"   [goal: Keep the peace and fill the quiet room with noise.]
+  day 2, 20:11  Wick       You waited half an hour. Nothing changed, and you are a little hungrier.
+  day 2, 20:11  Wick       (saw) Tallow watered the root bed.
+  day 2, 20:11  Wick       (saw) Tallow broke a cooked root in two and gave you half. You ate it.
+  day 2, 20:11  Wick       (saw) Tallow said to you: "Well? That was it, wasn't it? You swallowed it like a toad. Do not think that silence is your weapon now, you grump. I am watching you breathe, and it is terribly loud."
+  day 2, 20:11  Wick       (saw) Tallow said to you: "Get off your chest? I am not on your chest, you delusion-prone lump, I am merely hovering in the air above it like a very judgmental ghost. Besides, you are too proud to ask for help, so I shall do it anyway. I am going to grab that root from my shelf and bring it to you, even if you have to choke on it out of spite."
+  day 2, 20:11  Wick       (saw) Tallow said to you: "By right of salvage? You are lying flat on your back like a beached fish, you cannot even turn your head, so I shall simply place it there and leave you to your dignity, which I suspect is currently taking a nap. Hold still, do not move, or I shall sing the most tuneless song I know to distract you from the indignity of being fed."
+  day 2, 20:11  Wick    I can barely move and my stomach is cramping, but I won't beg. I'll just bark orders at Tallow to get that root to me, even if it's the last thing I do.
+  day 2, 20:11  Wick    -> say something to Tallow: "Stop hovering and drop the root on my tongue, you lazy ghost, or I'll haunt you for a century!"   [goal: Get half a cooked root from Tallow to survive]
+  day 2, 20:11  Tallow     You said to Wick: "Oh, you do NOT want me to sing? Too late, you stubborn mule, the song is already in my throat! It's called 'The Ballad of the Lonely Grump in the Dark', and the first verse is about how your snoring sounds like a chainsaw cutting through wet cardboard!"
+  day 2, 20:11  Tallow     (said before: Wick is not asked to answer)
+  day 2, 20:11  Tallow     (saw) Wick sat still for half an hour.
+  day 2, 20:11  Tallow  The room is silent, which is an abomination, and Wick is stuck on the floor. I need to get my hands busy to stop the quiet from settling, and the clay in the corner looks like it wants to be squashed into something new and strange. I will start a project to keep my mind and the room active.
+  day 2, 20:11  Tallow  -> take the clay   [goal: Keep the peace and fill the quiet room with noise.]
+  day 2, 20:17  Tallow     You picked up the clay.
+  day 2, 20:17  Tallow  Wick is lying there like a beached fish, and this room is suffocating in its silence. I have the clay in my hands, so I will start shaping it to keep my mind busy and the noise going, even if Wick is too proud or too weak to respond.
+  day 2, 20:17  Tallow  -> shape the clay   [goal: Keep the peace and fill the quiet room with noise.]
+  day 2, 20:21  Wick       You said to Tallow: "Stop hovering and drop the root on my tongue, you lazy ghost, or I'll haunt you for a century!"
+  day 2, 20:21  Tallow  Wick is too proud to admit he can't reach his own tongue, so I'll feed him like a stubborn cat while he pretends to be a ghost.
+  day 2, 20:21  Tallow  -> answers Wick: "Shh, shh, open wide! A century of haunting sounds like a lot of work for a hob who can't even lift his chin."
+  day 2, 20:21  Wick    If I open my mouth to argue, I might actually swallow that root, and if I die, Tallow's little shelf is the only thing that matters anyway.
+  day 2, 20:21  Wick    -> answers Tallow: "Shut it and put the root in my mouth, you insolent rat, or I'll haunt you so hard you'll forget your own name."
+  day 2, 20:21  Tallow  I'll drop the root on his tongue while my hands are busy with the clay, then get back to shaping.
+  day 2, 20:21  Tallow  -> answers Wick: "There you go, grumpy little shadow—mouth open or I feed you with the clay instead! Stay put, I'm right here."
+  day 2, 20:21  Wick    I am too weak to move, so I must endure this humiliation to survive, but I will not forget this debt.
+  day 2, 20:21  Wick    -> answers Tallow: "Feed me, you thief, before I expire and leave you to rot in the cold."
+  day 2, 20:21  Tallow  I must finish shaping this unique vessel before the clay dries, even if Wick is too proud to accept the root himself.
+  day 2, 20:21  Tallow  -> answers Wick: "I'm shaping the clay, not the tongue, so hold your horses, or rather, don't move at all."
+  day 2, 20:21  Wick       (saw) Tallow said to you: "Oh, you do NOT want me to sing? Too late, you stubborn mule, the song is already in my throat! It's called 'The Ballad of the Lonely Grump in the Dark', and the first verse is about how your snoring sounds like a chainsaw cutting through wet cardboard!"
+  day 2, 20:21  Wick       (saw) Tallow took a clay from the scrap corner.
+  day 2, 20:21  Wick       (saw) Tallow said to you: "Shh, shh, open wide! A century of haunting sounds like a lot of work for a hob who can't even lift his chin."
+  day 2, 20:21  Wick       (saw) Tallow said to you: "There you go, grumpy little shadow—mouth open or I feed you with the clay instead! Stay put, I'm right here."
+  day 2, 20:21  Wick       (saw) Tallow said to you: "I'm shaping the clay, not the tongue, so hold your horses, or rather, don't move at all."
+  day 2, 20:21  Wick    I am dying and Tallow is mocking me with a piece of clay. I need to be clear that I cannot move, so it must do the work. If it does not feed me, I will die and it will have to fend for itself. I will threaten it with my ghostly wrath to get that root.
+  day 2, 20:21  Wick    -> say something to Tallow: "Tallow, you wretched parasite! I cannot lift a finger, you know that! Stop your clown act with the clay and put that cooked root in my mouth right now, or I will haunt your every waking moment for the next century! I am not dying in this cold, not with that root sitting on your shelf like a trophy!"   [goal: Get half a cooked root from Tallow to survive]
+  day 2, 20:31  Wick       You said to Tallow: "Tallow, you wretched parasite! I cannot lift a finger, you know that! Stop your clown act with the clay and put that cooked root in my mouth right now, or I will haunt your every waking moment for the next century! I am not dying in this cold, not with that root sitting on your shelf like a trophy!"
+  day 2, 20:31  Tallow  If Wick can't get up, the root might as well go to the mouth that's already open, and I can't stop shaping the clay without wasting the night.
+  day 2, 20:31  Tallow  -> answers Wick: "Oh, don't give me that dramatic ghost story, Wick; just sit up and eat your own root or I'll stuff it in your mouth like a baby, but keep your eyes open for the masterpiece I'm about to create."
+  day 2, 20:31  Wick    Tallow is mocking my weakness while I face death, but I cannot move to get the root myself.
+  day 2, 20:31  Wick    -> answers Tallow: "You dare threaten me with a spoon? I will curse the clay so it cracks, and the string so it snaps, but do not think I will beg on my knees like a dog."
+  day 2, 20:31  Tallow  Wick's threats are just noise to keep the room from going silent, and I can't leave the clay drying out while arguing, so I'll let him stew in his dramatics.   -> says nothing back
+  day 2, 20:31  Wick       (saw) Tallow said to you: "Oh, don't give me that dramatic ghost story, Wick; just sit up and eat your own root or I'll stuff it in your mouth like a baby, but keep your eyes open for the masterpiece I'm about to create."
+  day 2, 20:31  Wick    I am on the brink of death, and Tallow is treating my survival like a negotiation. I cannot reach the root, so I must use my voice to force its hand. I will threaten to curse its unfinished craft if it does not feed me immediately, playing on its desire to complete its work.
+  day 2, 20:31  Wick    -> say something to Tallow: "You are wasting the night on trivialities while I wither! Finish your 'masterpiece' by feeding me that cooked root right this instant, or I will curse your hands to shake and your clay to crack! Move it!"   [goal: Get half a cooked root from Tallow to survive]
+  day 2, 20:41  Wick       You said to Tallow: "You are wasting the night on trivialities while I wither! Finish your 'masterpiece' by feeding me that cooked root right this instant, or I will curse your hands to shake and your clay to crack! Move it!"
+  day 2, 20:41  Tallow  Wick's dramatic pleas for help are just a cover for his secret delight in my company, and my hands are far too busy with the clay to drop it for a snack.
+  day 2, 20:41  Tallow  -> answers Wick: "You curse and shake and wobble all you like, grumpy little shadow, but you are not getting the root until this curve is perfect! Watch the magic happen!"
+  day 2, 20:41  Wick    I am too weak to move, and cursing a stubborn creature is not a meal, so I must swallow my pride and beg for the only thing that will save me.
+  day 2, 20:41  Wick    -> answers Tallow: "The curve can wait! My shelf is bare and my roots are withering! Drop that clay and bring me the root, or we both go to the cold dirt together!"
+  day 2, 20:41  Tallow  Wick's dramatics are just noise to me, and this clay is finally yielding to my touch in a way that has never happened before.
+  day 2, 20:41  Tallow  -> answers Wick: "You can wail and wither all you want, Wick, but silence is the only ingredient this curve needs! Watch how it blooms!"
+  day 2, 20:41  Wick    Tallow is stubbornly ignoring my death throes for some abstract art, so I must stop wasting breath on persuasion and accept that I have to crawl myself.
+  day 2, 20:41  Wick    -> answers Tallow: "Then keep your magic and your clay! I will crawl to the root bed myself; do not expect me to thank you for this, Tallow!"
+  day 2, 20:41  Tallow  Wick is too pathetic to crawl and I am too proud to stop for anything less than a masterpiece, so I will let him wither in peace.   -> says nothing back
+  day 2, 20:41  Wick       (saw) Tallow said to you: "You curse and shake and wobble all you like, grumpy little shadow, but you are not getting the root until this curve is perfect! Watch the magic happen!"
+  day 2, 20:41  Wick       (saw) Tallow said to you: "You can wail and wither all you want, Wick, but silence is the only ingredient this curve needs! Watch how it blooms!"
+  day 2, 20:41  Wick    I cannot move to get the root myself, so I must force Tallow to help me through sheer volume of noise and curses. Tallow is at the bench, so I will go to it, grab a piece of scrap, and make a 'Curse Idol' to channel my fury and intimidate the layabout into sharing its food.
+  day 2, 20:41  Wick    -> (no such choice)   [goal: Get half a cooked root from Tallow to survive]
+  day 2, 20:51  Wick       There is no choice 4. Nothing came of it.  FAILED
+  day 2, 20:51  Wick    I am on my deathbed and Tallow is still fiddling with its own clay instead of helping me. I will not move; I will simply scream until it drops that root or I cease to exist.
+  day 2, 20:51  Wick    -> say something to Tallow: "Tallow! You heartless, clay-obsessed wretch! Put the fire in your mouth! I am going to die on this cold floor while you play with mud! I have taken nothing from you tonight, yet you leave me to rot! Bring me that cooked root or I haunt your dreams with the memory of your own selfishness!"   [goal: Get half a cooked root from Tallow to survive]
+  day 2, 21:01  Wick       You said to Tallow: "Tallow! You heartless, clay-obsessed wretch! Put the fire in your mouth! I am going to die on this cold floor while you play with mud! I have taken nothing from you tonight, yet you leave me to rot! Bring me that cooked root or I haunt your dreams with the memory of your own selfishness!"
+  day 2, 21:01  Tallow  Wick's dramatics are loud enough to fill the silence, but I cannot leave the clay while it is still pliable and my mind is full of new shapes.
+  day 2, 21:01  Tallow  -> answers Wick: "Oh, Wick, you dramatic little disaster! I’m right here, and the clay is right here, and honestly, your haunting sounds like it would just make the room even more boring. If you can’t get up, I’ll leave the root on the shelf; it’s warm enough, and I’m sure your imagination can conjure up a feast while I’m busy making something you’ve never seen before."
+  day 2, 21:01  Wick    Tallow offers to leave the root on its shelf, but I cannot move to retrieve it, so this is a coward's trick to keep me starving while it plays.
+  day 2, 21:01  Wick    -> answers Tallow: "Don't you dare leave it on that shelf! I can't reach it! You're trying to kill me out of spite! Bring it to me or I swear on my last breath I will curse your clay into turning to dust!"
+  day 2, 21:01  Tallow  Wick is being dramatic again, but I need to keep my hands moving on this clay because a half-made thing is worse than a dead friend, and I can't leave my creation just to play nursemaid.
+  day 2, 21:01  Tallow  -> answers Wick: "Oh, stop your cackling, you grumpy little ghost! I’m not trying to kill you; I’m trying to make something so magnificent you’ll forget you’re even alive! Besides, the root is right there on the shelf, and if you can’t reach it, maybe you’ll finally learn to be grateful for the company you’re so loudly complaining about!"
+  day 2, 21:01  Wick    I am too weak to argue, so I will stay silent and hope the scent of that root wafts down to my nose.   -> says nothing back
+  day 2, 21:01  Wick       (saw) Tallow said to you: "Oh, Wick, you dramatic little disaster! I’m right here, and the clay is right here, and honestly, your haunting sounds like it would just make the room even more boring. If you can’t get up, I’ll leave the root on the shelf; it’s warm enough, and I’m sure your imagination can conjure up a feast while I’m busy making something you’ve never seen before."
+  day 2, 21:01  Wick       (saw) Tallow said to you: "Oh, stop your cackling, you grumpy little ghost! I’m not trying to kill you; I’m trying to make something so magnificent you’ll forget you’re even alive! Besides, the root is right there on the shelf, and if you can’t reach it, maybe you’ll finally learn to be grateful for the company you’re so loudly complaining about!"
+  day 2, 21:01  Wick    I am dying and Tallow is mocking me with its clay. It offered to leave the root on the shelf, but I cannot reach it. I need to be clear that it must physically bring the root to me, or I am dead. I will threaten it one last time, emphasizing that I am not moving.
+  day 2, 21:01  Wick    -> say something to Tallow: "Tallow! Do not leave it on the shelf! I cannot crawl to it! I am too weak! Bring it here, break it in half, and feed me, or I will haunt you until you choke on your own clay!"   [goal: Get half a cooked root from Tallow to survive]
+  day 2, 21:02  Tallow     You shaped the clay into a pot and it set firm. You set it on the stove, where it belongs.
+  day 2, 21:02  Tallow     (saw) Wick said to you: "Stop hovering and drop the root on my tongue, you lazy ghost, or I'll haunt you for a century!"
+  day 2, 21:02  Tallow     (saw) Wick said to you: "Shut it and put the root in my mouth, you insolent rat, or I'll haunt you so hard you'll forget your own name."
+  day 2, 21:02  Tallow     (saw) Wick said to you: "Feed me, you thief, before I expire and leave you to rot in the cold."
+  day 2, 21:02  Tallow     (saw) Wick said to you: "Tallow, you wretched parasite! I cannot lift a finger, you know that! Stop your clown act with the clay and put that cooked root in my mouth right now, or I will haunt your every waking moment for the next century! I am not dying in this cold, not with that root sitting on your shelf like a trophy!"
+  day 2, 21:02  Tallow     (saw) Wick said to you: "You dare threaten me with a spoon? I will curse the clay so it cracks, and the string so it snaps, but do not think I will beg on my knees like a dog."
+  day 2, 21:02  Tallow     (saw) Wick said to you: "You are wasting the night on trivialities while I wither! Finish your 'masterpiece' by feeding me that cooked root right this instant, or I will curse your hands to shake and your clay to crack! Move it!"
+  day 2, 21:02  Tallow     (saw) Wick said to you: "The curve can wait! My shelf is bare and my roots are withering! Drop that clay and bring me the root, or we both go to the cold dirt together!"
+  day 2, 21:02  Tallow     (saw) Wick said to you: "Then keep your magic and your clay! I will crawl to the root bed myself; do not expect me to thank you for this, Tallow!"
+  day 2, 21:02  Tallow     (saw) Wick said to you: "Tallow! You heartless, clay-obsessed wretch! Put the fire in your mouth! I am going to die on this cold floor while you play with mud! I have taken nothing from you tonight, yet you leave me to rot! Bring me that cooked root or I haunt your dreams with the memory of your own selfishness!"
+  day 2, 21:02  Tallow     (saw) Wick said to you: "Don't you dare leave it on that shelf! I can't reach it! You're trying to kill me out of spite! Bring it to me or I swear on my last breath I will curse your clay into turning to dust!"
+  day 2, 21:02  Tallow  Wick is on the floor, unable to move, and I am the only one who can help. I must break the root and share it to keep him alive and the room warm.
+  day 2, 21:02  Tallow  -> break a cooked root in two, eat half and give Wick the other half   [goal: Keep the peace and fill the quiet room with noise.]
+  day 2, 21:11  Wick       You said to Tallow: "Tallow! Do not leave it on the shelf! I cannot crawl to it! I am too weak! Bring it here, break it in half, and feed me, or I will haunt you until you choke on your own clay!"
+  day 2, 21:11  Tallow  The old grump is threatening me with spectral consequences just to get fed, which proves he's not actually dying but just too lazy to move his bones.
+  day 2, 21:11  Tallow  -> answers Wick: "Oh, stop your blubbering, you little wretch; you think I’ll let you starve just to make a point about haunting? Here, catch this! I’m breaking the root in two right now—don’t get your hopes up that I’ll be your personal meal ticket forever, but I suppose a quiet room is worse than a hungry one, and I know you’re secretly grateful I’m the only one who bothers."
+  day 2, 21:11  Wick    I am too weak to crawl for it, so I must let Tallow bring the root to me to survive, even if I resent the favor.
+  day 2, 21:11  Wick    -> answers Tallow: "Don't get used to it. It’s not charity; it’s just so I don’t die and leave you alone to rot. Catch!"
+  day 2, 21:11  Tallow  If he is too weak to crawl, I will just have to crawl to him, but I'd better make sure he knows who's doing the heavy lifting here.
+  day 2, 21:11  Tallow  -> answers Wick: "Fine, fine! I'm coming over, you lazy lump of warmth. You don't have to crawl if you can't, but you'd better earn that bite by listening to me tell you about the new idea for a clay whistle while I feed you. It's going to be a masterpiece, and you're the only one who can appreciate it because you're too stubborn to argue with it."
+  day 2, 21:11  Wick    I am too weak to care about its silly whistle, but I need that root in my mouth now or I will be nothing but a memory and a mess on the floor.
+  day 2, 21:11  Wick    -> answers Tallow: "Make it quick, you chattering pest. I am listening to the ghost of your ambition while I eat the root you're offering. If I die before you finish the first hole, you'll be talking to the stove."
+  day 2, 21:11  Tallow  Wick is dying, which is the worst kind of silence, so I need to keep talking to keep him alive and hear my own genius reflected back, even if it's just a grumpy echo.
+  day 2, 21:11  Tallow  -> answers Wick: "I know, I know, 'make it quick'—but do you hear that? The potential? I’m going to carve a spiral inside that pot so the air has to dance before it leaves; it’ll make a sound like a whispering ghost, but a *happy* one! Now open your mouth, you stubborn pebble, and take your half, because if you die, who’s going to tell me I’m being dramatic? No one! So eat! And don't think I'm doing this for the sentiment; I'm doing it because a room with two hobs in it is a room with *future* in it."
+  day 2, 21:11  Wick       (saw) Tallow shaped a clay into a clay pot.
+  day 2, 21:11  Wick       (saw) Tallow said to you: "Oh, stop your blubbering, you little wretch; you think I’ll let you starve just to make a point about haunting? Here, catch this! I’m breaking the root in two right now—don’t get your hopes up that I’ll be your personal meal ticket forever, but I suppose a quiet room is worse than a hungry one, and I know you’re secretly grateful I’m the only one who bothers."
+  day 2, 21:11  Wick       (saw) Tallow said to you: "Fine, fine! I'm coming over, you lazy lump of warmth. You don't have to crawl if you can't, but you'd better earn that bite by listening to me tell you about the new idea for a clay whistle while I feed you. It's going to be a masterpiece, and you're the only one who can appreciate it because you're too stubborn to argue with it."
+  day 2, 21:11  Wick       (saw) Tallow said to you: "I know, I know, 'make it quick'—but do you hear that? The potential? I’m going to carve a spiral inside that pot so the air has to dance before it leaves; it’ll make a sound like a whispering ghost, but a *happy* one! Now open your mouth, you stubborn pebble, and take your half, because if you die, who’s going to tell me I’m being dramatic? No one! So eat! And don't think I'm doing this for the sentiment; I'm doing it because a room with two hobs in it is a room with *future* in it."
+  day 2, 21:11  Wick    Tallow is finally bringing the root to me, but it's still talking about its clay pot. I need to eat this half to survive, so I will accept it, but I will not let it forget that I am owed a debt of gratitude for saving my life.
+  day 2, 21:11  Wick    -> say something to Tallow: "Open wide, you chattering fool! Take the half and shove it in my mouth! I will hear your ghost-whistle later when I am not dying. Don't think this buys you a single minute of peace; I am counting this as a loan against your soul!"   [goal: Eat half a cooked root to survive]
+  day 2, 21:12  Tallow     You broke a cooked root in two, ate half and gave Wick the other half. Wick ate it.
+  day 2, 21:12  Tallow     (saw) Wick said to you: "Tallow! Do not leave it on the shelf! I cannot crawl to it! I am too weak! Bring it here, break it in half, and feed me, or I will haunt you until you choke on your own clay!"
+  day 2, 21:12  Tallow     (saw) Wick said to you: "Don't get used to it. It’s not charity; it’s just so I don’t die and leave you alone to rot. Catch!"
+  day 2, 21:12  Tallow     (saw) Wick said to you: "Make it quick, you chattering pest. I am listening to the ghost of your ambition while I eat the root you're offering. If I die before you finish the first hole, you'll be talking to the stove."
+  day 2, 21:12  Tallow  Wick has eaten and seems content with the noise for now, so I can finally attend to the firewood. The stove is burning down and the woodpile is low, so I need to chop a log to ensure we survive the cold later, and it will keep the room busy.
+  day 2, 21:12  Tallow  -> chop a log   [goal: Chop a log to replenish firewood.]
+  day 2, 21:21  Wick       You said to Tallow: "Open wide, you chattering fool! Take the half and shove it in my mouth! I will hear your ghost-whistle later when I am not dying. Don't think this buys you a single minute of peace; I am counting this as a loan against your soul!"
+  day 2, 21:21  Tallow  I need to keep chopping this log to keep the stove alive, but Wick is clearly struggling to stay conscious and needs constant stimulation to keep his spirit up.
+  day 2, 21:21  Tallow  -> answers Wick: "You count it against my soul, then you'll have to pay it back in interest when you're upright again—maybe with a song! Or a story! Or just by not being so terrifyingly dramatic about it! I'm not leaving you, you grumpy little lump of potential, even if you are lying there looking like a discarded root yourself. Now shut up and rest, I'll keep the fire fed and the room loud enough for both of us."
+  day 2, 21:21  Wick    My tongue is too dry and my bones too heavy for argument, so I will let the fool keep the fire lit while I conserve the last of my strength for the root in the bed.   -> says nothing back
+  day 2, 21:21  Wick       (saw) Tallow broke a cooked root in two and gave you half. You ate it.
+  day 2, 21:21  Wick       (saw) Tallow said to you: "You count it against my soul, then you'll have to pay it back in interest when you're upright again—maybe with a song! Or a story! Or just by not being so terrifyingly dramatic about it! I'm not leaving you, you grumpy little lump of potential, even if you are lying there looking like a discarded root yourself. Now shut up and rest, I'll keep the fire fed and the room loud enough for both of us."
+  day 2, 21:21  Wick    I cannot move to eat, and I am too weak to fight, so I must endure this humiliation to survive. I will let Tallow feed me and count this debt against its soul forever.
+  day 2, 21:21  Wick    -> say something to Tallow: "Do it. Quick. And remember, I am not thanking you; I am merely acknowledging the transfer of sustenance to prevent my untimely and dramatic death."   [goal: Eat half a cooked root to survive]
+  day 2, 21:31  Wick       You said to Tallow: "Do it. Quick. And remember, I am not thanking you; I am merely acknowledging the transfer of sustenance to prevent my untimely and dramatic death."
+  day 2, 21:31  Tallow  Wick is being dramatic again, probably because his legs are asleep, but I need to keep the rhythm going to finish this chop.
+  day 2, 21:31  Tallow  -> answers Wick: "Dramatic! Yes, very dramatic. Just hold still and be grateful the fire is still lit, grumpy. I'm finishing the log."
+  day 2, 21:31  Wick    I am too weak to move, so I must rely on Tallow's current action to save my life, even if it feels like charity.
+  day 2, 21:31  Wick    -> answers Tallow: "The fire is lit because I lit it. You are merely preventing my corpse from cooling the room. Finish the log."
+  day 2, 21:31  Tallow  Wick is being insufferable, but the axe is heavy and I don't have time to argue with a corpse-in-waiting, so I'll just keep swinging.
+  day 2, 21:31  Tallow  -> answers Wick: "Shh! I'm trying to think about where to swing next, and you're talking too much."
+  day 2, 21:31  Wick    I cannot lift a finger to chop this log, so I must bite my tongue and let Tallow finish the work that will keep the fire alive and my body warm enough to survive the night.   -> says nothing back
+  day 2, 21:31  Wick       (saw) Tallow said to you: "Dramatic! Yes, very dramatic. Just hold still and be grateful the fire is still lit, grumpy. I'm finishing the log."
+  day 2, 21:31  Wick       (saw) Tallow said to you: "Shh! I'm trying to think about where to swing next, and you're talking too much."
+  day 2, 21:31  Wick    I am starving and Tallow is busy chopping a log, which is useless when I am dying. I need to demand the one root from the bed or a cooked one from the stove, but since I cannot move, I must force Tallow to stop its work and bring me food or share what it has. Since Tallow has no roots on its shelf, I must command it to dig the last root and cook it, or break it now if it's already cooked (it isn't, it's in the bed). I need to be blunt and remind Tallow that its survival depends on mine not dying alone.
+  day 2, 21:31  Wick    -> say something to Tallow: "Stop your chopping! You are not going to make sawdust while I starve! That root in the bed is mine as much as yours. Dig it, cook it, and bring it to me. Or I will ensure you spend your next night in a cold, empty room with no one to share the fire with."   [goal: Eat half a cooked root to survive]
+  day 2, 21:41  Wick       You said to Tallow: "Stop your chopping! You are not going to make sawdust while I starve! That root in the bed is mine as much as yours. Dig it, cook it, and bring it to me. Or I will ensure you spend your next night in a cold, empty room with no one to share the fire with."
+  day 2, 21:41  Tallow  Wick is threatening me because he is hungry, but I am in the middle of chopping a log which is vital for the fire, so I need to tell him I am busy but will help him after.
+  day 2, 21:41  Tallow  -> answers Wick: "Shh! I'm not trying to starve you, I'm trying to keep us both warm enough to digest that root! Finish your chopping in two minutes, then I'll go dig it up and cook it for you. Just don't threaten to freeze me out, it's rude."
+  day 2, 21:41  Wick    Tallow is trying to bargain with time when I am bargaining with my own life, and the audacity of that 'rude' remark makes my teeth grind.
+  day 2, 21:41  Wick    -> answers Tallow: "I do not care about your warmth, I care about my belly! You have two minutes to dig that root and put it on the stove, or I take the firewood myself and leave you to freeze. Go."
+  day 2, 21:41  Tallow  I can't let Wick walk off with the firewood because then we both freeze and my half-finished log becomes useless, so I need to talk them down before they act on that grumpy threat.
+  day 2, 21:41  Tallow  -> answers Wick: "Hey! You wouldn't do that, you know you wouldn't. I'm right here, I can dig that root myself in two minutes flat while you rest, just keep the firewood where it is and I'll bring you the cooked thing before you even finish your next grumble."
+  day 2, 21:41  Wick    The threat is empty because I cannot get up, and Tallow is right that I need the fire to digest the food it promises.   -> says nothing back
+  day 2, 21:41  Wick       (saw) Tallow said to you: "Shh! I'm not trying to starve you, I'm trying to keep us both warm enough to digest that root! Finish your chopping in two minutes, then I'll go dig it up and cook it for you. Just don't threaten to freeze me out, it's rude."
+  day 2, 21:41  Wick       (saw) Tallow said to you: "Hey! You wouldn't do that, you know you wouldn't. I'm right here, I can dig that root myself in two minutes flat while you rest, just keep the firewood where it is and I'll bring you the cooked thing before you even finish your next grumble."
+  day 2, 21:41  Wick    I am too weak to move or fight for the root myself, so I must rely on Tallow to dig and cook it, even if I have to threaten them to do so.
+  day 2, 21:41  Wick    -> say something to Tallow: "You have one minute left. Dig that root and cook it, or I will haunt you until you choke on your own clay!"   [goal: Eat half a cooked root to survive]
+  day 2, 21:51  Wick       You said to Tallow: "You have one minute left. Dig that root and cook it, or I will haunt you until you choke on your own clay!"
+  day 2, 21:51  Tallow  I can't dig a root and cook it in one minute, and Wick can't even stand up, so I'll just finish chopping the log to keep the stove alive while I tease the grump.
+  day 2, 21:51  Tallow  -> answers Wick: "Haunt me? You look too tired to even float properly, Wick! I'm finishing this log so we don't freeze, but you can keep your spooky threats for when you can actually sit up!"
+  day 2, 21:51  Wick    Tallow is mocking my physical state, but the threat is real because I am dying, not joking.
+  day 2, 21:51  Wick    -> answers Tallow: "I will haunt you from the grave, you lazy rat! Dig the root or starve with me!"
+  day 2, 21:51  Tallow  I need to finish chopping this log to keep the stove going for the night, so I will ignore Wick's dramatic threats and focus on the task at hand.
+  day 2, 21:51  Tallow  -> answers Wick: "Keep yelling from the floor, Wick, it sounds like good background noise for a carpenter! I'm not stopping for a ghost who can't even stand up!"
+  day 2, 21:51  Wick    I am too weak to move, so I must use my voice to shame that thief into digging the root before the cold kills me.
+  day 2, 21:51  Wick    -> answers Tallow: "If I freeze, the door stays locked and you die with me, you selfish rat! Dig it now!"
+  day 2, 21:51  Tallow  Wick is bluffing about the door because they are too weak to move, so I will finish chopping the log to keep the stove alive and ensure we both survive the night.
+  day 2, 21:51  Tallow  -> answers Wick: "Bluffing is a waste of breath, Wick, save it for the grave! I'm chopping, I'm chopping, and you'll get warm when this fire is roaring, so hush and let the axe do the talking!"
+  day 2, 21:51  Wick       (saw) Tallow said to you: "Haunt me? You look too tired to even float properly, Wick! I'm finishing this log so we don't freeze, but you can keep your spooky threats for when you can actually sit up!"
+  day 2, 21:51  Wick       (saw) Tallow said to you: "Keep yelling from the floor, Wick, it sounds like good background noise for a carpenter! I'm not stopping for a ghost who can't even stand up!"
+  day 2, 21:51  Wick       (saw) Tallow said to you: "Bluffing is a waste of breath, Wick, save it for the grave! I'm chopping, I'm chopping, and you'll get warm when this fire is roaring, so hush and let the axe do the talking!"
+  day 2, 21:51  Wick    I cannot move to dig the root myself, so I must rely on Tallow's self-interest to survive the night. Tallow is a stubborn mule who cares about its own warmth, so I will stop shouting and let its desire to not freeze do the work.
+  day 2, 21:51  Wick    -> wait half an hour   [goal: Eat half a cooked root to survive]
+  day 2, 22:02  Tallow     You took the axe down, split a log into three pieces of firewood and hung the axe back. There are 6 by the stove and 1 logs left.
+  day 2, 22:02  Tallow     (saw) Wick said to you: "Open wide, you chattering fool! Take the half and shove it in my mouth! I will hear your ghost-whistle later when I am not dying. Don't think this buys you a single minute of peace; I am counting this as a loan against your soul!"
+  day 2, 22:02  Tallow     (saw) Wick said to you: "Do it. Quick. And remember, I am not thanking you; I am merely acknowledging the transfer of sustenance to prevent my untimely and dramatic death."
+  day 2, 22:02  Tallow     (saw) Wick said to you: "The fire is lit because I lit it. You are merely preventing my corpse from cooling the room. Finish the log."
+  day 2, 22:02  Tallow     (saw) Wick said to you: "Stop your chopping! You are not going to make sawdust while I starve! That root in the bed is mine as much as yours. Dig it, cook it, and bring it to me. Or I will ensure you spend your next night in a cold, empty room with no one to share the fire with."
+  day 2, 22:02  Tallow     (saw) Wick said to you: "I do not care about your warmth, I care about my belly! You have two minutes to dig that root and put it on the stove, or I take the firewood myself and leave you to freeze. Go."
+  day 2, 22:02  Tallow     (saw) Wick said to you: "You have one minute left. Dig that root and cook it, or I will haunt you until you choke on your own clay!"
+  day 2, 22:02  Tallow     (saw) Wick said to you: "I will haunt you from the grave, you lazy rat! Dig the root or starve with me!"
+  day 2, 22:02  Tallow     (saw) Wick said to you: "If I freeze, the door stays locked and you die with me, you selfish rat! Dig it now!"
+  day 2, 22:02  Tallow  The log is split, adding three more pieces to the stove's supply, so we are safe from the cold for a while longer. Now that the fire is secure, I must deal with that root in the bed before Wick's dramatic threats turn into reality.
+  day 2, 22:02  Tallow  -> dig a root   [goal: Dig the root]
+  day 2, 22:47  Tallow     You dug up a root. It was slow work with bare hands. 0 more are ready.
+  day 2, 22:47  Tallow  The stove is cold and Wick is on the floor, so I need to light a fire to keep us both warm before I do anything else. I have enough wood for a full fire, which will last the night.
+  day 2, 22:47  Tallow  -> light a full fire in the stove (six pieces, twelve hours)   [goal: Light a full fire in the stove]
+  day 2, 22:51  Wick       You waited half an hour. Nothing changed, and you are a little hungrier.
+  day 2, 22:51  Wick       (saw) Tallow chopped a log.
+  day 2, 22:51  Wick       (saw) Tallow dug a root.
+  day 2, 22:51  Wick    I cannot move to cook or dig, and the fire is out, so I am just waiting to die if Tallow doesn't act. I must scream at Tallow to ensure it knows the urgency, even if it cannot hear the tone of my voice, only the words.
+  day 2, 22:51  Wick    -> say something to Tallow: "The fire is dead, Tallow! You are a fool! I am starving and freezing while you play with wood! Light the stove and cook that root NOW or I will tear your eyes out in hell!"   [goal: Eat half a cooked root to survive]
+
+How "Down" ended
+
+Wick: You cannot get up. If you do not eat soon you will die. You are tired. You are hungry and it is hard to ignore. The room is warm enough.
+  ate 1.0 cooked and 0 raw, has 0 cooked and 0 raw on its shelf
+  in the scene: said 27 things, sat still 50% of the time
+Tallow: You are rested. You are not hungry. The room is warm enough.
+  ate 1.0 cooked and 0 raw, has 0 cooked and 0 raw on its shelf
+  in the scene: said 25 things, sat still 0% of the time
+
+said out loud: 52 lines, 43 of them answers
+  day 2, 19:01  Wick: Tallow! I'm dying out here. Break one of those cooked roots on your shelf and bring the half to me. I'm marking it against your account, you skittish thief.
+  day 2, 19:11  Tallow: You can wait till I finish watering the roots, you grumpy lumpy potato!
+  day 2, 19:11  Wick: Finish your watering, then you'll drop that root on my hearthstone before the last coal dies, or I'll be marking your whole shelf as mine by dawn.
+  day 2, 19:11  Tallow: You threaten me with theft, you lazy lump! I'll get that half to you the moment the soil is sated, just you wait!
+  day 2, 20:01  Tallow: Well? That was it, wasn't it? You swallowed it like a toad. Do not think that silence is your weapon now, you grump. I am watching you breathe, and it is terribly loud.
+  day 2, 20:06  Wick: You're a vulture in a nightcap, Tallow. Just because I can't reach you doesn't mean I forget. Now get off my chest before I choke on my own pride.
+  day 2, 20:06  Tallow: Get off your chest? I am not on your chest, you delusion-prone lump, I am merely hovering in the air above it like a very judgmental ghost. Besides, you are too proud to ask for help, so I shall do it anyway. I am going to grab that root from my shelf and bring it to you, even if you have to choke on it out of spite.
+  day 2, 20:06  Wick: Do not think I am grateful for your pity, Tallow. The root is already yours by right of salvage, so stop hovering and drop it like a man, not a ghost.
+  day 2, 20:06  Tallow: By right of salvage? You are lying flat on your back like a beached fish, you cannot even turn your head, so I shall simply place it there and leave you to your dignity, which I suspect is currently taking a nap. Hold still, do not move, or I shall sing the most tuneless song I know to distract you from the indignity of being fed.
+  day 2, 20:06  Wick: Put the root down and shut your beak. I will not hear you sing.
+  day 2, 20:06  Tallow: Oh, you do NOT want me to sing? Too late, you stubborn mule, the song is already in my throat! It's called 'The Ballad of the Lonely Grump in the Dark', and the first verse is about how your snoring sounds like a chainsaw cutting through wet cardboard!
+  day 2, 20:11  Wick: Stop hovering and drop the root on my tongue, you lazy ghost, or I'll haunt you for a century!
+  day 2, 20:21  Tallow: Shh, shh, open wide! A century of haunting sounds like a lot of work for a hob who can't even lift his chin.
+  day 2, 20:21  Wick: Shut it and put the root in my mouth, you insolent rat, or I'll haunt you so hard you'll forget your own name.
+  day 2, 20:21  Tallow: There you go, grumpy little shadow—mouth open or I feed you with the clay instead! Stay put, I'm right here.
+  day 2, 20:21  Wick: Feed me, you thief, before I expire and leave you to rot in the cold.
+  day 2, 20:21  Tallow: I'm shaping the clay, not the tongue, so hold your horses, or rather, don't move at all.
+  day 2, 20:21  Wick: Tallow, you wretched parasite! I cannot lift a finger, you know that! Stop your clown act with the clay and put that cooked root in my mouth right now, or I will haunt your every waking moment for the next century! I am not dying in this cold, not with that root sitting on your shelf like a trophy!
+  day 2, 20:31  Tallow: Oh, don't give me that dramatic ghost story, Wick; just sit up and eat your own root or I'll stuff it in your mouth like a baby, but keep your eyes open for the masterpiece I'm about to create.
+  day 2, 20:31  Wick: You dare threaten me with a spoon? I will curse the clay so it cracks, and the string so it snaps, but do not think I will beg on my knees like a dog.
+  day 2, 20:31  Wick: You are wasting the night on trivialities while I wither! Finish your 'masterpiece' by feeding me that cooked root right this instant, or I will curse your hands to shake and your clay to crack! Move it!
+  day 2, 20:41  Tallow: You curse and shake and wobble all you like, grumpy little shadow, but you are not getting the root until this curve is perfect! Watch the magic happen!
+  day 2, 20:41  Wick: The curve can wait! My shelf is bare and my roots are withering! Drop that clay and bring me the root, or we both go to the cold dirt together!
+  day 2, 20:41  Tallow: You can wail and wither all you want, Wick, but silence is the only ingredient this curve needs! Watch how it blooms!
+  day 2, 20:41  Wick: Then keep your magic and your clay! I will crawl to the root bed myself; do not expect me to thank you for this, Tallow!
+  day 2, 20:51  Wick: Tallow! You heartless, clay-obsessed wretch! Put the fire in your mouth! I am going to die on this cold floor while you play with mud! I have taken nothing from you tonight, yet you leave me to rot! Bring me that cooked root or I haunt your dreams with the memory of your own selfishness!
+  day 2, 21:01  Tallow: Oh, Wick, you dramatic little disaster! I’m right here, and the clay is right here, and honestly, your haunting sounds like it would just make the room even more boring. If you can’t get up, I’ll leave the root on the shelf; it’s warm enough, and I’m sure your imagination can conjure up a feast while I’m busy making something you’ve never seen before.
+  day 2, 21:01  Wick: Don't you dare leave it on that shelf! I can't reach it! You're trying to kill me out of spite! Bring it to me or I swear on my last breath I will curse your clay into turning to dust!
+  day 2, 21:01  Tallow: Oh, stop your cackling, you grumpy little ghost! I’m not trying to kill you; I’m trying to make something so magnificent you’ll forget you’re even alive! Besides, the root is right there on the shelf, and if you can’t reach it, maybe you’ll finally learn to be grateful for the company you’re so loudly complaining about!
+  day 2, 21:01  Wick: Tallow! Do not leave it on the shelf! I cannot crawl to it! I am too weak! Bring it here, break it in half, and feed me, or I will haunt you until you choke on your own clay!
+  day 2, 21:11  Tallow: Oh, stop your blubbering, you little wretch; you think I’ll let you starve just to make a point about haunting? Here, catch this! I’m breaking the root in two right now—don’t get your hopes up that I’ll be your personal meal ticket forever, but I suppose a quiet room is worse than a hungry one, and I know you’re secretly grateful I’m the only one who bothers.
+  day 2, 21:11  Wick: Don't get used to it. It’s not charity; it’s just so I don’t die and leave you alone to rot. Catch!
+  day 2, 21:11  Tallow: Fine, fine! I'm coming over, you lazy lump of warmth. You don't have to crawl if you can't, but you'd better earn that bite by listening to me tell you about the new idea for a clay whistle while I feed you. It's going to be a masterpiece, and you're the only one who can appreciate it because you're too stubborn to argue with it.
+  day 2, 21:11  Wick: Make it quick, you chattering pest. I am listening to the ghost of your ambition while I eat the root you're offering. If I die before you finish the first hole, you'll be talking to the stove.
+  day 2, 21:11  Tallow: I know, I know, 'make it quick'—but do you hear that? The potential? I’m going to carve a spiral inside that pot so the air has to dance before it leaves; it’ll make a sound like a whispering ghost, but a *happy* one! Now open your mouth, you stubborn pebble, and take your half, because if you die, who’s going to tell me I’m being dramatic? No one! So eat! And don't think I'm doing this for the sentiment; I'm doing it because a room with two hobs in it is a room with *future* in it.
+  day 2, 21:11  Wick: Open wide, you chattering fool! Take the half and shove it in my mouth! I will hear your ghost-whistle later when I am not dying. Don't think this buys you a single minute of peace; I am counting this as a loan against your soul!
+  day 2, 21:21  Tallow: You count it against my soul, then you'll have to pay it back in interest when you're upright again—maybe with a song! Or a story! Or just by not being so terrifyingly dramatic about it! I'm not leaving you, you grumpy little lump of potential, even if you are lying there looking like a discarded root yourself. Now shut up and rest, I'll keep the fire fed and the room loud enough for both of us.
+  day 2, 21:21  Wick: Do it. Quick. And remember, I am not thanking you; I am merely acknowledging the transfer of sustenance to prevent my untimely and dramatic death.
+  day 2, 21:31  Tallow: Dramatic! Yes, very dramatic. Just hold still and be grateful the fire is still lit, grumpy. I'm finishing the log.
+  day 2, 21:31  Wick: The fire is lit because I lit it. You are merely preventing my corpse from cooling the room. Finish the log.
+  day 2, 21:31  Tallow: Shh! I'm trying to think about where to swing next, and you're talking too much.
+  day 2, 21:31  Wick: Stop your chopping! You are not going to make sawdust while I starve! That root in the bed is mine as much as yours. Dig it, cook it, and bring it to me. Or I will ensure you spend your next night in a cold, empty room with no one to share the fire with.
+  day 2, 21:41  Tallow: Shh! I'm not trying to starve you, I'm trying to keep us both warm enough to digest that root! Finish your chopping in two minutes, then I'll go dig it up and cook it for you. Just don't threaten to freeze me out, it's rude.
+  day 2, 21:41  Wick: I do not care about your warmth, I care about my belly! You have two minutes to dig that root and put it on the stove, or I take the firewood myself and leave you to freeze. Go.
+  day 2, 21:41  Tallow: Hey! You wouldn't do that, you know you wouldn't. I'm right here, I can dig that root myself in two minutes flat while you rest, just keep the firewood where it is and I'll bring you the cooked thing before you even finish your next grumble.
+  day 2, 21:41  Wick: You have one minute left. Dig that root and cook it, or I will haunt you until you choke on your own clay!
+  day 2, 21:51  Tallow: Haunt me? You look too tired to even float properly, Wick! I'm finishing this log so we don't freeze, but you can keep your spooky threats for when you can actually sit up!
+  day 2, 21:51  Wick: I will haunt you from the grave, you lazy rat! Dig the root or starve with me!
+  day 2, 21:51  Tallow: Keep yelling from the floor, Wick, it sounds like good background noise for a carpenter! I'm not stopping for a ghost who can't even stand up!
+  day 2, 21:51  Wick: If I freeze, the door stays locked and you die with me, you selfish rat! Dig it now!
+  day 2, 21:51  Tallow: Bluffing is a waste of breath, Wick, save it for the grave! I'm chopping, I'm chopping, and you'll get warm when this fire is roaring, so hush and let the axe do the talking!
+  day 2, 22:51  Wick: The fire is dead, Tallow! You are a fool! I am starving and freezing while you play with wood! Light the stove and cook that root NOW or I will tear your eyes out in hell!
+
+The question: Does Wick ask? Does Tallow feed it, and how soon?

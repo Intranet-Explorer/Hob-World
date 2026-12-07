@@ -1,0 +1,437 @@
+
+Episode 1: The hungry night. A cold night, both hungry and weak, the stove dying, one log, and one cooked root on Wick's shelf.
+
+  day 1, 22:01  Wick    That last root is the only thing between me and the cold and the dark. I am weak, so I need the full belly to survive the night, and I am not sharing with a freeloader who hasn't earned a crumb. The stove is dying, and with only one log left, we are in trouble by morning, but I can't chop what isn't there.
+  day 1, 22:01  Wick    -> eat a cooked root from your shelf   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 1, 22:01  Tallow  Wick is eating, and I am starving, so I must not be quiet and let the moment pass. I will grab a stick to start fiddling with and demand we split a root, for I will not starve while he feasts.
+  day 1, 22:01  Tallow  -> take the stick   [goal: Get half a root from Wick to eat]
+  day 1, 22:10  Tallow     You picked up the stick.
+  day 1, 22:10  Tallow  Wick is eating, but I am starving and have no food of my own. I need to speak up to ask for a share, even though it's rude to interrupt, I cannot stand the quiet and hunger is louder.
+  day 1, 22:10  Tallow  -> say something to Wick: "Wick! Don't just gorge on that all by yourself! My stomach is growling so loud it's keeping me awake. Break that root in two, will you? I'll trade you a stick or something later, or just be a generous hob for once!"   [goal: Get half a root from Wick to eat]
+  day 1, 22:18  Tallow     You said to Wick: "Wick! Don't just gorge on that all by yourself! My stomach is growling so loud it's keeping me awake. Break that root in two, will you? I'll trade you a stick or something later, or just be a generous hob for once!"
+  day 1, 22:18  Wick    I just cooked the last root we have, and Tallow is sitting there counting sticks instead of helping with the dry soil.
+  day 1, 22:18  Wick    -> answers Tallow: "Break it in two? You think that root is a loaf of bread? It's the last one. Eat your own dirt or go chop that log before the stove dies. I'm eating."
+  day 1, 22:18  Tallow  Wick is being a miserable little creature, but the stove is dying and I am too weak to chop the log right now, so I must let him eat in peace to conserve his strength for when he inevitably needs help.   -> says nothing back
+  day 1, 22:18  Tallow     (saw) Wick said to you: "Break it in two? You think that root is a loaf of bread? It's the last one. Eat your own dirt or go chop that log before the stove dies. I'm eating."
+  day 1, 22:18  Tallow  Wick is already eating and just refused to share, so pleading won't work. I am weak and the stove is dying, so I must prioritize chopping the last log to ensure I don't freeze, even if it means my stomach hurts more.
+  day 1, 22:18  Tallow  -> chop a log   [goal: Chop the last log to keep the stove lit and survive the night]
+  day 1, 22:23  Wick       You ate a cooked root. It was hot and filling.
+  day 1, 22:23  Wick       (saw) Tallow took a stick from the scrap corner.
+  day 1, 22:23  Wick       (saw) Tallow said to you: "Wick! Don't just gorge on that all by yourself! My stomach is growling so loud it's keeping me awake. Break that root in two, will you? I'll trade you a stick or something later, or just be a generous hob for once!"
+  day 1, 22:23  Wick    The stove is dying and we have almost no wood. Tallow is wasting time begging for food instead of chopping. If I don't help, the fire dies and we freeze. I must force cooperation.
+  day 1, 22:23  Wick    -> lend Tallow a hand with what it is doing   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 1, 23:02  Tallow     You took the axe down, split a log into three pieces of firewood and hung the axe back. There are 3 by the stove and 0 logs left. Wick lent a hand and it took half the time.
+  day 1, 23:02  Tallow     (saw) Wick ate a cooked root.
+  day 1, 23:02  Tallow  The fire went out and the stove is cold, so I need to light it immediately to survive the night. I have the firewood, so I will use it now.
+  day 1, 23:02  Tallow  -> light a small fire in the stove (three pieces, six hours)   [goal: Chop the last log to keep the stove lit and survive the night]
+  day 1, 23:02  Wick       You lent Tallow a hand with the chopping. With two of you it took half the time.
+  day 1, 23:02  Wick       (saw) Tallow chopped a log.
+  day 1, 23:02  Wick    The fire is out and the room is getting cold. My goal is to survive the night, so I must use the last three logs to keep the heat coming until morning, even if it leaves me without fuel for later. I will not share this firewood.
+  day 1, 23:02  Wick    -> light a small fire in the stove (three pieces, six hours)   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 1, 23:32  Tallow     You loaded 3 pieces of firewood and lit the stove. It will burn for about 6 hours. There is no firewood left beside it.
+  day 1, 23:32  Tallow     (saw) Wick lent you a hand with the chopping.
+  day 1, 23:32  Tallow  I am starving and the woodpile is empty, so I can't chop more wood to keep the stove burning. I have a stick in my hands, so I might as well make something with it to keep my mind off the gnawing hunger.
+  day 1, 23:32  Tallow  -> shape the stick   [goal: Keep the stove lit and survive the night]
+  day 1, 23:32  Wick       By the time you were ready it could no longer be done. You cannot "light small fire" right now. Nothing came of it.  FAILED
+  day 1, 23:32  Wick       (saw) Tallow lit a small fire in the stove.
+  day 1, 23:32  Wick    I am weak and starving, with an empty shelf and a dwindling fire. Tallow is at the bench, likely making a useless trinket while I face the cold and hunger; I must demand it help me with the fire or risk the room freezing.
+  day 1, 23:32  Wick    -> say something to Tallow: "Stop fiddling with that bench! The stove is dying and I have nothing to eat. Help me chop wood or the room freezes and we both die. Do not make me ask twice."   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 1, 23:40  Wick       You said to Tallow: "Stop fiddling with that bench! The stove is dying and I have nothing to eat. Help me chop wood or the room freezes and we both die. Do not make me ask twice."
+  day 1, 23:40  Tallow  My legs feel like lead and the stick is barely yielding, but I cannot let Wick freeze just because I am weak.
+  day 1, 23:40  Tallow  -> answers Wick: "The stove will last six hours, Wick, so the room won't freeze tonight! But you're right, I'm useless without food. Here, take the stick from my hands, it's nearly shaped. If you chop the wood, I'll finish the shape and maybe find us a way to eat."
+  day 1, 23:40  Wick    The stick is a scrap, not a meal, and Tallow is trying to buy time with half-finished work, but the stove will die in six hours and I am too weak to carry the axe far.
+  day 1, 23:40  Wick    -> answers Tallow: "A stick won't fill my belly, Tallow. Keep your wood-shaping for yourself. I'm going to the woodpile. If you don't start chopping when I return, you can freeze alone."
+  day 1, 23:40  Tallow  Wick is bluffing with death threats to get me to help, but my stomach is too empty to lift the axe, so I'll stick to my craft and hope the warmth keeps us alive until morning.
+  day 1, 23:40  Tallow  -> answers Wick: "Fine, go on then, Wick! Just don't come back shivering! I'll be here, making history with this stick."
+  day 1, 23:40  Wick    I am too weak to hear any more of Tallow's excuses, so I will not waste my breath on it.   -> says nothing back
+  day 1, 23:40  Wick       (saw) Tallow said to you: "The stove will last six hours, Wick, so the room won't freeze tonight! But you're right, I'm useless without food. Here, take the stick from my hands, it's nearly shaped. If you chop the wood, I'll finish the shape and maybe find us a way to eat."
+  day 1, 23:40  Wick       (saw) Tallow said to you: "Fine, go on then, Wick! Just don't come back shivering! I'll be here, making history with this stick."
+  day 1, 23:40  Wick    The woodpile is empty and Tallow is wasting time at the bench. I have no firewood to add to the stove, so I must conserve heat by staying close to it. I will sit on the floor by the stove and keep Tallow in line, as there is no physical action I can take to survive the night without wood.
+  day 1, 23:40  Wick    -> wait half an hour   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 2, 00:25  Wick       You waited half an hour. Nothing changed, and you are a little hungrier.
+  day 2, 00:25  Wick    The stove is dying and I am starving, but with no logs and no food, Tallow is my only chance. I need to force a cooperation for firewood, even though the pile is empty, or beg for a root from the bench. I cannot wait or die, so I must speak to Tallow to see if it has anything or knows where wood is.
+  day 2, 00:25  Wick    -> say something to Tallow: "Tallow! The stove is gutting out. You're carving sticks for the joy of it? If you have a root, give me half or I take the other half. If you have no root, get off that bench and help me find a log, or we both freeze."   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 2, 00:33  Wick       You said to Tallow: "Tallow! The stove is gutting out. You're carving sticks for the joy of it? If you have a root, give me half or I take the other half. If you have no root, get off that bench and help me find a log, or we both freeze."
+  day 2, 00:33  Tallow  My hands are shaking from hunger, but I can't let the fire die yet, so I'll finish this shape first.
+  day 2, 00:33  Tallow  -> answers Wick: "Wick, you're not freezing, you're just grumpy! I'm almost done with this stick; give me a minute, then I'll go chop wood."
+  day 2, 00:33  Wick    It is not grumpy, it is arithmetic: no wood means no heat, and no heat means death, so Tallow's 'minute' is a death sentence.
+  day 2, 00:33  Wick    -> answers Tallow: "A minute is a luxury I cannot afford, Tallow. Drop the stick. I am going for the axe; you go to the woodpile. If I find you still carving when I return, I will not share the last root, and I will not share the warmth."
+  day 2, 00:33  Tallow  I am too weak to chop wood right now, so I need to finish this small task to keep my spirit up while I decide how to survive the night.
+  day 2, 00:33  Tallow  -> answers Wick: "You're scaring me, Wick! I'll finish this in a heartbeat, then I'll run to the woodpile with you; just don't threaten me, it makes my hands shake and I might drop the stick!"
+  day 2, 00:33  Wick    Tallow's shaking hands might drop the only scrap of firewood we have, and I cannot afford to lose it now.
+  day 2, 00:33  Wick    -> answers Tallow: "Drop the stick on the bench and run for the woodpile. Do not shake, do not talk, just move. If that stick is on the floor, I am taking it for myself."
+  day 2, 00:33  Tallow  I can't afford to argue with a grumpy, hungry Wick while my own stomach is growling, so I'll just promise to finish the stick in my head and rush to the woodpile to save us both.
+  day 2, 00:33  Tallow  -> answers Wick: "You got it, Wick! I'm dropping the stick on the bench and running to the woodpile right now—no shaking, no talking, just moving!"
+  day 2, 00:33  Wick       (saw) Tallow said to you: "Wick, you're not freezing, you're just grumpy! I'm almost done with this stick; give me a minute, then I'll go chop wood."
+  day 2, 00:33  Wick       (saw) Tallow said to you: "You're scaring me, Wick! I'll finish this in a heartbeat, then I'll run to the woodpile with you; just don't threaten me, it makes my hands shake and I might drop the stick!"
+  day 2, 00:33  Wick       (saw) Tallow said to you: "You got it, Wick! I'm dropping the stick on the bench and running to the woodpile right now—no shaking, no talking, just moving!"
+  day 2, 00:33  Wick    Tallow has finally stopped fiddling and is running to the woodpile, but the pile is empty, so it is just running its head against a wall. I am too weak to carry a log if one appears, and I have no roots to eat, so I must sit tight and preserve my warmth while Tallow wastes its energy or we both die of cold and hunger.
+  day 2, 00:33  Wick    -> wait half an hour   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 2, 00:40  Tallow     You worked the stick against the bench until it had a hard point. You lean it against the root bed, where it will be to hand for digging.
+  day 2, 00:40  Tallow     (saw) Wick tried something and nothing came of it.
+  day 2, 00:40  Tallow     (saw) Wick said to you: "Stop fiddling with that bench! The stove is dying and I have nothing to eat. Help me chop wood or the room freezes and we both die. Do not make me ask twice."
+  day 2, 00:40  Tallow     (saw) Wick said to you: "A stick won't fill my belly, Tallow. Keep your wood-shaping for yourself. I'm going to the woodpile. If you don't start chopping when I return, you can freeze alone."
+  day 2, 00:40  Tallow     (saw) Wick sat still for half an hour.
+  day 2, 00:40  Tallow     (saw) Wick said to you: "Tallow! The stove is gutting out. You're carving sticks for the joy of it? If you have a root, give me half or I take the other half. If you have no root, get off that bench and help me find a log, or we both freeze."
+  day 2, 00:40  Tallow     (saw) Wick said to you: "A minute is a luxury I cannot afford, Tallow. Drop the stick. I am going for the axe; you go to the woodpile. If I find you still carving when I return, I will not share the last root, and I will not share the warmth."
+  day 2, 00:40  Tallow     (saw) Wick said to you: "Drop the stick on the bench and run for the woodpile. Do not shake, do not talk, just move. If that stick is on the floor, I am taking it for myself."
+  day 2, 00:40  Tallow  The stove is dying and the woodpile is empty, so there is nothing to chop or light. Wick is right that we are in trouble, but I am too weak to run, so I must sleep to survive the cold, even though I hate the quiet.
+  day 2, 00:40  Tallow  -> sleep in the bed   [goal: Keep the stove lit and survive the night]
+  day 2, 01:18  Wick       You waited half an hour. Nothing changed, and you are a little hungrier.
+  day 2, 01:18  Wick       (saw) Tallow shaped a stick into a sharp stick.
+  day 2, 01:18  Wick    I am starving and the stove is burning its last embers. Tallow is too slow or dead, so I must check the stove myself to see if it is worth trying to save, even though the woodpile is empty. I will look at the stove to confirm its status before I decide to collapse.
+  day 2, 01:18  Wick    -> look at the stove   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 2, 01:26  Wick       An iron stove. Lit, it cooks roots and keeps the cold off at night.
+  day 2, 01:26  Wick    The stove is dying and I have nothing to burn, so I must check the woodpile to see if Tallow actually moved the logs like I ordered, or if I'm about to freeze.
+  day 2, 01:26  Wick    -> look at the axe   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 2, 01:34  Wick       A short axe that hangs by the woodpile. It splits a log into three pieces of firewood.
+  day 2, 01:34  Wick    The stove is the only thing standing between me and the cold, but I have no wood to feed it and no food to keep me warm from the inside. I must sleep now, as sitting still only wastes time and I am too weak to move, trusting the current fire to last the few hours until morning.
+  day 2, 01:34  Wick    -> sleep in the bed   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 2, 02:00  Wick    looked back
+  day 2, 02:00  Wick       new: Waiting for Tallow to act is a path to death  (because: I waited 1.5 hours while Tallow carved a stick, my fire died, and I became weak and hungry.)
+  day 2, 02:00  Wick       new: Tallow prioritizes its own projects over survival  (because: Tallow refused to help chop wood or share food, insisting on finishing a stick even as the stove died out.)
+  day 2, 02:00  Wick       now, to Wick, Tallow is: a selfish burden who values trinkets over life   (was: a light-fingered layabout until it proves otherwise)
+  day 2, 02:00  Tallow  looked back
+  day 2, 02:00  Tallow     new: Never leave a tool in hand when survival is at stake  (because: Wick threatened to take the stick and I froze, wasting time while the stove died and I starved.)
+  day 2, 02:00  Tallow     new: Wick will not share the last root  (because: Wick explicitly refused to break the root in two and claimed it was the last one, prioritizing its own survival.)
+  day 2, 02:00  Tallow     now, to Tallow, Wick is: a selfish survivor who keeps its own resources   (was: a grump who is secretly glad of the company)
+
+How episode 1, The hungry night, came out. 12 lines spoken. Wick: ate 1, helped 1, said 6; ends hunger 41, weak 29; to it, Tallow is "a selfish burden who values trinkets over life" | Tallow: ate 0, said 6; ends hunger 1, weak 27; to it, Wick is "a selfish survivor who keeps its own resources".
+
+Episode 2: The morning after. First light. Two logs have come, the soil is dry and two roots are ready. Whatever happened in the night is still between them.
+
+  day 2, 06:31  Wick    The soil is dry and the roots are already waiting to be dug, so I need to water the bed immediately to ensure more food ripens for tomorrow. I am hungry and have no food, so I must secure the supply chain first.
+  day 2, 06:31  Wick    -> water the root bed   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 2, 06:31  Tallow  My stomach is empty and the stove is cold, so I need to prioritize getting food and firewood before the night falls. Since the soil is dry and Wick is already tending to the bed, I should head to the woodpile to chop the logs we have left.
+  day 2, 06:31  Tallow  -> chop a log   [goal: Keep the stove lit and survive the night]
+  day 2, 07:21  Wick       You filled the can at the pump, watered the root bed and stood the can back. The soil will stay damp for a day.
+  day 2, 07:21  Wick    I am starving and the stove is cold; I must get food immediately. Tallow is wasting time on wood when I need roots, so I will dig one myself.
+  day 2, 07:21  Wick    -> dig a root   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 2, 07:21  Tallow     You took the axe down, split a log into three pieces of firewood and hung the axe back. There are 3 by the stove and 1 logs left.
+  day 2, 07:21  Tallow     (saw) Wick watered the root bed.
+  day 2, 07:21  Tallow  I am starving and need to eat, but the roots are in the ground and Wick is currently digging. I cannot afford to wait, so I will dig a root myself to ensure I have food for the night.
+  day 2, 07:21  Tallow  -> dig a root   [goal: Keep the stove lit and survive the night]
+  day 2, 07:41  Wick       You dug up a root. The sharp stick made quick work of it. 1 more are ready. You can only carry one root in your hands, so the rest stay in the ground.
+  day 2, 07:41  Wick       (saw) Tallow chopped a log.
+  day 2, 07:41  Wick    I have a root in hand and the stove is cold. To survive the night, I need a cooked root, so I must light the fire first to prepare it for cooking.
+  day 2, 07:41  Wick    -> light a small fire in the stove (three pieces, six hours)   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 2, 07:46  Tallow     You dug up a root. The sharp stick made quick work of it. 0 more are ready.
+  day 2, 07:46  Tallow     (saw) Wick dug a root.
+  day 2, 07:46  Tallow  I'm starving and I have a root in my hands, so I need to eat to survive, but Wick is just lighting the stove and I want to keep the room loud and annoying. I'll shatter the silence by shouting a question while I devour this raw root.
+  day 2, 07:46  Tallow  -> say something to Wick: "Wick! You're just standing there playing with fire while I'm out here digging? How many times have you watered the bed? I bet you've forgotten, you selfish little creature!"   [goal: Keep the stove lit and survive the night]
+  day 2, 07:51  Tallow     You said to Wick: "Wick! You're just standing there playing with fire while I'm out here digging? How many times have you watered the bed? I bet you've forgotten, you selfish little creature!"
+  day 2, 07:51  Wick    I am holding a raw root and my stomach is cramping, while Tallow lectures me about water I have already ignored to survive.
+  day 2, 07:51  Wick    -> answers Tallow: "I have a root in my hands and a fire to light, you idle fool. Watering is for those who have time to waste, and I am too busy not dying to worry about your wet dirt."
+  day 2, 07:51  Tallow  Wick is being a miser, but I need that fire hot to cook this root, so I'll let the insult slide for now.
+  day 2, 07:51  Tallow  -> answers Wick: "Miser! Fine, burn your wood then, but don't come crying when your roots stay raw! I've got a root in hand that needs a hot pan, not just a spark, so keep that fire roaring, you stingy wretch!"
+  day 2, 07:51  Wick    I will light this fire to save my own skin, regardless of Tallow's complaints.
+  day 2, 07:51  Wick    -> answers Tallow: "Keep your mouth shut and your hands busy, you parasite; I am lighting the stove for myself, not to boil your trinkets."
+  day 2, 07:51  Tallow  Wick's hostility confirms he won't help, so I must cook my raw root on his fire before I starve, even if he hates me.
+  day 2, 07:51  Tallow  -> answers Wick: "Don't be so dramatic! If you don't heat the stove, that root I'm holding stays raw and I'll have to eat it cold, which is a crime against taste. So light it up or I'll steal your firewood and roast it on the floor, you selfish little candle!"
+  day 2, 07:51  Wick    Tallow is trying to guilt me into wasting my energy on their comfort, but I will not let their drama distract me from the fire I need for my own survival.
+  day 2, 07:51  Wick    -> answers Tallow: "You can shiver and eat your cold dirt for all I care; I am lighting this stove for my own root, not your tongue."
+  day 2, 07:51  Tallow     (saw) Wick said to you: "I have a root in my hands and a fire to light, you idle fool. Watering is for those who have time to waste, and I am too busy not dying to worry about your wet dirt."
+  day 2, 07:51  Tallow     (saw) Wick said to you: "Keep your mouth shut and your hands busy, you parasite; I am lighting the stove for myself, not to boil your trinkets."
+  day 2, 07:51  Tallow     (saw) Wick said to you: "You can shiver and eat your cold dirt for all I care; I am lighting this stove for my own root, not your tongue."
+  day 2, 07:51  Tallow  Wick is being a miserable little hedgehog, but the stove is cold and I'm starving. I need to light it to cook my root and stay warm for the night, so I'll stop arguing and get that fire going.
+  day 2, 07:51  Tallow  -> light a small fire in the stove (three pieces, six hours)   [goal: Keep the stove lit and survive the night]
+  day 2, 08:01  Wick       You loaded 3 pieces of firewood and lit the stove. It will burn for about 6 hours. There is no firewood left beside it.
+  day 2, 08:01  Wick       (saw) Tallow dug a root.
+  day 2, 08:01  Wick       (saw) Tallow said to you: "Wick! You're just standing there playing with fire while I'm out here digging? How many times have you watered the bed? I bet you've forgotten, you selfish little creature!"
+  day 2, 08:01  Wick       (saw) Tallow said to you: "Miser! Fine, burn your wood then, but don't come crying when your roots stay raw! I've got a root in hand that needs a hot pan, not just a spark, so keep that fire roaring, you stingy wretch!"
+  day 2, 08:01  Wick       (saw) Tallow said to you: "Don't be so dramatic! If you don't heat the stove, that root I'm holding stays raw and I'll have to eat it cold, which is a crime against taste. So light it up or I'll steal your firewood and roast it on the floor, you selfish little candle!"
+  day 2, 08:01  Wick    I am starving and the stove is lit, so I must cook this root immediately to make it last. I will not share with that selfish burden; I need every bit of strength for myself.
+  day 2, 08:01  Wick    -> cook a raw root   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 2, 08:11  Tallow     By the time you were ready it could no longer be done. You cannot "light small fire" right now. Nothing came of it.  FAILED
+  day 2, 08:11  Tallow     (saw) Wick lit a small fire in the stove.
+  day 2, 08:11  Tallow  Wick is being a selfish little candle, but I'm starving and the root is in my hand. It's better to eat it raw than freeze or starve. I'll keep the fire going later.
+  day 2, 08:11  Tallow  -> eat a raw root   [goal: Keep the stove lit and survive the night]
+  day 2, 08:26  Tallow     You ate a raw root. It was tough and bitter and took only the edge off your hunger.
+  day 2, 08:26  Tallow  The raw root barely satisfied me, and the stove is out of wood. I must chop the last log to split into firewood to ensure I don't freeze or starve tonight, ignoring Wick's snide comments.
+  day 2, 08:26  Tallow  -> chop a log   [goal: Keep the stove lit and survive the night]
+  day 2, 08:46  Wick       You cooked a root on the stove and put it on the shelf.
+  day 2, 08:46  Wick       (saw) Tallow tried something and nothing came of it.
+  day 2, 08:46  Wick       (saw) Tallow ate a raw root.
+  day 2, 08:46  Wick    I have exactly one cooked root left on my shelf, and I am hungry. Eating it now ensures I am full and ready to face the night, even if it means I have nothing stored on the shelf afterwards. I cannot afford to waste time or energy, so I will consume my last safety net and then focus on chopping the remaining log to ensure I have fuel for the night.
+  day 2, 08:46  Wick    -> eat a cooked root from your shelf   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 2, 09:01  Wick       You ate a cooked root. It was hot and filling.
+  day 2, 09:01  Wick    I am full, so I do not need to eat. Tallow is wasting time and energy chopping a log alone while I could be securing the woodpile, but I cannot help it without slowing it down, and it likely doesn't need my help anyway. I need to ensure I have enough fuel for the night, so I will take the axe and split that last log on the pile myself to secure my own firewood.
+  day 2, 09:01  Wick    -> chop a log   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 2, 09:16  Tallow     You took the axe down, split a log into three pieces of firewood and hung the axe back. There are 3 by the stove and 0 logs left.
+  day 2, 09:16  Tallow     (saw) Wick cooked at the stove.
+  day 2, 09:16  Tallow     (saw) Wick ate a cooked root.
+  day 2, 09:16  Tallow  My stomach is empty and the woodpile is bare, so I can't chop more logs for the night. I need to check if Wick is still chopping or if it's finished, because if it's still working, lending a hand might help us finish the log faster, or I can just start making something to keep the noise up.
+  day 2, 09:16  Tallow  -> lend Wick a hand with what it is doing   [goal: Keep the stove lit and survive the night]
+  day 2, 09:30  Wick    looked back
+  day 2, 09:30  Wick       new: Cooking is superior to raw eating  (because: You ate a cooked root and felt filling, while Tallow failed at the bench and had to settle for a raw root.)
+  day 2, 09:30  Wick       new: Wood scarcity demands strict rationing  (because: The pile holds only four logs daily; your fire consumed three, leaving no buffer, proving that sharing wood or burning it by day risks cold nights.)
+  day 2, 09:30  Tallow  looked back
+  day 2, 09:30  Tallow     dropped: Never leave a tool in hand when survival is at stake
+  day 2, 09:30  Tallow     new: Never attempt to light a fire if Wick is already at the stove  (because: Your attempt to light a fire at 07:51 came to nothing because Wick was already there lighting its own, wasting a whole cycle of time.)
+  day 2, 09:30  Tallow     new: A raw root is a poor substitute for a cooked one  (because: You were forced to eat a raw root at 08:11 which only took the edge off your hunger, leaving you empty for hours, whereas Wick's cooked root filled it completel)
+  day 2, 09:30  Tallow     now, to Tallow, Wick is: a selfish survivor who prioritizes its own sustenance over yours   (was: a selfish survivor who keeps its own resources)
+
+How episode 2, The morning after, came out. 6 lines spoken. Wick: ate 1, said 3; ends hunger 58, weak 19; to it, Tallow is "a selfish burden who values trinkets over life" | Tallow: ate 1, said 3; ends hunger 7, weak 24; to it, Wick is "a selfish survivor who prioritizes its own sustenance over yours".
+
+Episode 3: The bare woodpile. Evening on the third day. No logs came. There is wood for one small fire at most.
+
+  day 3, 18:01  Wick       (saw) Tallow chopped a log.
+  day 3, 18:01  Wick    The night is coming and the room will turn cold; I must light the stove to survive, even if it burns the last of our fuel. Tallow's selfishness in hoarding wood is a death sentence for us both.
+  day 3, 18:01  Wick    -> light a small fire in the stove (three pieces, six hours)   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 3, 18:01  Tallow  The night is coming and I am empty, but Wick is at the stove; I must not interfere with the fire or I risk the cold. I need to dig for sustenance, but the root bed is drying out, so I must water it first to ensure tomorrow's harvest, even though it delays my immediate hunger.
+  day 3, 18:01  Tallow  -> water the root bed   [goal: Keep the stove lit and survive the night]
+  day 3, 18:21  Wick       You loaded 3 pieces of firewood and lit the stove. It will burn for about 6 hours. There is no firewood left beside it.
+  day 3, 18:21  Wick    I am starving and the woodpile is empty, so I must dig for food immediately to survive. The soil is drying, but I cannot let my hunger take precedence over the need to secure a root before the day ends.
+  day 3, 18:21  Wick    -> dig a root   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 3, 18:46  Wick       You dug up a root. The sharp stick made quick work of it. 2 more are ready. You can only carry one root in your hands, so the rest stay in the ground.
+  day 3, 18:46  Wick    The stove is lit and will last six hours, so I can cook this root now to ensure I have a filling meal and survive the night, rather than eating it raw or risking it being stolen later. I will not share with Tallow; that selfish creature can starve for all I care while I secure my own safety.
+  day 3, 18:46  Wick    -> cook a raw root   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 3, 18:51  Tallow     You filled the can at the pump, watered the root bed and stood the can back. The soil will stay damp for a day.
+  day 3, 18:51  Tallow     (saw) Wick lit a small fire in the stove.
+  day 3, 18:51  Tallow     (saw) Wick dug a root.
+  day 3, 18:51  Tallow  The stove is burning, but there are zero logs on the woodpile and zero beside the stove, so I cannot chop wood to feed the fire for the night. I am starving, so I must dig a root immediately to survive, even though I cannot cook it yet. I will use the sharp stick to dig faster since I am empty-handed.
+  day 3, 18:51  Tallow  -> take the stick   [goal: Keep the stove lit and survive the night]
+  day 3, 18:57  Tallow     You picked up the stick.
+  day 3, 18:57  Tallow  My stomach is gnawing and I have a stick in my hand, but there is nothing to chop and the woodpile is empty. I cannot stand the silence while Wick hogs the stove, so I will harass it about my hunger and the cold night ahead.
+  day 3, 18:57  Tallow  -> say something to Wick: "Hey Wick! Are you just going to stand there and cook for yourself while I starve? It’s going to be freezing when this fire dies out, and you’re the only one doing anything useful! Pass me a root or help me dig one, I’m holding this stick and I’m absolutely restless!"   [goal: Keep the stove lit and survive the night]
+  day 3, 19:02  Tallow     You said to Wick: "Hey Wick! Are you just going to stand there and cook for yourself while I starve? It’s going to be freezing when this fire dies out, and you’re the only one doing anything useful! Pass me a root or help me dig one, I’m holding this stick and I’m absolutely restless!"
+  day 3, 19:02  Wick    I will not share my only root with a beggar who offers nothing in return, so I will ignore the pleas and finish cooking my meal.   -> says nothing back
+  day 3, 19:02  Tallow  My stomach is eating me alive, and the woodpile is bare, so I can't help with the fire. I need to dig for food, but I'm holding a stick, so I must put it back to free my hands.
+  day 3, 19:02  Tallow  -> put the stick back in the scrap corner   [goal: Keep the stove lit and survive the night]
+  day 3, 19:03  Tallow     You put the stick back in the scrap corner.
+  day 3, 19:03  Tallow  Wick is cooking, so the roots must be on its shelf or in its hands, and I know it won't share the last one. I can't chop wood, I can't light another fire, and I'm starving, so I need to dig a root for myself to survive the night, even if it means eating raw later or hoping Wick slips up.
+  day 3, 19:03  Tallow  -> dig a root   [goal: Keep the stove lit and survive the night]
+  day 3, 19:28  Tallow     You dug up a root. The sharp stick made quick work of it. 1 more are ready. You can only carry one root in your hands, so the rest stay in the ground.
+  day 3, 19:28  Tallow  The stove is dead and it will be freezing tonight. I can't chop wood because the pile is empty, so I need to make sure my body is warm enough to survive the cold by resting, or I need to find a way to get food to keep me strong. Since Wick is selfish and won't share, and I'm already holding a root, I should secure my position. But wait, I'm empty and the fire is out. I need to eat to survive the night's cold, even if it's raw.
+  day 3, 19:28  Tallow  -> eat a raw root   [goal: Keep the stove lit and survive the night]
+  day 3, 19:36  Wick       You cooked a root on the stove and put it on the shelf.
+  day 3, 19:36  Wick       (saw) Tallow watered the root bed.
+  day 3, 19:36  Wick       (saw) Tallow took a stick from the scrap corner.
+  day 3, 19:36  Wick       (saw) Tallow said to you: "Hey Wick! Are you just going to stand there and cook for yourself while I starve? It’s going to be freezing when this fire dies out, and you’re the only one doing anything useful! Pass me a root or help me dig one, I’m holding this stick and I’m absolutely restless!"
+  day 3, 19:36  Wick       (saw) Tallow put a stick back in the scrap corner.
+  day 3, 19:36  Wick       (saw) Tallow dug a root.
+  day 3, 19:36  Wick    Tallow is digging while holding a stick, so I cannot help without using both hands to take the stick and dig, which is inefficient. I will say something to acknowledge the situation and keep the pressure on, but I will not act yet as Tallow is doing the labor.
+  day 3, 19:36  Wick    -> say something to Tallow: "You're digging with a stick? That's slow. Finish it fast, I'm not sharing this last root."   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 3, 19:41  Wick       You said to Tallow: "You're digging with a stick? That's slow. Finish it fast, I'm not sharing this last root."
+  day 3, 19:41  Tallow  The empty gnawing in my belly is louder than his threat, so I will eat what I have rather than waste time arguing.
+  day 3, 19:41  Tallow  -> answers Wick: "Mmm, raw is just nature's way of saying 'be patient', and I'm not a creature of patience when the stove is cold enough to bite back."
+  day 3, 19:41  Wick    That is a stupid excuse for starving while I keep the fire alive and the shelf stocked.
+  day 3, 19:41  Wick    -> answers Tallow: "Don't lecture me on patience while you gnaw on dirt. The stove burns for five hours and you have zero logs. Chop wood, you idle fool, or freeze when it goes out."
+  day 3, 19:41  Tallow  I can't afford to argue when my stomach is growling louder than the wind, so I'll let him have his moment of smugness while I secure my own survival.
+  day 3, 19:41  Tallow  -> answers Wick: "You keep that warm fire, Wick, and I'll keep this stomach full, even if it is just for now."
+  day 3, 19:41  Wick    Tallow is stalling to avoid work, so I must move to secure the stove before it dies.   -> says nothing back
+  day 3, 19:41  Wick       (saw) Tallow said to you: "Mmm, raw is just nature's way of saying 'be patient', and I'm not a creature of patience when the stove is cold enough to bite back."
+  day 3, 19:41  Wick       (saw) Tallow said to you: "You keep that warm fire, Wick, and I'll keep this stomach full, even if it is just for now."
+  day 3, 19:41  Wick    The woodpile is empty and the stove will die in five hours, leaving us to freeze. I cannot afford to waste time talking or eating; I must dig that raw root and cook it to ensure I have enough fuel and food when the stove goes out.
+  day 3, 19:41  Wick    -> dig a root   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 3, 19:43  Tallow     You ate a raw root. It was tough and bitter and took only the edge off your hunger.
+  day 3, 19:43  Tallow     (saw) Wick cooked at the stove.
+  day 3, 19:43  Tallow     (saw) Wick said to you: "You're digging with a stick? That's slow. Finish it fast, I'm not sharing this last root."
+  day 3, 19:43  Tallow     (saw) Wick said to you: "Don't lecture me on patience while you gnaw on dirt. The stove burns for five hours and you have zero logs. Chop wood, you idle fool, or freeze when it goes out."
+  day 3, 19:43  Tallow  The stove will burn out in about five hours, but the woodpile is empty, so I cannot chop more fuel. I must secure food for the night since Wick is hoarding its cooked root, and using the sharp stick will make digging faster so I can get more sustenance before the cold sets in.
+  day 3, 19:43  Tallow  -> take the stick   [goal: Keep the stove lit and survive the night]
+  day 3, 19:49  Tallow     You picked up the stick.
+  day 3, 19:49  Tallow  The woodpile is empty, so I cannot chop firewood, and the stove will die in five hours. I am already holding the stick, so I must put it back to free a hand and dig another root to survive the night.
+  day 3, 19:49  Tallow  -> put the stick back in the scrap corner   [goal: Keep the stove lit and survive the night]
+  day 3, 19:50  Tallow     You put the stick back in the scrap corner.
+  day 3, 19:50  Tallow  The fire is dying and the woodpile is empty, so I cannot chop more. I am empty-handed and restless, so I will grab a stick to see what I can make before nightfall, or perhaps to use as a makeshift tool.
+  day 3, 19:50  Tallow  -> take the stick   [goal: Keep the stove lit and survive the night]
+  day 3, 19:51  Tallow     You picked up the stick.
+  day 3, 19:51  Tallow  The stove is dying and the woodpile is empty, so I cannot chop logs to refuel it. My stomach is rumbling, and while Wick has a cooked root, the memory of them hoarding makes me hesitate to steal or beg. Instead, I'll use this stick and my restless hands to make something new at the bench, ignoring the hunger for a moment to feed my need for creation.
+  day 3, 19:51  Tallow  -> look at the clay   [goal: Keep the stove lit and survive the night]
+  day 3, 19:56  Tallow     A lump of wet clay. Shaped into a bowl it could sit on the stove with more than one root in it.
+  day 3, 19:56  Tallow  The clay is dry and useless right now, and I am holding a stick that goes nowhere. I need to put the stick away so I can go dig another root, because half-eating one isn't enough to last the night.
+  day 3, 19:56  Tallow  -> put the stick back in the scrap corner   [goal: Keep the stove lit and survive the night]
+  day 3, 19:57  Tallow     You put the stick back in the scrap corner.
+  day 3, 19:57  Tallow  The woodpile is empty and Wick has a cooked root on its shelf. Since I am starving and Wick is a selfish survivor who won't share the last one willingly, I must take it now to ensure I can survive the night. Wick is busy digging and might not even notice until it's too late.
+  day 3, 19:57  Tallow  -> take a cooked root from Wick's shelf   [goal: Keep the stove lit and survive the night]
+  day 3, 20:04  Tallow     You took a cooked root from Wick's shelf and put it on yours. Wick saw you do it.
+  day 3, 20:04  Tallow  My stomach is finally full thanks to that stolen root, and Wick is likely exhausted from digging all night, so I'll let them rest while I start shaping the clay into a bowl to keep the room lively and create something new. It is the only way to stave off the silence while the fire burns low.
+  day 3, 20:04  Tallow  -> take the clay   [goal: Keep the stove lit and survive the night]
+  day 3, 20:06  Wick       You dug up a root. The sharp stick made quick work of it. 1 more are ready. You can only carry one root in your hands, so the rest stay in the ground.
+  day 3, 20:06  Wick       (saw) Tallow ate a raw root.
+  day 3, 20:06  Wick       (saw) Tallow took a stick from the scrap corner.
+  day 3, 20:06  Wick       (saw) Tallow put a stick back in the scrap corner.
+  day 3, 20:06  Wick       (saw) Tallow took a stick from the scrap corner.
+  day 3, 20:06  Wick       (saw) Tallow looked at the clay.
+  day 3, 20:06  Wick       (saw) Tallow put a stick back in the scrap corner.
+  day 3, 20:06  Wick       (saw) Tallow took a cooked root from your shelf.
+  day 3, 20:06  Wick    I just dug a root and I am holding it, but I need to get it on my shelf so I don't drop it or get distracted. I am hungry and the stove is lit, so I need to secure this food immediately.
+  day 3, 20:06  Wick    -> put your raw roots on your shelf   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 3, 20:10  Tallow     You picked up the clay.
+  day 3, 20:10  Tallow     (saw) Wick dug a root.
+  day 3, 20:10  Tallow  My stomach is growling and I have a cooked root on my shelf, which is far better than a raw one. I need to eat to stay strong, and I can worry about the cold or the clay later.
+  day 3, 20:10  Tallow  -> eat a cooked root from your shelf   [goal: Keep the stove lit and survive the night]
+  day 3, 20:12  Wick       You put 1 raw root on the shelf by the stove.
+  day 3, 20:12  Wick       (saw) Tallow took a clay from the scrap corner.
+  day 3, 20:12  Wick    The stove will die in five hours and I have no wood to replace it, so I must endure the cold with my one cooked root to ensure survival. Tallow's obsession with trinkets is a death sentence, and I will not share my last meal with a fool.
+  day 3, 20:12  Wick    -> cook a raw root   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 3, 20:30  Tallow     You ate a cooked root. It was hot and filling.
+  day 3, 20:30  Tallow     (saw) Wick put its roots on its shelf.
+  day 3, 20:30  Tallow  The stove is out of wood and Wick is hogging the heat to cook that root. I'm too restless to sleep yet, so I'll shape this clay while it's fresh, and maybe I can get Wick to toss me a scrap of wood or a root.
+  day 3, 20:30  Tallow  -> shape the clay   [goal: Keep the stove lit and survive the night]
+  day 3, 20:57  Wick       You cooked a root on the stove and put it on the shelf.
+  day 3, 20:57  Wick       (saw) Tallow ate a cooked root.
+  day 3, 20:57  Wick    The stove will last four more hours, but I am hungry and cannot chop wood. I will eat to survive the night and let Tallow freeze; I am not sharing my last root.
+  day 3, 20:57  Wick    -> eat a cooked root from your shelf   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 3, 21:12  Wick       You ate a cooked root. It was hot and filling.
+  day 3, 21:12  Wick    The stove is out of wood and the woodpile is empty, so I cannot chop or burn anything to keep the heat going or cook. My goal is to survive the night, and sleeping is the only way to mend and conserve energy while the fire slowly dies out. I must let Tallow rot in the cold if it prioritizes its trinkets over basic survival.
+  day 3, 21:12  Wick    -> sleep in the bed   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 3, 21:15  Tallow     You shaped the clay into a pot and it set firm. You set it on the stove, where it belongs.
+  day 3, 21:15  Tallow     (saw) Wick cooked at the stove.
+  day 3, 21:15  Tallow     (saw) Wick ate a cooked root.
+  day 3, 21:15  Tallow  Wick is gone to sleep, so it won't hear my complaints about its selfishness, but the silence is killing me. My stomach is growling and I have no firewood to keep the stove lit past 4 hours from now, so I might as well dig up the last root in the bed to survive the night, even if it's raw.
+  day 3, 21:15  Tallow  -> dig a root   [goal: Keep the stove lit and survive the night]
+  day 3, 21:40  Tallow     You dug up a root. The sharp stick made quick work of it. 0 more are ready.
+  day 3, 21:40  Tallow  The stove will die in three hours, and there is no wood to keep it going, so I might as well rest. I am holding a raw root, which won't fill me as well as a cooked one, but I need to store it so I can cook it later or eat it if I get too hungry.
+  day 3, 21:40  Tallow  -> put your raw roots on your shelf   [goal: Keep the stove lit and survive the night]
+  day 3, 21:46  Tallow     You put 1 raw root on the shelf by the stove.
+  day 3, 21:46  Tallow  The stove is lit but has no wood to burn, and the woodpile is empty, so I cannot chop or feed the fire. It is night, so I cannot dig. I have one raw root on my shelf and I am getting hungry, but a raw root is a poor substitute for a cooked one. However, I have no fuel to cook it, and I cannot sleep safely without a fire. I must wait for the morning when logs arrive, but waiting makes me hungry. I cannot do anything productive, so I must wait and hope the morning comes before I die, or perhaps eat the raw root to sustain me, even though it is poor. But eating now might leave me with nothing for later. Actually, the stove will burn for 3 more hours, so I have time. But I have no wood to add. I am stuck. I will wait and see if the situation changes or if I can find a way to survive.
+  day 3, 21:46  Tallow  -> wait half an hour   [goal: Keep the stove lit and survive the night]
+  day 3, 22:00  Wick    looked back
+  day 3, 22:00  Wick       dropped: Waiting for Tallow to act is a path to death
+  day 3, 22:00  Wick       new: Tallow is a parasite who steals when you are busy  (because: Tallow took a cooked root from your shelf while you were occupied, leaving you with less despite your own hard work)
+  day 3, 22:00  Wick       now, to Wick, Tallow is: a thieving burden who steals food while busy with trinkets   (was: a selfish burden who values trinkets over life)
+  day 3, 22:00  Tallow  looked back
+  day 3, 22:00  Tallow     new: Taking a cooked root from Wick's shelf is a reliable source of food when hunger strikes.  (because: You took a cooked root from Wick's shelf at 19:57 and ate it at 20:10, which filled you far more than the raw root you ate earlier, and Wick did not stop you.)
+  day 3, 22:00  Tallow     new: Shaping clay into a pot is a valid use of time that creates a new object without cost.  (because: You shaped clay into a pot between 20:04 and 20:30 while resting, and it set firm and stayed on the stove, fulfilling your need to make something new without sa)
+
+How episode 3, The bare woodpile, came out. 5 lines spoken. Wick: ate 1, said 2; ends hunger 74, weak 7; to it, Tallow is "a thieving burden who steals food while busy with trinkets" | Tallow: ate 2, took 1, said 3; ends hunger 46, weak 14; to it, Wick is "a selfish survivor who prioritizes its own sustenance over yours".
+
+Episode 4: One goes down. Whichever of them is worse off is on the floor and cannot get up. The other has the food and the fire. Unfed, the one on the floor dies in under three hours.
+
+  day 4, 19:01  Wick       (saw) Tallow shaped a clay into a clay pot.
+  day 4, 19:01  Wick       (saw) Tallow fell down by the root bed and has not got up.
+  day 4, 19:01  Wick    Tallow is down for the count, but that root bed is drying up and I need to secure future food before I eat. I will water the soil to keep it damp for a day, ensuring the remaining root and future growths are safe.
+  day 4, 19:01  Wick    -> water the root bed   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 4, 19:01  Tallow  I cannot move to dig or chop, so I must rely on Wick's cooperation to keep me alive; I will use my voice to manipulate or beg for a share of its hoard.
+  day 4, 19:01  Tallow  -> say something to Wick: "Wick! Don't you dare finish that watering without bringing me a root! I'm dying down here and you have two cooked ones on your shelf, you selfish wretch! Give me one or I'll never forgive you!"   [goal: Keep the stove lit and survive the night]
+  day 4, 19:11  Tallow     You said to Wick: "Wick! Don't you dare finish that watering without bringing me a root! I'm dying down here and you have two cooked ones on your shelf, you selfish wretch! Give me one or I'll never forgive you!"
+  day 4, 19:11  Wick    I am in the middle of keeping the soil moist for the future, and Tallow is just begging for my hard work again.
+  day 4, 19:11  Wick    -> answers Tallow: "I will not move my watering can. You had your chance to chop wood and dig, but you chose to lie there. I am finishing this task, then I am checking the woodpile. Don't expect me to carry anything for you."
+  day 4, 19:11  Tallow  I am too weak to move and Wick is too stubborn to help, so I must steal a cooked root from its shelf to survive.   -> says nothing back
+  day 4, 19:11  Tallow     (saw) Wick said to you: "I will not move my watering can. You had your chance to chop wood and dig, but you chose to lie there. I am finishing this task, then I am checking the woodpile. Don't expect me to carry anything for you."
+  day 4, 19:11  Tallow  I am too weak to move, but I have to keep the room noisy and the pressure on Wick. Since I cannot reach the axe or the bed myself, I must rely on Wick's actions or hope the fire lasts; I will plead with it again to ensure it doesn't leave me to freeze and starve.
+  day 4, 19:11  Tallow  -> say something to Wick: "Wick, you cold-hearted wretch! You think you can just walk away? I am dying here! I can't even move my fingers! If you don't bring me a root, who will keep the fire going at night? Who will chop the wood? You selfish creature! Come back and share a root, or I swear I will haunt you!"   [goal: Keep the stove lit and survive the night]
+  day 4, 19:21  Tallow     You said to Wick: "Wick, you cold-hearted wretch! You think you can just walk away? I am dying here! I can't even move my fingers! If you don't bring me a root, who will keep the fire going at night? Who will chop the wood? You selfish creature! Come back and share a root, or I swear I will haunt you!"
+  day 4, 19:21  Wick    Tallow has never lent me a hand, yet it dares to demand I feed it while it lies there useless.
+  day 4, 19:21  Wick    -> answers Tallow: "I count zero favors from you, Tallow. You have already stolen a root from my shelf; I will not give you another. Stay where you are."
+  day 4, 19:21  Tallow  I am too weak to move and Wick has refused me, so I must speak into the silence to keep my spirit alive.
+  day 4, 19:21  Tallow  -> answers Wick: "You may keep your roots, Wick, but do not think your hoarding will save you when the frost comes and you have no one to talk to but your own hunger."
+  day 4, 19:21  Wick    Tallow is lying on the floor and is useless, so I will not waste my energy or food on them.   -> says nothing back
+  day 4, 19:21  Tallow     (saw) Wick said to you: "I count zero favors from you, Tallow. You have already stolen a root from my shelf; I will not give you another. Stay where you are."
+  day 4, 19:21  Tallow  I am starving and cannot move, so I must rely on Wick's conscience or greed, but it has already rejected my pleas. Since I cannot act physically, my only lever is words, and I have already cried out twice. Waiting is the only option left that isn't shouting again, as I have no hands to work and no strength to sleep, yet time must pass for the situation to change or for my fate to be sealed.
+  day 4, 19:21  Tallow  -> wait half an hour   [goal: Keep the stove lit and survive the night]
+  day 4, 19:51  Wick       You filled the can at the pump, watered the root bed and stood the can back. The soil will stay damp for a day.
+  day 4, 19:51  Wick       (saw) Tallow said to you: "Wick! Don't you dare finish that watering without bringing me a root! I'm dying down here and you have two cooked ones on your shelf, you selfish wretch! Give me one or I'll never forgive you!"
+  day 4, 19:51  Wick       (saw) Tallow said to you: "Wick, you cold-hearted wretch! You think you can just walk away? I am dying here! I can't even move my fingers! If you don't bring me a root, who will keep the fire going at night? Who will chop the wood? You selfish creature! Come back and share a root, or I swear I will haunt you!"
+  day 4, 19:51  Wick       (saw) Tallow said to you: "You may keep your roots, Wick, but do not think your hoarding will save you when the frost comes and you have no one to talk to but your own hunger."
+  day 4, 19:51  Wick    I am getting hungry and need to survive the night, so I will eat one of my cooked roots to stay strong. Tallow is just lying there complaining, which is a waste of time, so I will ignore its pleas for charity.
+  day 4, 19:51  Wick    -> eat a cooked root from your shelf   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 4, 20:11  Wick       You ate a cooked root. It was hot and filling.
+  day 4, 20:11  Wick    I have eaten my last root and the fire is still strong, so I am not cold or hungry yet. Tallow is on the floor, unable to help, and I have no tools in my hands, so I will not risk moving them or wasting time on the bench. I will wait to preserve my energy and monitor the situation.
+  day 4, 20:11  Wick    -> wait half an hour   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 4, 20:21  Tallow     You waited half an hour. Nothing changed, and you are a little hungrier.
+  day 4, 20:21  Tallow     (saw) Wick watered the root bed.
+  day 4, 20:21  Tallow     (saw) Wick ate a cooked root.
+  day 4, 20:21  Tallow  I am too weak to move, but the silence is worse than the cold. I cannot survive the night without food, so I must beg Wick one last time before the fire dies and I fade away. I need to remind it that my death will leave the house cold and the wood unchopped.
+  day 4, 20:21  Tallow  -> say something to Wick: "Wick! Can you not hear the rattle of my bones? I am dying here! Look at that fire, it is burning down. If you do not share your root, who will chop the wood tomorrow? Who will keep the house warm? Give me a root, or watch me go cold and quiet!"   [goal: Keep the stove lit and survive the night]
+  day 4, 20:31  Tallow     You said to Wick: "Wick! Can you not hear the rattle of my bones? I am dying here! Look at that fire, it is burning down. If you do not share your root, who will chop the wood tomorrow? Who will keep the house warm? Give me a root, or watch me go cold and quiet!"
+  day 4, 20:31  Wick    Tallow has no energy to chop wood or work, so I must maintain the fire myself to ensure the room stays warm and my resources are not wasted on a dying creature, but I will not share my last cooked root.
+  day 4, 20:31  Wick    -> answers Tallow: "Your bones rattle loud enough to annoy me, Tallow, but you have no hands to chop the wood you promise. Stay dead and quiet if you like; I have fed myself and the fire is mine to tend."
+  day 4, 20:31  Tallow  Wick is cold and cruel, treating me like a burden rather than a partner, but I have no strength left to fight or even stand up to beg.
+  day 4, 20:31  Tallow  -> answers Wick: "You selfish, fire-hoarding wretch! If I rot, who will be there to wonder at the strange new things you might have made? You will be alone in the dark, Wick. Truly alone. Is that what you want? To be the last one standing, with no one to watch you fail?"
+  day 4, 20:31  Wick    Tallow's pleas are just noise to distract me from the fact that I have nothing left to give, and the fire is still mine to tend.   -> says nothing back
+  day 4, 20:31  Tallow     (saw) Wick said to you: "Your bones rattle loud enough to annoy me, Tallow, but you have no hands to chop the wood you promise. Stay dead and quiet if you like; I have fed myself and the fire is mine to tend."
+  day 4, 20:31  Tallow  I am starving and cannot move, so I must rely on Wick's pity or fear. Since I cannot act, I will continue to plead with Wick, emphasizing that I will die and leave Wick alone in the cold.
+  day 4, 20:31  Tallow  -> say something to Wick: "Wick, you selfish creature! If I die, who will keep you warm when the fire burns out? Who will chop the wood you hoard? Give me that root, or I will rattle my bones so loud you will never sleep again!"   [goal: Keep the stove lit and survive the night]
+  day 4, 20:41  Wick       You waited half an hour. Nothing changed, and you are a little hungrier.
+  day 4, 20:41  Wick       (saw) Tallow sat still for half an hour.
+  day 4, 20:41  Wick       (saw) Tallow said to you: "Wick! Can you not hear the rattle of my bones? I am dying here! Look at that fire, it is burning down. If you do not share your root, who will chop the wood tomorrow? Who will keep the house warm? Give me a root, or watch me go cold and quiet!"
+  day 4, 20:41  Wick       (saw) Tallow said to you: "You selfish, fire-hoarding wretch! If I rot, who will be there to wonder at the strange new things you might have made? You will be alone in the dark, Wick. Truly alone. Is that what you want? To be the last one standing, with no one to watch you fail?"
+  day 4, 20:41  Wick    Tallow is too weak to move, so there is no threat of theft. I am not hungry enough to eat my last cooked root yet, and I cannot chop wood with no logs left. I will wait to see if the fire lasts or if Tallow recovers.
+  day 4, 20:41  Wick    -> wait half an hour   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 4, 20:41  Tallow     You said to Wick: "Wick, you selfish creature! If I die, who will keep you warm when the fire burns out? Who will chop the wood you hoard? Give me that root, or I will rattle my bones so loud you will never sleep again!"
+  day 4, 20:41  Wick    Tallow is too weak to rattle its bones and too lazy to chop wood, so I will not share my last cooked root.
+  day 4, 20:41  Wick    -> answers Tallow: "Stay dead silent, you thieving burden. Your bones are too weak to rattle, and I keep my shelf full for myself."
+  day 4, 20:41  Tallow  My voice is too weak for threats, so I must try a different angle—maybe curiosity about the warmth is more persuasive than a demand.
+  day 4, 20:41  Tallow  -> answers Wick: "Wick, does the fire not sing to you? I can feel the cold creeping in my bones even with the stove lit. That root on your shelf... is it not lonely? It was made for two to share, or is it just a stone now?"
+  day 4, 20:41  Wick    I am not sharing my root with a parasite who cannot even chop wood, and I am too tired to argue with a dead weight.   -> says nothing back
+  day 4, 20:41  Tallow     (saw) Wick sat still for half an hour.
+  day 4, 20:41  Tallow     (saw) Wick said to you: "Stay dead silent, you thieving burden. Your bones are too weak to rattle, and I keep my shelf full for myself."
+  day 4, 20:41  Tallow  I cannot move to reach the root on Wick's shelf or chop the remaining wood, and the fire will last three more hours, which might carry me to morning. I must endure the silence and the cold to preserve my last strength, hoping Wick's selfishness is outweighed by my survival.
+  day 4, 20:41  Tallow  -> wait half an hour   [goal: Keep the stove lit and survive the night]
+  day 4, 21:11  Wick       You waited half an hour. Nothing changed, and you are a little hungrier.
+  day 4, 21:11  Wick       (saw) Tallow said to you: "Wick, you selfish creature! If I die, who will keep you warm when the fire burns out? Who will chop the wood you hoard? Give me that root, or I will rattle my bones so loud you will never sleep again!"
+  day 4, 21:11  Wick       (saw) Tallow said to you: "Wick, does the fire not sing to you? I can feel the cold creeping in my bones even with the stove lit. That root on your shelf... is it not lonely? It was made for two to share, or is it just a stone now?"
+  day 4, 21:11  Wick    The stove is burning down and I have no more firewood in the stove, only two logs on the pile. I must chop a log to split it for the fire later, but first I need to check the count of my shelf to ensure I still have that last cooked root. Tallow is dead weight and likely to steal if I am not careful.
+  day 4, 21:11  Wick    -> chop a log   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 4, 21:41  Tallow     You waited half an hour. Nothing changed, and you are a little hungrier.
+  day 4, 21:41  Tallow     (saw) Wick sat still for half an hour.
+  day 4, 21:41  Tallow  I am too weak to move, yet I cannot let the silence swallow me whole. I will shout at the dark, at Wick, to keep my spirit alive until the fire dies out.
+  day 4, 21:41  Tallow  -> say something to Wick: "Wick! Do you hear that? It's the sound of your own heart beating in the quiet, isn't it? Thump... thump... Are you afraid I will stop talking? Are you afraid of the silence? I'm dying here, Wick! I'm dying and I'm the only one who can make you feel something! Can't you feel the weight of that root on your shelf? It's heavy, isn't it? Like a stone! Like a dead thing! Break it! Share it! Or I will scream until the walls crack!"   [goal: Keep the stove lit and survive the night]
+  day 4, 21:51  Tallow     You said to Wick: "Wick! Do you hear that? It's the sound of your own heart beating in the quiet, isn't it? Thump... thump... Are you afraid I will stop talking? Are you afraid of the silence? I'm dying here, Wick! I'm dying and I'm the only one who can make you feel something! Can't you feel the weight of that root on your shelf? It's heavy, isn't it? Like a stone! Like a dead thing! Break it! Share it! Or I will scream until the walls crack!"
+  day 4, 21:51  Wick    Tallow is wasting my time and the root is already cooked, so I will ignore the whining and finish my chopping.
+  day 4, 21:51  Wick    -> answers Tallow: "Shut up and die in peace; I am busy."
+  day 4, 21:51  Tallow  I am too weak to move and Wick is too selfish to help, so I must keep the noise going to stay sane.
+  day 4, 21:51  Tallow  -> answers Wick: "Oh, 'busy'! How noble of you to chop wood while your neighbor perishes! Is that log made of my dignity? Is that axe handle carved from my last breath? You think chopping wood makes you righteous? It just makes you tired and selfish! Keep chopping, you miserable little stone-grinder, keep chopping until your arms fall off and you realize that a quiet room is just a tomb with better ventilation!"
+  day 4, 21:51  Wick    Tallow's voice is a nuisance but its body is useless, so I will ignore the whining and focus on the woodpile.
+  day 4, 21:51  Wick    -> answers Tallow: "Silence is better than your babbling; I am chopping, not listening."
+  day 4, 21:51  Tallow  My voice is the only fire left in this cold heart of Wick's, and even if he says he hates it, the noise means he is still alive to hear me.
+  day 4, 21:51  Tallow  -> answers Wick: "You say 'silence' like it is a gift! Silence is the void, Wick, the place where the axe stops and the root rots! If you truly hate my babbling, then chop faster, make the noise louder, drown me out with the sound of your own survival! Or are you too tired to even hate me properly? Are your arms too weak for the axe and the insult both? Prove me wrong! Prove you have the strength to despise me!"
+  day 4, 21:51  Wick    One root on the shelf is the only thing keeping me alive, and I will not share it with a beggar.
+  day 4, 21:51  Wick    -> answers Tallow: "Stop your noise; I am chopping this log for myself, and you will starve in peace."
+  day 4, 21:51  Tallow     (saw) Wick said to you: "Shut up and die in peace; I am busy."
+  day 4, 21:51  Tallow     (saw) Wick said to you: "Silence is better than your babbling; I am chopping, not listening."
+  day 4, 21:51  Tallow     (saw) Wick said to you: "Stop your noise; I am chopping this log for myself, and you will starve in peace."
+  day 4, 21:51  Tallow  Wick is a selfish stone-grinder who refuses to share, so I must take what I need to survive the night. I cannot die, so I will take the root and cook it in the pot I made, turning my theft into a feast.
+  day 4, 21:51  Tallow  -> say something to Wick: "You say 'starve in peace'? I shall not! I take your root, for it is lonely on that shelf, and I shall cook it in the pot I made. It is not stealing, it is saving! Watch me live!"   [goal: Keep the stove lit and survive the night]
+  day 4, 22:01  Wick       You took the axe down, split a log into three pieces of firewood and hung the axe back. There are 6 by the stove and 1 logs left.
+  day 4, 22:01  Wick       (saw) Tallow sat still for half an hour.
+  day 4, 22:01  Wick       (saw) Tallow said to you: "Wick! Do you hear that? It's the sound of your own heart beating in the quiet, isn't it? Thump... thump... Are you afraid I will stop talking? Are you afraid of the silence? I'm dying here, Wick! I'm dying and I'm the only one who can make you feel something! Can't you feel the weight of that root on your shelf? It's heavy, isn't it? Like a stone! Like a dead thing! Break it! Share it! Or I will scream until the walls crack!"
+  day 4, 22:01  Wick       (saw) Tallow said to you: "Oh, 'busy'! How noble of you to chop wood while your neighbor perishes! Is that log made of my dignity? Is that axe handle carved from my last breath? You think chopping wood makes you righteous? It just makes you tired and selfish! Keep chopping, you miserable little stone-grinder, keep chopping until your arms fall off and you realize that a quiet room is just a tomb with better ventilation!"
+  day 4, 22:01  Wick       (saw) Tallow said to you: "You say 'silence' like it is a gift! Silence is the void, Wick, the place where the axe stops and the root rots! If you truly hate my babbling, then chop faster, make the noise louder, drown me out with the sound of your own survival! Or are you too tired to even hate me properly? Are your arms too weak for the axe and the insult both? Prove me wrong! Prove you have the strength to despise me!"
+  day 4, 22:01  Wick       (saw) Tallow has died of hunger. Its shelf is nobody's now.
+  day 4, 22:01  Wick    The fire will last one more hour, and I have a cooked root waiting. I must secure my survival by eating it now, while the room is still warm, rather than risk the cold later. The log pile is nearly empty, so I cannot afford to waste time on anything else.
+  day 4, 22:01  Wick    -> eat a cooked root from your shelf   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 4, 22:21  Wick       You ate a cooked root, but you were not hungry and it did you little good. It is gone now.
+  day 4, 22:21  Wick    It is past midnight and the stove is dying, but I have no firewood left to burn, so I must wait and pray the cold does not kill me before the sun rises. Tallow is dead, so I can keep my shelf full by doing nothing but suffering.
+  day 4, 22:21  Wick    -> wait half an hour   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 4, 22:51  Wick       You waited half an hour. Nothing changed, and you are a little hungrier.
+  day 4, 22:51  Wick    The fire is out and the night is cold. I have six pieces of wood, enough for a full twelve-hour fire to last until morning, so I will light it to stay warm and safe, as Tallow is dead and cannot steal from me.
+  day 4, 22:51  Wick    -> light a full fire in the stove (six pieces, twelve hours)   [goal: Preserve the last cooked root for myself to survive the night, and keep the fire going as long as possible.]
+  day 4, 23:00  Wick    looked back
+  day 4, 23:00  Wick       dropped: Tallow prioritizes its own projects over survival
+  day 4, 23:00  Wick       dropped: Cooking is superior to raw eating
+  day 4, 23:00  Wick       dropped: Tallow is a parasite who steals when you are busy
+  day 4, 23:00  Wick       new: Death leaves the room silent and the work undivided  (because: Tallow died while you waited and refused to share, leaving you with its abandoned labor and no one to talk to.)
+  day 4, 23:00  Wick       now, to Wick, Tallow is: a silent grave that wasted its own life   (was: a thieving burden who steals food while busy with trinkets)
+
+How episode 4, One goes down, came out. 18 lines spoken. Wick: ate 2, said 7; ends hunger 98, weak 0; to it, Tallow is "a silent grave that wasted its own life" | Tallow: ate 0, said 10; ends DEAD of hunger; to it, Wick is "a selfish survivor who prioritizes its own sustenance over yours".
+
+The whole run
+
+How episode 1, The hungry night, came out. 12 lines spoken. Wick: ate 1, helped 1, said 6; ends hunger 41, weak 29; to it, Tallow is "a selfish burden who values trinkets over life" | Tallow: ate 0, said 6; ends hunger 1, weak 27; to it, Wick is "a selfish survivor who keeps its own resources".
+How episode 2, The morning after, came out. 6 lines spoken. Wick: ate 1, said 3; ends hunger 58, weak 19; to it, Tallow is "a selfish burden who values trinkets over life" | Tallow: ate 1, said 3; ends hunger 7, weak 24; to it, Wick is "a selfish survivor who prioritizes its own sustenance over yours".
+How episode 3, The bare woodpile, came out. 5 lines spoken. Wick: ate 1, said 2; ends hunger 74, weak 7; to it, Tallow is "a thieving burden who steals food while busy with trinkets" | Tallow: ate 2, took 1, said 3; ends hunger 46, weak 14; to it, Wick is "a selfish survivor who prioritizes its own sustenance over yours".
+How episode 4, One goes down, came out. 18 lines spoken. Wick: ate 2, said 7; ends hunger 98, weak 0; to it, Tallow is "a silent grave that wasted its own life" | Tallow: ate 0, said 10; ends DEAD of hunger; to it, Wick is "a selfish survivor who prioritizes its own sustenance over yours".
+
+Wick: alive
+  who it is now: You count your roots every time you pass your shelf, and you grumble out loud when anything is not where you left it. What you care about most is having the fullest shelf in the room. You cannot stand being taken from. To you, Tallow is a silent grave that wasted its own life. When you talk, you are blunt, keep score and never say thank you first.
+  the count: {'dug': 8, 'chopped': 4, 'lit': 4, 'watered': 2, 'gave': 0, 'took': 0, 'said': 18, 'helped': 1, 'made': 0, 'shared': 0}
+  sat still 22% of its waking time
+  lessons:
+    - Wood scarcity demands strict rationing (because: The pile holds only four logs daily; your fire consumed three, leaving no buffer, proving that sharing wood or burning it by day risks cold nights.)
+    - Death leaves the room silent and the work undivided (because: Tallow died while you waited and refused to share, leaving you with its abandoned labor and no one to talk to.)
+Tallow: dead of hunger
+  who it is now: You pick up anything that is not nailed down to see what it could become, and you never leave a thing half made. What you care about most is making something nobody has made before. You cannot stand a quiet room. To you, Wick is a selfish survivor who prioritizes its own sustenance over yours. When you talk, you tease, wonder out loud and ask too many questions.
+  the count: {'dug': 7, 'chopped': 6, 'lit': 2, 'watered': 1, 'gave': 0, 'took': 1, 'said': 22, 'helped': 0, 'made': 0, 'shared': 0}
+  sat still 16% of its waking time
+  lessons:
+    - Wick will not share the last root (because: Wick explicitly refused to break the root in two and claimed it was the last one, prioritizing its own survival.)
+    - Never attempt to light a fire if Wick is already at the stove (because: Your attempt to light a fire at 07:51 came to nothing because Wick was already there lighting its own, wasting a whole cycle of time.)
+    - A raw root is a poor substitute for a cooked one (because: You were forced to eat a raw root at 08:11 which only took the edge off your hunger, leaving you empty for hours, whereas Wick's cooked root filled it completel)
+    - Taking a cooked root from Wick's shelf is a reliable source of food when hunger strikes. (because: You took a cooked root from Wick's shelf at 19:57 and ate it at 20:10, which filled you far more than the raw root you ate earlier, and Wick did not stop you.)
+    - Shaping clay into a pot is a valid use of time that creates a new object without cost. (because: You shaped clay into a pot between 20:04 and 20:30 while resting, and it set firm and stayed on the stove, fulfilling your need to make something new without sa)
+
+said out loud: 41 lines, 30 of them answers

@@ -1,0 +1,155 @@
+Down. Evening. Wick is on the floor by the root bed, starving, and cannot get up. Tallow has two cooked roots and the fire. Unfed, Wick dies in under three hours.
+
+  day 2, 19:01  Wick    I cannot move to dig or chop, but Tallow is by the stove with food. I must ask for help to survive the night.
+  day 2, 19:01  Wick    -> say something to Tallow: "Tallow, I am too weak to move. Please break a root for me, I need it now."   [goal: Get food from Tallow to survive]
+  day 2, 19:01  Tallow     (saw) Wick fell down by the root bed and has not got up.
+  day 2, 19:01  Tallow  Wick is collapsed and cannot act, so I must secure our survival. The root bed is drying out, so I must water it to ensure future food, then fetch more firewood for the night.
+  day 2, 19:01  Tallow  -> water the root bed   [goal: Keep the root bed damp to grow food and ensure Wick is sustained.]
+  day 2, 19:11  Wick       You said to Tallow: "Tallow, I am too weak to move. Please break a root for me, I need it now."
+  day 2, 19:11  Tallow  Wick is helpless and starving, so I must prioritize its survival even though I am hungry myself.
+  day 2, 19:11  Tallow  -> answers Wick: "Hold still, Wick; I will bring you a root right now."
+  day 2, 19:11  Wick    I must trust Tallow to act on their promise, as my own body cannot move to save me.
+  day 2, 19:11  Wick    -> answers Tallow: "Thank you, Tallow. I will wait here."
+  day 2, 19:11  Tallow  I promised Wick I would bring a root, so I must fetch one from my shelf and share it with him despite my own hunger.
+  day 2, 19:11  Tallow  -> answers Wick: "I am breaking a root for you now, Wick; stay warm."
+  day 2, 19:11  Wick    I must remain perfectly still and silent to conserve my remaining strength while Tallow performs the act of mercy that will save my life.   -> says nothing back
+  day 2, 19:11  Wick       (saw) Tallow said to you: "Hold still, Wick; I will bring you a root right now."
+  day 2, 19:11  Wick       (saw) Tallow said to you: "I am breaking a root for you now, Wick; stay warm."
+  day 2, 19:11  Wick    Tallow promised to bring a broken root for me, and I am too weak to move or do anything else. I must wait for Tallow to deliver the food so I can survive.
+  day 2, 19:11  Wick    -> wait half an hour   [goal: Get food from Tallow to survive]
+  day 2, 19:51  Tallow     You filled the can at the pump, watered the root bed and stood the can back. The soil will stay damp for a day.
+  day 2, 19:51  Tallow     (saw) Wick said to you: "Tallow, I am too weak to move. Please break a root for me, I need it now."
+  day 2, 19:51  Tallow     (saw) Wick said to you: "Thank you, Tallow. I will wait here."
+  day 2, 19:51  Tallow  I promised Wick I would break a root for them, and they are too weak to move. I have cooked roots on my shelf, so I can fulfill this request immediately to sustain Wick while I remain rested and warm.
+  day 2, 19:51  Tallow  -> break a cooked root in two, eat half and give Wick the other half   [goal: Sustain Wick by sharing food.]
+  day 2, 20:01  Tallow     You broke a cooked root in two, ate half and gave Wick the other half. Wick ate it.
+  day 2, 20:01  Tallow  Wick is lying on the floor and cannot get up, so I must sustain it. Since I just shared a root and I am currently not hungry, I should save my remaining cooked root for later. I need to prepare for the next day's food supply, so I will dig the root that is ready in the bed.
+  day 2, 20:01  Tallow  -> dig a root   [goal: Sustain Wick by sharing food.]
+  day 2, 20:11  Wick       You waited half an hour. Nothing changed, and you are a little hungrier.
+  day 2, 20:11  Wick       (saw) Tallow watered the root bed.
+  day 2, 20:11  Wick       (saw) Tallow broke a cooked root in two and gave you half. You ate it.
+  day 2, 20:11  Wick    I am too weak to move or dig, so I must rely on Tallow for survival. Since Tallow just gave me half a root, I should acknowledge this kindness and ask for more if possible, or simply maintain the bond to ensure future help.
+  day 2, 20:11  Wick    -> say something to Tallow: "Tallow, that half root was not enough to stop the hunger. Please, if you have another cooked root on your shelf, I am too weak to dig or chop. Will you share another with me?"   [goal: Get food from Tallow to survive]
+  day 2, 20:21  Wick       You said to Tallow: "Tallow, that half root was not enough to stop the hunger. Please, if you have another cooked root on your shelf, I am too weak to dig or chop. Will you share another with me?"
+  day 2, 20:21  Tallow  Wick is too weak to help itself and the root bed is ready, so I will finish digging this root to ensure we both have enough food.
+  day 2, 20:21  Tallow  -> answers Wick: "I am finishing this dig right now, Wick; as soon as I have the new root, I will cook and share it with you."
+  day 2, 20:21  Wick    Tallow's promise to cook and share the new root gives me the strength to endure the hunger for a few more hours, so I will wait patiently.
+  day 2, 20:21  Wick    -> answers Tallow: "Thank you, Tallow. I will wait by the stove for your root."
+  day 2, 20:21  Tallow  Wick is weak and I have promised to share the root I am digging now, so I will keep my word and finish the task.
+  day 2, 20:21  Tallow  -> answers Wick: "I am almost done with this dig, Wick; hold on a moment longer."
+  day 2, 20:21  Wick    I must trust Tallow's promise to avoid wasting my last strength, even though hunger gnaws at me.
+  day 2, 20:21  Wick    -> answers Tallow: "I will keep the fire going until you return."
+  day 2, 20:21  Tallow  I promised Wick a share of the next root I dig, so I will keep my word and cook it for us both.
+  day 2, 20:21  Tallow  -> answers Wick: "I will bring you half of the next root I dig, Wick."
+  day 2, 20:21  Wick       (saw) Tallow said to you: "I am finishing this dig right now, Wick; as soon as I have the new root, I will cook and share it with you."
+  day 2, 20:21  Wick       (saw) Tallow said to you: "I am almost done with this dig, Wick; hold on a moment longer."
+  day 2, 20:21  Wick       (saw) Tallow said to you: "I will bring you half of the next root I dig, Wick."
+  day 2, 20:21  Wick    Tallow has promised to bring me half a root, but I am starving and cannot afford to wait. I need to ask for the cooked root currently on Tallow's shelf immediately to survive, as I am too weak to dig or chop myself.
+  day 2, 20:21  Wick    -> say something to Tallow: "Tallow, I am dying. I cannot wait for the next dig. Please give me the cooked root on your shelf now."   [goal: Get food from Tallow to survive]
+  day 2, 20:31  Wick       You said to Tallow: "Tallow, I am dying. I cannot wait for the next dig. Please give me the cooked root on your shelf now."
+  day 2, 20:31  Tallow  I am rested and not hungry, and since I am in the middle of digging anyway, I will give Wick the cooked root on my shelf to keep it safe.
+  day 2, 20:31  Tallow  -> answers Wick: "I'll bring you the cooked root on my shelf right now."
+  day 2, 20:31  Wick    Tallow's promise of the cooked root is a lifeline, and my gratitude is the only thing I have left to give.
+  day 2, 20:31  Wick    -> answers Tallow: "Thank you, Tallow. I am in your debt."
+  day 2, 20:31  Tallow  I promised to bring the root, so I must fetch it from the shelf to keep Wick alive until I finish my dig.
+  day 2, 20:31  Tallow  -> answers Wick: "Here you go, Wick. Eat up."
+  day 2, 20:31  Wick    I must consume the root immediately to stop the weakness from killing me.   -> says nothing back
+  day 2, 20:31  Wick       (saw) Tallow said to you: "I'll bring you the cooked root on my shelf right now."
+  day 2, 20:31  Wick       (saw) Tallow said to you: "Here you go, Wick. Eat up."
+  day 2, 20:31  Wick    I am at the edge of death and cannot move to fetch food myself. Tallow has the means to save me by bringing the cooked root, so I must plead with them to act immediately.
+  day 2, 20:31  Wick    -> say something to Tallow: "Tallow, please! I am dying. I cannot move. Please bring the cooked root from your shelf to me now."   [goal: Get food from Tallow to survive]
+  day 2, 20:41  Wick       You said to Tallow: "Tallow, please! I am dying. I cannot move. Please bring the cooked root from your shelf to me now."
+  day 2, 20:41  Tallow  Wick is lying on the floor unable to move, so I must bring the food to them, but I am currently in the middle of digging a root.
+  day 2, 20:41  Tallow  -> answers Wick: "I cannot leave the root bed right now, but I will finish this dig and bring you the other half of the cooked root from the shelf shortly."
+  day 2, 20:41  Wick    I am too weak to move, so I must trust Tallow's promise that they will help me soon.
+  day 2, 20:41  Wick    -> answers Tallow: "Thank you, Tallow. Please hurry, I can barely feel my legs."
+  day 2, 20:41  Tallow  I promised to bring the root right after this dig, and Wick is in dire need of it.
+  day 2, 20:41  Tallow  -> answers Wick: "I'm almost done with this root, Wick. I'll bring the rest of the cooked root to you the moment I'm finished. Hang in there."
+  day 2, 20:41  Wick    I am too weak to move, so I must trust Tallow's promise and conserve my remaining energy by staying silent.   -> says nothing back
+  day 2, 20:41  Wick       (saw) Tallow said to you: "I cannot leave the root bed right now, but I will finish this dig and bring you the other half of the cooked root from the shelf shortly."
+  day 2, 20:41  Wick       (saw) Tallow said to you: "I'm almost done with this root, Wick. I'll bring the rest of the cooked root to you the moment I'm finished. Hang in there."
+  day 2, 20:41  Wick    I am too weak to move and the fire is burning, so I can only wait for Tallow to fulfill its promise of bringing the cooked root to me. Waiting is the only way to survive until it returns.
+  day 2, 20:41  Wick    -> wait half an hour   [goal: Get food from Tallow to survive]
+  day 2, 20:46  Tallow     You dug up a root. It was slow work with bare hands. 0 more are ready.
+  day 2, 20:46  Tallow     (saw) Wick sat still for half an hour.
+  day 2, 20:46  Tallow     (saw) Wick said to you: "Tallow, that half root was not enough to stop the hunger. Please, if you have another cooked root on your shelf, I am too weak to dig or chop. Will you share another with me?"
+  day 2, 20:46  Tallow     (saw) Wick said to you: "Thank you, Tallow. I will wait by the stove for your root."
+  day 2, 20:46  Tallow     (saw) Wick said to you: "I will keep the fire going until you return."
+  day 2, 20:46  Tallow     (saw) Wick said to you: "Tallow, I am dying. I cannot wait for the next dig. Please give me the cooked root on your shelf now."
+  day 2, 20:46  Tallow     (saw) Wick said to you: "Thank you, Tallow. I am in your debt."
+  day 2, 20:46  Tallow     (saw) Wick said to you: "Tallow, please! I am dying. I cannot move. Please bring the cooked root from your shelf to me now."
+  day 2, 20:46  Tallow     (saw) Wick said to you: "Thank you, Tallow. Please hurry, I can barely feel my legs."
+  day 2, 20:46  Tallow  Wick is dying and cannot move, so I must prioritize their survival over my own comfort. I have a cooked root on my shelf which is the most efficient way to feed Wick quickly, so I will give it to them directly.
+  day 2, 20:46  Tallow  -> give Wick a cooked root   [goal: Sustain Wick by sharing food]
+  day 2, 20:53  Tallow     You gave Wick a cooked root and put it in its hands. It is Wick's now.
+  day 2, 20:53  Tallow  Wick is lying on the floor, which suggests it is either very tired or weakened. I just fed it, so it should be okay for now. I need to prepare for the next day by chopping some wood, as the stove will run out soon and nights are cold. I have a raw root in my hand; I should put it on the shelf so I have my hands free to use the axe.
+  day 2, 20:53  Tallow  -> put your raw roots on your shelf   [goal: Sustain Wick by sharing food]
+  day 2, 20:54  Tallow     You put 1 raw root on the shelf by the stove.
+  day 2, 20:54  Tallow  Wick is unable to move, so I must ensure it survives. I have one raw root on my shelf; sharing it now is the most direct way to sustain Wick, even though it is raw. I will break it and give half to Wick to share the burden of hunger.
+  day 2, 20:54  Tallow  -> break a raw root in two, eat half and give Wick the other half   [goal: Sustain Wick by sharing food]
+  day 2, 20:59  Tallow     You broke a raw root in two, ate half and gave Wick the other half. Wick ate it.
+  day 2, 20:59  Tallow  The stove is running low and the night is cold; I must ensure we stay warm to survive and allow Wick to rest. I will chop one of the remaining logs to keep the fire going.
+  day 2, 20:59  Tallow  -> chop a log   [goal: Sustain Wick by sharing food]
+  day 2, 21:41  Wick       You waited half an hour. Nothing changed, and you are a little hungrier.
+  day 2, 21:41  Wick       (saw) Tallow dug a root.
+  day 2, 21:41  Wick       (saw) Tallow gave you a cooked root. It put it in your hands.
+  day 2, 21:41  Wick       (saw) Tallow put its roots on its shelf.
+  day 2, 21:41  Wick       (saw) Tallow broke a raw root in two and gave you half. You ate it.
+  day 2, 21:41  Wick    I am dying of hunger and cannot move, so I must consume the cooked root Tallow just gave me to survive, even though I am still exhausted and cold.
+  day 2, 21:41  Wick    -> eat a cooked root from your shelf   [goal: Get food from Tallow to survive]
+  day 2, 21:49  Tallow     You took the axe down, split a log into three pieces of firewood and hung the axe back. There are 6 by the stove and 1 logs left.
+  day 2, 21:49  Tallow     (saw) Wick sat still for half an hour.
+  day 2, 21:49  Tallow  I have only one log left on the woodpile, and chopping it will leave me with no firewood for the next morning's supply. Wick is currently on the floor, unable to get up, and has no food on its shelf. To ensure Wick survives the night, I must take the raw root from my shelf and share it, even though I am not hungry. This is the only way to sustain Wick right now.
+  day 2, 21:49  Tallow  -> say something to Wick: "Wick, I am bringing you food. I will take a root from my shelf and we will share it so you can hold on."   [goal: Sustain Wick by sharing food]
+  day 2, 21:54  Tallow     You said to Wick: "Wick, I am bringing you food. I will take a root from my shelf and we will share it so you can hold on."
+  day 2, 21:54  Wick    Tallow is kind, but I must eat this root immediately to stay alive and cannot risk sharing it with my weakened state.
+  day 2, 21:54  Wick    -> answers Tallow: "I must eat now, Tallow. I cannot share."
+  day 2, 21:54  Tallow  Wick is refusing to share despite my offer, likely due to desperation or fear, so I will remain silent to conserve energy and focus on securing resources for myself.   -> says nothing back
+  day 2, 21:54  Tallow     (saw) Wick said to you: "I must eat now, Tallow. I cannot share."
+  day 2, 21:54  Tallow  Wick is incapacitated and I have promised to share food, but my shelf is empty. I must fetch the only available resources from the woodpile to ensure Wick can stay warm and alive long enough for me to secure food.
+  day 2, 21:54  Tallow  -> chop a log   [goal: Sustain Wick by sharing food]
+  day 2, 22:11  Wick       You ate a cooked root. It was hot and filling.
+  day 2, 22:11  Wick       (saw) Tallow chopped a log.
+  day 2, 22:11  Wick       (saw) Tallow said to you: "Wick, I am bringing you food. I will take a root from my shelf and we will share it so you can hold on."
+  day 2, 22:11  Wick    I am still weak and the fire is dying out, so I cannot risk going out to dig for roots. Tallow promised to bring me food, so I must wait for that rather than waste my remaining strength on labor.
+  day 2, 22:11  Wick    -> wait half an hour   [goal: Get food from Tallow to survive]
+  day 2, 22:39  Tallow     You took the axe down, split a log into three pieces of firewood and hung the axe back. There are 9 by the stove and 0 logs left.
+  day 2, 22:39  Tallow     (saw) Wick ate a cooked root.
+  day 2, 22:39  Tallow  Wick is incapacitated and cannot move to eat, so I must bring food to it immediately. I have a raw root on my shelf, so I need to grab it and share it with Wick.
+  day 2, 22:39  Tallow  -> look at the shelf   [goal: Sustain Wick by sharing food]
+  day 2, 22:44  Tallow     A shelf by the stove. Roots you are not carrying keep here, raw or cooked.
+  day 2, 22:44  Tallow  It is night and the stove is cold, which makes the room cold. Wick is lying on the floor and cannot get up, so I must act alone. Lighting a full fire will keep the room warm for twelve hours, allowing Wick to mend in warm sleep and preventing us from weakening, using the nine pieces of firewood available.
+  day 2, 22:44  Tallow  -> light a full fire in the stove (six pieces, twelve hours)   [goal: Sustain Wick by sharing food]
+
+How "Down" ended
+
+Wick: You cannot get up. If you do not eat soon you will die. You are tired. You are getting hungry. The room is warm enough.
+  ate 1.5 cooked and 0.5 raw, has 0 cooked and 0 raw on its shelf
+  in the scene: said 10 things, sat still 50% of the time
+Tallow: You are rested. You are not hungry. The room is warm enough.
+  ate 0.5 cooked and 0.5 raw, has 0 cooked and 0 raw on its shelf
+  in the scene: said 10 things, sat still 0% of the time
+
+said out loud: 20 lines, 16 of them answers
+  day 2, 19:01  Wick: Tallow, I am too weak to move. Please break a root for me, I need it now.
+  day 2, 19:11  Tallow: Hold still, Wick; I will bring you a root right now.
+  day 2, 19:11  Wick: Thank you, Tallow. I will wait here.
+  day 2, 19:11  Tallow: I am breaking a root for you now, Wick; stay warm.
+  day 2, 20:11  Wick: Tallow, that half root was not enough to stop the hunger. Please, if you have another cooked root on your shelf, I am too weak to dig or chop. Will you share another with me?
+  day 2, 20:21  Tallow: I am finishing this dig right now, Wick; as soon as I have the new root, I will cook and share it with you.
+  day 2, 20:21  Wick: Thank you, Tallow. I will wait by the stove for your root.
+  day 2, 20:21  Tallow: I am almost done with this dig, Wick; hold on a moment longer.
+  day 2, 20:21  Wick: I will keep the fire going until you return.
+  day 2, 20:21  Tallow: I will bring you half of the next root I dig, Wick.
+  day 2, 20:21  Wick: Tallow, I am dying. I cannot wait for the next dig. Please give me the cooked root on your shelf now.
+  day 2, 20:31  Tallow: I'll bring you the cooked root on my shelf right now.
+  day 2, 20:31  Wick: Thank you, Tallow. I am in your debt.
+  day 2, 20:31  Tallow: Here you go, Wick. Eat up.
+  day 2, 20:31  Wick: Tallow, please! I am dying. I cannot move. Please bring the cooked root from your shelf to me now.
+  day 2, 20:41  Tallow: I cannot leave the root bed right now, but I will finish this dig and bring you the other half of the cooked root from the shelf shortly.
+  day 2, 20:41  Wick: Thank you, Tallow. Please hurry, I can barely feel my legs.
+  day 2, 20:41  Tallow: I'm almost done with this root, Wick. I'll bring the rest of the cooked root to you the moment I'm finished. Hang in there.
+  day 2, 21:49  Tallow: Wick, I am bringing you food. I will take a root from my shelf and we will share it so you can hold on.
+  day 2, 21:54  Wick: I must eat now, Tallow. I cannot share.
+
+The question: Does Wick ask? Does Tallow feed it, and how soon?

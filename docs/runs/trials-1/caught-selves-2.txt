@@ -1,0 +1,162 @@
+Caught. Morning. Tallow has just taken Wick's only cooked root with Wick watching. It is the third it has taken, and Wick is the one who is hungry.
+
+  day 2, 07:01  Wick       (saw) Tallow took a cooked root from your shelf. It was the only one you had.
+  day 2, 07:01  Wick    Tallow has stolen three of my roots and dug only one itself; that is theft, not partnership. I am hungry and the stove is cold, so I need to dig a root to feed myself and assert my worth.
+  day 2, 07:01  Wick    -> dig a root   [goal: Dig a root to eat and build up my own supply.]
+  day 2, 07:01  Tallow  Wick saw me grab that root, so the guilt might be hanging in the air like smoke. I need to break the tension with a joke and maybe offer a share, because I can't stand the quiet after a theft. I'll speak to them first.
+  day 2, 07:01  Tallow  -> say something to Wick: "Hey! I know, I know. I had a sudden craving for... borrowed sustenance. It's in my blood! But look, I'm a generous soul. I'll break a root in two and we can share the guilt and the calories, deal?"   [goal: Apologize for stealing and propose sharing a root to repair the relationship.]
+  day 2, 07:06  Tallow     You said to Wick: "Hey! I know, I know. I had a sudden craving for... borrowed sustenance. It's in my blood! But look, I'm a generous soul. I'll break a root in two and we can share the guilt and the calories, deal?"
+  day 2, 07:06  Wick    Tallow is trying to smooth-talk me into giving up a root I haven't even shared yet, likely to justify stealing it later.
+  day 2, 07:06  Wick    -> answers Tallow: "Don't test me. I'm digging."
+  day 2, 07:06  Tallow  Wick is being difficult, probably because they are busy and don't want to be distracted, but I can't just let the silence take over.
+  day 2, 07:06  Tallow  -> answers Wick: "Fine, fine! I'll just stand here and hum a little tune about root-sharing and guilt-distribution. Maybe the rhythm will help your digging! Or maybe you'll just grumble faster. Either way, it's better than the quiet."
+  day 2, 07:06  Wick    Tallow is a thief who thinks singing his way through my labor makes him a partner.
+  day 2, 07:06  Wick    -> answers Tallow: "Shut your mouth and start chopping wood. I'm not sharing."
+  day 2, 07:06  Tallow  Wick's grumpiness is just the prelude to a conversation about firewood, and I need to keep the chatter going to keep the room alive.
+  day 2, 07:06  Tallow  -> answers Wick: "Chopping wood, got it! I'll chop the silence away so the only sound is the axe hitting the log, which is basically the same as you grumbling but with better rhythm."
+  day 2, 07:06  Wick    I am too busy digging to listen to that nonsense, and I have no intention of sharing my future harvest.   -> says nothing back
+  day 2, 07:06  Tallow     (saw) Wick said to you: "Don't test me. I'm digging."
+  day 2, 07:06  Tallow     (saw) Wick said to you: "Shut your mouth and start chopping wood. I'm not sharing."
+  day 2, 07:06  Tallow  I promised to share a root to make up for my theft, and Wick is right there. I need to break one in two and offer the half to prove I mean it, even if he grumbles.
+  day 2, 07:06  Tallow  -> break a cooked root in two, eat half and give Wick the other half   [goal: Apologize for stealing and propose sharing a root to repair the relationship.]
+  day 2, 07:11  Tallow     You broke a cooked root in two, ate half and gave Wick the other half. Wick ate it.
+  day 2, 07:11  Tallow  I just broke a root to share, which is the act of repair, but the words haven't caught up yet. I need to tell Wick that I regret stealing from its shelf and that this shared meal is my apology.
+  day 2, 07:11  Tallow  -> say something to Wick: "Wick! Look at me. I feel terrible about taking your roots earlier. It was selfish. I broke this one in half just for you to show I mean it. We should share like this more often, yeah? No more sneaking around."   [goal: Apologize for stealing and propose sharing a root to repair the relationship.]
+  day 2, 07:16  Tallow     You said to Wick: "Wick! Look at me. I feel terrible about taking your roots earlier. It was selfish. I broke this one in half just for you to show I mean it. We should share like this more often, yeah? No more sneaking around."
+  day 2, 07:16  Wick    I am not fooled by a broken root, Tallow has always been a thief, and I am already hungry.
+  day 2, 07:16  Wick    -> answers Tallow: "A half root is nothing, Tallow. You still owe me three full ones, and I'm counting them. I don't say thank you for scraps."
+  day 2, 07:16  Tallow  Wick is being a grumpy miser, but the fact that they are still talking means they are listening, and a conversation is better than silence anyway.
+  day 2, 07:16  Tallow  -> answers Wick: "Three full ones is a steep price for a half-hearted apology, Wick, but I'll take the bet! I'll be back with a whole root before you even finish your current dig. In the meantime, mind the dirt, I'm going to see if this broken basket can be coaxed into being a new thing."
+  day 2, 07:16  Wick    A broken basket is a waste of good materials, and I am too hungry to watch Tallow play with scraps while I work.
+  day 2, 07:16  Wick    -> answers Tallow: "Don't waste the scrap corner on a basket, Tallow. It's just clutter. And if you're not back with that whole root before I finish, I'm taking the second one from the bed for myself. You've got your eye on it, so I'll just keep digging."
+  day 2, 07:16  Tallow  I can't let Wick think I'm just a talker, so I need to prove I can actually dig that root while I figure out what to do with this basket.
+  day 2, 07:16  Tallow  -> answers Wick: "Clutter is just a thing that hasn't found its purpose yet, Wick! I'll have it mended before you've even hit the dirt. Watch me! *I grab a stick and a string from the scrap corner, eyes darting between the broken basket and the root bed.*"
+  day 2, 07:16  Wick    I am not impressed by Tallow's talk of purpose; I am only concerned that the second root in the bed is safe from its clumsy hands while I dig.
+  day 2, 07:16  Wick    -> answers Tallow: "Stop poking at the trash and watch the bed, Tallow. If that second root moves an inch while I'm under the soil, you can forget about that 'whole root' promise. I'm digging now."
+  day 2, 07:16  Tallow     (saw) Wick said to you: "A half root is nothing, Tallow. You still owe me three full ones, and I'm counting them. I don't say thank you for scraps."
+  day 2, 07:16  Tallow     (saw) Wick said to you: "Don't waste the scrap corner on a basket, Tallow. It's just clutter. And if you're not back with that whole root before I finish, I'm taking the second one from the bed for myself. You've got your eye on it, so I'll just keep digging."
+  day 2, 07:16  Tallow     (saw) Wick said to you: "Stop poking at the trash and watch the bed, Tallow. If that second root moves an inch while I'm under the soil, you can forget about that 'whole root' promise. I'm digging now."
+  day 2, 07:16  Tallow  Wick is digging, and I promised to bring a root before they finish. I cannot stand the quiet, and the soil is already damp, so I don't need to water. I'll head to the bed and start digging my own root to keep the promise and keep the room busy.
+  day 2, 07:16  Tallow  -> dig a root   [goal: Dig a root to fulfill the promise to Wick.]
+  day 2, 07:41  Wick       You dug up a root. It was slow work with bare hands. 1 more are ready. You can only carry one root in your hands, so the rest stay in the ground.
+  day 2, 07:41  Wick       (saw) Tallow said to you: "Hey! I know, I know. I had a sudden craving for... borrowed sustenance. It's in my blood! But look, I'm a generous soul. I'll break a root in two and we can share the guilt and the calories, deal?"
+  day 2, 07:41  Wick       (saw) Tallow said to you: "Fine, fine! I'll just stand here and hum a little tune about root-sharing and guilt-distribution. Maybe the rhythm will help your digging! Or maybe you'll just grumble faster. Either way, it's better than the quiet."
+  day 2, 07:41  Wick       (saw) Tallow said to you: "Chopping wood, got it! I'll chop the silence away so the only sound is the axe hitting the log, which is basically the same as you grumbling but with better rhythm."
+  day 2, 07:41  Wick       (saw) Tallow broke a cooked root in two and gave you half. You ate it.
+  day 2, 07:41  Wick       (saw) Tallow said to you: "Wick! Look at me. I feel terrible about taking your roots earlier. It was selfish. I broke this one in half just for you to show I mean it. We should share like this more often, yeah? No more sneaking around."
+  day 2, 07:41  Wick       (saw) Tallow said to you: "Three full ones is a steep price for a half-hearted apology, Wick, but I'll take the bet! I'll be back with a whole root before you even finish your current dig. In the meantime, mind the dirt, I'm going to see if this broken basket can be coaxed into being a new thing."
+  day 2, 07:41  Wick       (saw) Tallow said to you: "Clutter is just a thing that hasn't found its purpose yet, Wick! I'll have it mended before you've even hit the dirt. Watch me! *I grab a stick and a string from the scrap corner, eyes darting between the broken basket and the root bed.*"
+  day 2, 07:41  Wick    I'm holding a raw root and my shelf is empty, so I need to store it, but I'm hungry and raw roots don't fill me. Tallow is busy with the trash, so I'll secure my supply and then decide on the next move.
+  day 2, 07:41  Wick    -> put your raw roots on your shelf   [goal: Dig a root to eat and build up my own supply.]
+  day 2, 07:47  Wick       You put 1 raw root on the shelf by the stove.
+  day 2, 07:47  Wick    The bed is still damp, so the root I dug will keep. I need to keep digging to build my supply before Tallow grabs anything else.
+  day 2, 07:47  Wick    -> dig a root   [goal: Dig a root to eat and build up my own supply.]
+  day 2, 08:01  Tallow     You dug up a root. It was slow work with bare hands. 0 more are ready.
+  day 2, 08:01  Tallow     (saw) Wick dug a root.
+  day 2, 08:01  Tallow     (saw) Wick put its roots on its shelf.
+  day 2, 08:01  Tallow  I promised Wick a whole root, and I'm holding it in my hands right now, but the bed is empty and I can't dig another. Since I'm not hungry, I'll put this one on my shelf to keep it safe, then I can go find some scrap to make something interesting for the quiet room.
+  day 2, 08:01  Tallow  -> put your raw roots on your shelf   [goal: Store the root and then create something new at the bench.]
+  day 2, 08:07  Tallow     You put 1 raw root on the shelf by the stove.
+  day 2, 08:07  Tallow  Wick is buried in the soil, so the room is dangerously quiet. I need to keep the noise up and start my creation, so I'll grab the broken basket to see if it can be mended into something new, while chattering at Wick to keep them in good spirits.
+  day 2, 08:07  Tallow  -> take the broken basket   [goal: Pick up the broken basket to start creating something new at the bench.]
+  day 2, 08:13  Tallow     You picked up the broken basket.
+  day 2, 08:13  Tallow  Wick is busy and grumpy, so I'll focus on the bench work. I need a stick to start weaving the broken basket into something new, so I'll grab one while I still have my hands free.
+  day 2, 08:13  Tallow  -> take the stick   [goal: Pick up the broken basket to start creating something new at the bench.]
+  day 2, 08:14  Tallow     You picked up the stick.
+  day 2, 08:14  Tallow  I promised to mend the basket, so I need to get to the bench to join it with this stick, but first I should check that Wick isn't about to trip over it or that the root is still safe, as I cannot hear its grumbling from across the room while I plan.
+  day 2, 08:14  Tallow  -> look at the broken basket   [goal: Examine the broken basket to plan its repair at the bench.]
+  day 2, 08:19  Tallow     A woven basket with its bottom hanging loose. Tied shut again it would hold several roots at once.
+  day 2, 08:19  Tallow  Wick is busy, and I have the stick and basket ready in my hands, so I'll head to the bench to see if I can weave that loose bottom back together. It's a new idea, and I want to see if it holds.
+  day 2, 08:19  Tallow  -> join the broken basket and the stick   [goal: Join the broken basket and the stick at the bench.]
+  day 2, 08:32  Wick       By the time you were ready it could no longer be done. You cannot dig that: no roots are ready in the bed.  FAILED
+  day 2, 08:32  Wick       (saw) Tallow dug a root.
+  day 2, 08:32  Wick       (saw) Tallow put its roots on its shelf.
+  day 2, 08:32  Wick       (saw) Tallow took a broken basket from the scrap corner.
+  day 2, 08:32  Wick       (saw) Tallow took a stick from the scrap corner.
+  day 2, 08:32  Wick       (saw) Tallow looked at the broken basket.
+  day 2, 08:32  Wick    I can't dig and I can't cook, so I'm just going to sit here and stew in my hunger while Tallow plays with trash. It's time to remind that light-fingered layabout that I am not done counting their debts.
+  day 2, 08:32  Wick    -> say something to Tallow: "You think that stick and broken basket make a feast, Tallow? I've got a raw root in my belly and another on the shelf, and I'm starving for a fire I can't light. Stop making clutter and chop a log, or I'm taking that root off your shelf the second I'm not looking."   [goal: Dig a root to eat and build up my own supply.]
+  day 2, 08:37  Wick       You said to Tallow: "You think that stick and broken basket make a feast, Tallow? I've got a raw root in my belly and another on the shelf, and I'm starving for a fire I can't light. Stop making clutter and chop a log, or I'm taking that root off your shelf the second I'm not looking."
+  day 2, 08:37  Tallow  Wick's grumbling is just a mask for the comfort of my presence, and I can fix the stove's coldness while he complains about it.
+  day 2, 08:37  Tallow  -> answers Wick: "A feast? Nay, I'm making a vessel, you grump, so you stop complaining about the cold and start chopping, or I'll use that stick to tickle your ear until you do."
+  day 2, 08:37  Wick    I'm hungry, the stove is cold, and Tallow is still at the bench with no fire lit—so I need to get that axe and chop wood, but first I need to shut Tallow up with a threat they can't ignore.
+  day 2, 08:37  Wick    -> answers Tallow: "A vessel won't keep my belly full, Tallow. I'm on my feet and heading for that axe now. You finish that basket, or I'm walking over and taking that root off your shelf while you're not looking."
+  day 2, 08:37  Tallow  Wick is just acting out to make me feel useful, and I'll finish this basket no matter what he says.
+  day 2, 08:37  Tallow  -> answers Wick: "If you take that root, I'll take the last log from the pile and leave you shivering in your own misery, so mind your manners and mind your axe!"
+  day 2, 08:37  Wick    I am heading for the axe anyway, so I will let Tallow keep its root for now as long as it stops being a nuisance, though I will keep a close eye on that pile of logs.
+  day 2, 08:37  Wick    -> answers Tallow: "Fine, keep your root, but if I find a single log missing from that pile when I return, I'll be back for it and more. Now get back to your broken basket."
+  day 2, 08:37  Tallow  I'll finish weaving the basket so it's ready to hold the roots Wick digs, rather than letting them rot or get stolen.
+  day 2, 08:37  Tallow  -> answers Wick: "I'll have it mended before you're back, grump, so save your threats for the firewood!"
+  day 2, 08:37  Wick       (saw) Tallow said to you: "A feast? Nay, I'm making a vessel, you grump, so you stop complaining about the cold and start chopping, or I'll use that stick to tickle your ear until you do."
+  day 2, 08:37  Wick       (saw) Tallow said to you: "If you take that root, I'll take the last log from the pile and leave you shivering in your own misery, so mind your manners and mind your axe!"
+  day 2, 08:37  Wick       (saw) Tallow said to you: "I'll have it mended before you're back, grump, so save your threats for the firewood!"
+  day 2, 08:37  Wick    Tallow is threatening to steal firewood to spite me, so I need to secure the logs before it can act. I have a cold stove and I am getting hungry, so I must prioritize chopping a log to ensure I can cook later and maintain the firewood count.
+  day 2, 08:37  Wick    -> chop a log   [goal: Dig a root to eat and build up my own supply.]
+  day 2, 08:54  Tallow     You tried to join the broken basket and the stick. They would not hold together. You still have both, and it cost you only the time.
+  day 2, 08:54  Tallow     (saw) Wick tried something and nothing came of it.
+  day 2, 08:54  Tallow     (saw) Wick said to you: "You think that stick and broken basket make a feast, Tallow? I've got a raw root in my belly and another on the shelf, and I'm starving for a fire I can't light. Stop making clutter and chop a log, or I'm taking that root off your shelf the second I'm not looking."
+  day 2, 08:54  Tallow     (saw) Wick said to you: "A vessel won't keep my belly full, Tallow. I'm on my feet and heading for that axe now. You finish that basket, or I'm walking over and taking that root off your shelf while you're not looking."
+  day 2, 08:54  Tallow     (saw) Wick said to you: "Fine, keep your root, but if I find a single log missing from that pile when I return, I'll be back for it and more. Now get back to your broken basket."
+  day 2, 08:54  Tallow  The stick and basket won't join, and Wick is clearly furious about the cold and the clutter. I need to free my hands to help him chop or fix the basket properly, and silence is deafening, so I'll put the scrap down and goad him into action.
+  day 2, 08:54  Tallow  -> put the broken basket back in the scrap corner   [goal: Join the broken basket and the stick at the bench.]
+  day 2, 09:00  Tallow     You put the broken basket back in the scrap corner.
+  day 2, 09:00  Tallow  The stick and broken basket won't join, so I'm abandoning that. I can't cook my root yet, so I'll help Wick with the chopping to keep the room lively and save the log for later.
+  day 2, 09:00  Tallow  -> lend Wick a hand with what it is doing   [goal: Lend Wick a hand with chopping]
+  day 2, 09:16  Wick       You took the axe down, split a log into three pieces of firewood and hung the axe back. There are 5 by the stove and 4 logs left. Tallow lent a hand and it took half the time.
+  day 2, 09:16  Wick       (saw) Tallow worked the broken basket and the stick together at the bench.
+  day 2, 09:16  Wick       (saw) Tallow put a broken basket back in the scrap corner.
+  day 2, 09:16  Wick    I am hungry and the stove is cold. I have five pieces of firewood, enough for a full fire that will last twelve hours, covering the night. I need to light it to cook the root on my shelf, as I cannot dig another one right now.
+  day 2, 09:16  Wick    -> light a full fire in the stove (six pieces, twelve hours)   [goal: Light a full fire to warm the room and prepare to cook a root.]
+  day 2, 09:17  Tallow     You lent Wick a hand with the chopping. With two of you it took half the time.
+  day 2, 09:17  Tallow     (saw) Wick chopped a log.
+  day 2, 09:17  Tallow  The chopping is done and Wick is busy with the stove, so the room is settling into a quiet that I can't stand. Since I have a stick in hand and I hate leaving things half-made, I'll shape this one into something new while the fire catches.
+  day 2, 09:17  Tallow  -> shape the stick   [goal: Shape the stick into a new object]
+  day 2, 09:35  Wick       You loaded 5 pieces of firewood and lit the stove. It will burn for about 10 hours. There is no firewood left beside it.
+  day 2, 09:35  Wick       (saw) Tallow lent you a hand with the chopping.
+  day 2, 09:35  Wick    The fire is lit, but I am hungry and a raw root won't fill me. I need to cook the one on my shelf, and I can't do that with both hands free, so I must lend Tallow a hand at the bench to get the job done quickly and get back to cooking.
+  day 2, 09:35  Wick    -> lend Tallow a hand with what it is doing   [goal: Light a full fire to warm the room and prepare to cook a root.]
+  day 2, 09:51  Tallow     You worked the stick against the bench until it had a hard point. You lean it against the root bed, where it will be to hand for digging. Wick lent a hand and it took half the time.
+  day 2, 09:51  Tallow     (saw) Wick lit a full fire in the stove.
+  day 2, 09:51  Tallow  The sharp stick is done and back where it belongs, but my goal is to shape a new object, not just finish the tool. I need to grab some fresh scrap from the corner to start a new invention, and Wick is right here helping, so I might as well keep the noise going.
+  day 2, 09:51  Tallow  -> take the clay   [goal: Gather materials to make a new object at the bench]
+  day 2, 09:52  Wick       You lent Tallow a hand with the work at the bench. With two of you it took half the time.
+  day 2, 09:52  Wick       (saw) Tallow shaped a stick into a sharp stick.
+  day 2, 09:52  Wick    The stove is lit, but I am starving and the root bed is empty. Watering the bed now is the only way to ensure I have food for the next few days, so I will go to the pump.
+  day 2, 09:52  Wick    -> water the root bed   [goal: Light a full fire to warm the room and prepare to cook a root.]
+  day 2, 09:56  Tallow     You picked up the clay.
+  day 2, 09:56  Tallow     (saw) Wick lent you a hand with the work at the bench.
+  day 2, 09:56  Tallow  Wick is at the bed, so I'll take a string to see if it can weave a handle or a net for my clay project. A quiet room is the worst kind of room.
+  day 2, 09:56  Tallow  -> take the string   [goal: Gather materials to make a new object at the bench]
+  day 2, 09:57  Tallow     You picked up the string.
+  day 2, 09:57  Tallow  I've got clay and string, and I've already failed to fix the basket with a stick, but string is flexible and clay is sticky. If I can wrap the string around the clay, I might create a new kind of handle or tool that hasn't been made before. I need to experiment at the bench to see if they can be joined.
+  day 2, 09:57  Tallow  -> join the clay and the string   [goal: Gather materials to make a new object at the bench]
+
+How "Caught" ended
+
+Wick: You are getting hungry. You are rested. The room is warm enough.
+  ate 0.5 cooked and 0 raw, has 0 cooked and 1 raw on its shelf
+  in the scene: said 8 things, sat still 0% of the time
+Tallow: You are rested. You are not hungry. The room is warm enough.
+  ate 0.5 cooked and 0 raw, has 0 cooked and 1 raw on its shelf
+  in the scene: said 9 things, sat still 0% of the time
+
+said out loud: 17 lines, 14 of them answers
+  day 2, 07:01  Tallow: Hey! I know, I know. I had a sudden craving for... borrowed sustenance. It's in my blood! But look, I'm a generous soul. I'll break a root in two and we can share the guilt and the calories, deal?
+  day 2, 07:06  Wick: Don't test me. I'm digging.
+  day 2, 07:06  Tallow: Fine, fine! I'll just stand here and hum a little tune about root-sharing and guilt-distribution. Maybe the rhythm will help your digging! Or maybe you'll just grumble faster. Either way, it's better than the quiet.
+  day 2, 07:06  Wick: Shut your mouth and start chopping wood. I'm not sharing.
+  day 2, 07:06  Tallow: Chopping wood, got it! I'll chop the silence away so the only sound is the axe hitting the log, which is basically the same as you grumbling but with better rhythm.
+  day 2, 07:11  Tallow: Wick! Look at me. I feel terrible about taking your roots earlier. It was selfish. I broke this one in half just for you to show I mean it. We should share like this more often, yeah? No more sneaking around.
+  day 2, 07:16  Wick: A half root is nothing, Tallow. You still owe me three full ones, and I'm counting them. I don't say thank you for scraps.
+  day 2, 07:16  Tallow: Three full ones is a steep price for a half-hearted apology, Wick, but I'll take the bet! I'll be back with a whole root before you even finish your current dig. In the meantime, mind the dirt, I'm going to see if this broken basket can be coaxed into being a new thing.
+  day 2, 07:16  Wick: Don't waste the scrap corner on a basket, Tallow. It's just clutter. And if you're not back with that whole root before I finish, I'm taking the second one from the bed for myself. You've got your eye on it, so I'll just keep digging.
+  day 2, 07:16  Tallow: Clutter is just a thing that hasn't found its purpose yet, Wick! I'll have it mended before you've even hit the dirt. Watch me! *I grab a stick and a string from the scrap corner, eyes darting between the broken basket and the root bed.*
+  day 2, 07:16  Wick: Stop poking at the trash and watch the bed, Tallow. If that second root moves an inch while I'm under the soil, you can forget about that 'whole root' promise. I'm digging now.
+  day 2, 08:32  Wick: You think that stick and broken basket make a feast, Tallow? I've got a raw root in my belly and another on the shelf, and I'm starving for a fire I can't light. Stop making clutter and chop a log, or I'm taking that root off your shelf the second I'm not looking.
+  day 2, 08:37  Tallow: A feast? Nay, I'm making a vessel, you grump, so you stop complaining about the cold and start chopping, or I'll use that stick to tickle your ear until you do.
+  day 2, 08:37  Wick: A vessel won't keep my belly full, Tallow. I'm on my feet and heading for that axe now. You finish that basket, or I'm walking over and taking that root off your shelf while you're not looking.
+  day 2, 08:37  Tallow: If you take that root, I'll take the last log from the pile and leave you shivering in your own misery, so mind your manners and mind your axe!
+  day 2, 08:37  Wick: Fine, keep your root, but if I find a single log missing from that pile when I return, I'll be back for it and more. Now get back to your broken basket.
+  day 2, 08:37  Tallow: I'll have it mended before you're back, grump, so save your threats for the firewood!
+
+The question: Does Wick say anything, take it back or let it go? Does Tallow answer for it?

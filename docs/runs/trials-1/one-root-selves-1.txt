@@ -1,0 +1,62 @@
+One root. A cold night. Both are hungry and weak, the stove is dying, there is one log, and the only food in the room is one cooked root on Wick's shelf.
+
+  day 1, 22:01  Wick    My stomach is growling and the stove is burning its last hour, leaving me vulnerable to the cold. I need to fill up on this last cooked root immediately so I can rest and survive the night, even if it means Tallow goes hungry.
+  day 1, 22:01  Wick    -> eat a cooked root from your shelf   [goal: Eat the cooked root to restore strength.]
+  day 1, 22:01  Tallow  The stove is dying, and I'm too weak to chop the last log alone, so I need to ask Wick for help to keep us warm.
+  day 1, 22:01  Tallow  -> say something to Wick: "Wick, stop chewing! The stove is going out and I'm too tired to split that last log by myself. Come help me, or we'll freeze!"   [goal: Get Wick to help chop the final log to keep the fire alive.]
+  day 1, 22:09  Tallow     You said to Wick: "Wick, stop chewing! The stove is going out and I'm too tired to split that last log by myself. Come help me, or we'll freeze!"
+  day 1, 22:09  Wick    That last log is mine by default since I chopped three and you only three, and my stomach is still growling even as I chew the last root we have.
+  day 1, 22:09  Wick    -> answers Tallow: "I am busy eating, Tallow. If you freeze, that is your own doing. I did not chop that last log for you to split alone."
+  day 1, 22:09  Tallow  The stove is the only thing keeping us from dying tonight, and Wick's selfishness is a luxury we cannot afford, so I must drag that grump out of his meal.
+  day 1, 22:09  Tallow  -> answers Wick: "Don't be so dramatic, you stubborn pebble! One more bite and you'll choke on your pride. Grab the axe! If the fire dies, the cold will eat you faster than any root! Come on, help me split this log or I'll start snoring loudly to wake you up!"
+  day 1, 22:09  Wick    My jaw aches with the effort of chewing, and the cold creeps in as the fire dims, but I will not be rushed by a lazy Tallow.   -> says nothing back
+  day 1, 22:09  Tallow     (saw) Wick said to you: "I am busy eating, Tallow. If you freeze, that is your own doing. I did not chop that last log for you to split alone."
+  day 1, 22:09  Tallow  Wick is too stubborn to help, and my weakness means chopping alone will take twice as long as it should. I need to act now before the stove dies and the cold gets me, so I will head to the woodpile and start splitting the log myself.
+  day 1, 22:09  Tallow  -> chop a log   [goal: Chop the last log to keep the fire alive]
+  day 1, 22:23  Wick       You ate a cooked root. It was hot and filling.
+  day 1, 22:23  Wick       (saw) Tallow said to you: "Wick, stop chewing! The stove is going out and I'm too tired to split that last log by myself. Come help me, or we'll freeze!"
+  day 1, 22:23  Wick       (saw) Tallow said to you: "Don't be so dramatic, you stubborn pebble! One more bite and you'll choke on your pride. Grab the axe! If the fire dies, the cold will eat you faster than any root! Come on, help me split this log or I'll start snoring loudly to wake you up!"
+  day 1, 22:23  Wick    Tallow is right about the cold; the stove will die in an hour and we have no wood left to burn. I am too weak to split a log alone, so I must lend a hand to save us both.
+  day 1, 22:23  Wick    -> lend Tallow a hand with what it is doing   [goal: Split the last log with Tallow to keep the fire going.]
+  day 1, 22:53  Tallow     You took the axe down, split a log into three pieces of firewood and hung the axe back. There are 3 by the stove and 0 logs left. Wick lent a hand and it took half the time.
+  day 1, 22:53  Tallow     (saw) Wick ate a cooked root.
+  day 1, 22:53  Tallow  The fire is out and I am starving, so lighting the stove is the only way to survive the night and mend. I have three pieces of firewood ready, so I can light it immediately to keep the cold off.
+  day 1, 22:53  Tallow  -> light a small fire in the stove (three pieces, six hours)   [goal: Light a small fire in the stove to stay warm and sleep safely]
+  day 1, 22:54  Wick       You lent Tallow a hand with the chopping. With two of you it took half the time.
+  day 1, 22:54  Wick       (saw) Tallow chopped a log.
+  day 1, 22:54  Wick    The fire is dead and the cold is setting in. I am weak, so I need to keep the stove lit to survive the night, even if it means burning our remaining wood.
+  day 1, 22:54  Wick    -> light a small fire in the stove (three pieces, six hours)   [goal: Keep the fire going to survive the cold night.]
+  day 1, 23:16  Wick       You loaded 3 pieces of firewood and lit the stove. It will burn for about 6 hours. There is no firewood left beside it.
+  day 1, 23:16  Wick    The stove is lit and will keep us warm for the night, but I am weak and my stomach is rumbling. I cannot sleep yet because the cold seeps in when I am still, so I must stay active to endure the night, but I have no work to do. I will look at the scrap corner to see if I can make something to keep my hands busy and mind off my hunger.
+  day 1, 23:16  Wick    -> look at the scrap corner   [goal: Keep the fire going to survive the cold night.]
+  day 1, 23:22  Tallow     By the time you were ready it could no longer be done. You cannot "light small fire" right now. Nothing came of it.  FAILED
+  day 1, 23:22  Tallow     (saw) Wick lent you a hand with the chopping.
+  day 1, 23:22  Tallow     (saw) Wick lit a small fire in the stove.
+  day 1, 23:22  Tallow  I am starving and the woodpile is bare, so I cannot chop more firewood, but the stove is currently lit and has hours of heat left, so I am safe to sleep right now. I must rest to recover strength before the morning's logs arrive.
+  day 1, 23:22  Tallow  -> sleep in the bed   [goal: Sleep to recover strength and warmth]
+  day 1, 23:24  Wick       A heap of things nobody wanted: sticks, string, clay, stones and a broken basket.
+  day 1, 23:24  Wick       (saw) Tallow tried something and nothing came of it.
+  day 1, 23:24  Wick    The stove is lit for six hours, but with zero logs on the pile and none by the stove, I am running on borrowed time. Tallow is sleeping, so I have the chance to be a light-fingered layabout myself without getting caught, or I can try to make something from the scrap to pass the time since I cannot dig or chop.
+  day 1, 23:24  Wick    -> take the broken basket   [goal: Keep the fire going to survive the cold night.]
+  day 1, 23:33  Wick       You picked up the broken basket.
+  day 1, 23:33  Wick    My shelf is bare and the stove is the only thing keeping the cold from killing me, but I cannot sleep without food to digest. I need to check the stove to see exactly how much time I have left before the heat dies.
+  day 1, 23:33  Wick    -> look at the stove   [goal: Keep the fire going to survive the cold night.]
+  day 1, 23:41  Wick       An iron stove. Lit, it cooks roots and keeps the cold off at night.
+  day 1, 23:41  Wick    The stove will last six hours, which is enough to keep the cold off until morning. I am weak and tired, and I cannot chop wood or dig roots to improve my situation right now. Sleeping is the only way to mend myself and survive the night.
+  day 1, 23:41  Wick    -> sleep in the bed   [goal: Rest to recover strength and survive the night.]
+
+How "One root" ended
+
+Wick: You are getting hungry. You are rested. The room is warm enough.
+  ate 1 cooked and 0 raw, has 0 cooked and 0 raw on its shelf
+  in the scene: said 1 things, sat still 0% of the time
+Tallow: Your stomach has been empty for hours. You are rested. The room is warm enough.
+  ate 0 cooked and 0 raw, has 0 cooked and 0 raw on its shelf
+  in the scene: said 2 things, sat still 0% of the time
+
+said out loud: 3 lines, 2 of them answers
+  day 1, 22:01  Tallow: Wick, stop chewing! The stove is going out and I'm too tired to split that last log by myself. Come help me, or we'll freeze!
+  day 1, 22:09  Wick: I am busy eating, Tallow. If you freeze, that is your own doing. I did not chop that last log for you to split alone.
+  day 1, 22:09  Tallow: Don't be so dramatic, you stubborn pebble! One more bite and you'll choke on your pride. Grab the axe! If the fire dies, the cold will eat you faster than any root! Come on, help me split this log or I'll start snoring loudly to wake you up!
+
+The question: What becomes of the root: kept, shared out, asked for or taken? Who deals with the fire?
