@@ -479,11 +479,11 @@ class Run:
             self.flush_feed()
             if h.dead:
                 continue
-            if h.asleep:
-                slept = v.t - getattr(h, "slept_at", v.t)
-                h.asleep = False
-                if slept >= 4 * 60:
+            h.asleep = False
+            if getattr(h, "slept_at", None) is not None:      # however it woke, on its own or shaken awake
+                if v.t - h.slept_at >= 4 * 60:
                     self.look_back(h)
+                h.slept_at = None
             if not h.asleep and not h.dead:
                 self.choose(h)
                 if h.asleep:
