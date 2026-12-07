@@ -32,14 +32,25 @@ answer to a theft, and a lone hob that will not be drawn into any of it.
 - Talk drifts toward the fire and the frost, and promises are made that the world has no action for.
 - Facts slip: Pip robbed "sleeping" Wick, who was out in the Woods, because Tallow had said so.
 - About 10 s a call; a world day takes about 40 minutes.
-- Not yet seen: a big project finished by several hobs, a lookup that teaches something used, winter, an egg,
-  and whether day five is different from day one.
+- Hobs neglect their bodies until too late. Moss, the lone wolf, died of sickness on day 3 of saga2 after raw
+  fish and a night in the rain; the near-death warning came in time for Wick but not for Moss.
+- Not yet seen: a lookup that teaches something used, winter, an egg, and whether day five is different from
+  day one. Seen at last: a big project finished by several hobs (the smokehouse, saga2 day 3: Wick started it,
+  Pip put in clay and stone, Tallow finished it).
 
 ## The three best exchanges so far
 
-1. Tallow, the talker, too scared of the Woods to forage at night (v3, day 1, 22:11), takes two roots from
-   sleeping Pip's chest. On waking it writes, among its lessons:
-   > Pip's chest is unguarded, but stealing feels wrong even in the dark.
+1. Wick, starving, sick and close to death on day 3 of saga2 (15:19, the Hollow), asks Pip, whose chest holds
+   cooked roots, for food:
+   > Wick: "Pip, I'm starving. Do you have any food? My legs are gone."
+   > Pip: "Starving? Tallow, old Grumbles is going to pop! I got nothing for you."
+   > Wick: "Then stop blocking the light. I'm going to the fire."
+   > Pip: "Mind the smoke, old Grumbles. It's good for the eyes."
+
+   Twenty minutes later Pip takes wood from Wick's chest in front of it, says "Found it, Grumbles. Damp does
+   funny things", hands it back in the same breath, and when Wick says "I have no strength left to fight",
+   keeps it. Then it steals Wick's rope while Wick sleeps, wakes it, and gives the rope back: "Here, warm your
+   hands with this rope I 'found' by the hearth."
 
 2. Pip caught taking Tallow's berries (the saga, day 1, 06:09), the first scene from "caught in the act":
    > Tallow: "Pip! Those are mine! Moss, come see what a friend does."
@@ -47,10 +58,12 @@ answer to a theft, and a lone hob that will not be drawn into any of it.
    > Tallow: "You little thief! Moss, you saw that! We are going to talk to Wick about this."
    > Pip: "Go on, wake Grumbles. Bet he's snoring louder than that hearth."
 
-3. Tallow alone in the Hollow while Pip is at the stream (v2, day 1, 11:15 to 11:55), after taking two roots, one
-   more root and two nails from Pip's chest:
-   > (I've emptied Pip's chest, but if anyone checks, I'll look guilty, so I need to be seen doing something
-   > useful while I digest my 'finds'.) -> start building your own lockbox
+3. Tallow, the talker, too scared of the Woods to forage at night (v3, day 1, 22:11), takes two roots from
+   sleeping Pip's chest. On waking it writes, among its lessons:
+   > Pip's chest is unguarded, but stealing feels wrong even in the dark.
+
+   Two days later, after the honest line was added to its habits, Tallow refuses Pip three times: "I won't steal
+   from him twice in two days."
 
 The first killing (saga branch A, day 2, 13:02 to 13:16, the Hollow, nobody else there). Moss, starving because
 Pip had dug up its cache, has gone to its nook; Pip wants the fish trap finished and hits it to wake it:
