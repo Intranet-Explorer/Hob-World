@@ -799,7 +799,8 @@ class Village:
             h.hands["rabbit"] += 1
             if arg != h.name:
                 h.tally["took"] += 1
-                self.hobs[arg].tally["lost"] += 1
+                if arg in self.hobs:                     # an owner may never have been here
+                    self.hobs[arg].tally["lost"] += 1
             seen = self.see(h, f"take a rabbit from {'its own' if arg == h.name else arg + chr(39) + 's'} snare")
             return "You take the rabbit from the snare." + ("" if seen or arg == h.name else " Nobody saw.")
         if kind == "uncache":
@@ -831,7 +832,8 @@ class Village:
             owner = self.site("fish trap").owner
             if owner != h.name:
                 h.tally["took"] += n
-                self.hobs[owner].tally["lost"] += n
+                if owner in self.hobs:
+                    self.hobs[owner].tally["lost"] += n
             seen = self.see(h, f"empty the fish trap ({n} fish)")
             return f"You take {n} fish from the trap." + ("" if seen or owner == h.name else " Nobody saw.")
         if kind == "nails":
