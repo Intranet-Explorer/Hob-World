@@ -730,3 +730,13 @@ split.
 ### One axe, Wick's, on six hours: `HOURS=6 hob/ab.sh axe6`, started 03:42
 
 With the axe a hob chops six wood in two hours; without it, it gathers two sticks. A morning saved before there was an axe puts it in Wick's chest. Difference in what the hobs have, item 4 of the list: the cold is what makes hobs need each other, and now the wood for it runs through one hob who does not lend.
+
+| # | change | votes for new | kept? | what the readers said |
+|---|---|---|---|---|
+| 20 | one axe, Wick's: six wood in two hours with it, two sticks without | 0 of 1 | **no**, stopped; `tried/axe` | for old: "a coherent, evolving thread: Pip's blanket quest through the Almanac"; against new: "repeated stealing, begging and the same 'ooh, I saw you at Wick's chest' exchanges" |
+
+The axe did what it was for: within twenty minutes Pip asked for it ("hand over that axe before the fire dies!"),
+Wick gave it ("Right then, keep the axe"), Pip locked it in its own chest, and Moss and Tallow went looking for it.
+The reader still chose the other side, and named repetition, as readers have named it against every losing side
+tonight (the director: "loops on the same threats"; day 7's b2: "loops on the same lines"; day 8's two losers:
+"repeat the same cycle of begging, refusing and feeding the fire"). The next thing to try is that, not a new want.
