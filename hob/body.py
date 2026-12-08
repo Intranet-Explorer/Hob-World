@@ -6,6 +6,7 @@ any hob. The village is saga4's as it stood on the morning of day 6, the day bef
     python3 -m hob.body Moss --out runs/body/solo                one AI, alone, in Moss's body
     python3 -m hob.body Wick Moss Pip Bramble --out runs/body/four
     python3 -m hob.body Moss --ordinary --out runs/body/moss     Moss as itself, alone, for comparison
+    python3 -m hob.body Wick Moss Pip Bramble --more --out runs/body/four    go on where a time limit stopped it
     python3 -m hob.body report runs/body/solo                    what it found, wrote and tried
 """
 import argparse
@@ -187,13 +188,17 @@ def main():
     ap.add_argument("--days", type=float, default=8, help="run until this day is over (8: to day 9, 06:00)")
     ap.add_argument("--minutes", type=float, default=600)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--more", action="store_true", help="go on from where a run in --out stopped (its end.pkl)")
     a = ap.parse_args()
-    v = village(a.bodies, a.ordinary)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    START_TMP = out / "start.pkl"
-    START_TMP.write_bytes(pickle.dumps(v))
-    Body(a.days, out, resume=str(START_TMP), show=None).go(minutes=a.minutes)
+    if a.more:
+        start = out / "more.pkl"
+        start.write_bytes((out / "end.pkl").read_bytes())
+    else:
+        start = out / "start.pkl"
+        start.write_bytes(pickle.dumps(village(a.bodies, a.ordinary)))
+    Body(a.days, out, resume=str(start), show=None).go(minutes=a.minutes)
 
 
 if __name__ == "__main__":
