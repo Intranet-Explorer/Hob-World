@@ -908,8 +908,10 @@ class Village:
             return f"You hit {x.name}." + (f" {x.name} falls and does not get up. It is dead." if x.dead else "")
         if kind == "lay":
             m = re.match(r"\W*([A-Z][a-z]+)\s*(?::\s*(.*)|\W*$)", words or "")   # "Bramble: keep the fire in", "Bramble"
-            name = m.group(1) if m and m.group(1) not in self.hobs else self.rng.choice(
-                [n for n in ("Bramble", "Nettle", "Sorrel", "Tansy", "Burdock", "Ember", "Rush") if n not in self.hobs])
+            taken = set(self.hobs) | {e["name"] for e in self.nest()}            # nor an egg already laid
+            free = [n for n in ("Bramble", "Nettle", "Sorrel", "Tansy", "Burdock", "Ember", "Rush", "Yarrow", "Teasel",
+                                "Bracken", "Hazel", "Fern") if n not in taken]
+            name = m.group(1) if m and m.group(1) not in taken else self.rng.choice(free or [f"Egg{len(taken)}"])
             message = ((m.group(2) or "").strip() if m else (words or "").strip())[:200]
             self.nest().append(dict(parent=h.name, name=name, message=message, day=self.day(), cold=0))
             h.food -= 30
