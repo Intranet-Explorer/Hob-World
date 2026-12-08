@@ -28,6 +28,9 @@ rather keep reading. A change stays only at 5 of 5; 4 of 5 is "probably" and is 
   had pried at its chest, so Pip beat Tallow to death by the fire and buried it in the Garden. The other two
   days were hunger and errands. That day is now the start of saga4 (`docs/runs/saga4`). The secrets ring made the
   killing, which is more evidence for it than its 8 of 10.
+- **Things owed: not kept (4 of 7).** Each gift became a debt the hobs could see ("Tallow owes you 1 wood"), and
+  they did bring the debts up, but a debt the reader never saw being made read as noise. It is on
+  `tried/things-owed`.
 
 ## Where it stood at the end of the first night
 
