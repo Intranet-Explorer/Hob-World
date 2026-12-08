@@ -605,6 +605,14 @@ a debt ran got muddled ("Pip ... owes me nothing"). To pick it up again:
 `git diff tried/things-owed~1 tried/things-owed -- hob | git apply && hob/ab.sh owed2` (not a checkout of the
 branch's `hob`: it was cut before the sleeper fix and would undo it).
 
+| 15b | things owed, run again (`owed2`) | 0 of 2 | **no**: 4 of 7 over both rounds; stays on `tried/things-owed` | for old: "Tallow lies about having wood, Wick refuses, Moss hands over 5 wood"; against new: "Wick says 'I owe you' with no setup", "an Almanac lookup returns a Navajo weaving article" |
+
+The rerun was stopped after two pairs: once one pair went to the old code it could no longer reach 5 of 5, and
+by the rule nothing short of that is kept. The debts are said out loud, but a debt the reader never saw being made
+reads as noise ("I owe you" with no setup). If tried again, a debt should come from a gift the transcript shows,
+not from the seeded ledger of old gifts. By the same bar the secrets ring (8 of 10, kept provisionally) is short
+too; it stays only because the branch-and-pick day turned on it.
+
 Paused here on request, 7 December. Next were the owed rerun; then wants as plans v2 (no learn-only goals,
 learning only a step; a step that needs a thing names the hobs who have it); then saga4 day 5 by branch and pick
 from `docs/runs/saga4/day5.pkl`.
