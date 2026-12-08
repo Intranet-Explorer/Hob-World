@@ -342,6 +342,7 @@ class Village:
             for o in self.alive():
                 if o.place == h.place and not o.asleep:
                     o.remember(self.t, f"{h.name} died in front of you at the {h.place}. ({cause})")
+                    o.__dict__.setdefault("found", set()).add(h.name)      # it saw: it does not find the body later
             # its chest is anyone's now; its body lies where it fell
 
     def day(self):

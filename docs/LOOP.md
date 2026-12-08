@@ -855,7 +855,8 @@ Tallow. Every reader named the killing and what the two finders chose to say. Bu
 rather than kill it, but chose the blow, and the blow went where it meant (the fix from day 10). Three hobs are
 left: Moss, starving, and the two hatchlings.
 
-Not right: Moss "finds" the body an hour later although it was in the Hollow, awake, when Pip fell.
+Not right: Moss "finds" the body an hour later although it was in the Hollow, awake, when Pip fell. Fixed: a hob that
+sees a death does not find the body afterwards.
 
 ### A blow asked about once, six hours from saga4 day 11: `HOURS=6 hob/ab.sh meanit6 HEAD docs/runs/saga4/day11.pkl`
 
