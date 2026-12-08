@@ -8,6 +8,9 @@ import re
 from collections import Counter
 
 DAY = 24 * 60
+WINTER_LONG = 7                    # days of winter before the thaw
+WINTER_ROOTS = 4                   # roots that still swell each winter night
+WINTER_FISH = 0.75                 # how much of the fishing is left in winter
 NIGHT = (21 * 60, 6 * 60)          # 21:00 to 06:00
 
 PLACES = {
@@ -349,16 +352,20 @@ class Village:
         return (self.t + 6 * 60) // DAY + 1
 
     def is_winter(self):
-        return self.winter is not None and self.day() >= self.winter
+        return self.winter is not None and self.winter <= self.day() < self.winter + WINTER_LONG
 
     def season(self):
         if self.winter is None:
             return ""
         left = self.winter - self.day()
+        if left <= -WINTER_LONG:
+            return "Winter is over: the thaw has come, and the Garden is growing again."
         if left <= 0:
-            return "It is winter: only a few hardy roots still swell in the Garden, there are no berries or mushrooms, and every night freezes."
+            thaw = self.winter + WINTER_LONG
+            return ("It is winter until the thaw on day " + str(thaw) + ": only a few hardy roots still swell in the "
+                    "Garden, there are no berries or mushrooms, and every night freezes.")
         return (f"Winter comes on day {self.winter}, " + ("tomorrow" if left == 1 else f"in {left} days")
-                + ". After that only a few hardy roots grow, there are no berries or mushrooms, and every night freezes. Only "
+                + ". After that only a few hardy roots grow, there are no berries or mushrooms, and every night freezes, for " + str(WINTER_LONG) + " days. Only "
                   "roots, smoked food and wood that have been put by will see anyone through.")
 
     def dawn(self):
@@ -366,7 +373,7 @@ class Village:
         if self.is_winter():
             self.weather = self.rng.choice(["snow", "cold", "cold"])
             self.berries = self.mushrooms = self.thicket = 0
-            self.ripe = min(6, self.ripe + 2)    # a few frost-hardy roots still swell under the snow
+            self.ripe = min(3 * WINTER_ROOTS, self.ripe + WINTER_ROOTS)    # a few frost-hardy roots still swell under the snow
             if self.done("fish trap"):
                 self.trap_fish = min(4, self.trap_fish + 1)
         else:
@@ -810,7 +817,7 @@ class Village:
             seen = self.see(h, f"dig up {x.name}'s cache and take {things(got)}")
             return f"You dig up {x.name}'s cache and take {things(got)}." + ("" if seen else " Nobody saw.")
         if kind == "fish":
-            chance = (0.7 if h.hands["spear"] else 0.35) / (2 if self.is_winter() else 1)
+            chance = (0.7 if h.hands["spear"] else 0.35) * (WINTER_FISH if self.is_winter() else 1)
             if rng.random() < chance:
                 h.hands["raw fish"] += 1
                 self.see(h, "catch a fish")
