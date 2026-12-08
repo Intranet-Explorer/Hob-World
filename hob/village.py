@@ -593,8 +593,7 @@ class Village:
                 add(f"carry {d.name}'s body to the Garden and bury it (an hour)", "bury", d, 60)
         if others:
             add("strike someone here hard enough to hurt" + (", with your spear" if h.hands["spear"] else "")
-                + ": say who, and why, in \"words\" (it is an attack, not a nudge: everyone who sees remembers it, "
-                "and blows can kill a hob that is already weak)", "hit", None, 5)
+                + ": say who, and why, in \"words\"", "hit", None, 5)
         across = self.done("bridge") or self.raft(h)
         for q in PLACES:
             if q != p and (q != "Far bank" or across) and (p != "Far bank" or across):

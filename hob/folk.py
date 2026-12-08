@@ -97,6 +97,7 @@ SCHEMA = {"type": "object",
           "properties": {"thought": {"type": "string"}, "choice": {"type": "integer"}, "action": {"type": "string"},
                          "words": {"type": "string"}, "plan": {"type": "string"}},
           "required": ["thought", "choice", "action", "words", "plan"]}
+MEAN = {"type": "object", "properties": {"hit": {"type": "boolean"}}, "required": ["hit"]}
 REPLY = {"type": "object", "properties": {"thought": {"type": "string"}, "reply": {"type": "string"},
                                           "hand": {"type": "string"}},
          "required": ["thought", "reply", "hand"]}
@@ -305,7 +306,8 @@ class Run:
                 self.say(f"{clock(v.t):>14}  {h.place:<8}  {h.name:<6}  ({d.get('thought', '').strip()}) "
                          f"-> raises a paw and lets it drop")
                 return
-            opt = (f"hit {named[0].name}", "hit", named[0], opt[3])
+            opt = (f"hit {named[0].name}", "hit", named[0], opt[3]) if self.mean_it(h, named[0], words, d) \
+                else (f"talk to {named[0].name}", "talk", named[0], 10)
         h.plan = " ".join(str(d.get("plan", "")).split())[:300] or h.plan
         place = h.place
         self.say(f"{clock(v.t):>14}  {place:<8}  {h.name:<6}  ({d.get('thought', '').strip()})")
@@ -327,6 +329,16 @@ class Run:
             self.confront(victim, h, result.replace("You ", f"{h.name} ", 1).split(". ")[0])
         self.event(type="act", hob=h.name, place=place, thought=d.get("thought", ""), act=shown, kind=opt[1],
                    words=words if opt[1] == "lookup" else "", result=result)
+
+    def mean_it(self, h, x, words, d):
+        """Most blows the model picks are words in the wrong place: ask once, plainly, before one lands."""
+        p = "\n".join([who(h, self.v), "", f"It is {clock(self.v.t)}. {x.name} is right here. " + h.feel(), "",
+                       f"Your thought: {d.get('thought', '')}", f'What you were about to say: "{words}"', "",
+                       f"You picked a blow: to hit {x.name} hard enough to hurt it, in front of anyone here. "
+                       f"Do you hit {x.name}, or do you only say it?",
+                       'Answer with JSON: {"hit": true to hit, false to only say it}.'])
+        a = self.ask(h, p, MEAN, "mean_it") or {}
+        return a.get("hit") is True
 
     def confront(self, victim, actor, what):
         """A hob that has just been robbed or hit in front of its eyes gets to answer, there and then."""
