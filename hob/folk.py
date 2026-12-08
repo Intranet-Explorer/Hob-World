@@ -133,7 +133,11 @@ def who(h, v):
             + "".join(f" And: you killed {d.name}. Your blow was the last it took, on day {getattr(d, 'died_day', '?')}. "
                       for d in v.hobs.values() if d.dead == f"hit by {h.name}")
             + "".join(f" {d.name} is dead ({d.dead}). " for d in v.hobs.values() if d.dead and d.dead != f"hit by {h.name}"
-                      and d.name in getattr(h, "found", ())))
+                      and d.name in getattr(h, "found", ()))
+            + "".join(f" {d.name} is missing: you have not seen it since day {d.died_day}, and its nook is empty. "
+                      for d in v.hobs.values() if d.dead and d.dead != f"hit by {h.name}" and d.name in h.opinions
+                      and d.name not in getattr(h, "found", ())
+                      and not any(m.startswith(f"{d.name} died in front of you") for _, m in h.memory)))
 
 
 def mind_block(h, v):
