@@ -124,6 +124,13 @@ def make_hobs(selves=SELVES):
     return hobs
 
 
+CALM = 8                                  # hob turns with no theft, blow or gift before the world steps in
+SCARCE = {"Hollow": ("woodpile", "The woodpile is down to one dry log."),
+          "Garden": ("ripe", "Something has been at the root beds: one ripe root is left."),
+          "Mill": ("nails", "A beam shifts on the mill floor: one nail is loose enough to pry."),
+          "Far bank": ("honey", "There is one comb of honey left in the tree.")}
+
+
 def who(h, v):
     s = h.self_text
     n = len(v.alive())
@@ -268,7 +275,8 @@ class Run:
                     (self.out / f"day{self.v.day()}.pkl").write_bytes(pickle.dumps(self.v))
             else:
                 kind = next((k for w, k in (("DIES", "death"), ("HATCHES", "hatch"), ("EGG LOST", "egg"),
-                                            ("FINDS", "found"), ("collapse", "collapse")) if w in text), None)
+                                            ("FINDS", "found"), ("collapse", "collapse"), ("THE WORLD", "world"))
+                             if w in text), None)
                 if kind:
                     self.say(f"{clock(t):>14}  {place:<8}  {name:<6}  ** {text}")
                     self.event(type=kind, hob=name, place=place, text=text)
@@ -294,6 +302,8 @@ class Run:
             self.say(f"{clock(v.t):>14}  {h.place:<8}  {h.name:<6}  (muddled: {str(d)[:80]})")
             return
         opt = opts[d["choice"] - 1]
+        if opt[1] in ("steal", "raid", "hit", "give"):
+            self.calm = 0
         words = " ".join(str(d.get("words", "")).split())
         if opt[1] == "hit":                       # the target is whoever the words name; nobody named, no blow
             here = [x for x in v.alive() if x is not h and x.place == h.place]
@@ -506,11 +516,27 @@ class Run:
                     self.look_back(h)
                 h.slept_at = None
             if not h.asleep and not h.dead:
+                self.calm = getattr(self, "calm", 0) + 1
                 self.choose(h)
                 done += 1
+                if self.calm >= CALM:
+                    self.direct()
                 if h.asleep:
                     h.slept_at = v.t
         self.finish()
+
+    def direct(self):
+        """When nothing has passed between hobs for a while, one shared thing runs short where two of them can see it."""
+        v = self.v
+        for place, (stock, text) in SCARCE.items():
+            awake = [x for x in v.alive() if x.place == place and not x.asleep]
+            if len(awake) >= 2 and getattr(v, stock, 0) != 1:
+                setattr(v, stock, 1)
+                for x in awake:
+                    x.remember(v.t, text)
+                v.feed.append((v.t, place, "", "THE WORLD: " + text))
+                self.calm = 0
+                return
 
     def finish(self):
         v = self.v
