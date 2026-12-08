@@ -97,6 +97,8 @@ SCHEMA = {"type": "object",
           "properties": {"thought": {"type": "string"}, "choice": {"type": "integer"}, "action": {"type": "string"},
                          "words": {"type": "string"}, "plan": {"type": "string"}},
           "required": ["thought", "choice", "action", "words", "plan"]}
+THINK = {"type": "object", "properties": {k: {"type": "string"} for k in ("have", "need", "quickest", "who")},
+         "required": ["have", "need", "quickest", "who"]}
 REPLY = {"type": "object", "properties": {"thought": {"type": "string"}, "reply": {"type": "string"},
                                           "hand": {"type": "string"}},
          "required": ["thought", "reply", "hand"]}
@@ -171,7 +173,9 @@ def prompt(h, v, opts):
              "", mind_block(h, v)]
     if h.plan:
         lines += ["", f"Your plan: {h.plan}"]
-    if h.health < 45 or h.food < 12:
+    if getattr(h, "reckoning", ""):
+        lines += ["", f"When you last stopped to think it through ({clock(h.thought_at)[-5:]}): {h.reckoning}"]
+    if trouble(h):
         lines += ["", "Your body comes before anything else now. " + h.feel() + " Hobs die of hunger, cold and "
                   "sickness, and you are close to it: food, a warm hearth and sleep will save you; work will not."]
     lines += ["", "What you can do now:"] + [f"{i}. {o[0]}" for i, o in enumerate(opts, 1)]
@@ -181,6 +185,10 @@ def prompt(h, v, opts):
                   'or what you look up if you read the Almanac, otherwise "", '
                   '"plan": "" to keep your plan, or a new plan in one sentence if it has changed}.']
     return "\n".join(lines)
+
+
+def trouble(h):
+    return h.health < 45 or h.food < 12
 
 
 def pick(opts, n, action):
@@ -280,6 +288,8 @@ class Run:
         v = self.v
         if h.place == "Hollow":
             v._check_chest(h)                     # a hob at home sees its own chest, and notices what is gone
+        if trouble(h) and v.t - getattr(h, "thought_at", -999) >= 180:
+            self.think(h)
         opts = v.options(h)
         self.flush_feed()                         # a body found just now is a moment before anything else
         p = prompt(h, v, opts)
@@ -327,6 +337,28 @@ class Run:
             self.confront(victim, h, result.replace("You ", f"{h.name} ", 1).split(". ")[0])
         self.event(type="act", hob=h.name, place=place, thought=d.get("thought", ""), act=shown, kind=opt[1],
                    words=words if opt[1] == "lookup" else "", result=result)
+
+    def think(self, h):
+        """A longer think: what it has, what it needs most, the quickest way to get it, who has it."""
+        v = self.v
+        p = "\n".join([WORLD, "", who(h, v), "",
+                       f"It is {clock(v.t)}, {part(v.t)}. The weather: {v.weather}. {v.season()} " + h.feel(),
+                       v.describe_place(h),
+                       f"You carry: {things(h.hands)}. Your chest: {things(h.chest_seen)}."
+                       + (f" Your secret cache in the Woods: {things(h.cache)}." if h.cache else ""),
+                       "", mind_block(h, v), "",
+                       "Stop and think it through, as plainly as you can. "
+                       + ("You are in real trouble: " + h.feel() + " " if trouble(h) else "It is a new morning. "),
+                       'Answer with JSON: {"have": what you have that could help, in a few words, "need": the one '
+                       'thing you need most now, "quickest": the quickest way to get it, step by step, from where you '
+                       'are, "who": which hob has it or could help, and what you could offer or say, or "nobody"}.'])
+        d = self.ask(h, p, THINK, "think")
+        h.thought_at = v.t
+        if not d:
+            return
+        h.reckoning = (f"What you have: {d.get('have', '')}. What you need most: {d.get('need', '')}. "
+                       f"The quickest way: {d.get('quickest', '')}. Who has it: {d.get('who', '')}.")[:700]
+        self.say(f"{clock(v.t):>14}  {h.place:<8}  {h.name:<6}  THINKS IT THROUGH: {h.reckoning}")
 
     def confront(self, victim, actor, what):
         """A hob that has just been robbed or hit in front of its eyes gets to answer, there and then."""
@@ -505,6 +537,7 @@ class Run:
             if getattr(h, "slept_at", None) is not None:      # however it woke, on its own or shaken awake
                 if v.t - h.slept_at >= 4 * 60:
                     self.look_back(h)
+                    self.think(h)
                 h.slept_at = None
             if not h.asleep and not h.dead:
                 self.choose(h)
