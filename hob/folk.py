@@ -297,7 +297,7 @@ class Run:
         words = " ".join(str(d.get("words", "")).split())
         if opt[1] == "hit":                       # the target is whoever the words name; nobody named, no blow
             here = [x for x in v.alive() if x is not h and x.place == h.place]
-            named = [x for x in here if x.name in words]      # the words must name who: a thought is not aim
+            named = sorted((x for x in here if x.name in words), key=lambda x: words.find(x.name))  # who is named first
             if not named:
                 h.busy_until = v.t + 5
                 h.remember(v.t, "You raised a paw at nobody and let it drop: a blow needs the name of who you hit in your "
