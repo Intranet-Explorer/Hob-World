@@ -17,10 +17,10 @@ git archive "$base" hob | tar -x -C "$d/old"
 cp runs/almanac.json "$d/old/runs/" 2>/dev/null || true
 pkl=$(pwd)/${3:-docs/yardstick/saga3-day4.pkl}       # the saved morning both sides start from
 day=$(basename "$pkl" | sed -E 's/.*day([0-9]+)\.pkl/\1/')
-# HOURS=6 runs that many hours of the world from 06:00 (no turn limit) instead of the ten-minute, 30-turn scene: for a change
+# HOURS=6 runs that many hours of the world (no turn limit) instead of the ten-minute, 30-turn scene: for a change
 # that acts slowly. About two and a half hours a round for HOURS=6.
 if [ -n "$HOURS" ]; then
-  MIN=$((HOURS * 25)); Y="--resume $pkl --days $(python3 -c "print($day - 1 + (6 + $HOURS) / 24)") --minutes $MIN --quiet"
+  MIN=$((HOURS * 25)); Y="--resume $pkl --days $(python3 -c "print($day - 1 + $HOURS / 24)") --minutes $MIN --quiet"
 else
   MIN=10; Y="--resume $pkl --days $day --turns 30 --minutes 10 --quiet"
 fi
