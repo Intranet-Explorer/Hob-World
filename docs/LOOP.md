@@ -765,3 +765,15 @@ and `day4.txt` to `day8.txt` were cut the same way.
 Same compute as a whole day, twice the picking: three branches from `day10.pkl` to noon (`hob/branch.sh
 docs/runs/saga4/day10.pkl runs/branch/s4d10a 90 9.25`), five readers, keep; then three from the kept noon to the
 next dawn.
+
+Morning (b1, 5 of 5; `day10.txt`, `day10-1203.pkl`): every reader named the same things. Pip takes six wood
+from its cache in the Woods and hides it again ("let Grumbles freeze with his own orders"). Bramble catches it:
+"you're hiding that root from Wick. I saw you reach in." Pip hits Wick at 08:45, and at 10:48 Wick hits Pip:
+"Pip is using Bramble to get to me; I must stop this now or lose her." The other two mornings were fire-feeding.
+Pip's blow came with the thought "Wick's back is turned to the smoke, perfect cover for a quick grab": it still
+reaches for "hit" when it means to take from a locked chest, as on day 6.
+
+Found on the way: `judge.py` counted no turns from day 10 on (its pattern wanted two spaces before "day", and a
+two-digit day leaves one). Fixed; days 4 to 9 were not affected.
+
+Afternoon: three branches from `day10-1203.pkl` to the next dawn.
