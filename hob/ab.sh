@@ -10,12 +10,14 @@
 # Both runs of a pair share the machine, so both are slowed alike; the judge cuts them to the same number of turns.
 set -e
 cd "$(dirname "$0")/.."
-name=$1; base=${2:-HEAD}
+name=$1; base=${2:-HEAD}   # third argument: another saved morning
 d=runs/ab/$name
 rm -rf "$d"; mkdir -p "$d/old/runs"
 git archive "$base" hob | tar -x -C "$d/old"
 cp runs/almanac.json "$d/old/runs/" 2>/dev/null || true
-Y="--resume $(pwd)/docs/yardstick/saga3-day4.pkl --days 4 --turns 30 --minutes 10 --quiet"
+pkl=$(pwd)/${3:-docs/yardstick/saga3-day4.pkl}       # the saved morning both sides start from
+day=$(basename "$pkl" | sed -E 's/.*day([0-9]+)\.pkl/\1/')
+Y="--resume $pkl --days $day --turns 30 --minutes 10 --quiet"
 for i in 1 2 3 4 5; do
   (cd "$d/old" && perl -e 'alarm shift; exec @ARGV' 700 python3 -m hob.folk $Y --out ../old-$i > ../old-$i.log 2>&1) &
   perl -e 'alarm shift; exec @ARGV' 700 python3 -m hob.folk $Y --out "$d/new-$i" > "$d/new-$i.log" 2>&1 || true
