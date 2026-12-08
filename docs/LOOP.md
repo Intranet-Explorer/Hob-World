@@ -647,4 +647,13 @@ can follow has made the scene quieter. And the hob's reason did not always match
 build the fence" → "make a rope"). Wants as plans is set aside: the free "want" plus the look-back's plan do
 better.
 
-| 18 | a hob that died unseen is "missing" to the others ("Tallow is missing: you have not seen it since day 4, and its nook is empty"), judged from saga4's day 6 morning (`hob/ab.sh missing HEAD docs/runs/saga4/day6.pkl`) | running | | |
+| 18 | a hob that died unseen is "missing" to the others ("Tallow is missing: you have not seen it since day 4, and its nook is empty"), judged from saga4's day 6 morning (`hob/ab.sh missing HEAD docs/runs/saga4/day6.pkl`) | 0 of 1 | **no**, stopped after the first pair; `tried/missing-hob` | for old: "spreads the hobs across the Woods, the Hollow and the Far bank ... Moss and Wick's strained honey talk"; new: "the same fire-feeding and suspicion beats repeated in the Hollow" |
+
+In the new run the change was seen only once, in Moss's look-back: "Tallow: Missing, its nook is empty." In ten
+minutes nobody went looking. A change whose effect needs hours (a search, a suspicion that grows) can't show in a
+ten-minute scene.
+
+A note on the bar, not a change to it. Three changes in a row (owed, goals2, missing) lost on their first pair.
+Pairs differ so much that a change which really wins seven pairs in ten would pass 5 of 5 only one time in six.
+Branch and pick has given three clear 5 of 5s, because readers compare whole days. A change that acts slowly
+would be better judged that way: one day on the old code and one on the new, from the same morning, five times.
