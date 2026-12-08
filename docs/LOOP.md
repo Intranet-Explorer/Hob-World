@@ -783,3 +783,12 @@ What the night brings (the dawn, a hatching, a death in the night) is stamped wi
 time as the saved pkl, and `keep` dropped everything not strictly before it. Now it keeps those and drops only
 the hobs' own turns at that time. `events.jsonl` was rebuilt from the seven kept branches: the same 801 events
 plus the six dawns and the hatching.
+
+Found while waiting, from the teller's day 4: the Almanac had been answering hobs with the lives of real people.
+Hobs ask in sentences ("Almanac, how's a loom made?"), and Wikipedia's search, given the whole sentence, found
+politicians, a murderer and a singer's love life. Now a question that names one of the Almanac's topics (a loom
+is weaving, a snare is a snare) looks that topic up, and a page that opens on someone's dates of birth and death
+is passed over. The cached bad answers were dropped. No judge for this one: it is a broken tool, not a rule.
+
+The teller now tells a kept saga day from its file (`python3 -m hob.teller docs/runs/saga4/day9.txt`); saga4's
+told days go in `docs/runs/saga4/told/`. In day 4's story two clauses about those Almanac pages were cut by hand.
