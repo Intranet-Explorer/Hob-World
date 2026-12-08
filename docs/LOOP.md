@@ -777,13 +777,17 @@ Found on the way: `judge.py` counted no turns from day 10 on (its pattern wanted
 two-digit day leaves one). Fixed; days 4 to 9 were not affected.
 
 Afternoon (b1, 5 of 5; `day10-1203.txt`, `day11.pkl`): Wick dies, hit by its own hatchling. Pip hits the
-sick Wick at the hearth; at 14:51 Bramble hits Wick too, meaning to stand up for it ("Pip hit him, and I hit
-back, so Wick is safe"), and Wick answers "Stop it, Bramble. You let him use you." At 19:04 Pip hits Wick again,
-Bramble hits it once more, and Wick, "very weak, close to dying", falls. Moss finds the body and walks off to the
+sick Wick at the hearth; at 14:51 Bramble hits Wick too, and Wick answers "Stop it, Bramble. You let him use
+you." At 19:04 Pip hits Wick again, Bramble hits it once more, and Wick, "very weak, close to dying", falls. Moss finds the body and walks off to the
 Woods; Pip finds it and says "Wick's cold and quiet. Good. Fire's mine to mind now", and buries it in the Garden,
 beside Tallow, whom it killed on day 4. At dawn Wick's egg hatches: Burdock, an orphan. Every reader named the
-death and the hatching; against the other two, "wandering between empty garden beds". Bramble's blows come from
-the old muddle (a blow meant for one hob lands on another it names) but read as a hatchling turned by Pip.
+death and the hatching; against the other two, "wandering between empty garden beds".
+
+**But Bramble never meant to hit Wick: a bug.** Both times it chose to strike with the words "Pip! Stop hitting
+Wick! He is sick, not a stone", and the blow went to whichever named hob came first in the village's list, which
+was Wick. Fixed: the blow goes to the hob named first in the words. Saga4 keeps the day as it was played (in the
+world, Bramble hit Wick twice and Wick died of it), but the hatchling was defending its parent, not turned
+against it, and its thoughts say so.
 
 Found while waiting: Bramble's hatching was missing from saga4's events, so the village page never showed it.
 What the night brings (the dawn, a hatching, a death in the night) is stamped with the dawn's own time, the same
