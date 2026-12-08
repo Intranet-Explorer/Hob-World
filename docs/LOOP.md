@@ -636,3 +636,15 @@ What did not happen is the finding of the day: nobody missed Tallow. Moss's whol
 thinks it "too weak to help". A hob's prompt names only the living, so a hob buried where nobody saw is just gone
 from everyone's world. Next change: a hob that has not been seen is said to be not seen ("Nobody you know of has
 seen Tallow since day 4, 20:44"), judged from this morning, the only saved moment with a hob missing.
+
+| # | change | votes for new | kept? | what the readers said |
+|---|---|---|---|---|
+| 16 | saga4 day 5 by branch and pick (three-way) | b3 5 of 5 | b3 kept as saga4's day 5 | see above |
+| 17 | wants as plans v2 (`docs/goals2.diff`): only goals a hob already knows how to do; a step that needs a thing names who has it | 0 of 1 | **no**, stopped after the first pair could no longer make 5 of 5; `tried/goals2` | for old: "Pip's scheming, Tallow hitting Pip and then apologizing ... give the scene a plot"; new: "mostly hobs walking around and eating" |
+
+Goals pulled the hobs apart again, this time toward spears and rope instead of the Mill. Twice now a goal the code
+can follow has made the scene quieter. And the hob's reason did not always match the number it picked ("I must
+build the fence" → "make a rope"). Wants as plans is set aside: the free "want" plus the look-back's plan do
+better.
+
+| 18 | a hob that died unseen is "missing" to the others ("Tallow is missing: you have not seen it since day 4, and its nook is empty"), judged from saga4's day 6 morning (`hob/ab.sh missing HEAD docs/runs/saga4/day6.pkl`) | running | | |
