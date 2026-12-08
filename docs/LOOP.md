@@ -699,8 +699,8 @@ on the same lines") and drift (b1, which still thought Tallow alive). Kept: `day
 
 Found while appending: every branch runs to day N.05 so that the next dawn gets saved, and the 40 to 70 minutes of
 the morning after it were appended too, a morning that then never happened. On the village page saga4 showed two
-versions of each dawn. Trimmed (544 events to 453). From now on, cut each appended day at the next pkl's time:
-`python3 -c` keeping only events with `t` below `pickle.load(open(next_pkl,'rb')).t`. The `dayN.txt` files still
+versions of each dawn. Trimmed (544 events to 453). From now on the winner is appended with
+`hob/branch.sh keep runs/branch/<run>/b<k> docs/runs/saga4`, which cuts its events at the next dawn. The `dayN.txt` files still
 end with that unused morning.
 
 ### The director, on six hours: `HOURS=6 hob/ab.sh director6`, started 00:55
