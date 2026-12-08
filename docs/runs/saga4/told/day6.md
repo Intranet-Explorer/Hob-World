@@ -1,0 +1,9 @@
+## The Fire and the Frost
+
+Moss woke Wick in the Hollow, asking if it could keep the fire lit. Wick, sick from a bad mushroom, replied that the woodpile was empty. Moss then went to the Woods to check for reeds. Wick rested by the hearth, hungry and weak. Bramble, newly hatched, went to the Woods to gather firewood to keep the hearth burning. Moss found Bramble in the Woods and told it to go on, while Bramble offered two wood to Moss. Moss refused to let Bramble follow into the deep woods.
+
+Pip woke in the Hollow and told Wick to put a log on the fire for Bramble, threatening to wake Moss if Wick did not act. Wick refused, saying it had no wood to spare. Pip ate a smoked root and then took eight wood from its chest to feed the fire, stacking the rest on the woodpile. Pip hit Wick twice, demanding rope for a fence, but Wick refused to give up its rope. Pip then went to the Far bank to pick berries.
+
+Moss crossed to the Far bank and took a comb of honey from the bee tree, eating it to stay strong. Bramble returned to the Hollow with ten wood, stacking them on the pile. Wick, still sick, rested by the fire. Moss went to the Woods to hide its wood in a secret cache. Bramble started building a lockbox, needing nails and wood. Pip went to the Stream to cut reeds. Bramble went to the Mill to pry out two old nails.
+
+Pip made a blanket from reeds at the Stream. Wick gave Bramble three wood to finish the lockbox. Bramble finished the lockbox. Pip returned to the Hollow and gave the blanket to Bramble. Pip fed the fire and ate a smoked root. Bramble fed the fire and went to bed. Pip stacked six wood on the pile and fed the fire again before going to bed. Wick went to bed in its nook. Moss hid its remaining wood in the cache and returned to the Hollow, feeding the fire before curling up in its nook.

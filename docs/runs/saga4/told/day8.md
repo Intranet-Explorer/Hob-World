@@ -1,0 +1,9 @@
+## The Fire and the Freeze
+
+Snow fell on the old oak where the hobs lived. Wick, sick from eating raw rabbit, stayed by the hearth. Moss, weak from hunger, added wood to the fire. Pip, wanting to keep the fire burning for Bramble, ate a smoked root from its chest. Bramble, having finished a fence, asked Moss for food. Moss said, "I have nothing. Go eat your own." Bramble then asked Pip for food. Pip gave Bramble a cooked root, saying, "Here you go, little hawk. Eat up. You'll need the strength to keep me warm tonight." Bramble ate the root and went to the Woods to gather firewood.
+
+Moss went to the Far bank and took honey from a bee tree. Wick rested by the fire. Pip went to the Stream, took a fish from a trap, and then went to the Woods to gather firewood. Bramble gave Pip some wood. Pip gave Wick a raw fish. Wick smoked the fish and ate it. Moss gave Wick wood. Bramble gave Wick more wood. Wick put the wood in its chest.
+
+Pip cooked a root and gave it to Wick. Wick ate it. Bramble, hungry, hit Pip. Pip said, "Careful now, little hawk. That's not how you treat your old friend." Bramble said, "You cooked while I shivered. It's not fair." Pip said, "Easy, little hawk. I'll keep the fire bright so you and Grumbles stay warm. Sleep now." Bramble slept. Wick went to the Far bank and then back to the Hollow. Wick hit Pip. Pip said, "Careful with those knuckles, Grumbles. You hit wrong, and I found that bruise on my own." Wick said, "Don't you touch the hatchling, Pip. Or I'll hit you proper this time." Pip said, "You're all bark, Grumbles. Mind the fire, not my ribs." Wick said, "I'm watching you, Pip. Keep your paws off Bramble and I'll keep my fists to myself."
+
+Wick told Bramble to sleep by the fire. Bramble slept. Pip went to the Woods and gathered firewood. Moss went to the Hollow and slept. Pip returned to the Hollow, fed the fire, and put wood in its chest. Pip slept.
