@@ -53,6 +53,20 @@
   #scrub span { font: 14px var(--px); color: #c9c1a8; white-space: nowrap; }
   #projects { margin: 6px 0 0; padding: 0; list-style: none; font: 13px/1.5 var(--px); color: #c9c1a8; }
 
+  /* the moments: what to jump to */
+  #moments { margin-top: 12px; background: var(--frame); padding: 8px 10px; }
+  #moments h2 { font: 18px var(--px); margin: 0 auto 0 0; }
+  #mlist { position: relative; list-style: none; margin: 6px 0 0; padding: 0; max-height: 300px; overflow-y: auto; }
+  #mlist button { display: flex; gap: 8px; width: 100%; text-align: left; background: transparent; color: var(--light); border: 0;
+    border-left: 4px solid var(--c); padding: 4px 8px; margin-bottom: 3px; font: 14px/1.35 var(--ui); }
+  #mlist button:hover, #mlist button.here { background: rgba(255,255,255,.08); }
+  #mlist time { font: 13px var(--px); color: #c9c1a8; white-space: nowrap; flex: 0 0 64px; }
+  #mlist .k { font: 12px var(--px); color: #c9c1a8; flex: 0 0 74px; }
+  #mlist button span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  #mlist .k.death, #mlist .k.blow { color: #f08a6c; }
+  #mlist .k.hatch, #mlist .k.egg { color: #9fd38a; }
+  #moments .seg button { color: var(--light); border-color: #6e5a43; }
+  #moments .seg button[aria-pressed="true"] { background: var(--light); color: var(--ink); }
   /* the script, as in village.html */
   aside { background: var(--panel); color: var(--ink); border: 4px solid var(--frame); padding: 8px 10px; }
   .tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
@@ -106,6 +120,18 @@
         <span id="at">0 / 0</span>
       </div>
       <ul id="projects"></ul>
+      <section id="moments" aria-label="Moments">
+        <div class="tools">
+          <h2>Moments</h2>
+          <div class="seg" role="group" aria-label="Which moments">
+            <button data-m="all" aria-pressed="true">All</button>
+            <button data-m="death blow theft" aria-pressed="false">Harm</button>
+            <button data-m="promise want" aria-pressed="false">Words</button>
+            <button data-m="hatch egg" aria-pressed="false">Eggs</button>
+          </div>
+        </div>
+        <ol id="mlist"></ol>
+      </section>
     </div>
     <aside>
       <div class="tools">
@@ -206,6 +232,8 @@ function drawGround() {
 const THEM = new Set(["snatch", "steal", "give", "hit", "raid", "trap", "start", "lookup", "hide", "craft"]);
 let events = [], pos = 0, run = "", filter = "them", timer = null, live = true, ground = null, scale = 1;
 const hobs = {};      // name -> { x, y, legs: [{x0, y0, x1, y1, t0, t1}], face, at: its spot }
+let moments = [], mfilter = "all";
+const MNAME = { death: "death", blow: "blow", theft: "theft seen", hatch: "hatching", egg: "egg", promise: "promise broken", want: "new want" };
 let bubbles = [];     // { who, said, from, to } in performance.now() ms
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -278,7 +306,7 @@ function frame(now) {
   for (const n of Object.keys(hobs)) moving[n] = where(hobs[n], now);
   for (const n of Object.keys(hobs).sort((a, b) => hobs[a].y - hobs[b].y)) {
     const h = hobs[n], s = e.hobs[n];
-    if (!s) continue;
+    if (!s || s.place === "buried") continue;
     const walking = moving[n];
     const g = HobSprite.genomeFor(n), stage = hatched.has(n) || !COLOURS_FIXED.has(n) ? "hatchling" : "adult";
     const sh = HobSprite.sheet(g, stage, { sick: !!s.sick });
@@ -346,7 +374,7 @@ function overlay(now, e) {
   for (const [n, p] of Object.entries(PLACES)) out.push(`<span class="place" style="left:${p.label[0] * scale}px;top:${p.label[1] * scale}px">${n}</span>`);
   for (const [n, h] of Object.entries(hobs)) {
     const s = e.hobs[n];
-    if (!s) continue;
+    if (!s || s.place === "buried") continue;
     out.push(`<span class="name${s.dead ? " dead" : ""}" style="--c:${colour(n)};left:${h.x * scale}px;top:${(h.y + 1) * scale}px">${esc(n)}</span>`);
   }
   for (const b of bubbles) {
@@ -382,6 +410,7 @@ function show(walk = false) {
   $("pos").max = Math.max(0, events.length - 1); $("pos").value = pos;
   $("at").textContent = `${pos + 1} / ${events.length}`;
   script();
+  drawMoments();
 }
 
 function keep(e) {
@@ -403,6 +432,32 @@ function item(e, i) {   // as village.html draws it
   return `<li class="${now}" style="${c(e.hob)}"><time>${e.clock.slice(-5)}</time><span class="who">${esc(e.hob)}</span> <span class="where">at the ${esc(e.place)}</span>
       <p class="aside">${esc(e.thought)}</p><p class="stage">${esc(e.act)}${e.words ? `: “${esc(e.words)}”` : ""}</p><p class="res">${esc(e.result)}</p></li>`;
 }
+function drawMoments() {
+  const shown = moments.filter((m) => mfilter === "all" || mfilter.split(" ").includes(m[2]));
+  let here = -1;
+  shown.forEach((m, k) => { if (m[0] <= pos) here = k; });
+  $("mlist").innerHTML = shown.length ? shown.map((m, k) => `<li><button data-i="${m[0]}" class="${k === here ? "here" : ""}" style="--c:${colour(m[3])}">
+    <time>${esc(m[1].replace("day ", "d").replace(",", ""))}</time><span class="k ${m[2]}">${MNAME[m[2]]}</span><span>${esc(m[4])}</span></button></li>`).join("")
+    : `<li class="empty" style="color:#c9c1a8;padding:8px 0">None yet.</li>`;
+  const b = $("mlist").querySelector("button.here"), l = $("mlist");
+  if (b && (b.offsetTop < l.scrollTop || b.offsetTop > l.scrollTop + l.clientHeight - 40)) l.scrollTop = b.offsetTop - l.clientHeight / 2;
+}
+async function loadMoments() {
+  moments = await (await fetch(`/moments?run=${encodeURIComponent(run)}`)).json();
+  drawMoments();
+}
+$("mlist").onclick = (e) => {
+  const b = e.target.closest("button[data-i]");
+  if (!b) return;
+  stop(); pos = +b.dataset.i; live = pos === events.length - 1; show(false);
+  document.querySelector("#script li.now")?.scrollIntoView({ block: "center" });
+};
+document.querySelectorAll("#moments .seg button").forEach((b) => b.onclick = () => {
+  mfilter = b.dataset.m;
+  document.querySelectorAll("#moments .seg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  drawMoments();
+});
+
 function script() {
   const out = [];
   for (let i = 0; i <= pos; i++) if (keep(events[i])) out.push(item(events[i], i));
@@ -425,6 +480,7 @@ async function load(fresh) {
   const more = await (await fetch(`/events?run=${encodeURIComponent(run)}&from=${events.length}`)).json();
   const wasEnd = pos >= events.length - 1;
   events = events.concat(more);
+  if (fresh || more.length) loadMoments();
   for (const e of more) if (e.type === "hatch") hatched.add(e.hob);
   if (fresh) {
     const at = +new URLSearchParams(location.search).get("at");   // ?at=N: open on the Nth event (from 1)
@@ -452,9 +508,9 @@ $("play").onclick = () => {
   $("play").textContent = "❚❚"; $("play").setAttribute("aria-label", "Pause");
   timer = setTimeout(tick, 600);
 };
-document.querySelectorAll(".seg button").forEach((b) => b.onclick = () => {
+document.querySelectorAll("aside .seg button").forEach((b) => b.onclick = () => {
   filter = b.dataset.f;
-  document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll("aside .seg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
   script();
 });
 addEventListener("resize", fit);
