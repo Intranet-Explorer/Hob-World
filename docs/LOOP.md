@@ -623,3 +623,16 @@ ready as `docs/goals2.diff` (applies to main with `git apply`): the v1 goals, bu
 already knows how to do, so no step is a lone trip to read at the Mill, and a step that needs a thing names the
 hobs who have it ("get 5 more wood (gather it in the Woods; Tallow has 2, Moss has 5)"). Judge it with
 `hob/ab.sh goals2`. Never stash or switch files under `hob/` while a round runs: each pair imports the tree.
+
+### Saga4 day 5 (branch and pick: b3, 5 of 5)
+
+`runs/branch/s4d5`, three continuations from `docs/runs/saga4/day5.pkl` (the morning after the killing, only Pip
+knowing). Every reader chose b3: "Wick finishes his snare with help from Moss, a bad mushroom makes him sick, and
+Wick's promise to Moss falls through", then Pip's egg Bramble hatches into a village "already cold, sick and
+distrustful". Moss ended the day with "Wick: Broken promise. Unreliable."; Pip's lessons: "Mossy is the only one who
+won't question my lies". Kept: `day5.txt`, `day6.pkl`, and its events appended to saga4's `events.jsonl`.
+
+What did not happen is the finding of the day: nobody missed Tallow. Moss's whole opinion of it is "No news"; Wick
+thinks it "too weak to help". A hob's prompt names only the living, so a hob buried where nobody saw is just gone
+from everyone's world. Next change: a hob that has not been seen is said to be not seen ("Nobody you know of has
+seen Tallow since day 4, 20:44"), judged from this morning, the only saved moment with a hob missing.
