@@ -823,3 +823,22 @@ Still wrong, and seen in both: a hob strikes when it means to speak. Burdock "ha
 hits Bramble; Moss strikes Burdock with "Wake Pip up. The fish are rotting!". The blow is aimed where the hob
 meant; what is wrong is that it chose a blow at all. Two of the afternoon's branches ran out of time (120
 minutes, sharing the machine with the referee test) before the dawn; the kept one reached it.
+
+### Free actions with a referee, six hours: `HOURS=6 hob/ab.sh referee6` (in a worktree, beside the saga)
+
+One more option on every list: "do something that is not on this list: say what you do in words". A referee call
+(the same model, told to be honest, plain and that nothing appears that is not there) says what comes of it, how
+long it takes, and which things change paws between hobs present; the moves are checked against what each carries.
+
+| # | change | votes for new | kept? | what the readers said |
+|---|---|---|---|---|
+| 21 | free actions with a referee | 2 of 3 | **no**, stopped; `tried/referee` | for new (twice): trades and repaid gifts, "relationships actually change", neither about a free action; for old: "many 'try:' actions fail with the hobs talking to people who aren't there" |
+
+The hobs did not use it to do anything new. Of the free actions in the first pair, two were calls to hobs who
+were not there ("Tallow! Soft Tallow's awake? ... Lend me a stick or two?") and two were nothing ("You stand by
+the warm hearth ... doing nothing in particular"). The model reaches for the free option when it wants to speak
+and nobody is listening, as it reaches for a blow when it wants to speak to someone who is. The two wins were the
+runs being better on their own, which the old side's one win shows can go either way.
+
+Next: a blow is asked about once (`do you hit X, or only say it?`), the second half of that same muddle; it
+replaces the option's long warning ("it is an attack, not a nudge ...").
