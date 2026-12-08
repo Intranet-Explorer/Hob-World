@@ -856,3 +856,14 @@ rather than kill it, but chose the blow, and the blow went where it meant (the f
 left: Moss, starving, and the two hatchlings.
 
 Not right: Moss "finds" the body an hour later although it was in the Hollow, awake, when Pip fell.
+
+### A blow asked about once, six hours from saga4 day 11: `HOURS=6 hob/ab.sh meanit6 HEAD docs/runs/saga4/day11.pkl`
+
+| # | change | votes for new | kept? | what the readers said |
+|---|---|---|---|---|
+| 22 | before a blow lands, "do you hit X, or only say it?"; the option's long warning removed | 0 of 1 | **no**, stopped; `tried/mean-it` | for old: "the characters actually do things to each other (Pip hitting Moss ...)"; against new: "the same begging and refusing" |
+
+Asked plainly, no hob ever hits: four blows chosen, four turned to words. So every blow in these sagas (Tallow's
+death, Wick's, Pip's) was chosen in the moment, among twenty options, and would not have survived a second
+thought; and readers choose the days with blows. The muddled blows (Burdock hitting the Bramble it was told to
+guard) are the price of the meant ones. Left as it is.
