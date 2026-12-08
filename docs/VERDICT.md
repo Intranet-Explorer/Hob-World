@@ -35,7 +35,12 @@ rather keep reading. A change stays only at 5 of 5; 4 of 5 is "probably" and is 
   opinions of it ("Still a ghost. No fire, no food, no help"). Day 8 (the first split, 4 of 5): hunger and
   refusals. Day 9: Wick guards Bramble, distrusts Pip, and lays an egg, Burdock. Day 10 by the half day (three
   branches to noon, pick, three more to dawn: twice the picking for the same compute), morning 5 of 5: Pip hides
-  six wood from its cache, Bramble catches it, and Pip and Wick come to blows.
+  six wood from its cache, Bramble catches it, and Pip and Wick come to blows. Afternoon, 5 of 5: Wick dies of
+  blows from Pip and from Bramble, who was trying to stop Pip (a bug sent its blow to Wick; fixed), Pip buries it
+  ("Wick's cold and quiet. Good."), and Wick's egg hatches an orphan, Burdock, told to guard Bramble from Pip.
+  Day 11: Burdock's lockbox, Burdock's rabbit, Pip's blow over it. Day 12, morning, 5 of 5: Burdock kills Pip,
+  the hob that killed Tallow and that nobody knew had. Three hobs are left. Each kept day is also told, by the
+  same local model, in `docs/runs/saga4/told`.
 - **The judge had to be fixed twice on the way.** Readers were shown the hour past the next dawn that a branch runs
   to save that dawn, and on day 8 three of them named an egg laid in it, which never happened in the kept story;
   now every transcript is cut at the dawn. From day 10 the judge counted no turns (a two-digit day); fixed before
@@ -48,6 +53,10 @@ rather keep reading. A change stays only at 5 of 5; 4 of 5 is "probably" and is 
   still chose the other side). Readers name repetition against nearly every losing side, but a word-level
   repetition count does not tell winners from losers: what they mean is the same kind of exchange (ask, refuse,
   ask someone else), not the same words. Branch and pick is what is making the story, not new rules.
+  Two more since, both on six hours: free actions with a referee (2 to 1, stopped; hobs used it to call to hobs
+  who were not there) and asking before a blow lands, "do you hit, or only say it?" (0 to 1: asked plainly, no
+  hob ever hit, and the reader chose the side with blows). Every death in saga4 was a blow chosen in the moment
+  that a second thought would have stopped.
 - **Things owed: not kept (4 of 7).** Each gift became a debt the hobs could see ("Tallow owes you 1 wood"), and
   they did bring the debts up, but a debt the reader never saw being made read as noise. It is on
   `tried/things-owed`.
