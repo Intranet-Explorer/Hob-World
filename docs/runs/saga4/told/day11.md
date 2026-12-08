@@ -1,0 +1,9 @@
+## The Nails and the Fire
+
+The day began in the Hollow under the old oak, where Burdock, the newest hatchling, marked out the space for a lockbox. It needed two nails, three pieces of wood, and three hours of labor. Burdock started the work immediately, its chest open and vulnerable while the others slept.
+
+Pip woke with an empty belly and a bare woodpile. It woke Moss, demanding fuel for the fire to keep Burdock warm. Moss, unwilling to share its silence, handed over three pieces of wood and told Pip to leave it be. Moss then rested by the hearth, its body failing from hunger. Pip used the wood to contribute to Burdock’s lockbox, working for nearly two hours. Meanwhile, Bramble left the Hollow to dig roots in the Garden, intending to smoke them before they rotted. It dug two ripe roots and returned to the Hollow.
+
+Burdock, needing nails, asked Pip for help. Pip, having none, suggested Moss dig them up. Moss, too weak to move, told Burdock to ask Bramble. Burdock went to the Far bank, then the Stream, searching for help. Moss, starving, went to the Stream and caught a raw fish, eating it to sustain its strength. Burdock eventually went to the Mill and pried out two old nails from the beams.
+
+Back in the Hollow, Bramble smoked its roots and ate one, storing the other in its chest. Pip, still starving, tried to get food from Bramble but was refused. Bramble told Pip to rest. Pip took three pieces of wood from the pile, but Bramble intervened, demanding one back for the hearth. Pip handed it over. Burdock returned with the nails and finished the lockbox, securing its empty chest. Bramble gave Pip another piece of wood and went to the Garden, finding it bare. It walked to the Woods, then back to the Hollow, and finally to the Garden again, finding nothing. Pip fed the fire, ensuring it would last for days. Burdock, its box finished, went to the Garden to find food. Pip rested by the fire, weak and hungry, as the day ended.

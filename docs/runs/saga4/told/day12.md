@@ -1,0 +1,9 @@
+## The Last Ember
+
+Bramble woke early, the cold biting at its bones. It shook Pip awake, demanding it check the traps. Pip, its belly hollow, agreed to keep the embers warm while Bramble went to the stream. Bramble warned Pip to mind its chest, threatening to tell Moss if it stole. Pip, too weak to fight, accepted the terms and rested by the hearth, growing weaker by the hour.
+
+Bramble then woke Moss, needing help with the fire. Moss claimed to have wood, but Bramble, seeing the bare pile, dismissed it as a trick. Moss, holding fifty-four logs in its chest, refused to share, prioritizing its own survival. Burdock, guarding Bramble as Wick had instructed, kept watch over Pip. When Pip skulked near Bramble, Burdock shooed it away, calling it a rat. Pip, shivering and hollow, retreated to the fire.
+
+Bramble went to the stream and emptied the trap, taking a fish. It returned to the Hollow to find Pip dead, its head bruised. Burdock had hit it. Bramble asked Moss who did it, but Moss stayed silent, focusing on the fire. Bramble smoked the fish and ate it, feeling full for the first time. Moss, starving, begged for the fish, but Bramble refused, telling it to eat its own food. Moss left, too weak to argue.
+
+Burdock went to the woods to gather firewood, then to the Garden to dig roots. It smoked the roots in the smokehouse. Bramble took a rabbit from Wick’s snare and smoked it as well. Moss, at the stream, caught a fish by hand and ate it raw, still weak. It returned to the Hollow to rest by the fire, conserving its strength. Burdock stored its wood and smoked roots, preparing for the night. Bramble, with its smoked rabbit and wood, went to the woods to gather more, ensuring the fire would last. Moss, by the hearth, waited for the cold to pass, its body failing but its fire alive.
