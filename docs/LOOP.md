@@ -906,3 +906,11 @@ Once each morning after the look back, and when a hob is in real trouble (hungry
 most every three hours), one more call: what it has, what it needs most, the quickest way to get it, who has it.
 The answer stays in its prompt until the next think. The famine morning is saga4's day 10: four hobs, no food
 put by between them, Wick at nothing, two roots ripe. Five pairs, all of them, kept at 4 of 5.
+
+Saga4 day 12 afternoon (b2, 5 of 5; `day12-1215.txt`, `day13.pkl`): Bramble lays an egg, Ash, and goes for wood
+to keep it warm; Burdock gives it its six wood. Moss, starving, will not ask. Against the others: "a loop of
+Bramble hitting Burdock over a locked chest", "polite goodnights". Saga4 now pauses for the test below; it ends
+when Moss, the last of the first four, dies.
+
+**The think test was stopped before its first pair and replaced** (`tried/think`), at the user's word, by a
+different test: an AI in a hob's body.
