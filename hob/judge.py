@@ -30,7 +30,7 @@ def clean(run):
     return text.strip() + "\n"
 
 
-TURN = re.compile(r"^  day \d+, \d\d:\d\d ", re.M)
+TURN = re.compile(r"^ +day \d+, \d\d:\d\d ", re.M)
 
 
 def cut(text, turns):
