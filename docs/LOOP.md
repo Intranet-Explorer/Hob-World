@@ -687,4 +687,23 @@ Fixed (not judged: it explains a failure, it adds no rule): a paw raised at nobo
 name of who you hit in your words, and a locked chest opens for nobody but its owner"), after Pip raised one five
 times in a row at Wick's locked chest.
 
-### Saga4 day 7: three branches from `day7.pkl`, started 23:10
+### Saga4 day 7 (branch and pick: b3, 5 of 5)
+
+Every reader chose the day the fence got finished: "Bramble finishes the fence after a long, believable chain of
+effort", "Wick nearly dies and then recovers with help from Moss and Bramble". The hatchling asked Pip three times
+for help ("the fence needs one last hour. Can you finish it with me?"), was refused, made two ropes at the Stream
+alone and finished the fence at 19:32. Wick, sick, thinks of Pip "Still a leech. Begged for help while I lay dying",
+and of Moss "Kept me alive with reed. The honey secret stays ours." Moss, at night: "Pip, wake. Wick is dying. Go to
+the Stream. Bring back two fish for me. Now." Readers marked the other two down as loops (b2, with two blows, "loops
+on the same lines") and drift (b1, which still thought Tallow alive). Kept: `day7.txt`, `day8.pkl`, its events.
+
+Found while appending: every branch runs to day N.05 so that the next dawn gets saved, and the 40 to 70 minutes of
+the morning after it were appended too, a morning that then never happened. On the village page saga4 showed two
+versions of each dawn. Trimmed (544 events to 453). From now on, cut each appended day at the next pkl's time:
+`python3 -c` keeping only events with `t` below `pickle.load(open(next_pkl,'rb')).t`. The `dayN.txt` files still
+end with that unused morning.
+
+### The director, on six hours: `HOURS=6 hob/ab.sh director6`, started 00:55
+
+Pairs run from the saga3 day-4 morning (06:11) to noon. A first start at 00:54 was stopped by mistake: I took
+t=4331 for 00:11, forgetting the clock adds six hours, and "fixed" ab.sh to run twelve hours; reverted.
