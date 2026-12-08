@@ -935,3 +935,9 @@ world does not have: that it needs flint to keep a fire ("1 flint = CRITICAL for
 flint, and it spent three hours digging for it), that raw roots spoil in six hours (they keep), that all mushrooms
 are bad (one was). It read the grave in the Garden as a thing: "Tallow buried at end of root beds. NOT YET DUG. Try
 Almanac 'tallow'." Full notebook: `docs/runs/body/solo/notebooks.md`.
+
+**Four AIs (Wick, Moss, Pip, Bramble): paused at the user's word** at day 6, about noon, after some 85 calls and
+80 minutes. Nobody had died or been to the far bank. It cannot go on from there: it stopped before its first dawn,
+so nothing was saved to go on from, and it starts again from day 6, 06:00. At about a minute a call, with every talk
+reply a full think, three days for four is about 15 hours. The part that ran is in `docs/runs/body/four-paused/`.
+Still to do: the four, then saga5 (held until the user has seen this) and the end of saga4.
