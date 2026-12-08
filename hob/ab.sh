@@ -3,7 +3,7 @@
 # commit, HEAD by default) and on the working tree, five times each, side by side, every run fresh. Each of the five readers gets its own pair, so the five votes are five
 # samples, not five opinions of one sample (the old code against itself went 5 to 0 when all five read one pair).
 #
-#   hob/ab.sh <name> [old-commit]
+#   hob/ab.sh <name> [old-commit] [saved-morning.pkl, default the saga3 day-4 yardstick]
 #   then one reader on each runs/judge/<n>/ask.txt it prints, and: python3 -m hob.judge tally <dir> <vote>
 #
 # Keep a change only at 5 of 5. 4 of 5 is "probably": run it again. Less is a loss.
