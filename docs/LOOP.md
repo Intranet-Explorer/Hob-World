@@ -868,3 +868,41 @@ Asked plainly, no hob ever hits: four blows chosen, four turned to words. So eve
 death, Wick's, Pip's) was chosen in the moment, among twenty options, and would not have survived a second
 thought; and readers choose the days with blows. The muddled blows (Burdock hitting the Bramble it was told to
 guard) are the price of the meant ones. Left as it is.
+
+## A new direction (8 December, afternoon): no new rules for now
+
+Asked for: play saga4 out to its end and stop it; fix winter so a hob that acts sensibly can live; start saga5
+from day 1 with that fix and everything kept, four hobs, branch and pick by the half day, aiming for twenty days;
+make it watchable (a list of moments on the village page, and a teller that follows one hob or one quarrel);
+and one test only, a longer think, judged over six hours from a famine morning, five pairs, never stopped early,
+kept at 4 of 5.
+
+**Saga4 is played out on its own code.** The rest of it runs from a worktree frozen at `2977955`
+(`runs/wt-saga4`), so the winter fix and anything after it do not leak into it.
+
+**Winter, checked with a sensible hob (`python3 -m hob.sensible`).** A scripted hob plays the real village with
+no model: it eats cooked or smoked food, eats raw only when it cannot wait, keeps wood for the night, sleeps by a
+lit hearth, and works the Garden, then the fish trap, then the Stream. It builds nothing and never steals.
+Before the fix, four of them starved too: two or three deaths in five seeds. Winter never ended, and two roots a
+night fed four hobs who needed six and a half. Now winter lasts seven days and then thaws (the prompt says
+when), four roots swell each winter night, and fishing keeps three quarters of its catch (it was half). Over
+six seeds the sensible hobs never fell below 61 health; hobs that only dig and eat raw still starve. The check
+asserts both. Hobs played by the model are far less sensible than the script, so it should still bite.
+
+**Moments, on the village page (`/art`).** Deaths, blows, thefts somebody saw, hatchings, eggs, broken promises
+(a hob says it will give, bring, fetch, share or pay, and gives the hearer nothing before the next dawn) and a want
+that really changed (not yesterday's in other words). Each one jumps the page to its time; the list follows the
+scrubber, and can be cut to harm, words or eggs. Found once in `hob/see.py`, for the page and the teller. On the
+way: buried hobs were drawn at the Hollow; not any more.
+
+**The teller follows a thread.** It picks the hob the day's moments turn on most and the hob it dealt with most,
+cuts the day to the lines that touch them, gives the moments as the day's turns, and says what the readers kept
+choosing (something that cannot be undone, a cause and what came of it hours later, the line that shows what a
+hob is, what it chose to say after) and what they skipped (errands, walking, the fire, asking and refusing again).
+Saga4 day 12 told this way follows Burdock: the guarding, the blow, and what it told Bramble afterwards.
+
+**The one test: a longer think** (`HOURS=6 hob/ab.sh think6 HEAD docs/runs/saga4/day10.pkl`, in `runs/wt-think`).
+Once each morning after the look back, and when a hob is in real trouble (hungry to nothing or close to dying, at
+most every three hours), one more call: what it has, what it needs most, the quickest way to get it, who has it.
+The answer stays in its prompt until the next think. The famine morning is saga4's day 10: four hobs, no food
+put by between them, Wick at nothing, two roots ripe. Five pairs, all of them, kept at 4 of 5.
