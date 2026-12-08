@@ -803,3 +803,12 @@ is passed over. The cached bad answers were dropped. No judge for this one: it i
 
 The teller now tells a kept saga day from its file (`python3 -m hob.teller docs/runs/saga4/day9.txt`); saga4's
 told days go in `docs/runs/saga4/told/`. In day 4's story two clauses about those Almanac pages were cut by hand.
+
+### Saga4 day 11, by the half day
+
+Morning (b3, 3 of 6: a 2-2-1 split, broken by a sixth reader; `day11.txt`, `day11-*.pkl`). Burdock, the
+orphan, hatched with Wick's last words ("guard Bramble"), wants a lockbox, chases nails across the village, gets
+them and finishes it; Bramble, who struck the blows that killed Wick, turns from striking to guiding it. Readers
+for b2 named its fights (Moss, starving, hits Bramble: "You killed Wick. Now I die."); against it, a "pointless"
+hit: Bramble uses "strike" to make Burdock move to the hearth, the old misuse of a blow as a nudge. These branches
+ran before the blow fix. Afternoon: three branches to the next dawn, with it.
