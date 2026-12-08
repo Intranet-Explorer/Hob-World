@@ -657,3 +657,17 @@ A note on the bar, not a change to it. Three changes in a row (owed, goals2, mis
 Pairs differ so much that a change which really wins seven pairs in ten would pass 5 of 5 only one time in six.
 Branch and pick has given three clear 5 of 5s, because readers compare whole days. A change that acts slowly
 would be better judged that way: one day on the old code and one on the new, from the same morning, five times.
+
+### Saga4 day 6 (branch and pick: b2, 5 of 5)
+
+Every reader chose b2: "Bramble finishes the lockbox with wood Wick lends, Pip makes a blanket and gives it to
+Bramble, Wick hands Bramble his rope, and Moss and Bramble agree to cross the bridge together". The hatchling is
+the new centre. It wants "To be trusted by Moss, not just Wick". It told Pip "I finished my box! Wick lent me
+wood". Pip's want became "Keep the fire burning long enough for Bramble to survive the next freezing night". Pip
+stole Wick's rope to make Bramble's blanket, and Wick saw it: "Pip is stealing my rope to make a blanket for the
+hatchling, leaving me to freeze." Kept: `day6.txt`, `day7.pkl`, its events appended.
+
+Found in b3 and named by all five readers against it: Pip, meaning to steal from Wick's locked chest while it
+dozed, chose "hit" without naming anyone five times in a row (13:38 to 13:58), and each time "raises a paw and lets
+it drop". A locked chest gives no steal option, so the nearest thing to taking was a blow. To fix after the
+director round: the dropped paw should say why ("Wick's chest is locked; only Wick can open it").

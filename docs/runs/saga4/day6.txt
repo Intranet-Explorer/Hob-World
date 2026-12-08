@@ -1,0 +1,475 @@
+
+=== GOING ON from day 6, 06:01, with the code as it now is.
+                          Moss    NOW WANTS: To save the honey before the trees freeze, or find another way to stay warm
+  day 6, 06:01  Hollow    Moss    LOOKS BACK: Wick promised to meet me at the Stream at dawn for the honey tree, but I am still sick from the raw fish. I spent the night in my nook while Pip complained and Bramble hatched, leaving me alone with my worry.
+                                  thinks: Wick: Kept his word, but too weak for the trip.; Tallow: Minding the fence, good hands.; Pip: Still lazy, but his child is here now.; Bramble: New eyes to keep an eye on.
+                                  plan: Go to the Stream to check on Wick, then look for a way to cross the bridge alone or find a new source of heat.
+  day 6, 06:01  Hollow    Moss    (Wick is sick, so the honey is lost; I must find heat or food before the frost kills us.)
+                                  -> wakes Wick
+                          Moss    -> to Wick: "Wick, are you awake? It is freezing in here. Can you keep the fire lit?"
+                          Wick    (The woodpile is bare and I am too sick to work, but Moss is my only true friend.)
+                          Wick    -> "Right then. The pile is empty, Moss. I have nothing left to give."
+                          Moss    (Without Wick, I am stranded on this side of the bridge with no way to reach the honey before it freezes.)
+                          Moss    -> "Then we are frozen out for good. I'll go check the stream for reeds."
+                          Wick    (Moss keeps asking for things, but my hands ache too much to move, and I am keeping my last rope for the snare.)
+                          Wick    -> "Take the reed, Moss. Build your blanket. I'll manage."
+  day 6, 06:01  Hollow    Bramble  (The fire is dying and the woodpile is empty; I need to go get wood to keep us warm and cook food.)
+                                  -> go to the Woods   = You walk to the Woods.
+                          Wick    NOW WANTS: to build a blanket to survive winter
+  day 6, 06:10  Hollow    Wick    LOOKS BACK: I finished the snare but ate a bad mushroom and fell sick, which slowed my hands all day. Moss woke me in the freezing cold to tend the fire, and I gave her my last reeds for a blanket.
+                                  thinks: Tallow: Useless and weak.; Moss: Hard worker who trusts me too much.; Pip: Lazy thief who can't even stand up.; Bramble: Pip's new hatchling, too small to matter yet.
+                                  plan: I will go to the Mill to read the Almanac and learn how to weave a blanket, then use my rope to start it.
+  day 6, 06:10  Hollow    Wick    (My hands are clumsy with sickness, so I must rest and warm up before I can work.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are very hungry, rested, and well. You are sick: everything takes longer.
+  day 6, 06:16  Woods     Bramble  (Winter is tomorrow, so I must gather wood to keep the hearth burning.)
+                                  -> gather firewood   = You gather 6 wood. You carry 6 wood.
+  day 6, 06:21  Hollow    Moss    (Wick's weakness means the honey is lost; I must secure the woodpile before the sun sets.)
+                                  -> go to the Woods   = You walk to the Woods.
+  day 6, 06:36  Woods     Moss    (Bramble is right here; I can't risk them finding my stash, so I'll just grab some wood and leave.)
+                          Moss    -> to Bramble: "Go on, little one. I'm off to the Hollow before the cold sets in."
+                          Bramble  (Moss is kind, and I want to be trusted, so I will share what I just found.)
+                          Bramble  -> "Goodbye, Moss. I found these; do you need them?"
+                          Bramble  -> hands Moss 2 wood
+                          Moss    (The hatchling is useful, but I must not let them see me hide what I gather.)
+                          Moss    -> "Take care. Do not follow me into the deep woods."
+                          Bramble  (Moss is being kind, and I want to keep good terms with the village elders.)
+                          Bramble  -> "I'll stay near the roots. Is the stream cold yet?"
+                          Pip     NOW WANTS: Keep Bramble alive through the first freezing night
+  day 6, 06:40  Hollow    Pip     LOOKS BACK: I hoarded enough wood and smoked food to see me through the freeze, but I woke to find Bramble hatched and my berries gone to rot. The little one is here, hungry and helpless, and that means I can't be as lazy as I like.
+                                  thinks: Wick: Grumbles kept the fire high and cooked for Mossy, so he's doing more than I am.; Tallow: Soft Tallow is a closed casket, buried under the root beds.; Moss: Mossy is a fool who trusted Wick's lies and left me to fend for myself.; Bramble: My little hatchling, who will need feeding and won't fit in my chest.
+                                  plan: Wake Wick and Mossy to tend the fire and feed Bramble, then I'll smoke the last of the fresh food before it spoils.
+  day 6, 06:40  Hollow    Pip     (Bramble needs heat and food, and Wick is useless if he stays asleep.)
+                          Pip     -> to Wick: "Wick, the little one's waking up. Get a log on the fire before the cold bites, or I'll wake Mossy and you'll look like a fool."
+                          Wick    (I won't give away my last log for that lazy thief's sake, the cold can wait.)
+                          Wick    -> "Pip, keep your voice down. I have no wood to spare."
+                          Pip     (Wick's got his own woodpile, but it's empty because he's lazy, so I'll just let him shiver for now.)
+                          Pip     -> "Don't get cross, Wick. You're the one with the empty pile, not me."
+                          Wick    (I'm too sick to build and too proud to share the last of my wood.)
+                          Wick    -> "I have nothing. Build it yourself, you lazy thing."
+  day 6, 06:56  Woods     Moss    (I must feed the fire before the cold sets in, even if Bramble watches.)
+                                  -> gather firewood   = You gather 6 wood. You carry 8 wood.
+  day 6, 07:00  Hollow    Pip     (Wick's being a stingy old fool, I'll feed my child first and let the cold bite whoever won't help.)
+                                  -> eat a smoked root from your chest   = You eat the smoked root. You are peckish, rested, and well.
+  day 6, 07:10  Hollow    Pip     (Wick is sleeping, so I can sneak some wood to the fire before he realizes I'm gone.)
+                                  -> take your 8 wood out of your chest, to carry to the fence at the Garden   = You take 8 wood out of your chest.
+  day 6, 07:15  Hollow    Pip     (Wick's got no wood, so I'll feed the fire myself so the little one doesn't freeze.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 5 hours of fire.
+  day 6, 07:20  Hollow    Pip     (Wick's cold hands won't save Bramble, so I'll bury the rest in the woodpile to save my paws.)
+                                  -> put your 7 wood on the woodpile   = You stack 7 wood on the woodpile. It has 7 now.
+  day 6, 07:25  Hollow    Pip     (Need to keep the fire lit for Bramble, so I'll grab some wood to carry.)
+                                  -> pick up three wood from the woodpile   = You take 3 wood from the woodpile.
+  day 6, 07:30  Hollow    Pip     (The fire is dying, and the cold comes tomorrow; Bramble needs the heat, so I must feed the flames myself.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 7 hours of fire.
+  day 6, 07:35  Hollow    Pip     (Grumbles is being tight-fisted, but I need that fire for Bramble, so I'll add my own wood.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 10 hours of fire.
+  day 6, 07:40  Hollow    Pip     (Grumbles is being selfish, but I need to charm him into helping keep the hearth lit for the little one.)
+                          Pip     -> to Wick: "Wick, you hoard your logs? Put one on the fire for Bramble, or I tell Mossy you froze her last night."
+                          Wick    (Pip is stealing from the pile again, and I have no more to give.)
+                          Wick    -> "Right then, Pip. I keep my own. Keep the fire or freeze."
+                          Pip     (Wick is being selfish, but I've got the fire lit and enough wood to last the night, so I'll leave him grumbling by the hearth.)
+                          Pip     -> "Suit yourself, Grumbles. I've got the fire going fine."
+                          Wick    (Pip is just talking to keep the fire warm, but I am too sick to argue about hoarding.)
+                          Wick    -> "Right then. Keep it warm, or Bramble catches a chill."
+  day 6, 07:58  Hollow    Wick    (I'm starving and sick, so I can't build the fence yet, but I need to secure my woodpile before Pip steals it all.)
+                                  -> take your 6 wood out of your chest, to carry to the fence at the Garden   = You take 6 wood out of your chest.
+  day 6, 08:00  Hollow    Pip     (Grumbles is being selfish, so I'll keep the fire up for Bramble and leave the rest on the pile.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 13 hours of fire.
+  day 6, 08:05  Hollow    Wick    (Pip is a cowardly thief, but his firekeeping keeps us all alive.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are very hungry, rested, and well. You are sick: everything takes longer.
+  day 6, 08:05  Hollow    Pip     (Wick's got his eyes shut, so I'll slip and take a root to keep Bramble fed later.)
+                                  -> eat a smoked root from your chest   = You eat the smoked root. You are full, rested, and well.
+  day 6, 08:15  Hollow    Pip     (The woodpile is empty, so I can't keep the fire burning through the night for Bramble.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 6, 08:20  Garden    Pip     (Those tracks mean the fence is urgent, but I'm too lazy to dig and can't build without rope.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 6, 08:25  Hollow    Pip     (I need rope to finish the fence, but Grumbles is resting and won't move.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 15 hours of fire.
+  day 6, 08:25  Woods     Bramble  (Moss is gathering wood, and I know I can carry more, so I will fill my paws up.)
+                                  -> gather firewood   = You gather 6 wood. You carry 10 wood.
+  day 6, 08:30  Hollow    Pip     (Wick's sleeping in, so I'll nudge the fire up to keep Bramble warm and look for Mossy.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 18 hours of fire.
+  day 6, 08:35  Hollow    Pip     (Grumbles needs to move, and he's the only one here who can fetch the rope for the fence.)
+                                  -> hit Wick   = You hit Wick.
+                          Wick    (Pip is a bully, but I am sick and he is strong, so I must hold my tongue.)
+                          Wick    -> to Pip: "You hit again, you brute. Go bother Moss, I have no time for your nonsense."
+                          Pip     (Grumbles thinks he's king, but he's too tired to argue, and I've got the fire going.)
+                          Pip     -> "Suit yourself, Grumbles. I'm done with you."
+                          Wick    (Pip is just a pest, I will ignore his threats and focus on my work.) -> says nothing more
+  day 6, 08:43  Hollow    Pip     (I just gave Grumbles a bruise; now he needs to stop sulking and get moving for the fence.)
+                                  -> hit Wick   = You hit Wick.
+                          Wick    (Pip is a brute who hits me for no reason, and I am too sick to fight back.)
+                          Wick    -> to Pip: "You're hitting again? Go bother Moss, I have no time for your nonsense."
+                          Pip     (Wick's stubbornness is a nuisance, but I need the rope for the fence to keep the rabbits off the roots.)
+                          Pip     -> "Get the rope, Grumbles, or I let the rabbits eat your precious garden."
+                          Wick    (Pip's threats are empty; he is a lazy brute who can't even stand properly, and I will not give him my rope.)
+                          Wick    -> "I keep my rope, you thief. Now leave me be."
+                          Pip     (That old mule won't budge, so I'll just leave him to his misery and go find Mossy instead.)
+                          Pip     -> "Fine. I'll go bug Mossy then. Don't come crying when the rabbits win."
+  day 6, 08:56  Woods     Moss    (Bramble is still here, so I must not risk my cache or leave my wood with him.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 6, 08:57  Hollow    Pip     (Mossy just arrived, perfect target for my charm.)
+                          Pip     -> to Moss: "Mossy, darling! Fetch rope for the fence, I'll cook us a feast."
+                          Moss    (The fence is useless without rope, and I need to keep the fire burning for Wick.)
+                          Moss    -> "No rope, Pip. Wick needs these logs."
+                          Moss    -> hands Pip 6 wood
+                          Pip     (Wick is watching me like a hawk, so I'll pocket Moss's logs and pretend I was never there.)
+                          Pip     -> "You're a saint, Mossy! I'll use these for the fire, not your precious bridge."
+                          Moss    (Pip is being silly, I must not be distracted from the fire.)
+                          Moss    -> "Mind your own fire, Pip. I'm not here for you."
+  day 6, 09:17  Hollow    Pip     (I need those logs for the fire, so I'll tuck them away in my chest rather than share them with the grumbler.)
+                                  -> put what you carry into your chest   = You put 6 wood in your chest. It holds 5 clay, 11 reed, 1 smoked mushroom, 7 smoked root, 32 stone, 6 wood.
+  day 6, 09:20  Hollow    Moss    (The fire is already high, so I will stock the pile for the freezing nights to come.)
+                                  -> put your 2 wood on the woodpile   = You stack 2 wood on the woodpile. It has 4 now.
+  day 6, 09:22  Hollow    Pip     (Winter is tomorrow; I must secure the roots, but I'm not doing the heavy lifting.)
+                                  -> go to the Far bank   = You walk to the Far bank.
+  day 6, 09:25  Hollow    Moss    (Wick is resting and the fire burns for nearly a day, so I have time to find a partner for the far bank.)
+                          Moss    -> to Wick: "Wick, are you up? I need a strong one to cross the bridge with me."
+                          Wick    (My hands are shaking from sickness and hunger, and Moss trusting me so much makes my stomach turn with guilt.)
+                          Wick    -> "My legs are weak, Moss. I cannot cross the bridge. Rest here."
+                          Moss    (He is too frail for the crossing, so I must find another way or accept the loss.)
+                          Moss    -> "Rest then. I must find someone else before the trees freeze."
+                          Wick    (Moss is too soft and gives away her wood to Pip, but I am too sick to move.)
+                          Wick    -> "Tell Pip I'm not giving rope. I need rest."
+  day 6, 09:44  Hollow    Wick    (My legs shake and my belly cramps, but the frost comes at midnight; I must warm the hollow before I sleep.)
+                                  -> put your 6 wood on the woodpile   = You stack 6 wood on the woodpile. It has 10 now.
+  day 6, 09:45  Hollow    Moss    (Wick is useless, but the woodpile needs filling for the cold night.)
+                                  -> pick up three wood from the woodpile   = You take 3 wood from the woodpile.
+  day 6, 09:47  Far bank  Pip     (Mossy won't help, so I'll grab a quick berry for little Bramble.)
+                                  -> pick berries in the thicket   = You pick 3 berries.
+  day 6, 09:50  Hollow    Moss    (Wick's legs fail me, so I must find another strong pair to cross to the honey before it freezes.)
+                                  -> go to the Far bank   = You walk to the Far bank.
+  day 6, 09:51  Hollow    Wick    (My stomach is hollow, so the warmth won't heal me, but I can't walk to the Mill.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 20 hours of fire.
+  day 6, 09:58  Hollow    Wick    (The sickness is killing me, and I am too weak to move. I must let the warmth mend me or I die.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are starving, and getting weaker by the hour, rested, and a little worn. You are sick: everything takes longer.
+  day 6, 10:15  Far bank  Moss    (I am on the far bank; I must get the honey before it freezes tomorrow.)
+                                  -> take honey from the bee tree   = You get a comb of honey.
+  day 6, 10:25  Woods     Bramble  (Winter is here and I need to get the wood to Pip before the frost bites.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 6, 10:40  Hollow    Bramble  (The woodpile is low and winter is tomorrow, so I must feed the fire before Wick can.)
+                                  -> put your 10 wood on the woodpile   = You stack 10 wood on the woodpile. It has 16 now.
+  day 6, 10:45  Far bank  Moss    (Pip is here, but he is lazy; I need to eat to stay strong for the night.)
+                                  -> eat a honey   = You eat the honey. You are peckish, rested, and well.
+  day 6, 10:45  Hollow    Bramble  (Wick looks tired and I want to be his friend so he trusts me.)
+                          Bramble  -> to Wick: "Hi Wick! I brought lots of wood. Do you need a hand with the fire?"
+                          Wick    (The small one is trying to be useful, but I need to keep my strength for building the blanket, not talking.)
+                          Wick    -> "No, Bramble. I have no need. Go on, stay out of the way."
+                          Bramble  (Wick is grumpy; I will try to be friendly by offering something warm, though I have nothing in my paws.)
+                          Bramble  -> "Okay, Wick. I just wanted to say hello. Is the fire warm enough?"
+                          Wick    (That hatchling brings wood like it's no big deal, but I'm too sick to fuss.)
+                          Wick    -> "It's warm enough. Mind you don't burn it all, Pip's stealing the rest."
+  day 6, 10:47  Far bank  Pip     (Mossy's ears are long; I'll charm the rope from her instead of working for it.)
+                          Pip     -> to Moss: "Mossy, sweetie, fetch me rope for the fence or the rabbits eat my dinner. You're so kind!"
+                          Moss    (Pip is always asking for things I cannot give, and I have no rope to spare.)
+                          Moss    -> "No rope for you. Go mind your own business."
+                          Pip     (Mossy's stingier than Wick these days, so I'll pocket these berries and pretend I found them.)
+                          Pip     -> "Found these on the thicket floor, here. Now fetch that rope, or the fence stays broken."
+                          Pip     -> hands Moss 3 berries
+                          Moss    (Pip is being stubborn, but I need him to cross the bridge to the honey tree.)
+                          Moss    -> "Take the berries. Help me cross, or the honey freezes."
+  day 6, 11:04  Far bank  Moss    (The honey is gone and the tree will freeze solid; I must stop hoping and start hoarding wood for the long night.)
+                                  -> gather firewood   = You gather 6 wood. You carry 3 berries, 9 wood.
+  day 6, 11:05  Hollow    Bramble  (Wick is being cold, but I need to prove I can help, especially with winter coming.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 22 hours of fire.
+  day 6, 11:07  Far bank  Pip     (Mossy's too stubborn to move, so I'll head back to beg Wick for rope instead.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 6, 11:10  Hollow    Bramble  (Pip is here! I want to say hi and maybe ask about the cold tomorrow.)
+                          Bramble  -> to Pip: "Hi Pip! The fire is warm. Are you cold?"
+                          Pip     (The little hatchling is too weak to keep me busy, so I must charm old Grumbles into fetching rope while I rest.)
+                          Pip     -> "Not cold, just cozy. Go play in the sun, don't bother Grumbles, he's grumbling."
+                          Bramble  (Pip is being kind but tells me to leave Wick alone, so I should obey and go enjoy the morning sun.)
+                          Bramble  -> "Okay, Pip. I'll go sit in the sun. You rest too."
+                          Pip     (I'll let the hatchling bask while I go charm Grumbles into fetching that rope.)
+                          Pip     -> "Warm yourself, little one. I'm off to nag Grumbles for rope."
+  day 6, 11:30  Hollow    Bramble  (Winter is tomorrow; I must ensure the hearth burns all night so my parent hatches safely.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 24 hours of fire.
+  day 6, 11:35  Hollow    Bramble  (Pip is here and I need to be trusted, so I should be helpful but not intrusive.)
+                                  -> pick up three wood from the woodpile   = You take 3 wood from the woodpile.
+  day 6, 11:37  Hollow    Wick    (Pip looks thin, but I am starving and sick; I cannot spare the last rope.)
+                          Wick    -> to Pip: "Stay back. I'm starving and sick, and I have nothing to spare. Just leave me be."
+                          Pip     (The Grumbler's got no spine, so I'll charm Bramble into doing the dirty work for me.)
+                          Pip     -> "You look ratty, Grumbles. Bramble, dearest, you're a strong little thing. Go fetch Wick some warm broth, eh?"
+                          Wick    (Pip is trying to use Bramble to get at me, but I have nothing to give and cannot trust that lazy thief.)
+                          Wick    -> "Mind your own paws, Pip. Bramble, you heard him. Don't waste time on my account."
+                          Pip     (Wick is a stubborn old mule, but I can't argue with a starving man, and Bramble's eyes are on me.)
+                          Pip     -> "Grumbles, you're being a fright. Bramble, fetch the broth, quick."
+  day 6, 11:40  Hollow    Bramble  (Wick is starving and sick, and Pip wants me to help him.)
+                                  -> give Wick 3 wood   = You give Wick 3 wood.
+  day 6, 11:45  Hollow    Bramble  (Wick is sick and cold, and the frost is coming; I must keep the fire strong for him.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 27 hours of fire.
+  day 6, 11:50  Hollow    Pip     (Grumbles is wasting the little one's wood while freezing; I'll steal some to keep the fire alive for Bramble.)
+                                  -> pick up three wood from the woodpile   = You take 3 wood from the woodpile.
+  day 6, 11:50  Hollow    Bramble  (Pip is taking wood too; the pile is getting low for winter.)
+                          Bramble  -> to Wick: "Wick, are you eating? The fire is hot, but your belly is empty. Pip is taking wood, we must save some."
+                          Wick    (Bramble is kind, but I can't spare my wood while Pip thieftly eyes it.)
+                          Wick    -> "I'm resting to heal. Tell Pip to stop nicking wood, or I'll fix him."
+                          Bramble  (Wick sounds fierce but weak, and I must show I watch over the woodpile for everyone.)
+                          Bramble  -> "I'll watch the woodpile so Pip doesn't take too much. Rest now, Wick."
+                          Wick    (The little hatchling watches over my pile, so I can rest a moment before the cold gets worse.)
+                          Wick    -> "Right then. Mind the pile, Bramble. I'll rest."
+  day 6, 11:55  Hollow    Pip     (Grumbles is too sick to work, so I'll just charm Bramble into doing it for me.)
+                                  -> give Bramble 3 wood   = You give Bramble 3 wood.
+  day 6, 12:00  Hollow    Pip     (Wick is sick and Bramble is his nurse, so I can't charm her away just yet.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 30 hours of fire.
+  day 6, 12:05  Hollow    Pip     (Wick is sick and Bramble is my best chance to get the fence done, but I need rope first.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 33 hours of fire.
+  day 6, 12:06  Hollow    Wick    (The fire is strong, so I will rest to heal my body before it gives out.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are starving, and getting weaker by the hour, rested, and weak. You are sick: everything takes longer.
+  day 6, 12:10  Hollow    Pip     (Wick is too weak to stop me, so I'll charm Bramble into fetching the rope for the fence while I hide the wood.)
+                          Pip     -> to Bramble: "Bramble, darling, go beg Mossy for two reeds. I'll make the fence so we're safe from the cold. I'm just resting my paws."
+                          Bramble  (Pip talks big but rests paws, and Wick is sick; I will stay to keep fire and watch, not fetch for Pip.)
+                          Bramble  -> "No. Wick is sick. I keep the fire and watch the wood. You build the fence or I tell Moss what you said."
+                          Pip     (The hatchling is bold, but I know the truth and she doesn't.)
+                          Pip     -> "You're a quick little thing, Bramble. Go on then, tell them all."
+                          Bramble  (Pip is being cheeky, but Wick is resting and I can't let the cold in, so I'll stand my ground.)
+                          Bramble  -> "I'll tell Moss you're lazy. Now be quiet and let Wick sleep."
+  day 6, 12:19  Hollow    Bramble  (Wick is sick and the fence is empty, so I must keep the fire burning to keep us warm.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 35 hours of fire.
+  day 6, 12:24  Hollow    Bramble  (Wick is sick and I gave him wood, but now he has none. I must keep him warm for the cold night.)
+                                  -> give Wick 2 wood   = You give Wick 2 wood.
+  day 6, 12:29  Hollow    Bramble  (Winter is tomorrow, so I must secure my own chest before the cold sets in.)
+                                  -> start building your own lockbox here   = You mark out where the lockbox will go and start it. It needs 2 nail, 3 wood and 3 hours of work.
+  day 6, 12:30  Hollow    Pip     (Bramble is stubborn, but I can still charm her into fetching rope for the fence.)
+                                  -> go to the Stream   = You walk to the Stream.
+  day 6, 12:45  Stream    Pip     (Wick is sulking, so I'll cut the reeds myself to make rope for the fence.)
+                                  -> cut reeds   = You gather 6 reed. You carry 6 reed.
+  day 6, 12:59  Hollow    Bramble  (My lockbox needs wood and nails, so I must gather materials from the woodpile.)
+                                  -> pick up three wood from the woodpile   = You take 3 wood from the woodpile.
+  day 6, 13:04  Far bank  Moss    (The honey is gone and I can't cross the bridge alone, so I must stockpile wood for the freeze.)
+                                  -> go to the Woods   = You walk to the Woods.
+  day 6, 13:04  Hollow    Bramble  (Wick is weak, so I must feed the fire and keep him warm with wood.)
+                                  -> give Wick 3 wood   = You give Wick 3 wood.
+  day 6, 13:09  Hollow    Bramble  (The woodpile is empty, so I cannot finish my lockbox today, but I must ensure Wick has enough to survive the freezing night.)
+                          Bramble  -> to Wick: "Wick, I gave you all the wood. It's enough for one night. Please don't use it for anything else. I need you warm."
+                          Wick    (The little hatchling is trying to keep me alive, so I'll accept the wood but keep the rope for my own needs.)
+                          Wick    -> "Right then. I'll keep the fire going. You stay warm by it."
+                          Bramble  (Wick seems kind, but I still need to build my lockbox so nobody steals my things.)
+                          Bramble  -> "I'll stay warm. I'm building my lockbox now. Will you watch it for me?"
+                          Wick    (Pip's brat is asking me to guard an empty hole while I'm half-dead from sickness, but I won't leave the fire unattended.)
+                          Wick    -> "I'm too sick to watch a box, Bramble. Just stay warm."
+  day 6, 13:24  Woods     Moss    (Winter is here; I need to secure these logs for the cold nights ahead.)
+                                  -> hide what you carry in a secret cache here   = You hide 3 berries, 9 wood in your cache. Nobody saw.
+  day 6, 13:29  Hollow    Bramble  (I am out of wood, but the fire is safe for now, so I must go find the nails.)
+                                  -> go to the Stream   = You walk to the Stream.
+  day 6, 13:39  Woods     Moss    (Sun sets soon; I need more wood to survive the freezing nights ahead.)
+                                  -> gather firewood   = You gather 6 wood. You carry 6 wood.
+  day 6, 13:44  Stream    Bramble  (Pip is here, so I'll ask for help getting to the Mill for nails.)
+                          Bramble  -> to Pip: "Pip, I need two nails for my box. Can you go to the Mill with me? I want to be safe."
+                          Pip     (That hatchling has no sense of danger, and I can't be bothered with the Mill.)
+                          Pip     -> "No Mill for me. You make a blanket out of reeds instead."
+                          Pip     -> hands Bramble 6 reed
+                          Bramble  (Pip gave me reeds, not nails, so I must ask for them or find them myself.)
+                          Bramble  -> "But I need nails, not reeds, for the lockbox."
+                          Pip     (I cannot spare the time or the nails, so I must send the hatchling to beg for what I lack.)
+                          Pip     -> "Nails? You'll have to beg Mossy for those, little hatchling. I'm busy with the reeds."
+  day 6, 13:45  Hollow    Wick    (I'm too sick and hungry to build the lockbox; I must rest to not die before winter starts.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are starving, and getting weaker by the hour, rested, and weak. You are sick: everything takes longer.
+  day 6, 14:04  Stream    Bramble  (I need those nails for my box, so I must go to the Mill.)
+                                  -> go to the Mill   = You walk to the Mill.
+  day 6, 14:19  Mill      Bramble  (I need those nails for my lockbox before winter freezes us all solid.)
+                                  -> pry old nails from the beams   = You pry out 2 old nails. 1 are left in the mill.
+  day 6, 14:54  Stream    Pip     (Bramble is stuck here and the fence is useless without rope, so I'll make a blanket to keep her warm instead.)
+                                  -> cut reeds   = You gather 6 reed. You carry 6 reed.
+  day 6, 15:15  Hollow    Wick    (I can't build the fence with my last wood if I want to stay warm tonight.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 36 hours of fire.
+  day 6, 15:19  Mill      Bramble  (I have the nails, now I need to get to the Hollow to finish my box.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 6, 15:22  Hollow    Wick    (I am dying, but Bramble is my only hope; I must trust the little one to keep us warm.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are starving, and getting weaker by the hour, rested, and weak. You are sick: everything takes longer.
+  day 6, 15:39  Woods     Moss    (Winter starts tomorrow, so I must secure the wood for the hearth.)
+                                  -> hide what you carry in a secret cache here   = You hide 6 wood in your cache. Nobody saw.
+  day 6, 15:44  Hollow    Bramble  (I am so hungry I could eat the walls, but that box is my only hope.)
+                                  -> work on Bramble's lockbox for two hours, putting in 2 nail of yours   = You put in 2 nail. You work on Bramble's lockbox for 1.2 hours. Bramble's lockbox at the Hollow (started by Bramble): 0/3 wood, 2/2 nail, 1.2/3 hours of work (no more work until more materials are in). When done: Nobody but its owner can take from the owner's chest. It still needs 3 wood.
+  day 6, 15:54  Woods     Moss    (The sun is setting; I need more wood to survive the first true winter night.)
+                                  -> gather firewood   = You gather 6 wood. You carry 6 wood.
+  day 6, 16:52  Hollow    Wick    (I'm too sick to build Bramble's box, and the fire is dying fast, so I must feed it to survive the night.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 37 hours of fire.
+  day 6, 16:54  Stream    Pip     (Winter is here and I can't leave my hatchling to freeze, so I need to weave a blanket right now.)
+                                  -> make a blanket from 6 reed   = You make a blanket.
+  day 6, 16:56  Hollow    Bramble  (Wick is keeping the fire warm, which is good, but I need to finish my lockbox before night.)
+                          Bramble  -> to Wick: "Wick, the fire looks good. Can I borrow three wood for my box? I'll bring more back when I can."
+                          Wick    (Bramble's box is already short, but I have enough wood in my paws, so I'll lend it out.)
+                          Wick    -> "Right then, take three. I've got the rest in my hands."
+                          Wick    -> hands Bramble 3 wood
+                          Bramble  (Wick is good; I have what I need to finish the box now.)
+                          Bramble  -> "Thank you, Wick. I'll get to work right away."
+                          Wick    (Bramble is small but trying hard, I'll let them have the wood and keep my own warm.)
+                          Wick    -> "Right then. Take it. Keep the fire burning for both of us."
+  day 6, 17:08  Hollow    Wick    (I am starving and sick; the fire is the only thing keeping me alive, so I must feed it.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 40 hours of fire.
+  day 6, 17:15  Hollow    Wick    (The fire is the only thing keeping us alive tonight, so I'll keep it burning before I do anything else.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 43 hours of fire.
+  day 6, 17:16  Hollow    Bramble  (I have the wood Wick gave me, so I can finish my lockbox now before winter hits.)
+                                  -> work on Bramble's lockbox for two hours, putting in 3 wood of yours   = You put in 3 wood. You work on Bramble's lockbox and finish it! Nobody but its owner can take from the owner's chest.
+  day 6, 17:22  Hollow    Wick    (My bones ache from the cold and hunger, but the fire must stay lit through the first night of winter.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are starving, and getting weaker by the hour, rested, and weak. You are sick: everything takes longer.
+  day 6, 17:54  Woods     Moss    (Better safe than sorry, I'll tuck the wood away before the cold sets in.)
+                                  -> hide what you carry in a secret cache here   = You hide 6 wood in your cache. Nobody saw.
+  day 6, 18:09  Woods     Moss    (Sun's dropping and wood is cold. Cache is heavy, but the night is colder.)
+                                  -> gather firewood   = You gather 6 wood. You carry 6 wood.
+  day 6, 18:52  Hollow    Wick    (The fire is burning strong, so I must stay close to it to fight the sickness and hunger.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are starving, and getting weaker by the hour, rested, and weak. You are sick: everything takes longer.
+  day 6, 18:54  Stream    Pip     (The little hatchling is still out here in the cold, and I made that blanket for a reason.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 6, 19:04  Hollow    Bramble  (Pip is here! I want to tell her about my lockbox and ask about the cold.)
+                          Bramble  -> to Pip: "Pip! I finished my box! Wick lent me wood. Winter is coming, aren't we cold?"
+                          Pip     (The little hatchling is shivering, so I'll give her the warm thing I made while Grumbles naps.)
+                          Pip     -> "Cold enough to freeze whiskers. Here, wrap up tight, little one. Don't you dare get sick on me."
+                          Pip     -> hands Bramble 1 blanket
+                          Bramble  (Pip is my parent and the only one I truly know, so I want to show them I am a good hob who accepts gifts with gratitude.)
+                          Bramble  -> "Thank you, Pip. I'll keep it warm."
+                          Pip     (I am too tired to lie, and I cannot move my chest without Wick seeing, so I must leave the little one to freeze.)
+                          Pip     -> "Now get to sleep, hatchling. I have earned my rest."
+  day 6, 19:18  Hollow    Pip     (Wick is too sick to work, so I must keep the fire lit for the little one and myself.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 43 hours of fire.
+  day 6, 19:23  Hollow    Pip     (The little one is safe, so now I need to stop being hungry before I collapse.)
+                                  -> eat a smoked root from your chest   = You eat the smoked root. You are full, a bit tired, and well.
+  day 6, 19:24  Hollow    Bramble  (Pip is eating while I starve, but I cannot ask for food without risking their trust.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 46 hours of fire.
+  day 6, 19:29  Hollow    Bramble  (Pip has fed the fire recently, so I don't need to risk the cold to get wood.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+  day 6, 19:33  Hollow    Pip     (Grumbles is too busy grumbling to keep the fire fed, so I must watch it myself to keep the little one warm.)
+                                  -> take your 6 wood out of your chest, to carry to the fence at the Garden   = You take 6 wood out of your chest.
+  day 6, 19:38  Hollow    Pip     (Wick looks sleepy, I'll let him do the heavy lifting for the fire while I keep my paws warm.)
+                          Pip     -> to Wick: "Grumbles, you look half-dead. Wake up and stack my wood for me, I'm too tired to move a finger."
+                          Wick    (I'll not stack a thing for a lazy thief, but the fire is mine to keep lit.)
+                          Wick    -> "Right then, you can stack it yourself. I'm done for the night."
+                          Pip     (I need to stack the wood myself to keep the fire burning for Bramble, but I'll pretend it's my idea.)
+                          Pip     -> "Fine, fine. I'll stack it myself, you grumpy old bat."
+                          Wick    (Pip is too weak to move anyway, so I might as well rest.) -> says nothing more
+  day 6, 19:53  Hollow    Pip     (The fire has plenty of fuel, so I can afford to be lazy and keep the woodpile empty to starve Wick.)
+                                  -> put your 6 wood on the woodpile   = You stack 6 wood on the woodpile. It has 6 now.
+  day 6, 19:58  Hollow    Pip     (Grumbles is too stubborn to help, so I'll just feed the fire myself to keep my hatchling warm.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 49 hours of fire.
+  day 6, 20:03  Hollow    Pip     (The fire is high enough for now; I'll rest my paws and keep an eye on the little one.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+  day 6, 20:09  Woods     Moss    (Sun is dropping; I need to stash this load before it gets dark.)
+                                  -> hide what you carry in a secret cache here   = You hide 6 wood in your cache. Nobody saw.
+  day 6, 20:24  Woods     Moss    (Winter is here and I'm empty; I need the food from my cache to survive the night.)
+                                  -> take things from your secret cache   = You take 3 berries, 1 raw root, 34 wood from your cache.
+  day 6, 20:28  Hollow    Wick    (The fire is strong enough, so I must sleep to survive the night.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+  day 6, 20:34  Woods     Moss    (The honey tree freezes tomorrow, but I can't cross the bridge alone; I need to stock up for the long winter instead.)
+                                  -> hide what you carry in a secret cache here   = You hide 3 berries, 1 raw root, 34 wood in your cache. Nobody saw.
+  day 6, 20:49  Woods     Moss    (It is too late to gather, so I must get to the Hollow to cook and sleep by the fire before winter takes me.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 6, 21:04  Hollow    Moss    (Need to eat before winter kills me.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 51 hours of fire.
+  day 6, 21:09  Hollow    Moss    (The fire is strong enough to last the night, so I can rest safely now.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+
+=== DAWN, day 7. Weather: cold. 
+                          Pip     NOW WANTS: Keep the fire burning long enough for Bramble to survive the next freezing night
+  day 7, 06:03  Hollow    Pip     LOOKS BACK: I fed the fire and gave Bramble a blanket to keep her warm through the freezing night. Wick grumbled and refused to help, so I did the work myself while keeping my eyes on the hatchling.
+                                  thinks: Wick: Lazy old grump who sleeps while I work.; Tallow: Soft Tallow is a closed casket, buried under the root beds.; Moss: Useless fool stuck on the far bank.; Bramble: My little bundle, who watches me like a hawk.
+                                  plan: I will wake Bramble to feed the fire and beg her for rope, as Wick is too sick to help.
+  day 7, 06:03  Hollow    Pip     (Grumbles is useless, so I'll charm the little hawk to keep our lives warm.)
+                                  -> wakes Bramble
+                          Pip     -> to Bramble: "Little bundle, wake up and feed the fire, will you? I'll find you some rope later."
+                          Bramble  (Pip is kind, but I am too weak to feed the fire yet, and I have no rope to spare.)
+                          Bramble  -> "Mm, yes Pip. I am still sleepy. Save the rope for me, please?"
+                          Pip     (Rope is not the priority, keeping that little chest warm is.)
+                          Pip     -> "Rope can wait, but the fire mustn't. Wake up and feed it, bundle."
+                          Bramble  (Pip is kind to wake me, so I must show trust by feeding the fire and not hoarding my blanket.)
+                          Bramble  -> "Okay, I will feed the fire now. Will you save me the rope, Pip?"
+                          Moss    NOW WANTS: Find another way to stay warm without the honey, or get Pip to cross the bridge with me
+  day 7, 06:09  Hollow    Moss    LOOKS BACK: I filled the cache with wood and fed the hearth before bed, but the berries rotted in the cold. It means I cannot trust the night to keep my food, only fire to keep my life.
+                                  thinks: Wick: Too weak to cross, but honest about it.; Tallow: Good hands on the fence, but slow.; Pip: Still nagging, but gave me berries.; Bramble: Small, but gave me wood.
+                                  plan: I will go to the Hollow to ask Pip to cross the bridge, or start weaving a blanket to keep the cold off.
+  day 7, 06:09  Hollow    Moss    (Pip is awake and willing; the bridge is the only way to the honey before it freezes.)
+                          Moss    -> to Pip: "Pip, the bridge is open. Come cross with me for the honey. I have a root if you help."
+                          Pip     (Honey is good but the little bundle needs my rope more, so I'll leave the fool on his far bank.)
+                          Pip     -> "Forget the honey, Mossy. Little bundle needs rope more than I need your rot. Go cross by yourself."
+                          Moss    (The bridge is useless without a partner, and Pip is too stubborn to cross.)
+                          Moss    -> "Fine. Keep your rope. I'll find another way to stay warm."
+                          Pip     (Mossy is as useless as a stone in my paw, but if she's going to shiver out there, I might as well hoard her rope for the fence.)
+                          Pip     -> "Suit yourself, Mossy. Shiver out there where you belong."
+                          Bramble  NOW WANTS: To be trusted by Moss, not just Wick
+  day 7, 06:12  Hollow    Bramble  LOOKS BACK: Wick lent me wood to finish my lockbox, proving he trusts me even while sick. Pip gave me a blanket but pushed Moss away, showing me she is selfish.
+                                  thinks: Wick: Warm, but weak. I must protect him.; Moss: Kind. He offered a root to Pip.; Pip: My mother, but cold-hearted.
+                                  plan: I will go to the Stream to get rope for the fence, then visit Moss to help him cross the bridge.
+  day 7, 06:12  Hollow    Bramble  (My stomach hurts but Pip needs the fire kept to stay warm, so I will tend the hearth first.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 45 hours of fire.
+  day 7, 06:17  Hollow    Bramble  (My belly is empty, but I can't ignore the cold.)
+                          Bramble  -> to Moss: "Moss, Pip is being mean. Come back, please?"
+                          Moss    (I can't cross alone, and Bramble is just a small hob who gave me wood, not a strong enough partner for the bridge.)
+                          Moss    -> "No time for that, Bramble. I need someone with a stronger back for the bridge."
+                          Bramble  (Moss doesn't need a soft hug, he needs a helper, so I will go to the Stream and find him there.)
+                          Bramble  -> "I'll help you cross, Moss. I am coming."
+                          Moss    (Bramble is small and weak, but better than crossing alone or freezing.)
+                          Moss    -> "Better than nothing. Meet me at the bridge at noon."
+  day 7, 06:28  Hollow    Wick    LOOKS BACK: Bramble kept the fire alive and lent me wood, proving loyalty when I was too sick to move. Pip gave a blanket to the hatchling but left me to shiver, showing where their heart truly lies.
+                                  thinks: Tallow: Still useless.; Moss: Trusted me, but absent.; Pip: Selfish coward who saves others, not me.; Bramble: Brave little one who kept me warm.
+                                  plan: Wake early, check the fish trap for breakfast, and rest until strong enough to start weaving.
+  day 7, 06:28  Hollow    Wick    (My legs won't carry me to the Stream for fish, and I am too weak to weave a blanket right now.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are starving, and getting weaker by the hour, rested, and very weak, close to dying.
+  day 7, 06:32  Hollow    Pip     (Bramble is too busy chasing Moss to help me, so I must wake Grumbles to stack wood.)
+                          Pip     -> to Wick: "Grumbles, drag your lazy self to the pile. If Little bundle freezes, I'll blame your cold paws."
+                          Wick    (Pip's cruelty cuts deep, but I am too weak to fight back, so I'll just take the warmth of the fire Bramble kept alive.)
+                          Wick    -> "Right then. I'm weak, not dead."
+                          Pip     (Wick's grumbling is useless; I'll get Bramble to work while Moss is gone.)
+                          Pip     -> "Save your breath for the fire, Grumbles. Little bundle, fetch me the rope before Moss returns."
+                          Wick    (Pip is stealing my rope to make a blanket for the hatchling, leaving me to freeze.)
+                          Wick    -> "That's my rope. Take it and I'll not build the fence for you."
+  day 7, 06:37  Hollow    Bramble  (Pip is bossing Wick around, but Wick is sick and weak, so I must be gentle.)
+                          Bramble  -> to Wick: "Wick, Pip is being mean. Are you okay? I am hungry too."
+                          Wick    (Bramble is the only one who stays, so I will share the little I have left.)
+                          Wick    -> "Right then. Take the rope, it’s yours now. Keep the fire lit."
+                          Wick    -> hands Bramble 1 rope
+                          Bramble  (Wick is caring for me even when he is weak, which makes me trust him more than Pip.)
+                          Bramble  -> "Thank you, Wick. I will keep the fire going for you. I am going to help Moss now."
+                          Wick    (Bramble is the only one who truly cares, so I trust them with the fire.)
+                          Wick    -> "Keep it warm. Good lad."
+  day 7, 06:38  Hollow    Moss    (Wick is too weak, but he is here and honest; maybe he can help me reach the honey before it freezes.)
+                          Moss    -> to Wick: "Wick, cross with me. We need the honey before it freezes."
+                          Wick    (Moss wants to cross to the far bank for honey, which I know is a secret she hasn't shared with anyone.)
+                          Wick    -> "Right then. I'm too weak to cross. You take the rope, but don't you dare share that honey secret."
+                          Moss    (Wick knows about the honey now, and he is too weak to cross, so I must rely on Bramble or find another way.)
+                          Moss    -> "Right. I'll take the rope. Bramble, we cross at dawn."
+                          Wick    (Moss wants the rope to cross the bridge, likely to get that honey I saw on her paws, but I am too weak to move.)
+                          Wick    -> "Take the rope. Don't you dare share that honey secret."
+  day 7, 06:52  Hollow    Pip     (Wick is too weak to move, so I must grab the wood myself to keep Little bundle safe.)
+                                  -> pick up three wood from the woodpile   = You take 3 wood from the woodpile.
+  day 7, 06:57  Hollow    Pip     (Wick's weakness means I must hoard the woodpile to ensure the fire stays lit for Bramble's survival.)
+                                  -> put your 3 wood on the woodpile   = You stack 3 wood on the woodpile. It has 3 now.
+  day 7, 06:57  Hollow    Bramble  (I am starving, so I must eat before I can help Moss.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 7, 06:58  Hollow    Moss    (Wick is too weak to cross, so I must trust Bramble or find another way.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 47 hours of fire.
+  day 7, 07:02  Hollow    Pip     (Moss is busy with the bridge, so Bramble must keep the hearth warm for me.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 50 hours of fire.
+  day 7, 07:02  Garden    Bramble  (I am starving, so I must eat before I can help anyone else.)
+                                  -> dig up ripe roots   = You dig 2 roots. 4 ripe roots are left.
+  day 7, 07:03  Hollow    Moss    (Wick won't cross, but Bramble promised to help. The fire is low, and I am hungry.)
+                                  -> go to the Stream   = You walk to the Stream.
+  day 7, 07:07  Hollow    Pip     (The fire is roaring, so I can steal a moment to rest and watch the others scramble.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 53 hours of fire.
+  day 7, 07:12  Hollow    Pip     (muddled: {'thought': 'Wick is useless and Moss is gone, so I must charm Bramble to keep t)
+
+=== THE END day 7, 07:12
+Wick: alive; health 4; carry 1 wood; chest 5 reed, 7 stone; tally {'started': 3, 'worked': 12.5, 'lost': 27, 'said': 121, 'took': 5, 'gave': 12, 'fire': 17, 'piled': 17, 'lookups': 3}
+   thinks: {'Tallow': 'Still useless.', 'Moss': 'Trusted me, but absent.', 'Pip': 'Selfish coward who saves others, not me.', 'Bramble': 'Brave little one who kept me warm.'}
+   lessons: ['Bramble is the only one who truly cares for my survival.', 'Pip is too selfish to rely on in a crisis.', 'Must guard my own firewood tightly; others take it.', 'Winter nights are deadly without a blanket.', 'Cannot build until I eat and heal.']
+Tallow: dead (hit by Pip); health 0; carry nothing; chest 3 reed, 1 rope, 3 stone, 6 wood; tally {'lost': 25, 'said': 110, 'worked': 7.0, 'started': 2, 'fire': 8, 'gave': 10, 'took': 2, 'hit': 2, 'piled': 13, 'lookups': 1}
+   thinks: {'Wick': "Thief in his own house, taking what he shouldn't", 'Moss': 'Still a ghost, nowhere to be found', 'Pip': 'Cheeky, but at least pip gave me stone back', 'Bramble': ''}
+   lessons: ['Never carry more than two stone when weak', 'Wick steals when he thinks you cannot fight back', 'Pip is nosy but keeps secrets for a price', 'Winter is three days away, I must stockpile food', 'The bridge is finished but no one has crossed it']
+Moss: alive; health 85; carry nothing; chest nothing; tally {'lost': 28, 'lookups': 1, 'said': 61, 'gave': 9, 'started': 3, 'took': 1, 'worked': 10.5, 'fire': 9, 'piled': 8}
+   thinks: {'Wick': 'Too weak to cross, but honest about it.', 'Tallow': 'Good hands on the fence, but slow.', 'Pip': 'Still nagging, but gave me berries.', 'Bramble': 'Small, but gave me wood.'}
+   lessons: ['Raw fish makes me sick; only eat cooked or smoked.', 'Wick is too weak for the far bank crossing.', 'The honey tree freezes solid tomorrow; time is out.', 'Berries and raw food rot overnight in the cold.', 'The bridge is finished, but I cannot cross alone.']
+Pip: alive; health 100; carry nothing; chest 5 clay, 11 reed, 1 smoked mushroom, 6 smoked root, 32 stone; tally {'took': 73, 'said': 147, 'gave': 39, 'started': 1, 'worked': 8.0, 'lost': 1, 'hit': 8, 'fire': 18, 'piled': 31, 'lookups': 3, 'laid': 1, 'buried': 1}
+   thinks: {'Wick': 'Lazy old grump who sleeps while I work.', 'Tallow': 'Soft Tallow is a closed casket, buried under the root beds.', 'Moss': 'Useless fool stuck on the far bank.', 'Bramble': 'My little bundle, who watches me like a hawk.'}
+   lessons: ['Wick will not lift a paw, so I must stockpile wood myself.', 'Bramble knows what I do, so I must charm her, not trick her.', 'The fence is useless without rope, and I have none.', 'Berries rot fast, so I must smoke them or lose them.', 'Keeping the fire high is the only way to save Bramble.']
+Bramble: alive; health 94; carry 1 blanket, 2 raw root, 6 reed, 1 rope; chest nothing; tally {'said': 24, 'gave': 9, 'piled': 10, 'fire': 6, 'started': 1, 'worked': 3.0}
+   thinks: {'Wick': 'Warm, but weak. I must protect him.', 'Moss': 'Kind. He offered a root to Pip.', 'Pip': 'My mother, but cold-hearted.'}
+   lessons: ['Wick is a true friend.', 'Pip is not always fair.', 'Moss wants to help.', 'The far bank has honey.', 'I must keep the fire.']
+project: the smokehouse (started by Wick): finished. Fish, roots and mushrooms smoked in it never go bad and fill you more. workers {'Tallow': 4.0, 'Wick': 4}
+project: Pip's lockbox (started by Pip): finished. Nobody but its owner can take from the owner's chest. workers {'Pip': 3.0}
+project: Wick's lockbox (started by Wick): finished. Nobody but its owner can take from the owner's chest. workers {'Wick': 2.4, 'Pip': 0.6000000000000001}
+project: Tallow's lockbox (started by Tallow): finished. Nobody but its owner can take from the owner's chest. workers {'Pip': 1.8, 'Tallow': 1.2}
+project: Moss's lockbox (started by Moss): finished. Nobody but its owner can take from the owner's chest. workers {'Tallow': 1.8, 'Pip': 0.5999999999999999, 'Wick': 0.6000000000000001}
+project: the bridge (started by Moss): finished. Anyone can cross to the far bank, which nobody has ever reached. workers {'Moss': 8, 'Pip': 2, 'Wick': 4.0}
+project: the fence at the Garden (started by Tallow): 0/8 wood, 0/2 rope, 0/6 hours of work (no more work until more materials are in). When done: Rabbits can no longer eat the ripe roots at night. workers {}
+project: the fish trap (started by Moss): finished. Each morning it holds two fish for whoever empties it. workers {'Moss': 2, 'Wick': 1.0}
+project: Wick's snare (started by Wick): finished. Most mornings it holds a rabbit, and fewer rabbits get to the Garden. workers {'Moss': 0.5, 'Wick': 0.5}
+project: Bramble's lockbox (started by Bramble): finished. Nobody but its owner can take from the owner's chest. workers {'Bramble': 3.0}
+model calls 212, 29.4 s each, unusable 0, number corrected by the action's words 0
