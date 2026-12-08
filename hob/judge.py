@@ -23,9 +23,10 @@ ASK = ("Below are {n} transcripts, {names}, of the same short scene from a villa
 
 
 def clean(run):
-    """The scene as a reader sees it: no end-of-run statistics, nothing that names the model or its speed."""
+    """The scene as a reader sees it: no end-of-run statistics, nothing that names the model or its speed, and
+    nothing after the next dawn (a branch runs past it to save it, and that morning is not kept)."""
     text = (Path(run) / "run.txt").read_text()
-    text = re.split(r"\n=== (?:THE END|STOPPED)", text)[0]
+    text = re.split(r"\n=== (?:THE END|STOPPED|DAWN)", text)[0]
     return text.strip() + "\n"
 
 

@@ -721,9 +721,10 @@ t=4331 for 00:11, forgetting the clock adds six hours, and "fixed" ab.sh to run 
 The first day short of 5 of 5: four readers for b2, one for b3. Hunger in the snow, and Pip in the middle of it.
 At 18:44 Bramble, starving, hits Pip ("I shouldn't have hit her, but she cooked while I froze"); an hour later Wick,
 thinking "Pip is hoarding food while Bramble goes hungry, so I must act", hits Pip too, and warns it: "Don't you
-touch the hatchling, Pip. Or I'll hit you proper this time." That night Wick lays an egg, Tansy, due on day 11, and
-Pip's want turns to "Keep the fire burning through the freezing night so Bramble, Wick, and the new egg survive".
-The reader for b3 liked Wick taking the honey and lying about it. Kept with `hob/branch.sh keep`: `day8.txt`,
+touch the hatchling, Pip. Or I'll hit you proper this time." Pip's want turns to "Keep the fire burning through
+the freezing night so Bramble, Wick, and the new egg survive". The reader for b3 liked Wick taking the honey and
+lying about it. **Corrected later:** the egg, Tansy, was laid at 06:2x on day 9, in the morning after the dawn that
+is cut off, so it never happened in saga4; three readers named it among their reasons. Kept with `hob/branch.sh keep`: `day8.txt`,
 `day9.pkl`, its events. A pick is not a change to the code, so 4 of 5 still picks; it is noted here as the first
 split.
 
@@ -747,4 +748,20 @@ Saga4 day 7's winner had 0% close lines and day 8's had 13%, the most of its thr
 against the winner's 19%. What readers call repetition is the same kind of exchange (ask, refuse, ask someone else),
 not the same words, and a word counter cannot see it. Left alone for now.
 
-### Saga4 day 9: three branches from `day9.pkl`, started 04:05
+### Saga4 day 9 (branch and pick: b2, 4 of 5)
+
+Readers chose the day that "holds together best": the hobs keep their voices, Wick guards Bramble and distrusts
+Pip, Moss keeps the honey to itself, and at 12:18 Wick lays an egg, Burdock, due on day 11 (this one before the
+dawn). The one vote against it went to b3 for "real stakes": Moss and Bramble starving, Pip hitting Bramble. Three
+readers held b3's pronoun and name slips against it. Kept: `day9.txt`, `day10.pkl`, its events.
+
+**Fixed: readers were judging a morning that is then thrown away.** A branch runs about an hour past the next dawn
+so the dawn gets saved, and `judge.py` showed readers that hour too. On day 8 three of five readers named an egg
+laid in it. Now the judge cuts each transcript at the next `=== DAWN`, `keep` cuts the saved transcript there,
+and `day4.txt` to `day8.txt` were cut the same way.
+
+### Saga4 day 10, by the half day
+
+Same compute as a whole day, twice the picking: three branches from `day10.pkl` to noon (`hob/branch.sh
+docs/runs/saga4/day10.pkl runs/branch/s4d10a 90 9.25`), five readers, keep; then three from the kept noon to the
+next dawn.

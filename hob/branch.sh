@@ -17,7 +17,7 @@ if [ "$1" = keep ]; then
   python3 -c "import json,pickle,sys; t=pickle.load(open(sys.argv[1],'rb')).t
 sys.stdout.writelines(l for l in open(sys.argv[2]) if json.loads(l)['t'] < t)" "$next" "$b/events.jsonl" >> "$saga/events.jsonl"
   # each part's transcript is named for the pkl it went on from: day9.txt, then day9-1200.txt for the afternoon
-  cp "$b/run.txt" "$saga/$(cat "$(dirname "$b")/from").txt"
+  sed '/^=== DAWN/,$d' "$b/run.txt" > "$saga/$(cat "$(dirname "$b")/from").txt"
   case $next in */end.pkl) cp "$next" "$saga/$(python3 -c "import pickle,sys; from hob.village import clock
 print(clock(pickle.load(open(sys.argv[1],'rb')).t).replace('day ','day').replace(', ','-').replace(':',''))" "$next").pkl" ;;
     *) cp "$next" "$saga/" ;; esac
