@@ -300,7 +300,8 @@ class Run:
             named = [x for x in here if x.name in words]      # the words must name who: a thought is not aim
             if not named:
                 h.busy_until = v.t + 5
-                h.remember(v.t, "You raised a paw, thought better of it, and let it drop.")
+                h.remember(v.t, "You raised a paw at nobody and let it drop: a blow needs the name of who you hit in your "
+                                   "words, and a locked chest opens for nobody but its owner.")
                 self.say(f"{clock(v.t):>14}  {h.place:<8}  {h.name:<6}  ({d.get('thought', '').strip()}) "
                          f"-> raises a paw and lets it drop")
                 return
