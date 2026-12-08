@@ -595,6 +595,8 @@ class Village:
             add("strike someone here hard enough to hurt" + (", with your spear" if h.hands["spear"] else "")
                 + ": say who, and why, in \"words\" (it is an attack, not a nudge: everyone who sees remembers it, "
                 "and blows can kill a hob that is already weak)", "hit", None, 5)
+        add("do something that is not on this list: say what you do in \"words\" (whether it works is up to the "
+            "world, and anyone here sees you try)", "free", None, 30)
         across = self.done("bridge") or self.raft(h)
         for q in PLACES:
             if q != p and (q != "Far bank" or across) and (p != "Far bank" or across):
@@ -922,8 +924,8 @@ class Village:
             arg.remember(t, f"{h.name} woke you.")
             self.see(h, f"wake {arg.name}")
             return "talk"
-        if kind == "talk":
-            return "talk"
+        if kind in ("talk", "free"):
+            return kind
         raise ValueError(kind)
 
     def _pick(self, store, words):

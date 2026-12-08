@@ -97,6 +97,10 @@ SCHEMA = {"type": "object",
           "properties": {"thought": {"type": "string"}, "choice": {"type": "integer"}, "action": {"type": "string"},
                          "words": {"type": "string"}, "plan": {"type": "string"}},
           "required": ["thought", "choice", "action", "words", "plan"]}
+RULING = {"type": "object", "properties": {"result": {"type": "string"}, "minutes": {"type": "integer"},
+          "moves": {"type": "array", "items": {"type": "object", "properties": {
+              "thing": {"type": "string"}, "n": {"type": "integer"}, "from": {"type": "string"}, "to": {"type": "string"}},
+              "required": ["thing", "n", "from", "to"]}}}, "required": ["result", "minutes", "moves"]}
 REPLY = {"type": "object", "properties": {"thought": {"type": "string"}, "reply": {"type": "string"},
                                           "hand": {"type": "string"}},
          "required": ["thought", "reply", "hand"]}
@@ -311,6 +315,8 @@ class Run:
         self.say(f"{clock(v.t):>14}  {place:<8}  {h.name:<6}  ({d.get('thought', '').strip()})")
         self._last_thought = d.get("thought", "")
         result = v.do(h, opt, words)
+        if result == "free":
+            result, opt = self.referee(h, words), (f"try: {words[:120]}", "free", None, 0)
         self.flush_feed()
         if result == "talk":
             if opt[1] == "wake":
@@ -327,6 +333,36 @@ class Run:
             self.confront(victim, h, result.replace("You ", f"{h.name} ", 1).split(". ")[0])
         self.event(type="act", hob=h.name, place=place, thought=d.get("thought", ""), act=shown, kind=opt[1],
                    words=words if opt[1] == "lookup" else "", result=result)
+
+    def referee(self, h, words):
+        """What comes of a thing a hob tries that is not on its list: honest, plain, nothing that is not there."""
+        v = self.v
+        here = [h] + v.here(h)
+        p = "\n".join([WORLD, "", v.describe_place(h).replace("You are at", f"{h.name} is at"), "",
+                       "Who is here and what each carries:"] + [
+            f"- {x.name}{' (asleep)' if x.asleep else ''}: {things(x.hands)}" for x in here] + [
+            "", f"{h.name} tries this: {words or 'nothing in particular'}", "",
+            "You are the world. Say honestly what comes of it. No magic and nothing that is not here: a hob can only "
+            "use what it carries or what this place has. Something another hob would not want done to it, if that "
+            "hob is awake and here, mostly fails or is noticed. Plain small results; most tries change little.",
+            'Answer with JSON: {"result": what happens, one or two sentences, told to the hob as "You ...", '
+            '"minutes": how long it took, 5 to 120, "moves": a list of {"thing": a thing named above, "n": how many, '
+            '"from": a hob here, "to": a hob here} for things that changed paws, usually []}.'])
+        d = self.ask(h, p, RULING, "referee") or {}
+        result = " ".join(str(d.get("result", "")).split())[:300] or "You try, and nothing comes of it."
+        for m in d.get("moves") or []:
+            a, b = v.hobs.get(str(m.get("from"))), v.hobs.get(str(m.get("to")))
+            k, n = str(m.get("thing", "")).rstrip("s"), m.get("n", 1)
+            if a in here and b in here and a is not b and isinstance(n, int) and 0 < n <= a.hands[k]:
+                a.hands[k] -= n
+                b.hands[k] += n
+                for x in (a, b):
+                    if x is not h and not x.asleep:
+                        x.remember(v.t, f"{h.name}: {result.replace('You ', f'{h.name} ', 1)}")
+        mins = d.get("minutes")
+        h.busy_until = v.t + (min(120, max(5, mins)) if isinstance(mins, int) else 30)
+        v.see(h, f"try to {words[:100]}")
+        return result
 
     def confront(self, victim, actor, what):
         """A hob that has just been robbed or hit in front of its eyes gets to answer, there and then."""
