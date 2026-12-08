@@ -806,9 +806,20 @@ told days go in `docs/runs/saga4/told/`. In day 4's story two clauses about thos
 
 ### Saga4 day 11, by the half day
 
-Morning (b3, 3 of 6: a 2-2-1 split, broken by a sixth reader; `day11.txt`, `day11-*.pkl`). Burdock, the
+Morning (b3, 3 of 6: a 2-2-1 split, broken by a sixth reader; `day11.txt`, `day11-1203.pkl`). Burdock, the
 orphan, hatched with Wick's last words ("guard Bramble"), wants a lockbox, chases nails across the village, gets
 them and finishes it; Bramble, who struck the blows that killed Wick, turns from striking to guiding it. Readers
 for b2 named its fights (Moss, starving, hits Bramble: "You killed Wick. Now I die."); against it, a "pointless"
 hit: Bramble uses "strike" to make Burdock move to the hearth, the old misuse of a blow as a nudge. These branches
 ran before the blow fix. Afternoon: three branches to the next dawn, with it.
+
+Afternoon (b3, 3 of 5; `day11-1203.txt`, `day12.pkl`): Burdock takes the rabbit from Wick's snare, the snare of
+the parent it never met, smokes it and locks it in its chest; Pip, starving, lies and schemes for it and strikes
+Burdock ("That's my supper, you little rat! Give it back!"), and Moss refuses Bramble a root because of Wick. The
+two votes against went to b1, where Burdock, told at hatching to guard Bramble from Pip, hits Pip to stop it
+hitting Bramble (the blow fix at work: "Pip, stop! You hurt Bramble again!" now lands on Pip).
+
+Still wrong, and seen in both: a hob strikes when it means to speak. Burdock "has to tell Bramble to guard me" and
+hits Bramble; Moss strikes Burdock with "Wake Pip up. The fish are rotting!". The blow is aimed where the hob
+meant; what is wrong is that it chose a blow at all. Two of the afternoon's branches ran out of time (120
+minutes, sharing the machine with the referee test) before the dawn; the kept one reached it.

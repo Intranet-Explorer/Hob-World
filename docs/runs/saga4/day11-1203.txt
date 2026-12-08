@@ -1,0 +1,268 @@
+
+=== GOING ON from day 11, 12:03, with the code as it now is.
+ day 11, 12:03  Woods     Bramble  (Moss is here, but I need to find the smokehouse to keep my roots safe.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+ day 11, 12:03  Garden    Burdock  (No roots here, so I must go find something else to do.)
+                                  -> go to the Woods   = You walk to the Woods.
+ day 11, 12:18  Hollow    Moss    (The fire is dying, and my body is failing, so I must keep the warmth alive to stay conscious.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 68 hours of fire.
+ day 11, 12:18  Hollow    Bramble  (Moss is keeping the hearth alive, so I can finally chase those roots to the Garden.)
+                                  -> go to the Garden   = You walk to the Garden.
+ day 11, 12:18  Woods     Burdock  (I'm hungry and the fire needs tending, so I'll grab that rabbit from Wick's snare.)
+                                  -> take the rabbit from Wick's snare   = You take the rabbit from the snare. Nobody saw.
+ day 11, 12:23  Hollow    Moss    (The fire is hot, but my stomach is empty and the weakness is creeping in. I cannot move, I must hold onto the warmth.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are very hungry, rested, and weak.
+ day 11, 12:23  Garden    Bramble  (I'm standing in the empty Garden, so I need to head back to the Hollow to smoke that last root.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+ day 11, 12:28  Hollow    Bramble  (I need to smoke my winter roots, so I must go to the smokehouse.)
+                                  -> pick up three wood from the woodpile   = You take 1 wood from the woodpile.
+ day 11, 12:28  Woods     Burdock  (The rabbit will go bad overnight, so I must smoke it now.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+ day 11, 12:33  Hollow    Bramble  (Burdock is new and small; I should make sure they know the way and feel safe.)
+                          Bramble  -> to Burdock: "Burdock, you are here. The fire is warm. I am Bramble."
+                          Burdock  (Bramble is just talking, I need to keep the rabbit safe and get it smoked.)
+                          Burdock  -> "Hi Bramble. I am hungry. Can I smoke the rabbit?"
+                          Bramble  (Burdock wants to smoke the rabbit, which is my plan, so I'll let him try since I have wood.)
+                          Bramble  -> "Yes, smoke the rabbit. Take this wood for the fire."
+                          Bramble  -> hands Burdock 1 wood
+                          Burdock  (Bramble is nice, but Wick said to guard him from Pip, and a full chest matters more than a chat.)
+                          Burdock  -> "Thanks, Bramble! I'm off to smoke it."
+ day 11, 12:52  Hollow    Burdock  (I'm starving, and smoking the rabbit makes it last forever, which is better for my chest.)
+                                  -> smoke your rabbit in the smokehouse   = You smoke your food. You now carry 1 smoked rabbit.
+ day 11, 12:53  Hollow    Bramble  (The fire is strong, but I have no wood for tomorrow and empty hands.)
+                          Bramble  -> to Pip: "Pip, I need wood for the fire. Can you fetch some?"
+                          Pip     (My belly's a cave and the fire needs feeding, so I'm handing over what I have to keep the little hawk happy.)
+                          Pip     -> "Here, little hawk. Don't waste it."
+                          Pip     -> hands Bramble 2 wood
+                          Bramble  (The fire is safe, and my roots wait to be smoked.)
+                          Bramble  -> "Thanks, Pip. I won't waste a spark."
+                          Pip     (The little hawk wants more sticks, but my chest is full and my hands are empty, so I can't give her what she needs.)
+                          Pip     -> "You've got your share, little hawk. Now hush and let the fire do its work."
+ day 11, 13:12  Hollow    Pip     (I'm starving, so I need to steal the rabbit before it's gone, or I'll die before nightfall.)
+                          Pip     -> to Burdock: "Oi, Burdock, that rabbit smells too good to leave. I'll keep it for you. Found it, actually."
+                          Burdock  (Pip is lying about finding the rabbit, and I will not let him take it.)
+                          Burdock  -> "No! It's mine. Stay away."
+                          Pip     (Burdock's got the nerve to shout, but I've got the fire and the charm, so I'll play the victim and let the others sort out the little hatchling's greed.)
+                          Pip     -> "Found it, I said. I'll just keep an eye on it for you, won't I?"
+                          Burdock  (Pip is trying to steal my rabbit, and I must guard it as Wick told me.)
+                          Burdock  -> "It's in my chest. Take that!"
+                          Burdock  -> hands Pip 1 wood
+ day 11, 13:13  Hollow    Bramble  (Burdock looks so small and hungry; I should help him out.)
+                                  -> give Burdock 2 wood   = You give Burdock 2 wood.
+ day 11, 13:18  Hollow    Bramble  (Pip is being sneaky with Burdock's rabbit; I need to keep watching and finish my own task.)
+                                  -> eat a smoked root from your chest   = You eat the smoked root. You are full, rested, and a little worn.
+ day 11, 13:23  Hollow    Moss    (My hunger is killing me, and I cannot face the cold or the others today.)
+                          Moss    -> to Pip: "Pip, I am weak. Give me the rabbit or I die."
+                          Pip     (I'll give him the wood to keep the fire, but the rabbit stays mine.)
+                          Pip     -> "You're too weak for meat, Moss. Here's a stick instead."
+                          Pip     -> hands Moss 1 wood
+                          Moss    (Pip offers wood when I need meat, and Bramble watches with cold eyes.)
+                          Moss    -> "Wood won't fill me. Go."
+                          Pip     (The weakling wants meat he can't eat; I'll just let him stew in his own misery.)
+                          Pip     -> "Suit yourself, Moss. Go rot by the fire if you want."
+ day 11, 13:28  Hollow    Bramble  (Moss is starving and the fire is safe, so I must feed him before he turns to dust.)
+                          Bramble  -> to Moss: "Moss, eat this root. You look too thin to stand."
+                          Moss    (I am starving and weak, but I do not trust Bramble after she killed Wick, so I will refuse her root and keep to myself.)
+                          Moss    -> "I'm fine. Go about your business."
+                          Bramble  (Moss is being stubborn and Pip is being mean, but I have nothing left to give.)
+                          Bramble  -> "Fine, I'll smoke my roots instead."
+                          Moss    (I won't share my last wood with the one who killed Wick.)
+                          Moss    -> "Keep your roots. I've enough for the fire."
+ day 11, 13:41  Hollow    Pip     (That bat's too thin to lift a paw, I'll nick the rabbit while he sulks.)
+                                  -> go to the Garden   = You walk to the Garden.
+ day 11, 13:46  Garden    Pip     (Burdock is a fool for letting me touch his rabbit; I'll just 'keep it safe' for him.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+ day 11, 13:48  Hollow    Bramble  (Burdock is fighting over that rabbit, but I need to smoke my roots before they rot.)
+                          Bramble  -> to Burdock: "Burdock, leave the rabbit for later. I need to smoke my roots now."
+                          Burdock  (The rabbit is mine and the fire is warm enough for a while, so I'll keep it safe in my chest first.)
+                          Burdock  -> "The fire is warm. I'll smoke it after. Where's my chest?"
+                          Bramble  (The fire is dying and my roots are precious; I cannot spare time for a hatchling's tantrum.)
+                          Bramble  -> "The fire is dying. I must smoke roots now, or they rot."
+                          Burdock  (Bramble's roots will rot if the fire dies, so I must let them smoke first.)
+                          Burdock  -> "Okay, smoke the roots first. I'll wait."
+ day 11, 13:51  Hollow    Pip     (Burdock's rabbit is too tempting to leave, but I'm too weak to fight her for it right now.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are starving, and getting weaker by the hour, rested, and weak.
+ day 11, 13:52  Hollow    Moss    (My strength is gone; I must rest or freeze before the fire dies.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are starving, and getting weaker by the hour, rested, and weak.
+ day 11, 14:08  Hollow    Bramble  (Moss is too weak and stubborn to help, so I must work alone.)
+                                  -> go to the Garden   = You walk to the Garden.
+ day 11, 14:10  Hollow    Burdock  (Pip keeps eyeing my rabbit; I must secure it before he grabs it.)
+                                  -> put what you carry into your chest   = You put 1 smoked rabbit, 4 wood in your chest. It holds 1 smoked rabbit, 4 wood.
+ day 11, 14:13  Garden    Bramble  (The beds are bare, so I cannot fetch what I need here.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+ day 11, 14:15  Hollow    Burdock  (I'm hungry and tired, but that rabbit in the chest is all I have.)
+                                  -> eat a smoked rabbit from your chest   = You eat the smoked rabbit. You are full, a bit tired, and well.
+ day 11, 14:18  Hollow    Bramble  (The fire is lit and Burdock is eating, so I can wait a moment before using the smokehouse.)
+                          Bramble  -> to Pip: "Pip, did you see Moss refuse your wood? That was mean."
+                          Pip     (The hawk thinks I'm soft, but I'm just waiting for that rabbit to move.)
+                          Pip     -> "Moss is a mite, he chitters when he's hungry. You feed him, he'll never shut up."
+                          Bramble  (Pip is being unkind to Moss, but I have no wood to spare and need to smoke my roots.)
+                          Bramble  -> "You are both being mean. I must smoke my roots now, so I'll leave you to it."
+                          Pip     (Bramble's gone, and that rabbit is just sitting there on Burdock's chest, practically begging to be potted.) -> says nothing more
+ day 11, 14:25  Hollow    Burdock  (I'm full and tired, so I need to sleep, but I have to tell Bramble to guard me.)
+                                  -> hit Bramble   = You hit Bramble.
+                          Bramble  (Wick is dead, but his little hatchling hits the same way, and the fire needs wood I do not have.)
+                          Bramble  -> to Burdock: "Why hit me? I am not Wick. Give me wood for the smokehouse, or leave me be."
+                          Burdock  (Wick said to guard Bramble, so I should not hit her, but I am tired and have no wood to give.)
+                          Burdock  -> "I have no wood. Sleep now."
+                          Bramble  (The blow stings, but I cannot give wood I do not have.)
+                          Bramble  -> "I carry nothing to spare. Sleep, little hatchling, and let me tend the smokehouse."
+                          Burdock  (Wick said to guard Bramble, so I must not let him rot, but I have no wood and my chest is already tight.)
+                          Burdock  -> "The fire is warm. Sleep, Bramble. I'll guard the chest."
+ day 11, 14:33  Hollow    Bramble  (Burdock is just a confused hatchling; I need to stay warm and wait for morning to get wood for my roots.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are full, rested, and a little worn.
+ day 11, 14:39  Hollow    Burdock  (I'm full and tired, and the fire is burning strong enough to keep me warm tonight.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+ day 11, 14:52  Hollow    Moss    (The fire is strong, but my belly is empty and Bramble's eyes are sharp. I must hide my last stick so she cannot take it.)
+                                  -> put what you carry into your chest   = You put 1 wood in your chest. It holds 3 reed, 54 wood.
+ day 11, 14:57  Hollow    Moss    (I am too weak to move, so I must rest by the fire to stay alive.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are starving, and getting weaker by the hour, rested, and weak.
+ day 11, 14:57  Hollow    Pip     (My belly is an empty pit, but I can't move, so I'll charm the mite for scraps.)
+                          Pip     -> to Moss: "Moss, that mite, you look as pale as a ghost. Have a kind heart, feed the starving Pip?"
+                          Moss    (My stomach is hollow, but I cannot spare a scrap for Pip's greed.)
+                          Moss    -> "Empty chest, empty belly. Leave me be."
+                          Pip     (Moss is too stubborn to help, so I'll just slip the rabbit into my box while the hawk dozes.)
+                          Pip     -> "Suit yourself, mite. I'll find my own supper."
+                          Moss    (Pip chatters like a magpie, but his heart is warm enough to keep the hatchling alive.) -> says nothing more
+ day 11, 15:12  Hollow    Pip     (Burdock's belly is full, but that rabbit is mine now.)
+                                  -> wakes Burdock
+                          Pip     -> to Burdock: "That's my supper, you little rat! Give it back!"
+                          Burdock  (Pip is shouting, but my chest is full and locked tight.)
+                          Burdock  -> "It's not there. Go sleep."
+                          Pip     (The little hatchling thinks he can hide the meat with his eyes shut, but I've got a whole chest full of wood waiting for the right moment.)
+                          Pip     -> "Sleep on, little hatchling. I'll be back when you're deep under."
+                          Burdock  (My chest is full, and Wick said to guard Bramble, not fight Pip for nothing.)
+                          Burdock  -> "I have nothing to give. Goodnight."
+ day 11, 15:21  Hollow    Burdock  (Pip is after what is in my chest, and Wick told me to guard Bramble.)
+                          Burdock  -> to Moss: "Moss, did Pip try to take my things?"
+                          Moss    (Pip is a thief, but Burdock is the child I must protect, so I must keep him safe from the cold.)
+                          Moss    -> "Pip took nothing but your sleep. Stay warm, hatchling."
+                          Burdock  (Moss is kind, but I must watch Pip's eyes for any trickery.)
+                          Burdock  -> "Pip is watching. I am tired now."
+                          Moss    (I have nothing to give, only words, and the cold is creeping in.)
+                          Moss    -> "Go to your bed. The fire is warm enough."
+ day 11, 15:32  Hollow    Pip     (Burdock is asleep, so I'll steal the rabbit from his chest.)
+                          Pip     -> to Bramble: "Bramble, hawk, the rat sleeps deep. I'm too weak to steal now."
+                          Bramble  (Pip's weakness is no threat, and I must tend to the smoking roots before they rot.)
+                          Bramble  -> "Good. I need the smokehouse for myself now."
+                          Pip     (Bramble's hunger is the only thing keeping her sharp enough to kill, so I'll keep the fire alive and let her think she's in charge of the smokehouse.)
+                          Pip     -> "Aye, hawk. Keep your fire warm, you'll need it for the freeze."
+                          Bramble  (I need to smoke my roots before they rot, so I must get to the smokehouse.)
+                          Bramble  -> "The fire is warm enough. I must smoke my roots now."
+ day 11, 15:41  Hollow    Burdock  (Wick told me to guard Bramble, but my chest is empty and Pip is lurking, so I must hide.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+ day 11, 15:42  Hollow    Bramble  (The smokehouse is ready, but I need roots to put in it.)
+                                  -> go to the Garden   = You walk to the Garden.
+ day 11, 15:47  Garden    Bramble  (The Garden is bare; I must check the smokehouse for roots or go to the Woods.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+ day 11, 15:52  Hollow    Pip     (Bramble is just here, so I can't steal yet; I'll bide my time.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are starving, and getting weaker by the hour, rested, and weak.
+ day 11, 15:52  Hollow    Bramble  (The woodpile is bare and the fire needs feeding, but Moss and Pip are resting by it.)
+                          Bramble  -> to Moss: "Moss, the woodpile is empty. Will you fetch some before the night freeze takes us?"
+                          Moss    (She killed Wick; I will not feed her with my wood.)
+                          Moss    -> "The wood is mine. Go find your own."
+                          Bramble  (I have nothing to trade, so I will leave Moss to his cold pride and seek my own fire.)
+                          Bramble  -> "Cold feet, Moss. I'll find my own way."
+                          Moss    (Bramble's words are a threat, not a request, and I will not feed the fire with my strength for her.)
+                          Moss    -> "Go then."
+ day 11, 16:12  Hollow    Bramble  (Moss is selfish, and I need wood to smoke roots before the freeze sets in.)
+                                  -> go to the Woods   = You walk to the Woods.
+ day 11, 16:21  Hollow    Moss    (My stomach screams, but the cold is a slower killer; I must keep the fire alive for Burdock and myself.)
+                          Moss    -> to Pip: "Pip, you have the woodpile. Give me three logs. I will not burn, and neither will the child."
+                          Pip     (The weakling wants my wood, but he'll freeze first.)
+                          Pip     -> "The wood's mine, Moss. I'll feed the fire, not your cold bones."
+                          Moss    (Pip is greedy and weak, so I will not beg; I will keep my reeds for the blanket and let the fire die its course.)
+                          Moss    -> "Keep your logs. I will not burn for your gluttony."
+                          Pip     (Moss thinks he can talk down a starving hob who's got all the wood and the fire; I'll let him freeze in his own words.)
+                          Pip     -> "Suit yourself, mite. I'm not lighting up for anyone but the hawk."
+ day 11, 16:27  Woods     Bramble  (The woodpile is bare and Moss is being a miser, so I'll gather what I need for the smokehouse.)
+                                  -> gather firewood   = You gather 6 wood. You carry 6 wood.
+ day 11, 16:41  Hollow    Moss    (The fire will last the night, so I must hide to find food before the cold kills me.)
+                                  -> go to the Stream   = You walk to the Stream.
+ day 11, 16:56  Stream    Moss    (Empty belly and cold bones; I must eat or I will die.)
+                                  -> fish by hand   = You catch a fish.
+ day 11, 17:01  Hollow    Pip     (My belly cramps and Moss won't share his logs, so I'll grab the fish trap before nightfall.)
+                                  -> go to the Stream   = You walk to the Stream.
+ day 11, 17:16  Stream    Pip     (My belly screams, but I'm too weak to catch fish by hand.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+ day 11, 17:31  Hollow    Pip     (Moss is a shivering ghost, let him freeze while I steal his supper.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are starving, and getting weaker by the hour, rested, and weak.
+ day 11, 17:56  Stream    Moss    (Pip is here, I must slip away to eat and hide.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+ day 11, 18:11  Hollow    Moss    (My stomach is empty and the fire is my only hope for warmth.)
+                                  -> eat a raw fish   = You eat the raw fish. You are very hungry, rested, and weak.
+ day 11, 18:21  Hollow    Moss    (My body is failing; I must rest by the warm hearth to survive the night.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are very hungry, rested, and weak.
+ day 11, 18:27  Woods     Bramble  (The sun is dropping fast and I have enough wood; I need to smoke the roots before the freeze sets in.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+ day 11, 18:31  Hollow    Pip     (Grumbles is back, and I need to look busy so he doesn't order me to freeze to death.)
+                          Pip     -> to Bramble: "Grumbles, back for the cold? The old bat is gone, but the woodpile's empty."
+                          Bramble  (Pip talks too much about cold, but I need to get my roots smoking before they rot.)
+                          Bramble  -> "I brought my own. Don't block the smokehouse, Pip."
+                          Pip     (I'll let Moss's fish feed my belly while she sleeps, but I can't let her block my path to the smokehouse.)
+                          Pip     -> "You hog the heat, Hawk. I'll find my own way."
+                          Bramble  (Pip is just complaining; I need to smoke these roots before they rot.)
+                          Bramble  -> "The fire's mine. Go find your own."
+ day 11, 18:41  Hollow    Burdock  (Pip is still circling my chest; I need to stay close to Bramble to watch him.)
+                          Burdock  -> to Pip: "Pip, leave me be. I have nothing."
+                          Pip     (The brat's got nothing, but I'm not giving him a crumb, not with my belly so hollow.)
+                          Pip     -> "Suit yourself, Burdock. Don't freeze before me."
+                          Burdock  (My chest is safe, but I must stay close to Bramble while Pip is around.)
+                          Burdock  -> "I have a lockbox. Pip can't touch it. Go tend your own fire."
+                          Pip     (That brat thinks his little lockbox shields him from the cold.)
+                          Pip     -> "Fancy that. Keep your secrets warm, Wick's hatchling. The fire's mine."
+ day 11, 18:51  Hollow    Bramble  (The fire is strong, but I need the roots in the smokehouse before nightfall.)
+                                  -> put your 6 wood on the woodpile   = You stack 6 wood on the woodpile. It has 6 now.
+ day 11, 18:56  Hollow    Bramble  (I need to get to the Garden before the sun sets completely to grab the roots.)
+                                  -> go to the Garden   = You walk to the Garden.
+ day 11, 19:00  Hollow    Pip     (I'm too weak to fight, but my belly is eating me alive.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 65 hours of fire.
+ day 11, 19:01  Garden    Bramble  (No roots left to smoke; the smokehouse is empty and my stomach is full.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+ day 11, 19:01  Hollow    Burdock  (Bramble is here, and Pip is still lurking; I need to make sure Bramble is safe.)
+                          Burdock  -> to Bramble: "Bramble, Pip is watching us. Are you alright?"
+                          Bramble  (I carry nothing and need to rest, so I must keep my silence.) -> says nothing more
+ day 11, 19:05  Hollow    Pip     (Moss is eating while I starve; I need to charm him into sharing or stealing, but my paws are too weak to strike.)
+                          Pip     -> to Moss: "Moss, you fat old root, share that fish or I'll tell Bramble you're hoarding."
+                          Moss    (Pip's loud mouth is getting in my way.)
+                          Moss    -> "I have nothing. Go away."
+                          Pip     (Moss's empty chest is a cold comfort, but I need food, not his pity.)
+                          Pip     -> "Fat root, I've got nothing in my paws either, so stop cowering."
+                          Moss    (The cold makes me weak, but the fear of Bramble makes me freeze.)
+                          Moss    -> "You have nothing? Then go home. I have no fire to spare."
+ day 11, 19:06  Hollow    Bramble  (It's freezing and I'm tired; better to sleep by the fire than argue with Pip.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+ day 11, 19:06  Hollow    Burdock  (Pip is still hovering, so I need to make sure my mother's charge is safe.)
+                          Burdock  -> to Moss: "Moss, watch Bramble while I guard my chest. Pip is still skulking around."
+                          Moss    (I am too weak to watch, and I trust Bramble less than the cold itself.)
+                          Moss    -> "I have nothing to give, and no strength to watch. Sleep."
+                          Burdock  (Moss is too weak to help, and I must guard Bramble myself while Pip skulks.)
+                          Burdock  -> "You are no good. I will watch Bramble myself."
+                          Moss    (This small one is too stubborn for the cold, but I cannot move.)
+                          Moss    -> "Fine. Keep your eyes sharp."
+ day 11, 19:25  Hollow    Pip     (My belly roars but the fire is my only way to keep the hawk alive; I can't work, so I must just keep burning.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 67 hours of fire.
+ day 11, 19:26  Hollow    Burdock  (Pip is still fiddling with the fire, so I must keep my eyes on him.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 70 hours of fire.
+ day 11, 19:30  Hollow    Pip     (Starving and weak, I can't risk leaving the fire unattended, but Burdock is already tending it.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are starving, and getting weaker by the hour, rested, and weak.
+ day 11, 19:31  Hollow    Burdock  (Fire is hot enough, but I need to watch Bramble sleep and keep Pip at bay.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 73 hours of fire.
+ day 11, 19:36  Hollow    Burdock  (It's late and Bramble is asleep. I need to stay awake to keep Pip away.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 76 hours of fire.
+ day 11, 19:39  Hollow    Moss    (The fire is strong enough to last the night, so I don't need to feed it now.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are very hungry, rested, and weak.
+ day 11, 19:41  Hollow    Burdock  (muddled: {'thought': 'The fire is well-fed and Bramble is sleeping, so I can rest now tha)
+ day 11, 19:51  Hollow    Burdock  (Fire is hot and Bramble sleeps safe; I need a lock on my chest.)
+                                  -> go to the Stream   = You walk to the Stream.
+ day 11, 20:06  Stream    Burdock  (It's freezing and I'm peckish, but I can't leave Bramble without Moss watching him.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+ day 11, 20:21  Hollow    Burdock  (Fire is high but night is cold, need to guard the sleeping Bramble.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 78 hours of fire.
+ day 11, 20:26  Hollow    Burdock  (The fire is safe for days, so I can rest without worrying about the cold.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+ day 11, 20:30  Hollow    Pip     (Burdock is asleep, so I can grab some wood from my chest without getting blamed.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+ day 11, 20:39  Hollow    Moss    (The fire is warm and I am weak; I must not risk the cold night.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+
