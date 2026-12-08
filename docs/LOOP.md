@@ -705,5 +705,13 @@ end with that unused morning.
 
 ### The director, on six hours: `HOURS=6 hob/ab.sh director6`, started 00:55
 
-Pairs run from the saga3 day-4 morning (06:11) to noon. A first start at 00:54 was stopped by mistake: I took
+Pairs run from the saga3 day-4 morning (06:11) to noon. Stopped after two pairs, 1 to 1: **not kept**.
+
+| # | change | votes for new | kept? | what the readers said |
+|---|---|---|---|---|
+| 19c | the director (19b), six hours a pair | 1 of 2 | **no**, stopped; `tried/director` | pair 1 for new (it fired 7 times): "Pip's schemes against Wick, Tallow and Moss collide in the Hollow"; pair 2 for old (it fired 3 times): new "loops on the same threats and refusals" |
+
+Over six hours it fires often: every 8 calm turns the woodpile or the roots drop to one again, seven times by
+noon in pair 1. The same shortage over and over gave the same quarrel over and over. A shortage that comes once and
+stays (the cold, the empty Mill) does more than one that is handed out every half hour. A first start at 00:54 was stopped by mistake: I took
 t=4331 for 00:11, forgetting the clock adds six hours, and "fixed" ab.sh to run twelve hours; reverted.
