@@ -515,6 +515,8 @@ class Run:
 
     def finish(self):
         v = self.v
+        if self.out:                                     # where it stopped, so a half day can be picked and gone on from
+            (self.out / "end.pkl").write_bytes(pickle.dumps(v))
         self.say("\n=== THE END " + clock(v.t))
         for h in v.hobs.values():
             self.say(f"{h.name}: {'dead (' + h.dead + ')' if h.dead else 'alive'}; health {h.health:.0f}; "
