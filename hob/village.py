@@ -70,6 +70,9 @@ ROTS = {"raw fish", "cooked fish", "berries", "mushroom", "cooked mushroom", "ra
 RAW = {"raw root": ("cooked root", "smoked root"), "raw fish": ("cooked fish", "smoked fish"),
        "mushroom": ("cooked mushroom", "smoked mushroom"), "rabbit": ("cooked rabbit", "smoked rabbit")}
 MATERIALS = ["wood", "reed", "clay", "stone", "flint", "nail", "rope"]
+SOURCE = {"wood": "gather it in the Woods", "reed": "cut reeds at the Stream", "clay": "dig clay at the Stream",
+          "stone": "gather stone at the Mill", "flint": "dig for flint in the Woods", "nail": "pry nails at the Mill",
+          "rope": "make rope from three reeds"}
 
 # what a hatchling is like: one habit, written as what it does (the Jev rounds), and one want
 CHILD_HABITS = [
@@ -282,6 +285,41 @@ class Village:
             if pr.place == p and not pr.done:
                 out.append("Here: " + pr.state())
         return " ".join(out)
+
+    def finished(self, h, kind):
+        return any(p.done and p.kind == kind and (not p.r.get("own") or p.owner == h.name) for p in self.projects)
+
+    def goals(self, h):
+        """What a hob can set itself to work toward: things it already knows how to do, so every step is a thing to get
+        or a place to go, never a trip to read alone."""
+        return ([("build", k) for k in RECIPES if not self.finished(h, k) and (k in h.knows or not RECIPES[k]["learn"])]
+                + [("make", k) for k in CRAFTS if CRAFT_LEARN.get(k, "") in h.knows | {""}])
+
+    def next_step(self, h):
+        """The next step toward h.goal; None once it is reached; a step starting "blocked" when it cannot be taken."""
+        what, k = h.goal
+        if what == "learn":
+            return None if k in h.knows else "go to the Mill and read the Almanac on " + k
+        if what == "build" and self.finished(h, k):
+            return None
+        topic = k if what == "build" and RECIPES[k]["learn"] else CRAFT_LEARN.get(k)
+        if topic and topic not in h.knows:
+            return f"learn how first: go to the Mill and read the Almanac on {topic}"
+        pr = what == "build" and next((p for p in self.projects if p.kind == k and not p.done
+                                       and (not p.r.get("own") or p.owner == h.name)), None)
+        need = Counter(CRAFTS[k][0]) if what == "make" else pr.missing() if pr else Counter(RECIPES[k]["needs"])
+        short = need - (h.hands + h.chest)
+        if short:
+            m, n = next(iter(short.items()))
+            has = [f"{o.name} has {o.hands[m] + o.chest[m]}" for o in self.alive() if o is not h and o.hands[m] + o.chest[m]]
+            if m == "nail" and not self.nails:
+                return f"get {n} more nails: the Mill has none left; " + ", ".join(has) if has else \
+                    f"blocked: you need {n} more nails, the Mill has none left and no hob has any"
+            return f"get {n} more {m} ({SOURCE[m]}" + (f"; {', '.join(has)}" if has else "") + ")"
+        if what == "make":
+            return f"make the {k}"
+        place = RECIPES[k]["place"]
+        return f"go to the {place}" if h.place != place else "work on it" if pr else "start it"
 
     def cache_owners(self):
         return [h.name for h in self.hobs.values() if h.cache or "cache" in h.knows]
@@ -852,6 +890,8 @@ class Village:
             need, _ = CRAFTS[arg]
             h.hands -= Counter(need)
             h.hands[arg] += 1
+            if getattr(h, "goal", None) == ("make", arg):
+                h.goal = None                     # made: time to choose what next
             self.see(h, f"make a {arg}")
             return f"You make a {arg}."
         if kind == "eat":
