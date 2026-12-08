@@ -671,3 +671,20 @@ Found in b3 and named by all five readers against it: Pip, meaning to steal from
 dozed, chose "hit" without naming anyone five times in a row (13:38 to 13:58), and each time "raises a paw and lets
 it drop". A locked chest gives no steal option, so the nearest thing to taking was a blow. To fix after the
 director round: the dropped paw should say why ("Wick's chest is locked; only Wick can open it").
+
+| # | change | votes for new | kept? | what the readers said |
+|---|---|---|---|---|
+| 19 | a director: after 12 turns with no theft, blow or gift, one shared stock (woodpile, ripe roots, nails, honey) is cut to one where two hobs are awake | void | | it never acted: the day-4 woodpile is already empty, and its line was never printed |
+| 19b | the director, fixed: the stock goes to exactly one (an empty woodpile gets one dry log), after 8 calm turns, and its line prints | 1 of 2 | **no**, stopped; `tried/director` | pair 1 (it never fired) for new: "Tallow hitting [Pip], the stone-for-logs bargaining"; pair 2 (it fired) for old: "Wick shields Tallow from Pip, Pip escalates to hitting Wick" |
+
+When it fired (pair 2, 07:21: "Something has been at the root beds: one ripe root is left.") it did what it was
+meant to: Wick dug the last root thinking "Rabbits must have been busy, or Pip is lying again", and Moss, who got
+there a moment late, turned back: "Wick has the roots I need to live, so I will ask him for a bite." The reader still
+chose the old side, where Pip hit Wick. In 20 to 30 turns there are few calm stretches of 8, so it acts once at
+most. It would be better tried on whole days, by branch and pick from one morning, old code against new.
+
+Fixed (not judged: it explains a failure, it adds no rule): a paw raised at nobody now says why ("a blow needs the
+name of who you hit in your words, and a locked chest opens for nobody but its owner"), after Pip raised one five
+times in a row at Wick's locked chest.
+
+### Saga4 day 7: three branches from `day7.pkl`, started 23:10
