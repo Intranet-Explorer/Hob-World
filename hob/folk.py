@@ -21,7 +21,7 @@ DAYS_KEPT = 3                       # day summaries shown
 
 WORLD = """How the village works:
 - Everyone needs food daily. Roots keep forever; fish, rabbit, berries and mushrooms go bad overnight unless smoked. Cooked food fills twice as much as raw; cooking needs the Hollow's fire.
-- Days are warm. Nights are cold: sleep in the Hollow by a lit hearth, or wake stiff; a freezing night can make you sick. One wood burns three hours.
+- Days are warm. Nights are cold: sleep in the Hollow by a lit hearth, or wake stiff; a freezing night can make you sick. One wood burns three hours. There is one axe in the village, Wick's: with it a hob chops six wood in two hours, without it gathers two.
 - Where things are: roots in the Garden; wood, berries, mushrooms and flint in the Woods; reeds, clay and fish at the Stream; stone and a few old nails at the Mill. Rope is made from three reeds, anywhere.
 - Rabbits eat ripe roots in the Garden at night unless it is fenced. Some mushrooms are bad, unless you have read about them.
 - A project is built where it stands from materials carried to it, plus hours of work; work only goes as far as the materials in it. Anyone can add to anything started, and more hands finish it sooner. A finished project works for good.
@@ -46,7 +46,7 @@ SELVES = {
         want="the smokehouse finished, by your hands, before the cold weather",
         secret="Last spring you broke the old garden fence by leaning a ladder on it, and told everyone the rabbits did it. And you know one of Moss's: you have seen it come back from the Stream with honey on its paws, and it would not say where from.",
         knows={"smokehouse"},
-        chest={"raw root": 3, "wood": 3, "stone": 2},
+        chest={"raw root": 3, "wood": 3, "stone": 2, "axe": 1},
         opinions={"Tallow": "a chatterbox, but it means well", "Moss": "keeps to itself, works hard, fair enough",
                   "Pip": "lazy, and things go missing when it is about"},
         memory=["Two of your nails went missing from your chest a few days ago. You never found out who took them."]),
@@ -197,6 +197,9 @@ class Run:
     def __init__(self, days=3, out=None, model=MODEL, seed=None, show=print, winter=None, resume=None, hobs=None):
         self.v = pickle.loads(Path(resume).read_bytes()) if resume else Village(make_hobs({n: SELVES[n] for n in hobs} if hobs else SELVES), seed, winter)
         self.resumed = bool(resume)
+        w = self.v.hobs.get("Wick")
+        if w and not any(x.hands["axe"] + x.chest["axe"] for x in self.v.hobs.values()):
+            w.chest["axe"] = w.chest_seen["axe"] = 1          # a morning saved before there was an axe
         for h in self.v.hobs.values():                   # the founders' selves as the code now has them
             if h.name in SELVES:
                 keep = ("habits", "voice", "secret") + (() if getattr(h, "new_want", False) else ("want",))

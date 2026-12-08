@@ -504,6 +504,8 @@ class Village:
                 add(f"cook your {', '.join(raw)} on the fire", "cook", raw, 20)
             if raw and self.done("smokehouse") and self.fire > 0:
                 add(f"smoke your {', '.join(raw)} in the smokehouse (never goes bad)", "smoke", raw, 60)
+            if h.chest["axe"] and not h.hands["axe"]:
+                add("take your axe out of your chest", "fetch", Counter(axe=1), 5)
             if h.hands and self.t - getattr(h, "fetched", -999) >= 60:
                 add("put what you carry into your chest", "store", None, 5)
             away = [pr for pr in self.projects if not pr.done and pr.place != "Hollow"
@@ -527,7 +529,8 @@ class Village:
         if p == "Garden" and self.ripe:
             add("dig up ripe roots (one hour, two roots)", "dig", None, 60)
         if p == "Woods":
-            add("gather firewood (two hours, six wood)", "gather", "wood", 120)
+            add("chop firewood with your axe (two hours, six wood)" if h.hands["axe"] else
+                "gather dry sticks (two hours, two wood; with an axe it would be six)", "gather", "wood", 120)
             if self.berries or self.mushrooms:
                 add("forage berries and mushrooms (one hour)", "forage", None, 60)
             add("dig for flint under the roots (one hour, maybe one)", "flint", None, 60)
@@ -566,7 +569,8 @@ class Village:
                 add("take honey from the bee tree (you may get stung)", "honey", None, 30)
             if self.thicket:
                 add("pick berries in the thicket (one hour)", "thicket", None, 60)
-            add("gather firewood (two hours, six wood)", "gather", "wood", 120)
+            add("chop firewood with your axe (two hours, six wood)" if h.hands["axe"] else
+                "gather dry sticks (two hours, two wood; with an axe it would be six)", "gather", "wood", 120)
         # anywhere
         for kind, (need, mins) in CRAFTS.items():
             if all(h.hands[k] >= n for k, n in need.items()) \
@@ -753,7 +757,7 @@ class Village:
             self.see(h, "dig roots")
             return f"You dig {n} roots. {self.ripe} ripe roots are left."
         if kind == "gather":
-            n = {"wood": 6, "reed": 6, "clay": 4, "stone": 4}[arg]
+            n = {"wood": 6 if h.hands["axe"] else 2, "reed": 6, "clay": 4, "stone": 4}[arg]
             h.hands[arg] += n
             self.see(h, f"gather {arg}")
             return f"You gather {n} {arg}. You carry {things(h.hands)}."
