@@ -842,3 +842,17 @@ runs being better on their own, which the old side's one win shows can go either
 
 Next: a blow is asked about once (`do you hit X, or only say it?`), the second half of that same muddle; it
 replaces the option's long warning ("it is an attack, not a nudge ...").
+
+### Saga4 day 12
+
+Morning (b1, 5 of 5; `day12.txt`, `day12-1215.pkl`): Burdock kills Pip. Since hatching it has been "guarding
+Bramble from Pip", Wick's last words to its egg. At 07:15, with Pip starving and "too hollow to fight" by the
+fire, Burdock strikes ("Pip, move away! Bramble is resting and you're not touching him.") and Pip falls. Burdock's
+next thought: "Pip is dead. Bramble is safe. My chest is full." It goes to gather wood. Bramble finds the body
+("Who did this? Moss, you saw it?"); Moss, who was resting at the hearth when it happened, says "The fire needs
+tending." Pip killed Tallow on day 4 and struck Wick, Burdock's parent, on its last day; nobody but Pip knew about
+Tallow. Every reader named the killing and what the two finders chose to say. Burdock meant to chase Pip off
+rather than kill it, but chose the blow, and the blow went where it meant (the fix from day 10). Three hobs are
+left: Moss, starving, and the two hatchlings.
+
+Not right: Moss "finds" the body an hour later although it was in the Hollow, awake, when Pip fell.
