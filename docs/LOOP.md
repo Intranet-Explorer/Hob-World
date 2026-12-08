@@ -715,3 +715,18 @@ Over six hours it fires often: every 8 calm turns the woodpile or the roots drop
 noon in pair 1. The same shortage over and over gave the same quarrel over and over. A shortage that comes once and
 stays (the cold, the empty Mill) does more than one that is handed out every half hour. A first start at 00:54 was stopped by mistake: I took
 t=4331 for 00:11, forgetting the clock adds six hours, and "fixed" ab.sh to run twelve hours; reverted.
+
+### Saga4 day 8 (branch and pick: b2, 4 of 5)
+
+The first day short of 5 of 5: four readers for b2, one for b3. Hunger in the snow, and Pip in the middle of it.
+At 18:44 Bramble, starving, hits Pip ("I shouldn't have hit her, but she cooked while I froze"); an hour later Wick,
+thinking "Pip is hoarding food while Bramble goes hungry, so I must act", hits Pip too, and warns it: "Don't you
+touch the hatchling, Pip. Or I'll hit you proper this time." That night Wick lays an egg, Tansy, due on day 11, and
+Pip's want turns to "Keep the fire burning through the freezing night so Bramble, Wick, and the new egg survive".
+The reader for b3 liked Wick taking the honey and lying about it. Kept with `hob/branch.sh keep`: `day8.txt`,
+`day9.pkl`, its events. A pick is not a change to the code, so 4 of 5 still picks; it is noted here as the first
+split.
+
+### One axe, Wick's, on six hours: `HOURS=6 hob/ab.sh axe6`, started 03:42
+
+With the axe a hob chops six wood in two hours; without it, it gathers two sticks. A morning saved before there was an axe puts it in Wick's chest. Difference in what the hobs have, item 4 of the list: the cold is what makes hobs need each other, and now the wood for it runs through one hob who does not lend.
