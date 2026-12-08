@@ -740,3 +740,11 @@ Wick gave it ("Right then, keep the axe"), Pip locked it in its own chest, and M
 The reader still chose the other side, and named repetition, as readers have named it against every losing side
 tonight (the director: "loops on the same threats"; day 7's b2: "loops on the same lines"; day 8's two losers:
 "repeat the same cycle of begging, refusing and feeding the fire"). The next thing to try is that, not a new want.
+
+Measured before trying it (a scratch counter, not kept): the share of a hob's spoken lines close to one it said
+before (difflib 0.6 or more), and the share of acts that repeat its last act. Neither tells winners from losers.
+Saga4 day 7's winner had 0% close lines and day 8's had 13%, the most of its three; the axe's losing side had 6%
+against the winner's 19%. What readers call repetition is the same kind of exchange (ask, refuse, ask someone else),
+not the same words, and a word counter cannot see it. Left alone for now.
+
+### Saga4 day 9: three branches from `day9.pkl`, started 04:05
