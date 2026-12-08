@@ -777,3 +777,9 @@ Found on the way: `judge.py` counted no turns from day 10 on (its pattern wanted
 two-digit day leaves one). Fixed; days 4 to 9 were not affected.
 
 Afternoon: three branches from `day10-1203.pkl` to the next dawn.
+
+Found while waiting: Bramble's hatching was missing from saga4's events, so the village page never showed it.
+What the night brings (the dawn, a hatching, a death in the night) is stamped with the dawn's own time, the same
+time as the saved pkl, and `keep` dropped everything not strictly before it. Now it keeps those and drops only
+the hobs' own turns at that time. `events.jsonl` was rebuilt from the seven kept branches: the same 801 events
+plus the six dawns and the hatching.

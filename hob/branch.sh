@@ -13,9 +13,12 @@ set -e
 cd "$(dirname "$0")/.."
 if [ "$1" = keep ]; then
   b=$2; saga=$3; next=$(ls "$b"/day*.pkl 2>/dev/null || echo "$b/end.pkl")
-  # a branch runs a little past the next dawn to save it; that morning is not kept, the next day starts there
+  # a branch runs a little past the next dawn to save it; that morning is not kept, the next day starts there. What
+  # the night brought (the dawn, a hatching, a death) has the dawn's own time and is kept; the hobs' turns are not.
   python3 -c "import json,pickle,sys; t=pickle.load(open(sys.argv[1],'rb')).t
-sys.stdout.writelines(l for l in open(sys.argv[2]) if json.loads(l)['t'] < t)" "$next" "$b/events.jsonl" >> "$saga/events.jsonl"
+ev=[(l, json.loads(l)) for l in open(sys.argv[2])]
+sys.stdout.writelines(l for l, e in ev if e['t'] < t or e['t'] == t and e['type'] not in ('look', 'act', 'talk', 'want'))" \
+    "$next" "$b/events.jsonl" >> "$saga/events.jsonl"
   # each part's transcript is named for the pkl it went on from: day9.txt, then day9-1200.txt for the afternoon
   sed '/^=== DAWN/,$d' "$b/run.txt" > "$saga/$(cat "$(dirname "$b")/from").txt"
   case $next in */end.pkl) cp "$next" "$saga/$(python3 -c "import pickle,sys; from hob.village import clock
