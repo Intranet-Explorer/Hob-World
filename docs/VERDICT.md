@@ -3,6 +3,21 @@
 Kept current from the night of 6 to 7 December 2026 on. The loop itself is in [LOOP.md](LOOP.md); the best day,
 told and then shown raw, is in [READ-THIS-FIRST.md](READ-THIS-FIRST.md).
 
+## 8 December, afternoon on: no new rules; winter, saga5, and making it watchable
+
+- **Winter can be lived through now** by a hob that acts sensibly. A scripted hob with no model
+  (`python3 -m hob.sensible`) showed that before, even four sensible hobs starved: winter never ended and gave two
+  roots a night to hobs that needed six and a half. Winter now lasts seven days and thaws, four roots swell a
+  winter night, and fishing keeps three quarters of its catch. Sensible hobs stay above 61 health over six seeds;
+  hobs that only dig and eat raw still die.
+- **The village page lists the moments** (deaths, blows, thefts somebody saw, hatchings, eggs, broken promises,
+  new wants), each jumping to its time.
+- **The teller follows one hob, or one quarrel,** chosen from the day's moments, and is told what readers kept
+  choosing, instead of telling every event.
+- **Saga4 is being played out to its end** on its own code. **Saga5** starts from day 1 with everything kept.
+- **One test running: a longer think** (what a hob has, needs most, the quickest way, who has it), each morning
+  and in real trouble, judged from a famine morning over five pairs, kept at 4 of 5.
+
 ## Day two (7 December): judged, not graded
 
 Every change is now put to a judge (`hob/ab.sh`, `hob/judge.py`). Both sides start from one saved moment,
