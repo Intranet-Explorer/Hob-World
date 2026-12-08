@@ -9,6 +9,11 @@ Wick, Tallow, Moss and Pip are all hobs, and a hob is "it"; "Grumbles", "the rat
 call each other. (On this day a hob could still take things from a sleeper's paws; that action has since been
 taken out.) How it got here, and what is being tried now: [LOOP.md](LOOP.md), [VERDICT.md](VERDICT.md).
 
+The longer story is saga4, grown a day at a time by running three days and keeping the one readers chose. Told
+by the same teller, a day per file, in [runs/saga4/told](runs/saga4/told): Pip kills Tallow on day 4 and
+buries it; Bramble hatches; on day 10 Wick dies of blows from Pip and from Bramble, who was trying to stop Pip
+(a bug aimed its blow at Wick; see LOOP.md), and Wick's own egg hatches the next morning.
+
 ## The story: The Frost and the Fire
 
 The cold bit hard on day seven under the old oak. Pip woke first, its belly empty and its eyes on Moss’s sleeping paws. It reached for two raw roots and two sticks of wood, but Moss woke and grabbed its claw. "Get your claw off my wood, Pip. We're done," Moss said. Pip tried to charm Moss into handing over the sticks, but Moss refused, keeping the wood for its own fire. Moss fed the hearth, ensuring twenty-two hours of warmth, while Pip retreated to the shade, planning its next move.
