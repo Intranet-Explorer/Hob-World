@@ -616,3 +616,10 @@ too; it stays only because the branch-and-pick day turned on it.
 Paused here on request, 7 December. Next were the owed rerun; then wants as plans v2 (no learn-only goals,
 learning only a step; a step that needs a thing names the hobs who have it); then saga4 day 5 by branch and pick
 from `docs/runs/saga4/day5.pkl`.
+
+Paused again on request, 7 December, 18:20. Saga4 day 5 by branch and pick (`hob/branch.sh docs/runs/saga4/day5.pkl
+runs/branch/s4d5 120`) was stopped a few minutes in; start it again from scratch. Next after it: wants as plans v2,
+ready as `docs/goals2.diff` (applies to main with `git apply`): the v1 goals, but a hob is offered only goals it
+already knows how to do, so no step is a lone trip to read at the Mill, and a step that needs a thing names the
+hobs who have it ("get 5 more wood (gather it in the Woods; Tallow has 2, Moss has 5)"). Judge it with
+`hob/ab.sh goals2`. Never stash or switch files under `hob/` while a round runs: each pair imports the tree.
