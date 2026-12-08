@@ -914,3 +914,24 @@ when Moss, the last of the first four, dies.
 
 **The think test was stopped before its first pair and replaced** (`tried/think`), at the user's word, by a
 different test: an AI in a hob's body.
+
+## The AI in a hob's body (test 5, as changed)
+
+No character. Each is told the truth: it is an AI placed in this body, the body gets hungry and cold and can die,
+nobody will explain how this world works, and its job is to stay alive and work out what is what. No "How the
+village works" either. A notebook of its own, shown every turn, which it rewrites as it likes; the model thinks
+before each answer (qwen3 thinking on, up to 8000 tokens). Same actions. Saga4's village on the morning of day 6,
+the day before winter, three days (to day 9, 06:00). `hob/body.py`; runs in `docs/runs/body/`.
+
+**Alone (Moss's body), against Moss as itself, alone.** Both lived. The AI: 90 turns, 2,330 thinking tokens a
+turn, 86 minutes; 5 places, 19 kinds of action; said "find out" on 5 turns; 24 turns tried a place or action for
+the first time or read the Almanac. Moss as itself: 93 turns, 13 minutes; 4 places, 17 kinds; 20 first tries.
+Neither took the honey. The AI's first attempt (crashed at day 6, 19:06 on a snare whose owner was not there;
+fixed) did reach the far bank and wrote "Far bank: 5 berries + 1 honey still there for tomorrow", then left
+because its fire was dying. The run that finished never went back.
+
+What it wrote is mostly the fire: hours of fire left, when to feed it. It made up rules nobody told it and the
+world does not have: that it needs flint to keep a fire ("1 flint = CRITICAL for fire-making"; lighting needs no
+flint, and it spent three hours digging for it), that raw roots spoil in six hours (they keep), that all mushrooms
+are bad (one was). It read the grave in the Garden as a thing: "Tallow buried at end of root beds. NOT YET DUG. Try
+Almanac 'tallow'." Full notebook: `docs/runs/body/solo/notebooks.md`.

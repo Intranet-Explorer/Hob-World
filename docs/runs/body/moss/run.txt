@@ -1,0 +1,225 @@
+
+=== GOING ON from day 6, 06:01, with the code as it now is.
+                          Moss    NOW WANTS: To keep the fire lit and share warmth with Wick until the thaw
+  day 6, 06:01  Hollow    Moss    LOOKS BACK: Wick promised to meet me at the Stream at dawn, but I slept through it while sick from raw fish. The honey tree is frozen solid now, so my secret is lost forever.
+                                  thinks: Wick: Reliable hands, keeps the fire lit; Tallow: Complains about the fence, but made rope; Pip: Lazy paws, steals warmth; Bramble: Pip's new hatchling
+                                  plan: Wake Wick to ensure the fire stays high, as my sick body needs the heat to survive the freeze.
+  day 6, 06:01  Hollow    Moss    (Wick is shivering and the fire is dying; I must wake him to feed the hearth.)
+                                  -> put what you carry into your chest   = You put nothing in your chest. It holds nothing.
+  day 6, 06:06  Hollow    Moss    (The woodpile is bare; I must wake Wick before the hearth dies.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 6, 06:11  Garden    Moss    (Rabbits are eating my dinner, and I can't keep the fire lit without Wick.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 6, 06:16  Hollow    Moss    (The woodpile is empty and the fire is dying; Wick promised to keep it lit.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 6, 06:21  Garden    Moss    (Wick won't wake, so I must dig food before the frost kills the roots.)
+                                  -> dig up ripe roots   = You dig 2 roots. 13 ripe roots are left.
+  day 6, 07:21  Garden    Moss    (Need to feed myself before the cold sets in properly, then get wood for the fire.)
+                                  -> eat a raw root   = You eat the raw root. You are full, rested, and well.
+  day 6, 07:31  Garden    Moss    (Winter is here and the roots need protection.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 6, 07:36  Hollow    Moss    (The fire is dying and winter comes tomorrow; I need to get to the Woods for wood before the frost sets in.)
+                                  -> go to the Woods   = You walk to the Woods.
+  day 6, 07:51  Woods     Moss    (The fence is useless without rope, so I must fetch wood to keep us warm.)
+                                  -> gather firewood   = You gather 6 wood. You carry 1 raw root, 6 wood.
+  day 6, 09:51  Woods     Moss    (Better to share the wood than let Wick freeze alone.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 6, 10:06  Hollow    Moss    (The hearth is cold and winter is here; I must light it to stay warm.)
+                                  -> light the fire in the hearth   = You light the fire. About 3 hours of fire.
+  day 6, 10:16  Hollow    Moss    (The fire needs fuel to keep us warm, and Wick should know where I am.)
+                                  -> put your 5 wood on the woodpile   = You stack 5 wood on the woodpile. It has 5 now.
+  day 6, 10:21  Hollow    Moss    (Winter is here; I must secure food for the long freeze.)
+                                  -> smoke your raw root in the smokehouse   = You smoke your food. You now carry 1 smoked root.
+  day 6, 11:21  Hollow    Moss    (The fire needs more wood to last the night; winter is here.)
+                                  -> pick up three wood from the woodpile   = You take 3 wood from the woodpile.
+  day 6, 11:26  Hollow    Moss    (The fire is dying and the frost is coming, so I must keep it warm for Wick.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 4 hours of fire.
+  day 6, 11:31  Hollow    Moss    (Wick will need firewood before nightfall, so I must leave enough on the pile.)
+                                  -> put your 2 wood on the woodpile   = You stack 2 wood on the woodpile. It has 4 now.
+  day 6, 11:36  Hollow    Moss    (I need to ensure the hearth lasts the long cold night ahead.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 7 hours of fire.
+  day 6, 11:41  Hollow    Moss    (The fire is steady, so I'll head to the Garden to see what Tallow has done with the fence.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 6, 11:46  Garden    Moss    (The rabbits are hungry and the fence is empty, so the roots are at risk.)
+                                  -> dig up ripe roots   = You dig 2 roots. 11 ripe roots are left.
+  day 6, 12:46  Garden    Moss    (I have enough wood to last the night, but these roots will spoil, so I must smoke them quickly.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 6, 12:51  Hollow    Moss    (Winter is here, so these roots must last; I'll smoke them before the frost bites.)
+                                  -> smoke your raw root in the smokehouse   = You smoke your food. You now carry 2 smoked root.
+  day 6, 13:51  Hollow    Moss    (Need to eat before heading out to the Woods for more fuel.)
+                                  -> eat a smoked root   = You eat the smoked root. You are full, rested, and well.
+  day 6, 14:01  Hollow    Moss    (The fire is low and the cold is coming, so I must gather more wood before the sun goes down.)
+                                  -> go to the Woods   = You walk to the Woods.
+  day 6, 14:16  Woods     Moss    (Winter is coming, so I need to stock up on firewood before the snow blocks the path.)
+                                  -> gather firewood   = You gather 6 wood. You carry 2 smoked root, 6 wood.
+  day 6, 16:16  Woods     Moss    (Frost comes tomorrow; I need to stock the fire for the night.)
+                                  -> gather firewood   = You gather 6 wood. You carry 2 smoked root, 12 wood.
+  day 6, 18:16  Woods     Moss    (Winter is here, so I must hoard wood for the long dark nights.)
+                                  -> hide what you carry in a secret cache here   = You hide 2 smoked root, 12 wood in your cache. Nobody saw.
+  day 6, 18:31  Woods     Moss    (The fire is lit until dawn, so I can rest safely in the Woods.)
+                                  -> sleep here until morning   = You curl up to sleep out here, away from the hearth.
+
+=== DAWN, day 7. Weather: cold. rabbits ate 1 ripe roots in the night.
+                          Moss    NOW WANTS: To reach the thaw on day 14 without freezing, and to keep Wick warm until then
+  day 7, 06:31  Woods     Moss    LOOKS BACK: I hid my food and wood, then slept in the cold and woke up sick. It feels foolish to leave the fire when the frost is this sharp.
+                                  thinks: Wick: Reliable hands, keeps the fire lit; Tallow: Complains about the fence, but made rope; Pip: Lazy paws, steals warmth; Bramble: Pip's new hatchling
+                                  plan: I will fetch my cache, light the fire, and stay by it with Wick until the thaw.
+  day 7, 06:31  Woods     Moss    (I need to get back to the Hollow to warm up by the fire and see Wick.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 7, 06:46  Hollow    Moss    (Need fire to stay warm and not die.)
+                                  -> light the fire in the hearth   = You light the fire. About 3 hours of fire.
+  day 7, 07:01  Hollow    Moss    (Need to keep the fire lit to avoid getting sicker, but must rest to mend.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are peckish, rested, and a little worn. You are sick: everything takes longer.
+  day 7, 08:31  Hollow    Moss    (The fire is dying and I am shivering; I need to feed it before it goes out.)
+                                  -> pick up three wood from the woodpile   = You take 2 wood from the woodpile.
+  day 7, 08:38  Hollow    Moss    (Need to keep the fire going to stay warm and not freeze.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 4 hours of fire.
+  day 7, 08:45  Hollow    Moss    (I need to stay warm and keep the fire going to survive the night without freezing.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are peckish, rested, and a little worn. You are sick: everything takes longer.
+  day 7, 10:15  Hollow    Moss    (The fire is dying, and my sickness slows me, so I must keep the warmth close.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 5 hours of fire.
+  day 7, 10:22  Hollow    Moss    (The fire holds for another five hours, so I might as well rest and let the heat sink into my bones.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are peckish, rested, and a little worn. You are sick: everything takes longer.
+  day 7, 11:52  Hollow    Moss    (The fire keeps going, and I am too sick to move far.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are hungry, rested, and well. You are sick: everything takes longer.
+  day 7, 13:22  Hollow    Moss    (The fire is dying, and I'm too sick to move far, so I must stay here and let the warmth fix me.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are hungry, rested, and well. You are sick: everything takes longer.
+  day 7, 14:52  Hollow    Moss    (The fire is out and my stomach is empty; I can't rest without food.)
+                                  -> go to the Woods   = You walk to the Woods.
+  day 7, 15:07  Woods     Moss    (Gotta get that smokehouse running so I don't freeze to death tonight.)
+                                  -> take things from your secret cache   = You take 1 raw root, 2 smoked root, 19 wood from your cache.
+  day 7, 15:22  Woods     Moss    (I'm sick and cold, need to get back to the heat.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 7, 15:37  Hollow    Moss    (The fire is dead and I am sick; I need to get it burning to survive the night.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 3 hours of fire.
+  day 7, 15:44  Hollow    Moss    (The fire is dying and I am still sick, so I must rest by the warmth.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are hungry, rested, and well. You are sick: everything takes longer.
+  day 7, 17:14  Hollow    Moss    (I am sick and the fire is dying; I need to keep it warm and feed myself.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 4 hours of fire.
+  day 7, 17:21  Hollow    Moss    (Fire is dying and I am sick; I need to stay warm by the hearth.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 7 hours of fire.
+  day 7, 17:28  Hollow    Moss    (Need to eat and keep the fire going.)
+                                  -> cook your raw root on the fire   = You cook your food. You now carry 1 cooked root.
+  day 7, 17:58  Hollow    Moss    (Better to keep the fire safe than risk freezing again.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 9 hours of fire.
+  day 7, 18:05  Hollow    Moss    (I am peckish, so I'll eat a smoked root to keep the fire burning and stay warm.)
+                                  -> eat a smoked root   = You eat the smoked root. You are peckish, rested, and well. You are sick: everything takes longer.
+  day 7, 18:20  Hollow    Moss    (I need to eat before I sleep, or I'll be too weak to feed the fire tomorrow.)
+                                  -> eat a cooked root   = You eat the cooked root. You are full, rested, and well. You are sick: everything takes longer.
+  day 7, 18:35  Hollow    Moss    (The fire burns high enough for the night, and my body is too weak to move.)
+                                  -> rest by the hearth for an hour   = You rest by the fire. You are full, rested, and well. You are sick: everything takes longer.
+  day 7, 20:05  Hollow    Moss    (The fire will last the night, so I can rest safely and let the sickness pass.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+
+=== DAWN, day 8. Weather: cold. rabbits ate 1 ripe roots in the night.
+  day 8, 06:05  Hollow    Moss    LOOKS BACK: I woke stiff and sick after sleeping in the Woods, a foolish mistake that cost me the night's warmth. I spent the day tending the fire and eating from my cache, trying to shake the chill in my bones.
+                                  thinks: Wick: Reliable hands, keeps the fire lit; Tallow: Complains about the fence, but made rope; Pip: Lazy paws, steals warmth; Bramble: Pip's new hatchling
+                                  plan: I will add wood to the fire and rest until I feel strong enough to work, as sickness slows my paws and I need the heat to recover.
+  day 8, 06:05  Hollow    Moss    (The hearth is cold and I am still stiff, so I must keep the fire going to survive the night.)
+                                  -> light the fire in the hearth   = You light the fire. About 3 hours of fire.
+  day 8, 06:15  Hollow    Moss    (The fire is low and my paws are still heavy with sickness, so I must keep the hearth burning to warm Wick and myself.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 5 hours of fire.
+  day 8, 06:20  Hollow    Moss    (I am still sick, so I must stay by the fire to warm my bones and recover strength.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 8 hours of fire.
+  day 8, 06:25  Hollow    Moss    (The fire is lit for eight hours, so I can rest and let the chill leave my bones.)
+                                  -> put your 12 wood on the woodpile   = You stack 12 wood on the woodpile. It has 12 now.
+  day 8, 06:30  Hollow    Moss    (I'm still sick, so I need to keep the fire burning to stay warm and recover.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 11 hours of fire.
+  day 8, 06:35  Hollow    Moss    (The fire is well-stoked; I need to lie down and shake off this lingering chill.)
+                                  -> eat a smoked root   = You eat the smoked root. You are full, rested, and well.
+  day 8, 06:45  Hollow    Moss    (The fire is strong enough to last the night, so I can finally rest without worrying about the cold.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 8, 06:50  Garden    Moss    (The fence is useless, so I must dig the roots before the sun climbs too high.)
+                                  -> dig up ripe roots   = You dig 2 roots. 9 ripe roots are left.
+  day 8, 07:50  Garden    Moss    (The frost is sharp; I must get back to the warmth.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 8, 07:55  Hollow    Moss    (The roots will rot by dawn, so I must smoke them before I leave.)
+                                  -> smoke your raw root in the smokehouse   = You smoke your food. You now carry 2 smoked root.
+  day 8, 08:55  Hollow    Moss    (Fire is low; must keep it high for the night.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 12 hours of fire.
+  day 8, 09:00  Hollow    Moss    (Fire lasts till 21:00, safe enough for the night.)
+                                  -> eat a smoked root   = You eat the smoked root. You are full, rested, and well.
+  day 8, 09:10  Hollow    Moss    (The fire is strong enough for the night, and I am well-rested.)
+                                  -> put what you carry into your chest   = You put 1 smoked root in your chest. It holds 1 smoked root.
+  day 8, 09:15  Hollow    Moss    (muddled: {'thought': 'Fire is strong, so I can wait for the morning catch.', 'choice': 10)
+  day 8, 09:25  Hollow    Moss    (I am full and warm, so I will rest by the fire until nightfall.)
+                                  -> pick up three wood from the woodpile   = You take 3 wood from the woodpile.
+  day 8, 09:30  Hollow    Moss    (The fire has twelve hours, so I can rest easy until nightfall.)
+                                  -> put what you carry into your chest   = You put 3 wood in your chest. It holds 1 smoked root, 3 wood.
+  day 8, 09:35  Hollow    Moss    (The fence needs wood, but I am cold and alone; I will stay here.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 14 hours of fire.
+  day 8, 09:40  Hollow    Moss    (The fire burns strong, so I can rest now.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 17 hours of fire.
+  day 8, 09:45  Hollow    Moss    (The fire is safe for now, so I should help Tallow's fence before nightfall.)
+                                  -> take your 3 wood out of your chest, to carry to the fence at the Garden   = You take 3 wood out of your chest.
+  day 8, 09:50  Hollow    Moss    (The fence is half-built and the fire is high; I'll walk it over.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 8, 09:55  Garden    Moss    (The roots need the fence before the rabbits get them.)
+                                  -> work on the fence for two hours, putting in 3 wood of yours   = You put in 3 wood. You work on the fence for 1.8 hours. the fence at the Garden (started by Tallow): 3/8 wood, 0/2 rope, 1.8/6 hours of work (no more work until more materials are in). When done: Rabbits can no longer eat the ripe roots at night. It still needs 2 rope, 5 wood.
+  day 8, 11:43  Garden    Moss    (I've done what I can; the fence waits for reeds I cannot make alone.)
+                                  -> go to the Stream   = You walk to the Stream.
+  day 8, 11:53  Stream    Moss    (The fish trap is full; I should secure dinner before the frost sets in.)
+                                  -> empty the fish trap   = You take 4 fish from the trap.
+  day 8, 12:03  Stream    Moss    (Need to get these fish to the smokehouse before they spoil.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 8, 12:18  Hollow    Moss    (I need to smoke these fish so they last, then I can finish the fence without worrying about food spoiling.)
+                                  -> smoke your raw fish in the smokehouse   = You smoke your food. You now carry 4 smoked fish.
+  day 8, 13:18  Hollow    Moss    (Wick is keeping the fire, so I can rest.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+  day 8, 16:18  Hollow    Moss    (The fire is strong for the night, so I can rest without worrying about the cold.)
+                                  -> put what you carry into your chest   = You put 4 smoked fish in your chest. It holds 4 smoked fish, 1 smoked root.
+  day 8, 16:23  Hollow    Moss    (muddled: {'thought': 'The fire is safe for two days, and I am full, so I can rest.', 'cho)
+  day 8, 16:33  Hollow    Moss    (The fire is bright enough for another night, but the fence needs help to save the roots.)
+                                  -> pick up three wood from the woodpile   = You take 3 wood from the woodpile.
+  day 8, 16:38  Hollow    Moss    (The fence needs the wood, and I have it in my paws.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 8, 16:43  Garden    Moss    (Put the wood in the fence so the roots stay safe till the thaw.)
+                                  -> work on the fence for two hours, putting in 3 wood of yours   = You put in 3 wood. You work on the fence for 1.8 hours. the fence at the Garden (started by Tallow): 6/8 wood, 0/2 rope, 3.6/6 hours of work (no more work until more materials are in). When done: Rabbits can no longer eat the ripe roots at night. It still needs 2 rope, 2 wood.
+  day 8, 18:31  Garden    Moss    (No point digging roots if the fence won't hold them; the cold is coming.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 8, 18:36  Hollow    Moss    (The fire is burning well, but I need to keep it going for the night.)
+                                  -> pick up three wood from the woodpile   = You take 2 wood from the woodpile.
+  day 8, 18:41  Hollow    Moss    (The fire has hours left, so I will keep the wood for the cold night ahead.)
+                                  -> put what you carry into your chest   = You put 2 wood in your chest. It holds 4 smoked fish, 1 smoked root, 2 wood.
+  day 8, 18:46  Hollow    Moss    (Fire is dying; must feed it before the frost bites.)
+                                  -> eat a smoked fish from your chest   = You eat the smoked fish. You are full, rested, and well.
+  day 8, 18:56  Hollow    Moss    (The woodpile is empty, so I can't feed the fire, but I am full and warm for now.)
+                                  -> eat a smoked fish from your chest   = You eat the smoked fish. You are full, rested, and well.
+  day 8, 19:06  Hollow    Moss    (Fire is good; wood is gone.)
+                                  -> take your 2 wood out of your chest, to carry to the fence at the Garden   = You take 2 wood out of your chest.
+  day 8, 19:11  Hollow    Moss    (The fire is dying and the woodpile is empty, so I must feed the hearth to keep myself and Wick warm.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 10 hours of fire.
+  day 8, 19:16  Hollow    Moss    (Fire is warm enough; no need to burn my last stick yet.)
+                                  -> put your 1 wood on the woodpile   = You stack 1 wood on the woodpile. It has 1 now.
+  day 8, 19:21  Hollow    Moss    (The fire needs fuel, but the pile is bare, so I'll have to forage for wood before nightfall.)
+                                  -> go to the Woods   = You walk to the Woods.
+  day 8, 19:36  Woods     Moss    (Fire is burning well, no need to waste time digging now.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 8, 19:51  Hollow    Moss    (Fire is still going, but I have no wood left.)
+                                  -> pick up three wood from the woodpile   = You take 1 wood from the woodpile.
+  day 8, 19:56  Hollow    Moss    (The fire is hot, so I'll save this wood for later.)
+                                  -> put your 1 wood on the woodpile   = You stack 1 wood on the woodpile. It has 1 now.
+  day 8, 20:01  Hollow    Moss    (The fire is strong enough for the night, so I will rest.)
+                                  -> go to bed in your nook until morning   = You curl up in your nook.
+
+=== DAWN, day 9. Weather: snow. rabbits ate 2 ripe roots in the night.
+  day 9, 06:01  Hollow    Moss    LOOKS BACK: I filled the fence with wood and smoked four fish, but the rope is still missing. I woke up tired from my own muddled wandering at night, which wasted good rest.
+                                  thinks: Wick: Reliable hands, keeps the fire lit; Tallow: Complains about the fence, but made rope; Pip: Lazy paws, steals warmth; Bramble: Pip's new hatchling
+                                  plan: I will sleep in my nook by the fire tonight to rest properly, then check the fence in the morning to see if Tallow added the rope.
+  day 9, 06:01  Hollow    Moss    (The fire is dead; I must feed it or freeze tonight.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 3 hours of fire.
+
+=== THE END day 9, 06:01
+Moss: alive; health 98; carry nothing; chest 2 smoked fish, 1 smoked root; tally {'lost': 28, 'lookups': 1, 'said': 45, 'gave': 8, 'started': 3, 'took': 1, 'worked': 14.100000000000001, 'fire': 26, 'piled': 27}
+   thinks: {'Wick': 'Reliable hands, keeps the fire lit', 'Tallow': 'Complains about the fence, but made rope', 'Pip': 'Lazy paws, steals warmth', 'Bramble': "Pip's new hatchling"}
+   lessons: ['Never sleep away from the hearth in winter; the cold makes you sick.', 'Wick is reliable with fire, not with promises.', 'Winter has arrived; foraging is over.', 'The far bank honey is impossible to get now.', 'Stop wandering at night; it wastes rest and leaves me muddled.']
+project: the smokehouse (started by Wick): finished. Fish, roots and mushrooms smoked in it never go bad and fill you more. workers {'Tallow': 4.0, 'Wick': 4}
+project: Pip's lockbox (started by Pip): finished. Nobody but its owner can take from the owner's chest. workers {'Pip': 3.0}
+project: Wick's lockbox (started by Wick): finished. Nobody but its owner can take from the owner's chest. workers {'Wick': 2.4, 'Pip': 0.6000000000000001}
+project: Tallow's lockbox (started by Tallow): finished. Nobody but its owner can take from the owner's chest. workers {'Pip': 1.8, 'Tallow': 1.2}
+project: Moss's lockbox (started by Moss): finished. Nobody but its owner can take from the owner's chest. workers {'Tallow': 1.8, 'Pip': 0.5999999999999999, 'Wick': 0.6000000000000001}
+project: the bridge (started by Moss): finished. Anyone can cross to the far bank, which nobody has ever reached. workers {'Moss': 8, 'Pip': 2, 'Wick': 4.0}
+project: the fence at the Garden (started by Tallow): 6/8 wood, 0/2 rope, 3.6/6 hours of work (no more work until more materials are in). When done: Rabbits can no longer eat the ripe roots at night. workers {'Moss': 3.6}
+project: the fish trap (started by Moss): finished. Each morning it holds two fish for whoever empties it. workers {'Moss': 2, 'Wick': 1.0}
+project: Wick's snare (started by Wick): finished. Most mornings it holds a rabbit, and fewer rabbits get to the Garden. workers {'Moss': 0.5, 'Wick': 0.5}
+model calls 99, 9.6 s each, unusable 0, number corrected by the action's words 1

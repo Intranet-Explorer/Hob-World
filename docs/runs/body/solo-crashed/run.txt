@@ -1,0 +1,638 @@
+
+=== GOING ON from day 6, 06:01, with the code as it now is.
+  day 6, 06:01  Hollow    Moss    NOTEBOOK NOW:
+        | Day 6, 06:01. Cold. Peckish. Rested. Well.
+        | Hollow: hearth lit ~3 hrs left. Woodpile EMPTY. Smokehouse beside hearth. Chest: empty. Carry: nothing.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 15m, Mill 25m, Far bank 25m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | PLAN: Get wood NOW (Woods). Fire dies ~09:00. Then food. Then figure out the rest.
+        | TODO: - firewood - food - learn what Garden/Stream/Mill/Far bank hold - smokehouse purpose? - egg? maybe not yet, too costly when peckish
+        | 
+        | UNKNOWN: what the Woods hold, what the Garden holds, what the smokehouse does, how to get food, what the Mill and Far bank are.
+  day 6, 06:01  Hollow    Moss    (The woodpile is empty and the fire has only ~3 hours left in cold weather. That is the most urgent survival threat: by 09:00 I'll have no fire and no wood, and the cold will kill me. I'm peckish but not starving, so food can wait an hour. The Woods are 15 minutes away; I'll be back before the fire dies. I should go there now, gather branches and logs, and come back to feed the hearth and refill the woodpile. While in the Woods I can also look for anything edible—berries, mushrooms, small game—to address the hunger. I carry nothing, so I'll need to physically gather and carry the wood back. First priority: wood. Second: food. I'll start the notebook with what I know.)
+                                  -> go to the Woods   = You walk to the Woods.
+  day 6, 06:16  Woods     Moss    NOTEBOOK NOW:
+        | Day 6, 06:16. Cold. Peckish. Rested. Well.
+        | Hollow: hearth lit ~3 hrs left (dies ~09:01). Woodpile EMPTY. Smokehouse beside hearth. Chest: empty. Carry: nothing.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 15m, Mill 25m, Far bank 25m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries 7, mushrooms 4, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: 1 raw root, 7 wood.
+        | 
+        | Day 6 plan: forage NOW (food). Then take 7 wood from cache → Hollow, stoke fire. Then explore Garden/Stream/Mill/Far bank. Figure out smokehouse. Maybe egg later when not peckish.
+        | 
+        | TODO: - forage food (doing now) - get wood to Hollow - explore Garden/Stream/Mill/Far bank - smokehouse purpose? - check Wick's snare - flint? - egg?
+        | 
+        | UNKNOWN: Garden/Stream/Mill/Far bank contents, smokehouse function, how to cook food, what the egg is for, what Wick's snare holds.
+  day 6, 06:16  Woods     Moss    (I'm peckish and cold at 06:16. The fire at the Hollow lasts until ~09:01, so I have nearly 3 hours of warmth. I have 7 wood in cache as backup. Most pressing need right now is food — I'm peckish, and foraging berries (7) and mushrooms (4) here in the Woods takes just 1 hour and is guaranteed. I can't carry much as a cat-sized creature, so I should focus on food now, then next trip grab wood from cache and head to the Hollow to stoke the fire. The rabbit from Wick's snare (option 6) is tempting but uncertain — I'll check it later. Foraging is the safe, reliable play.)
+                                  -> forage berries and mushrooms   = You find 3 berries and 1 mushrooms. You can't tell the good mushrooms from the bad ones.
+  day 6, 07:16  Woods     Moss    NOTEBOOK NOW:
+        | Day 6, 07:16. Cold. Peckish. Rested. Well.
+        | Hollow: hearth lit ~3 hrs left (dies ~09:01). Woodpile EMPTY. Smokehouse beside hearth. Chest: empty. Carry: nothing.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 15m, Mill 25m, Far bank 25m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries 4 left, mushrooms 3 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: NOW EMPTY (took 1 raw root + 7 wood).
+        | 
+        | Carry: 3 berries, 1 mushroom, 1 raw root, 7 wood.
+        | 
+        | Day 6 progress: foraged 3 berries + 1 mushroom (06:16). Took cache (07:16).
+        | Day 6 plan: GO TO HOLLOW NOW, stoke fire with wood. Then explore Garden/Stream/Mill/Far bank. Figure out smokehouse. Check Wick's snare. Flint? Egg later.
+        | 
+        | TODO: - [x] forage food - [x] get wood from cache - GO TO HOLLOW & STOKES FIRE - explore Garden/Stream/Mill/Far bank - smokehouse purpose? - check Wick's snare - flint? - egg?
+        | 
+        | UNKNOWN: Garden/Stream/Mill/Far bank contents, smokehouse function, how to cook food, what the egg is for, what Wick's snare holds, good vs bad mushrooms (ate none yet, can't tell).
+  day 6, 07:16  Woods     Moss    (It's 07:16, cold, peckish. Fire dies ~09:01, woodpile empty. I need wood NOW. The cache under the split beech has 7 wood and 1 raw root. Taking those is the highest priority: without fire in cold weather I'll get sick or worse. Peckish is mild; I can eat the raw root or berries after. I'll grab the cache, then head to Hollow to stoke the fire before it goes out. After that I can explore Garden/Stream/Mill/Far bank and figure out the smokehouse.)
+                                  -> take things from your secret cache   = You take 1 raw root, 7 wood from your cache.
+  day 6, 07:26  Woods     Moss    NOTEBOOK NOW:
+        | Day 6, 07:26. Cold. Peckish. Rested. Well.
+        | Hollow: hearth lit, dies ~09:01. Woodpile EMPTY. Smokehouse beside hearth. Chest: empty. Carry: nothing.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 15m, Woods 15m, Stream 10m, Mill 20m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries 4 left, mushrooms 3 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY (took 1 raw root + 7 wood).
+        | 
+        | Carry: 3 berries, 1 mushroom, 1 raw root, 7 wood.
+        | 
+        | Day 6 progress: foraged 3 berries + 1 mushroom (06:16). Took cache (07:16). Heading to Hollow to stoke fire.
+        | Day 6 plan: STOKED FIRE at Hollow (~07:41). Then: explore Garden/Stream/Mill/Far bank. Figure out smokehouse. Check Wick's snare. Flint? Egg later. Cook food (need to figure out how - smokehouse? fire?)
+        | 
+        | TODO: - [x] forage food - [x] get wood from cache - [x] GO TO HOLLOW & STOKE FIRE (in transit) - explore Garden/Stream/Mill/Far bank - smokehouse purpose? - check Wick's snare - flint? - egg? - figure out cooking
+        | 
+        | UNKNOWN: Garden/Stream/Mill/Far bank contents, smokehouse function, how to cook food, what the egg is for, what Wick's snare holds, good vs bad mushrooms (ate none yet). Raw root eaten raw once - survived.
+        | 
+        | NOTE: Fire dies ~09:01. Must stoke before then. 7 wood should last a while. Smokehouse might be for cooking/drying meat.
+  day 6, 07:26  Woods     Moss    (It's 07:26, cold, and my hearth fire dies at ~09:01. I'm peckish and cold. I have 7 wood ready to stoke it. The Hollow is 15 min away. Every minute I spend here (snare, flint, more foraging) is a minute the fire burns down and I shiver. I can come back to the Woods tomorrow for the snare, flint, and more foraging. Right now: warmth and not freezing is the priority. I'll eat a berry or two at the Hollow by the warmth. The snare and flint can wait.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 6, 07:41  Hollow    Moss    NOTEBOOK NOW:
+        | Day 6, 07:26. Cold. Peckish. Rested. Well.
+        | Hollow: hearth lit, dies ~09:01 (now stoked +3hr → ~10:41). Woodpile EMPTY (7 in carry). Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 15m, Woods 15m, Stream 10m, Mill 20m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries 4 left, mushrooms 3 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY (took 1 raw root + 7 wood).
+        | 
+        | Carry: 3 berries, 1 mushroom, 1 raw root, 7 wood.
+        | 
+        | Day 6 progress: foraged 3 berries + 1 mushroom (06:16). Took cache (07:16). Arrived Hollow 07:26. STOKED FIRE +3hr at ~07:41.
+        | Day 6 plan: [x] stoke fire → cook root+mushroom on fire (test cooking) → eat berry → explore Garden/Stream/Mill/Far bank → figure out smokehouse → check Wick's snare → flint? → egg later.
+        | 
+        | TODO: - [x] forage food - [x] get wood from cache - [x] STOKE FIRE - [ ] cook food on fire - [ ] explore Garden/Stream/Mill/Far bank - [ ] smokehouse purpose? - [ ] check Wick's snare - [ ] flint? - [ ] egg? - [ ] figure out cooking (testing on fire next)
+        | 
+        | UNKNOWN: Garden/Stream/Mill/Far bank contents, smokehouse function, how to cook food (testing now), what the egg is for, what Wick's snare holds, good vs bad mushrooms (ate none yet). Raw root eaten raw once - survived.
+        | 
+        | NOTE: Fire now ~10:41. 6 wood left after stoking. Smokehouse might be for cooking/drying meat. Next: cook root+mushroom on fire, then explore.
+  day 6, 07:41  Hollow    Moss    (It's 07:41, cold, fire dies ~09:01. I'm peckish but warmth is the more urgent survival need. Adding wood gives 3 more hours (until ~10:41), which buys me time to cook food, explore, and not freeze. After stoking, I'll cook the root and mushroom on the fire to finally figure out cooking, then head to Garden/Stream/Mill/Far bank to explore. I'll eat a berry after cooking to settle the peckishness with something safe. One wood to the fire now is the right call.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 4 hours of fire.
+  day 6, 07:46  Hollow    Moss    NOTEBOOK NOW:
+        | Day 6, 07:26. Cold. Peckish. Rested. Well.
+        | Hollow: hearth lit, ~11:46 (stoked +3hr at 07:41). Woodpile EMPTY (6 in carry). Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 15m, Woods 15m, Stream 10m, Mill 20m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries 4 left, mushrooms 3 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | 
+        | Carry: 3 berries, 1 mushroom, 1 raw root, 6 wood. (about to cook root+mushroom)
+        | 
+        | Day 6 progress: foraged 3 berries + 1 mushroom (06:16). Took cache (07:16). Arrived Hollow 07:26. STOKED FIRE +3hr at ~07:41. NOW: cooking root+mushroom on fire.
+        | Day 6 plan: [x] stoke fire → [x] cook root+mushroom on fire (testing) → eat berry → explore Garden/Stream/Mill/Far bank → figure out smokehouse → check Wick's snare → flint? → egg later.
+        | 
+        | TODO: - [x] forage food - [x] get wood from cache - [x] STOKE FIRE - [ ] cook food on fire (IN PROGRESS) - [ ] explore Garden/Stream/Mill/Far bank - [ ] smokehouse purpose? - [ ] check Wick's snare - [ ] flint? - [ ] egg? - [ ] figure out cooking (testing on fire NOW)
+        | 
+        | UNKNOWN: Garden/Stream/Mill/Far bank contents, smokehouse function, how to cook food (testing NOW), what the egg is for, what Wick's snare holds, good vs bad mushrooms (cooking may help).
+        | 
+        | NOTE: Fire ~11:46. 6 wood in carry. Smokehouse = drying/preserving? Next after cooking: eat berry if peckish, then explore. If cooking works, it's a huge survival upgrade.
+  day 6, 07:46  Hollow    Moss    (I'm peckish but not starving. Fire has ~4 hours. The single most important survival question right now is: can I cook food, and does cooking make the unknown mushroom safe? I've never cooked anything. This test determines whether I can reliably eat mushrooms and roots going forward. I'll cook both the raw root and the mushroom on the fire. If the mushroom is toxic raw, cooking might neutralize it. If it's fine, I learn a new food source. I'll eat a berry after if still peckish. Keeping wood in carry for now since fire will need stoking by ~11:46 and woodpile is empty. Exploration can wait until I've resolved the cooking question.)
+                                  -> cook your raw root, mushroom on the fire   = You cook your food. You now carry 1 cooked mushroom, 1 cooked root.
+  day 6, 08:06  Hollow    Moss    NOTEBOOK NOW:
+        | Day 6, 08:06. Cold. Peckish→eating berry. Rested. Well.
+        | Hollow: hearth lit, ~12:06 (4 hr left). Woodpile EMPTY. 6 wood in carry. Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 15m, Mill 25m, Far bank 25m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries 4 left, mushrooms 3 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | 
+        | Carry: 3 berries→2 after eating, 1 cooked mushroom, 1 cooked root, 6 wood.
+        | 
+        | Day 6 progress: foraged 3 berries + 1 mushroom (06:16). Took cache (07:16). Arrived Hollow 07:26. Stoked fire +3hr (~07:41). Cooked root+mushroom (07:46). Eating berry (08:06).
+        | Day 6 plan: [x] stoke fire → [x] cook root+mushroom → [x] eat berry → explore Garden/Stream/Mill/Far bank → figure out smokehouse → check Wick's snare → flint? → egg later.
+        | 
+        | TODO: - [x] forage food - [x] get wood from cache - [x] STOKE FIRE - [x] cook food on fire (DONE) - [ ] explore Garden/Stream/Mill/Far bank - [ ] smokehouse purpose? - [ ] check Wick's snare - [ ] flint? - [ ] egg? - [ ] figure out cooking (TESTED: root+mushroom cooked on fire, seem fine)
+        | 
+        | UNKNOWN: Garden/Stream/Mill/Far bank contents, smokehouse function, what the egg is for, what Wick's snare holds, good vs bad mushrooms (cooked one seems OK, can't tell yet).
+        | 
+        | NOTE: Fire ~12:06. 6 wood in carry. Smokehouse = drying/preserving? Cooking WORKS (root+mushroom cooked). Next: eat berry, then Garden (5m, closest unknown). Need flint from Woods eventually in case fire dies. Save cooked root+mushroom for later hunger.
+  day 6, 08:06  Hollow    Moss    (I'm peckish and it's 08:06. Fire has 4 hours (until ~12:06), so no urgent fire management. I have 6 wood in carry, woodpile is empty, but I'm at the Hollow so I can stoke later. Most urgent: eat something small to settle the peckishness, then get exploring. I have 3 berries, 1 cooked mushroom, 1 cooked root — I'll save the cooked items (rarer, likely more nutritious) and eat a berry now. After eating, I'll head to the Garden (5 min, completely unknown, closest). I need to maximize exploration while it's still light. I also need to figure out the smokehouse, check Wick's snare, and eventually get flint from the Woods in case the fire ever goes out.)
+                                  -> eat a berries   = You eat the berries. You are peckish, rested, and well.
+  day 6, 08:16  Hollow    Moss    NOTEBOOK NOW:
+        | Day 6, 08:16. Cold. Peckish. Rested. Well.
+        | Hollow: hearth lit, ~12:06 (4 hr left). Woodpile EMPTY. 6 wood in carry. Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 15m, Mill 25m, Far bank 25m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1 left (had 4, took 3), mushrooms ~2 left (had 3, took 1), flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | 
+        | Carry: 2 berries, 1 cooked mushroom, 1 cooked root, 6 wood.
+        | 
+        | Day 6 progress: foraged 3 berries + 1 mushroom (06:16). Took cache (07:16). Arrived Hollow 07:26. Stoked fire +3hr (~07:41, now ~12:06). Cooked root+mushroom (07:46). Ate berry (08:06). Heading to Garden (08:16).
+        | Day 6 plan: [x] stoke fire → [x] cook root+mushroom → [x] eat berry → [x] explore Garden → Stream/Mill/Far bank → figure out smokehouse → check Wick's snare → flint? → egg later.
+        | 
+        | TODO: - [x] forage food - [x] get wood from cache - [x] STOKE FIRE - [x] cook food (DONE) - [x] Garden (IN PROGRESS) - [ ] Stream/Mill/Far bank - [ ] smokehouse purpose? - [ ] check Wick's snare - [ ] flint? - [ ] egg? - [ ] figure out cooking (TESTED: root+mushroom cooked on fire, seem fine)
+        | 
+        | UNKNOWN: Garden/Stream/Mill/Far bank contents, smokehouse function, what the egg is for, what Wick's snare holds, good vs bad mushrooms (cooked one seems OK).
+        | 
+        | NOTE: Fire ~12:06. 6 wood in carry. Smokehouse = drying/preserving? Cooking WORKS. Berries in Woods nearly gone (1 left). Cache empty. Must find new food sources. Next after Garden: Stream (15m, likely fish/water), then Mill (25m, grain?), Far bank (25m). Need flint from Woods eventually. Save cooked root+mushroom for real hunger.
+  day 6, 08:16  Hollow    Moss    (I'm peckish but not in danger. Fire has 4 hours. Woodpile is empty but I have 6 wood in carry - I can manage. The biggest gap in my knowledge is the Garden (5 min, closest unknown). I need to explore systematically: Garden → Stream → Mill → Far bank. Going to Garden first because it's quick, I'll be back well before the fire dies, and it might have food or useful resources. I'll save my cooked root and mushroom for when I'm actually hungry rather than just peckish. Cold is a factor but a 5-min trip out and back is manageable with the fire still going at the Hollow.)
+                                  -> go to the Garden   = You walk to the Garden.
+  day 6, 08:21  Garden    Moss    NOTEBOOK NOW:
+        | Day 6, 08:21. Cold. Peckish. Rested. Well.
+        | Hollow: hearth lit, ~12:06 (4 hr left). Woodpile EMPTY. 6 wood in carry. Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1 left, mushrooms ~2 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | 
+        | Carry: 2 berries, 1 cooked mushroom, 1 cooked root, 6 wood.
+        | 
+        | Day 6 progress: foraged 3 berries + 1 mushroom (06:16). Took cache (07:16). Hollow 07:26. Stoked fire +3hr (~12:06). Cooked root+mushroom (07:46). Ate berry (08:06). Garden 08:16. Digging roots (08:21).
+        | Day 6 plan: [x] stoke fire → [x] cook root+mushroom → [x] eat berry → [x] Garden (digging roots) → Stream → Mill/Far bank → smokehouse → check Wick's snare → flint → egg later.
+        | 
+        | TODO: - [x] forage food - [x] get wood from cache - [x] STOKE FIRE - [x] cook food - [x] Garden (digging) - [ ] Stream/Mill/Far bank - [ ] smokehouse purpose? - [ ] check Wick's snare - [ ] flint? - [ ] egg?
+        | 
+        | UNKNOWN: Garden (15 ripe roots, rabbit tracks, Tallow's fence 0/8w 0/2r 0/6h — NEEDS ROPE), Stream/Mill/Far bank contents, smokehouse function, egg purpose, Wick's snare, good vs bad mushrooms (cooked one OK).
+        | 
+        | NOTE: Fire ~12:06. 6 wood carry. Cooking WORKS on fire. Berries in Woods nearly gone (1 left). Cache empty. Must find new food sources. Fence dead-end without rope. Rabbits eat roots at night — secure what I can. Next: after digging, eat cooked root, then Stream (10m from Garden).
+  day 6, 08:21  Garden    Moss    (I'm at the Garden with 15 ripe roots and rabbit tracks. Rabbits eat roots at night, so securing food now is time-sensitive. I'm peckish but not starving — I have a cooked root, cooked mushroom, and 2 berries in my carry. The fence is a dead end (needs rope I don't have, and only 6/8 wood). Best use of this hour: dig 2 roots to bank food before rabbits get them. I'll eat the cooked root after, then head to the Stream (10 min from Garden) to explore that unknown. Priority order: secure food → explore unknowns (Stream, Mill, Far bank) → check snare → get flint.)
+                                  -> dig up ripe roots   = You dig 2 roots. 13 ripe roots are left.
+  day 6, 09:21  Garden    Moss    NOTEBOOK NOW:
+        | Day 6, 08:21. Cold. Peckish→eating. Rested. Well.
+        | Hollow: hearth lit, ~12:06 (4 hr left). Woodpile EMPTY. 6 wood in carry. Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1 left, mushrooms ~2 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | 
+        | Carry: 2 berries, 1 cooked mushroom, 1 cooked root, 2 raw root, 6 wood.
+        | 
+        | Day 6 progress: foraged 3 berries + 1 mushroom (06:16). Took cache (07:16). Hollow 07:26. Stoked fire +3hr (~12:06). Cooked root+mushroom (07:46). Ate berry (08:06). Garden 08:16. Dug 2 roots (08:21). Eating cooked root (09:21).
+        | Day 6 plan: [x] stoke fire → [x] cook root+mushroom → [x] eat berry → [x] Garden (digging) → [x] eat cooked root → Stream → Mill/Far bank → check Wick's snare → flint → stoke fire before 12:06.
+        | 
+        | TODO: - [x] forage food - [x] get wood from cache - [x] STOKE FIRE - [x] cook food - [x] Garden (digging) - [ ] eat cooked root - [ ] Stream/Mill/Far bank - [ ] smokehouse purpose? - [ ] check Wick's snare - [ ] flint? - [ ] egg? - [ ] stoke fire before 12:06!
+        | 
+        | UNKNOWN: Garden (13 ripe roots, rabbit tracks, Tallow's fence 0/8w 0/2r 0/6h — NEEDS ROPE, dead-end), Stream/Mill/Far bank contents, smokehouse function, egg purpose, Wick's snare, good vs bad mushrooms (cooked one OK so far).
+        | 
+        | NOTE: Fire ~12:06. 6 wood carry. Cooking WORKS on fire. Berries in Woods nearly gone (1 left). Cache empty. Must find new food sources. Fence dead-end without rope. Rabbits eat roots at night — can't fence, so dig & carry what I can. Next: eat cooked root, then Stream (10m).
+  day 6, 09:21  Garden    Moss    (I'm peckish and it's cold. I have a cooked root right in my pack — safest, most filling food I have. Eating it now keeps me warm and going. After that, I need to get to the Stream (10 min) to explore it, then check Wick's snare in the Woods, and make sure I get back to the Hollow before the fire dies (~12:06) to stoke it with my 6 wood. The fence is a dead-end without rope, so I won't work on it. Digging more roots is tempting but I already have 2 raw + 13 ripe in the ground; I need to explore new food sources (Stream, Mill, Far bank) before the berries and mushrooms run out. Eat, then move.)
+                                  -> eat a cooked root   = You eat the cooked root. You are full, rested, and well.
+  day 6, 09:31  Garden    Moss    NOTEBOOK NOW:
+        | Day 6, 08:21. Cold. Full→digging. Rested. Well.
+        | Hollow: hearth lit, ~12:06 (4 hr left). Woodpile EMPTY. 6 wood in carry. Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1 left, mushrooms ~2 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | 
+        | Carry: 2 berries, 1 cooked mushroom, 4 raw root, 6 wood. (digging 2 more)
+        | 
+        | Day 6 progress: foraged 3 berries + 1 mushroom (06:16). Took cache (07:16). Hollow 07:26. Stoked fire +3hr (~12:06). Cooked root+mushroom (07:46). Ate berry (08:06). Garden 08:16. Dug 2 roots (08:21). Ate cooked root (09:21). Digging 2 more roots (09:31→10:31).
+        | Day 6 plan: [x] stoke fire → [x] cook → [x] eat → [x] Garden dig → [x] eat cooked root → [ ] dig 2 more roots → [ ] STOKE FIRE before 12:06 → [ ] Stream/Mill/Far bank → [ ] check Wick's snare → [ ] flint → [ ] rope?
+        | 
+        | TODO: - [x] forage food - [x] get wood from cache - [x] STOKE FIRE (1st) - [x] cook food - [x] Garden dig (2 roots) - [x] eat cooked root - [ ] dig 2 more roots - [ ] STOKE FIRE before 12:06!! - [ ] Stream/Mill/Far bank - [ ] smokehouse purpose? - [ ] check Wick's snare - [ ] flint? - [ ] rope? - [ ] egg?
+        | 
+        | UNKNOWN: Stream/Mill/Far bank contents, smokehouse function, egg purpose, Wick's snare, good vs bad mushrooms, where to find rope.
+        | 
+        | NOTE: Fire ~12:06. 6 wood carry. Fence DEAD-END (need rope). Rabbits eat roots at night — dig what I can. Berries in Woods nearly gone. Cache empty. Must find new food + rope. Smokehouse unexplored. Raw roots edible (option exists).
+  day 6, 09:31  Garden    Moss    (I'm at the Garden, full and rested. 13 ripe roots sit exposed to rabbits tonight and I can't fence them (no rope). Digging 2 more roots now costs 1 hour (09:31→10:31) and gives me +2 raw roots for food security. Fire dies ~12:06 — I have ~1.5 hrs after digging to walk to Hollow (5 min) and stoke it. After stoking, I'll explore Stream/Mill/Far bank for rope, food, and other resources. Fence is a dead-end without rope, so skip it. I'm full, so eating is low priority. The biggest threat to my food supply is rabbits eating the 13 ripe roots overnight, so every root I pull now is a root saved.)
+                                  -> dig up ripe roots   = You dig 2 roots. 11 ripe roots are left.
+  day 6, 10:31  Garden    Moss    NOTEBOOK NOW:
+        | Day 6, 08:21. Cold. Full→digging. Rested. Well.
+        | Hollow: hearth lit, ~12:06 (1.5 hr left!). Woodpile EMPTY. 6 wood in carry. Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1 left, mushrooms ~2 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | 
+        | Carry: 2 berries, 1 cooked mushroom, 4 raw root, 6 wood. (digging 2 more → 6 raw root)
+        | 
+        | Day 6 progress: foraged 3 berries + 1 mushroom (06:16). Took cache (07:16). Hollow 07:26. Stoked fire +3hr (~12:06). Cooked root+mushroom (07:46). Ate berry (08:06). Garden 08:16. Dug 2 roots (08:21). Ate cooked root (09:21). Dug 2 more roots (09:31→10:31). 11 ripe left.
+        | Day 6 plan: [x] stoke fire → [x] cook → [x] eat → [x] Garden dig (2+2) → [ ] dig 2 more roots NOW → [ ] STOKE FIRE before 12:06!! → [ ] explore Stream/Mill/Far bank → [ ] check Wick's snare → [ ] flint → [ ] rope?
+        | 
+        | TODO: - [x] forage food - [x] get wood from cache - [x] STOKE FIRE (1st) - [x] cook food - [x] Garden dig (4 roots total) - [x] eat cooked root - [ ] dig 2 more roots NOW - [ ] STOKE FIRE before 12:06!! - [ ] explore Stream/Mill/Far bank - [ ] smokehouse purpose? - [ ] check Wick's snare - [ ] flint? - [ ] rope? - [ ] egg?
+        | 
+        | UNKNOWN: Stream/Mill/Far bank contents, smokehouse function, egg purpose, Wick's snare, good vs bad mushrooms, where to find rope.
+        | 
+        | NOTE: Fire ~12:06 — MUST stoke before then (no flint to relight!). 6 wood carry. Fence DEAD-END (need rope, 8 wood, 6 hrs). Rabbits eat roots at night — dig what I can NOW. Berries/mushrooms in Woods nearly gone. Cache empty. Must find new food + rope. Smokehouse unexplored. Raw roots edible. 11 ripe roots left in beds — rabbits will eat at night.
+  day 6, 10:31  Garden    Moss    (It's 10:31. Fire dies ~12:06. I'm full and rested. 11 ripe roots in the beds, and rabbit tracks mean they'll eat them at night. Digging 2 more roots now (1 hr → 11:31) secures food before rabbits get it. Then I walk to Hollow (5 min → 11:36) to stoke the fire before it dies at 12:06. After that I have time to explore Stream/Mill/Far bank for rope and new food sources. Can't start the fence (2 hr would put me at 12:31, missing the fire, and I lack rope anyway). Digging is the highest-value action right now: it protects food and I have time to still stoke the fire afterward.)
+                                  -> dig up ripe roots   = You dig 2 roots. 9 ripe roots are left.
+  day 6, 11:31  Garden    Moss    NOTEBOOK NOW:
+        | Day 6, 11:31. Cold. Full. Rested. Well. At Garden → heading to Hollow.
+        | Hollow: hearth lit ~12:06 (~35 min left!). 6 wood in carry. Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1 left, mushrooms ~2 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | 
+        | Carry: 2 berries, 1 cooked mushroom, 6 raw root, 6 wood.
+        | 
+        | Day 6 progress: foraged 3 berries + 1 mushroom (06:16). Took cache (07:16). Hollow 07:26. Stoked fire ~4hr (~12:06). Cooked root+mushroom (07:46). Ate berry (08:06). Garden 08:16. Dug 2+2+2 roots (08:21-10:31). 9 ripe left in beds.
+        | 
+        | Day 6 plan: [x] stoke fire (1st) → [x] cook → [x] eat → [x] Garden dig (6 roots total) → [ ] **STOKE FIRE NOW before 12:06!!** → [ ] after stoking: explore Stream/Mill/Far bank → [ ] check Wick's snare → [ ] find flint → [ ] find rope (fence dead-end without it) → [ ] smokehouse purpose?
+        | 
+        | TODO: - [x] forage food - [x] get wood from cache - [x] STOKE FIRE (1st) - [x] cook food - [x] Garden dig (6 roots) - [x] eat cooked root - [ ] **STOKE FIRE 2nd time NOW** - [ ] explore Stream/Mill/Far bank - [ ] smokehouse purpose? - [ ] check Wick's snare - [ ] flint? - [ ] rope? - [ ] egg?
+        | 
+        | UNKNOWN: Stream/Mill/Far bank contents, smokehouse function, egg purpose, Wick's snare, good vs bad mushrooms, where to find rope.
+        | 
+        | NOTE: Fire ~12:06 — MUST stoke NOW or lose it (no flint to relight!). 6 wood carry enough for another stoke. Fence DEAD-END (need 2 rope + 2 more wood + 6 hrs). Rabbits eat 9 remaining roots tonight — accept the loss. Berries/mushrooms in Woods nearly gone. Cache empty. Must find new food sources + rope + flint backup. Smokehouse unexplored. Raw roots edible (ate one). 9 ripe roots in beds = lost to rabbits tonight.
+  day 6, 11:31  Garden    Moss    (It's 11:31 and the fire at the Hollow goes out at ~12:06 — only 35 minutes. I have 6 wood in my carry but I'm at the Garden. I must get to the Hollow NOW to stoke the fire, or I lose it and have no flint to relight in cold weather. Digging 2 more roots would take an hour and I'd miss the window entirely. The 9 ripe roots will be gone to rabbits tonight regardless (fence needs rope I don't have). Fire survival is the #1 priority. Walk to Hollow (5 min, arrive 11:36), stoke with wood, then plan the rest of the day around finding rope, flint, and exploring unexplored locations.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 6, 11:36  Hollow    Moss    NOTEBOOK NOW:
+        | Day 6, 11:36. Cold. Full. Rested. Well. At Hollow.
+        | Hollow: hearth stoked ~14:36 (~3 hr). 5 wood left in carry. Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1 left, mushrooms ~2 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | 
+        | Carry: 2 berries, 1 cooked mushroom, 6 raw root, 5 wood (after stoke).
+        | 
+        | Day 6 progress: foraged 3 berries + 1 mushroom (06:16). Took cache (07:16). Hollow 07:26. Stoked fire ~4hr (~12:06). Cooked root+mushroom (07:46). Ate berry (08:06). Garden 08:16. Dug 2+2+2 roots (08:21-10:31). 9 ripe left in beds. Walked back to Hollow 11:31. STOKED FIRE 2nd time 11:36 (~14:36).
+        | 
+        | Day 6 plan: [x] stoke fire (1st) → [x] cook → [x] eat → [x] Garden dig (6 roots) → [x] STOKE FIRE 2nd (11:36) → [ ] SMOKE 2-3 raw roots in smokehouse (never go bad!) → [ ] explore Stream/Mill/Far bank → [ ] check Wick's snare → [ ] find flint backup → [ ] find rope → [ ] 3rd stoke before ~14:36
+        | 
+        | TODO: - [x] forage food - [x] get wood - [x] STOKE FIRE x2 - [x] cook food - [x] Garden dig (6 roots) - [x] eat - [ ] SMOKE roots (food security!) - [ ] explore Stream/Mill/Far bank - [ ] smokehouse test - [ ] check Wick's snare - [ ] flint backup - [ ] rope? - [ ] egg?
+        | 
+        | UNKNOWN: Stream/Mill/Far bank contents, smokehouse exact function (smoke = preserve?), egg purpose, Wick's snare, good vs bad mushrooms, where to find rope.
+        | 
+        | NOTE: Fire ~14:36 — must stoke again ~14:00. 5 wood left = ~1 more stoke + 2 spare. NO FLINT — if fire dies, it's over. Smokehouse = smoke raw roots to preserve them (never go bad). Rabbits eat 9 remaining garden roots tonight — accept loss. Berries/mushrooms in Woods nearly gone. Must find new food + flint backup + rope. Smokehouse is key for food security.
+  day 6, 11:36  Hollow    Moss    (The fire is at ~0 hours left and I have NO flint to relight it. This is the single most critical action. In cold weather, no fire means no cooking, no warmth, and eventually death. I have 6 wood — stoking now buys ~3-4 hours. After stoking I need to smoke some raw roots (they never go bad — huge food security win) and then explore Stream/Mill/Far bank for new resources. But RIGHT NOW: stoke the fire.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 3 hours of fire.
+  day 6, 11:41  Hollow    Moss    NOTEBOOK NOW:
+        | Day 6, 11:41. Cold. Full. Rested. Well. At Hollow.
+        | Hollow: hearth stoked ~14:36 (~3 hr). 5 wood in carry. Woodpile: 0. Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1 left, mushrooms ~2 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | Garden: 9 ripe roots left (rabbits may eat some tonight).
+        | 
+        | Carry: 2 berries, 1 cooked mushroom, 6 raw root, 5 wood.
+        | 
+        | Day 6 progress: foraged 3B+1M (06:16). Cache 1R+7W (07:16). Hollow 07:26. Stoked fire ~4hr (07:41). Cooked R+M (07:46). Ate berry (08:06). Garden 08:16. Dug 2+2+2 roots (08:21-10:31). 9 ripe left. Walked back 11:31. STOKED FIRE 2nd 11:36 (~14:36). Now SMOKING root #1 (11:41).
+        | 
+        | Day 6 plan: [x] stoke fire x2 → [ ] SMOKE 6 raw roots (1 at a time) → [ ] explore Stream/Mill/Far bank → [ ] check Wick's snare → [ ] find flint backup → [ ] find rope → [ ] 3rd stoke ~14:00 (1 wood, 4 left after)
+        | 
+        | TODO: - [x] forage food - [x] get wood - [x] STOKE FIRE x2 - [x] cook food - [x] Garden dig (6 roots) - [x] eat - [ ] SMOKE 6 roots (food security!) - [ ] explore Stream/Mill/Far bank - [ ] check Wick's snare - [ ] flint backup - [ ] rope? - [ ] egg?
+        | 
+        | UNKNOWN: Stream/Mill/Far bank contents, smokehouse exact capacity/time per root, egg purpose, Wick's snare, good vs bad mushrooms, where to find rope, how many roots smokehouse holds at once.
+        | 
+        | NOTE: Fire ~14:36 — stoke 3rd ~14:00 (1 wood). 5 wood = 1 stoke + 4 spare. NO FLINT — critical risk. Smokehouse preserves roots permanently — DO THIS FIRST. 9 garden roots at risk from rabbits. Woods nearly depleted. Must find new food + flint + rope. Smokehouse is key for food security.
+  day 6, 11:41  Hollow    Moss    (Fire is going (~3 hrs, until ~14:36). Smokehouse is beside the hearth, so it needs the fire lit. I have 6 raw roots that will rot. Smoking them is the single most important food-security action I can take. I should smoke as many as I can while the fire is up. One at a time, starting now. After smoking a batch, I'll explore Stream/Mill/Far bank for new food and flint backup, then check Wick's snare. Fire stoke #3 at ~14:00 using 1 wood, leaving 4 spare. No point putting wood on the woodpile — I'm the only hob, I'll keep it in carry. Smoke first, explore second.)
+                                  -> smoke your raw root in the smokehouse   = You smoke your food. You now carry 6 smoked root.
+  day 6, 12:41  Hollow    Moss    NOTEBOOK NOW:
+        | Day 6, 12:41. Cold. Full. Rested. Well. At Hollow → heading to Stream.
+        | Hollow: hearth stoked ~14:36 (~2 hr). 5 wood in carry. Woodpile: 0. Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1 left, mushrooms ~2 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | Garden: 9 ripe roots left (rabbits may eat some tonight).
+        | 
+        | Carry: 2 berries, 1 cooked mushroom, 6 smoked root, 5 wood.
+        | 
+        | Day 6 progress: foraged 3B+1M (06:16). Cache 1R+7W (07:16). Hollow 07:26. Stoked fire ~4hr (07:41). Cooked R+M (07:46). Ate berry (08:06). Garden 08:16. Dug 2+2+2 roots (08:21-10:31). 9 ripe left. Walked back 11:31. STOKED FIRE 2nd 11:36 (~14:36). SMOKED all 6 roots at once (11:41). Now heading to Stream.
+        | 
+        | Day 6 plan: [x] stoke fire x2 → [x] SMOKE 6 raw roots → [ ] explore Stream/Mill/Far bank → [ ] check Wick's snare → [ ] find flint backup → [ ] find rope → [ ] 3rd stoke ~14:00 (1 wood, 4 left after)
+        | 
+        | TODO: - [x] forage food - [x] get wood - [x] STOKE FIRE x2 - [x] cook food - [x] Garden dig (6 roots) - [x] eat - [x] SMOKE 6 roots (DONE! all 6 at once) - [ ] explore Stream/Mill/Far bank - [ ] check Wick's snare - [ ] flint backup - [ ] rope? - [ ] egg?
+        | 
+        | UNKNOWN: Stream/Mill/Far bank contents, smokehouse capacity (holds 6+!), egg purpose, Wick's snare, good vs bad mushrooms, where to find rope.
+        | 
+        | NOTE: Fire ~14:36 — stoke 3rd ~14:00 (1 wood). 5 wood = 1 stoke + 4 spare. NO FLINT — critical risk. 6 smoked roots = great food security. 9 garden roots at risk from rabbits. Woods nearly depleted. Must find new food + flint + rope. Smokehouse preserves roots permanently — key strategy confirmed (6 at once!).
+        | 
+        | Smokey smell everywhere. The roots look proper. Good work, Moss.
+  day 6, 12:41  Hollow    Moss    (Just finished smoking all 6 raw roots — huge food security win. Fire has ~2 hrs left (~14:36-14:41). I need to stoke around 14:00. Stream is 15 min away, so I can go and return by ~13:11, giving me comfortable time to stoke. Stream is the closest unexplored location. I need to find flint backup (critical — no flint means no fire if it dies), rope, and new food sources since Woods are nearly depleted. I'm full, rested, well — good time to explore. I'll keep 5 wood in carry for stoking later. Going to Stream first since it's closest and I have the most time margin.)
+                                  -> go to the Stream   = You walk to the Stream.
+  day 6, 12:56  Stream    Moss    NOTEBOOK NOW:
+        | Day 6, 12:56. Cold. Full. Rested. Well. At Stream.
+        | Hollow: hearth stoked ~14:36 (~1.5 hr left). 5 wood in carry. Woodpile: 0. Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1 left, mushrooms ~2 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | Garden: 9 ripe roots left (rabbits may eat some tonight).
+        | 
+        | Stream: reeds, clay bank, fish. Far bank too wide to jump. Bridge crosses to far bank. Fish trap = Moss's, held 2 fish. [EMPTYING NOW]
+        | Mill: UNKNOWN.
+        | Far bank: UNKNOWN.
+        | 
+        | Carry: 2 berries, 1 cooked mushroom, 6 smoked root, 5 wood. + 2 fish (from trap).
+        | 
+        | Day 6 progress: foraged 3B+1M (06:16). Cache 1R+7W (07:16). Hollow 07:26. Stoked fire ~4hr (07:41). Cooked R+M (07:46). Ate berry (08:06). Garden 08:16. Dug 2+2+2 roots (08:21-10:31). 9 ripe left. Walked back 11:31. STOKED FIRE 2nd 11:36 (~14:36). SMOKED all 6 roots at once (11:41). Went to Stream 12:41. Emptying fish trap 12:56.
+        | 
+        | Day 6 plan: [x] stoke fire x2 → [x] SMOKE 6 raw roots → [~] explore Stream (in progress) → [ ] explore Mill/Far bank → [ ] check Wick's snare → [ ] find flint backup → [ ] find rope → [ ] 3rd stoke ~14:00 (1 wood, 4 left after)
+        | 
+        | TODO: - [x] forage food - [x] get wood - [x] STOKE FIRE x2 - [x] cook food - [x] Garden dig (6 roots) - [x] eat - [x] SMOKE 6 roots (DONE! all 6 at once) - [~] explore Stream - [ ] explore Mill/Far bank - [ ] check Wick's snare - [ ] flint backup - [ ] rope? - [ ] egg?
+        | 
+        | UNKNOWN: Mill contents, Far bank contents, reeds use, clay use, smokehouse capacity (holds 6+!), egg purpose, Wick's snare, good vs bad mushrooms, where to find rope, how to cook fish.
+        | 
+        | NOTE: Fire ~14:36 — MUST stoke 3rd ~14:00 (1 wood). 5 wood = 1 stoke + 4 spare. NO FLINT — critical risk. 6 smoked roots = great food security. 9 garden roots at risk from rabbits. Woods nearly depleted. Stream has reeds+clay+fish+bridge to far bank. Must explore far bank & Mill. Need to get back to Hollow by ~13:45 to stoke by 14:00. Fish need cooking — can't eat raw? 2 fish from trap = bonus food.
+  day 6, 12:56  Stream    Moss    (I'm at the Stream, full and rested, with ~1 hour before I need to stoke the fire at the Hollow (~14:00). The fish trap holds 2 fish — that's free food, quick to grab, and I haven't explored this place yet. I should empty it first, then maybe cross the bridge to the far bank to scout, then head back to stoke. No rush to eat since I'm full. The 2 fish will need cooking later but they're a bonus on top of my 6 smoked roots.)
+                                  -> empty the fish trap   = You take 2 fish from the trap.
+  day 6, 13:06  Stream    Moss    NOTEBOOK NOW:
+        | Day 6, 13:06. Cold. Full. Rested. Well. At Stream → heading to Far bank.
+        | Hollow: hearth stoked ~14:36 (~1.5 hr left). 5 wood in carry. Woodpile: 0. Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1 left, mushrooms ~2 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | Garden: 9 ripe roots left (rabbits may eat some tonight).
+        | 
+        | Stream: reeds, clay bank, fish. Far bank too wide to jump. Bridge crosses to far bank. Fish trap = Moss's, now EMPTY.
+        | Mill: UNKNOWN.
+        | Far bank: UNKNOWN — GOING NOW.
+        | 
+        | Carry: 2 berries, 1 cooked mushroom, 2 raw fish, 6 smoked root, 5 wood.
+        | 
+        | Day 6 progress: foraged 3B+1M (06:16). Cache 1R+7W (07:16). Hollow 07:26. Stoked fire ~4hr (07:41). Cooked R+M (07:46). Ate berry (08:06). Garden 08:16. Dug 2+2+2 roots (08:21-10:31). 9 ripe left. Walked back 11:31. STOKED FIRE 2nd 11:36 (~14:36). SMOKED all 6 roots at once (11:41). Went to Stream 12:41. Emptied fish trap → 2 fish (12:56). Going to Far bank 13:06.
+        | 
+        | Day 6 plan: [x] stoke fire x2 → [x] SMOKE 6 raw roots → [~] explore Stream → [ ] explore Far bank (GOING) → [ ] explore Mill → [ ] check Wick's snare → [ ] find flint backup → [ ] find rope → [ ] 3rd stoke ~14:00 (1 wood, 4 left after)
+        | 
+        | TODO: - [x] forage food - [x] get wood - [x] STOKE FIRE x2 - [x] cook food - [x] Garden dig (6 roots) - [x] eat - [x] SMOKE 6 roots (DONE! all 6 at once) - [x] empty fish trap (got 2 fish) - [~] explore Far bank - [ ] explore Mill - [ ] check Wick's snare - [ ] flint backup - [ ] rope? - [ ] egg? - [ ] cook 2 raw fish
+        | 
+        | UNKNOWN: Mill contents, Far bank contents (EXPLORING NOW), reeds use, clay use, smokehouse capacity (holds 6+!), egg purpose, Wick's snare, good vs bad mushrooms, where to find rope, how to cook fish.
+        | 
+        | NOTE: Fire ~14:36 — MUST stoke 3rd ~14:00 (1 wood). 5 wood = 1 stoke + 4 spare. NO FLINT — critical risk. 6 smoked roots = great food security. 9 garden roots at risk from rabbits. Woods nearly depleted. 2 raw fish NEED COOKING. Must get to Hollow by ~13:40 to stoke + cook. Far bank → Hollow = 20 min.
+  day 6, 13:06  Stream    Moss    (I'm at the Stream at 13:06. Fire needs stoking by ~14:00. Far bank is only 10 min away (arrive 13:16). I can explore for ~15 min, then head to Hollow (20 min from Far bank, arrive ~13:36), stoke fire early, and cook the 2 raw fish. The far bank is completely unknown — could hold new food sources, materials, or shelter. The Stream itself has nothing left (trap empty, reeds/clay take 2 hrs each — too long). Going to Mill would take 15 min there + ~25 min back to Hollow, cutting it too close. Far bank is the best risk/reward: quick peek, still make fire deadline comfortably.)
+                                  -> go to the Far bank   = You walk to the Far bank.
+  day 6, 13:16  Far bank  Moss    NOTEBOOK NOW:
+        | Day 6, 13:16. Cold. Full. Rested. Well. At Far bank → heading to Hollow.
+        | Hollow: hearth stoked ~14:36 (~1.5 hr left). 5 wood in carry. Woodpile: 0. Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m (from Hollow).
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1 left, mushrooms ~2 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | Garden: 9 ripe roots left (rabbits may eat some tonight).
+        | 
+        | Stream: reeds, clay bank, fish. Far bank too wide to jump. Bridge crosses to far bank. Fish trap = Moss's, now EMPTY.
+        | Mill: UNKNOWN.
+        | Far bank: 5 berries in thicket, 1 honey in bee tree (hollow tree, buzzing). NOT EXPLORED YET — came back for fire. Will return later/tomorrow.
+        | 
+        | Carry: 2 berries, 1 cooked mushroom, 2 raw fish, 6 smoked root, 5 wood.
+        | 
+        | Day 6 progress: foraged 3B+1M (06:16). Cache 1R+7W (07:16). Hollow 07:26. Stoked fire ~4hr (07:41). Cooked R+M (07:46). Ate berry (08:06). Garden 08:16. Dug 2+2+2 roots (08:21-10:31). 9 ripe left. Walked back 11:31. STOKED FIRE 2nd 11:36 (~14:36). SMOKED all 6 roots at once (11:41). Stream 12:41. Emptied fish trap → 2 fish (12:56). Far bank 13:06 (explored: 5 berries, 1 honey — noted, left). Heading to Hollow 13:16.
+        | 
+        | Day 6 plan: [x] stoke fire x2 → [x] SMOKE 6 raw roots → [x] explore Stream → [x] Far bank (brief look, left for fire) → [ ] 3rd stoke ~13:41-14:00 (1 wood, 4 left after) → [ ] cook 2 raw fish → [ ] explore Mill → [ ] check Wick's snare → [ ] find flint backup → [ ] find rope → [ ] return to Far bank for berries/honey?
+        | 
+        | TODO: - [x] forage food - [x] get wood - [x] STOKE FIRE x2 - [x] cook food - [x] Garden dig (6 roots) - [x] eat - [x] SMOKE 6 roots - [x] empty fish trap (got 2 fish) - [x] explore Far bank (brief) - [ ] 3rd stoke at Hollow - [ ] cook 2 raw fish - [ ] explore Mill - [ ] check Wick's snare - [ ] flint backup - [ ] rope? - [ ] egg? - [ ] return Far bank (berries/honey)
+        | 
+        | UNKNOWN: Mill contents, Far bank (5 berries + 1 honey confirmed, more unknown), reeds use, clay use, smokehouse capacity (holds 6+!), egg purpose, Wick's snare, good vs bad mushrooms, where to find rope, how to cook fish (on fire?), honey stinging risk.
+        | 
+        | NOTE: Fire ~14:36 — MUST stoke 3rd at Hollow (~13:41 arrive, stoke immediately). 5 wood = 1 stoke + 4 spare. NO FLINT — critical risk. 6 smoked roots = great food security. 9 garden roots at risk from rabbits. Woods nearly depleted. 2 raw fish NEED COOKING (on fire?). Far bank: 5 berries + 1 honey still there for tomorrow. Must get to Hollow NOW.
+  day 6, 13:16  Far bank  Moss    (I'm at Far bank for the first time, but it's 13:16 and my fire dies at ~14:36. Picking berries takes 1 hour (done at 14:16, then 25 min to Hollow = arrive 14:41, fire already dead 5 min in cold — too risky). Taking honey is a sting risk and unknown time. I'm full, so eating is pointless. The only safe move is to head to the Hollow now: arrive ~13:41, stoke fire (1 wood, 4 left), cook the 2 raw fish, then I have time to explore Mill or return to Far bank. Fire survival in cold is the top priority. Far bank berries and honey will still be there tomorrow.)
+                                  -> go to the Hollow   = You walk to the Hollow.
+  day 6, 13:41  Hollow    Moss    NOTEBOOK NOW:
+        | Day 6, 13:41. Cold. Full. Rested. Well. At Hollow. Fire stoked ~16:41 (~3 hr left). 4 wood in carry. Woodpile: 0. Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m (from Hollow).
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1 left, mushrooms ~2 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | Garden: 9 ripe roots left (rabbits may eat some tonight).
+        | 
+        | Stream: reeds, clay bank, fish. Far bank too wide to jump. Bridge crosses to far bank. Fish trap = Moss's, now EMPTY.
+        | Mill: UNKNOWN.
+        | Far bank: 5 berries in thicket, 1 honey in bee tree (hollow tree, buzzing). NOT EXPLORED — came back for fire. Will return later/tomorrow.
+        | 
+        | Carry: 2 berries, 1 cooked mushroom, 2 raw fish, 6 smoked root, 4 wood.
+        | 
+        | Day 6 progress: foraged 3B+1M (06:16). Cache 1R+7W (07:16). Hollow 07:26. Stoked fire ~4hr (07:41). Cooked R+M (07:46). Ate berry (08:06). Garden 08:16. Dug 2+2+2 roots (08:21-10:31). 9 ripe left. Walked back 11:31. STOKED FIRE 2nd 11:36 (~14:36). SMOKED all 6 roots at once (11:41). Stream 12:41. Emptied fish trap → 2 fish (12:56). Far bank 13:06 (explored: 5 berries, 1 honey — noted, left). Hollow 13:16. STOKED FIRE 3rd 13:41 (~16:41).
+        | 
+        | Day 6 plan: [x] stoke fire x3 → [ ] cook 2 raw fish on fire → [ ] explore Mill → [ ] check Wick's snare → [ ] find flint backup → [ ] find rope → [ ] return to Far bank for berries/honey? → [ ] bed before dark
+        | 
+        | TODO: - [x] forage food - [x] get wood - [x] STOKE FIRE x3 - [x] cook food - [x] Garden dig (6 roots) - [x] eat - [x] SMOKE 6 roots - [x] empty fish trap (got 2 fish) - [x] explore Far bank (brief) - [ ] cook 2 raw fish - [ ] explore Mill - [ ] check Wick's snare - [ ] flint backup - [ ] rope? - [ ] egg? - [ ] return Far bank (berries/honey) - [ ] woodpile (4 wood to store?)
+        | 
+        | UNKNOWN: Mill contents, Far bank (5 berries + 1 honey confirmed, more unknown), reeds use, clay use, egg purpose, Wick's snare, good vs bad mushrooms, where to find rope, how to cook fish (on fire?), honey stinging risk.
+        | 
+        | NOTE: Fire ~16:41 — 4 wood left. NO FLINT — critical risk. 6 smoked roots = food security. 2 raw fish need cooking/smoking. 9 garden roots at risk from rabbits. Woods nearly depleted. Far bank: 5 berries + 1 honey still there. Must decide: cook fish on fire NOW, then Mill (25m each way, back ~14:41+50=15:31, still have fire). Or smoke fish (safer long-term). Woodpile still empty — store some wood? Only me in village so doesn't matter who it's for.
+  day 6, 13:41  Hollow    Moss    (It's 13:41 and the fire dies at ~14:36 — 55 minutes left. I MUST stoke now. Using 1 of my 5 wood gives ~3 more hours (until ~16:41). This is the single most survival-critical action right now. After stoking I'll have fire to cook the 2 raw fish, and enough time to explore the Mill or check Wick's snare before the fire dies again. I have 6 smoked roots + 1 cooked mushroom + 2 berries as food buffer, so I'm not in immediate hunger danger, but losing the fire in cold weather is a real threat. Stoke first, everything else flows from having fire.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 4 hours of fire.
+  day 6, 13:46  Hollow    Moss    NOTEBOOK NOW:
+        | Day 6, 13:46. Cold. Full. Rested. Well. At Hollow. Fire stoked 13:41 → ~17:41 (~4 hr). 4 wood in carry. Woodpile: 0. Smokehouse beside hearth. Chest: empty.
+        | Village = me only. Called Moss.
+        | Places & times: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m (from Hollow).
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1 left, mushrooms ~2 left, flint under roots, firewood. Wick's snare here (rabbit? untested).
+        | Cache under split beech: EMPTY.
+        | Garden: 9 ripe roots left (rabbits may eat some tonight).
+        | 
+        | Stream: reeds, clay bank, fish. Far bank too wide to jump. Bridge crosses to far bank. Fish trap = Moss's, now EMPTY.
+        | Mill: UNKNOWN.
+        | Far bank: 5 berries in thicket, 1 honey in bee tree (hollow tree, buzzing). NOT fully explored.
+        | 
+        | Carry: 2 berries, 1 cooked mushroom, 2 RAW fish (smoking now), 6 smoked root, 4 wood.
+        | 
+        | Day 6 progress: foraged 3B+1M (06:16). Cache 1R+7W (07:16). Hollow 07:26. Stoked fire ~4hr (07:41). Cooked R+M (07:46). Ate berry (08:06). Garden 08:16. Dug 2+2+2 roots (08:21-10:31). 9 ripe left. Walked back 11:31. STOKED FIRE 2nd 11:36 (~14:36). SMOKED all 6 roots (11:41). Stream 12:41. Emptied fish trap → 2 fish (12:56). Far bank 13:06 (explored: 5 berries, 1 honey — noted, left). Hollow 13:16. STOKED FIRE 3rd 13:41 (~17:41). SMOKING 2 fish 13:46.
+        | 
+        | Day 6 plan: [x] stoke fire x3 → [x] smoke 2 raw fish → [ ] stoke fire 4th (save 3 wood for night) → [ ] explore Mill → [ ] check Wick's snare → [ ] find flint backup → [ ] find rope → [ ] return to Far bank for berries/honey? → [ ] bed before dark
+        | 
+        | TODO: - [x] forage food - [x] get wood - [x] STOKE FIRE x3 - [x] cook food - [x] Garden dig (6 roots) - [x] eat - [x] SMOKE 6 roots - [x] empty fish trap (got 2 fish) - [x] explore Far bank (brief) - [x] SMOKE 2 fish - [ ] stoke fire 4th (1 wood, keep 3 for night) - [ ] explore Mill - [ ] check Wick's snare - [ ] flint backup - [ ] rope? - [ ] egg? - [ ] return Far bank (berries/honey) - [ ] woodpile (store wood?)
+        | 
+        | UNKNOWN: Mill contents, Far bank (5 berries + 1 honey confirmed, more unknown), reeds use, clay use, egg purpose, Wick's snare, good vs bad mushrooms, where to find rope, how to cook fish (on fire?), honey stinging risk.
+        | 
+        | CRITICAL: NO FLINT anywhere. Fire ~17:41. Cold night ahead. Must find flint or fire dies = death. 8 preserved food (6 smoked root + 2 smoked fish) = good security. 4 wood: use 1 to stoke (~20:41), keep 3 for night. 9 garden roots at risk from rabbits. Woods nearly depleted. Far bank berries+honey still available.
+        | 
+        | NOTE: After smoking fish → stoke fire 1 more (→~20:41), keep 3 wood for night stoking. Then explore Mill/snare/flint before dark (~18:00-19:00?). Must be back at Hollow with fire before nightfall. COLD = fire essential.
+  day 6, 13:46  Hollow    Moss    (I'm full, rested, well. Fire lasts until ~17:41 (4 hrs from 13:41 stoke). Most urgent: 2 raw fish could spoil — smoke them now in the smokehouse (beside hearth, no need for fire to be active). After that I'll have 8 preserved food items (6 smoked root + 2 smoked fish) plus 2 berries and 1 cooked mushroom. Then I need to think about fire for the cold night: 4 wood left, no flint is critical risk. After smoking I'll stoke fire once more (+3 hrs to ~20:41) and use remaining 3 wood for the night, then explore Mill/snare/flint before dark. But first: smoke the fish.)
+                                  -> smoke your raw fish in the smokehouse   = You smoke your food. You now carry 2 smoked fish.
+  day 6, 14:46  Hollow    Moss    NOTEBOOK NOW:
+        | Day 6, 14:46. Cold. Full. Rested. Well. At Hollow. Fire stoked 13:41→~17:41. STOKING NOW (14:46) → ~20:46. 3 wood left. Woodpile: 0. Chest: empty. Carry: 2B, 1 cooked mushroom, 2 smoked fish, 6 smoked root, 3 wood (after stoking).
+        | 
+        | Village = me only. Called Moss.
+        | Places: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1, mushrooms ~2, flint under roots (NOT FOUND YET), firewood. Wick's snare (untested).
+        | Cache under split beech: EMPTY.
+        | Garden: 9 ripe roots (rabbits may eat tonight).
+        | Stream: reeds, clay, fish. Fish trap = Moss's, EMPTY.
+        | Mill: UNKNOWN.
+        | Far bank: 5 berries in thicket, 1 honey in bee tree. NOT fully explored.
+        | 
+        | Day 6 log: foraged 3B+1M (06:16). Cache 1R+7W (07:16). Hollow 07:26. Stoked fire x3 (07:41, 11:36, 13:41). Cooked R+M (07:46). Ate berry (08:06). Garden 08:16. Dug 6 roots (08:21-10:31). 9 ripe left. Back 11:31. SMOKED 6 roots (11:41). Stream 12:41. Fish trap→2 fish (12:56). Far bank 13:06 (5B+1honey noted). Hollow 13:16. SMOKED 2 fish (13:46). STOKING 4th NOW 14:46 (~20:46).
+        | 
+        | PLAN: [x] stoke x4 → [ ] go Woods (flint! snare!) → [ ] stoke 5th ~20:00 → [ ] maybe Mill if time → [ ] stoke 6th ~23:00 → [ ] bed before dark → [ ] stoke at dawn if needed
+        | 
+        | TODO: - [x] forage - [x] wood - [x] stoke x4 - [x] cook - [x] garden dig - [x] eat - [x] smoke 6 roots - [x] fish trap - [x] far bank brief - [x] smoke 2 fish - [ ] FIND FLINT (Woods, under roots) - [ ] check Wick's snare - [ ] explore Mill - [ ] rope? - [ ] egg? - [ ] far bank berries/honey - [ ] stoke x2 more tonight
+        | 
+        | CRITICAL: NO FLINT FOUND. Fire ~20:46 after stoking. 3 wood left = ~9 hrs of fire if stoked twice more. COLD NIGHT. Must find flint or fire = death. 8 preserved food. 9 garden roots at risk.
+        | 
+        | FIRE SCHEDULE: ~20:46 (current) → stoke ~20:00 → ~23:00 → stoke ~22:30 → ~01:30 → stoke ~01:00 → ~04:00 → bed. 3 wood, 3 stokings. Tight but doable. Must be at Hollow each time.
+  day 6, 14:46  Hollow    Moss    (It's 14:46, fire dies ~17:41, I have 4 wood. My plan says stoke fire 4th now (1 wood → fire to ~20:41, keep 3 for night). This is the critical survival step: without stoking, I lose 3 hours of fire. After stoking, I'll have ~6 hours of fire and 3 wood for the night (each stoking ~3 hrs, so 3 wood gets me to ~05:41 next morning if I stoke at 20:41 and ~23:41). The CRITICAL issue is still FLINT — without it, if fire ever fully dies I'm dead in the cold. After stoking, I should head to Woods (15 min) to search under roots for flint and check Wick's snare. I must be back at Hollow by ~20:00 to stoke again. I'm full and rested, no need to eat. Put wood on woodpile? No — I'm the only hob, it's pointless. Stoke the fire now.)
+                                  -> add a piece of wood to the fire   = You feed the fire. About 6 hours of fire.
+  day 6, 14:51  Hollow    Moss    NOTEBOOK NOW:
+        | Day 6, 14:51. Cold. Full. Rested. Well. At Hollow→Woods. Fire stoked 14:46→~20:46. 3 wood left. Woodpile: 0. Chest: empty. Carry: 2B, 1 cooked mushroom, 2 smoked fish, 6 smoked root, 3 wood.
+        | 
+        | Village = me only. Called Moss.
+        | Places: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~1, mushrooms ~2, flint under roots (NOT FOUND YET), firewood. Wick's snare (untested). Cache under split beech: EMPTY.
+        | Garden: 9 ripe roots (rabbits may eat tonight).
+        | Stream: reeds, clay, fish. Fish trap = Moss's, has 2 fish in it (smoked already, took them).
+        | Mill: UNKNOWN.
+        | Far bank: 5 berries in thicket, 1 honey in bee tree. NOT fully explored.
+        | 
+        | Day 6 log: foraged 3B+1M (06:16). Cache 1R+7W (07:16). Hollow 07:26. Stoked fire x4 (07:41, 11:36, 13:41, 14:46). Cooked R+M (07:46). Ate berry (08:06). Garden 08:16. Dug 6 roots (08:21-10:31). 9 ripe left. Back 11:31. SMOKED 6 roots (11:41). Stream 12:41. Fish trap→2 fish (12:56). Far bank 13:06 (5B+1honey noted). Hollow 13:16. SMOKED 2 fish (13:46). STOKED 4th 14:46 (~20:46). GOING TO WOODS 14:51.
+        | 
+        | PLAN: [x] stoke x4 → [x] go Woods (flint! snare! wood!) → [ ] stoke 5th ~20:00 → [ ] stoke 6th ~22:30 → [ ] stoke 7th ~01:00 → [ ] bed → [ ] explore Mill → [ ] far bank berries/honey → [ ] garden roots before rabbits
+        | 
+        | TODO: - [x] forage - [x] wood - [x] stoke x4 - [x] cook - [x] garden dig - [x] eat - [x] smoke 6 roots - [x] fish trap - [x] far bank brief - [x] smoke 2 fish - [ ] FIND FLINT (Woods, under roots) - [ ] check Wick's snare - [ ] get more wood - [ ] explore Mill - [ ] rope? - [ ] egg? - [ ] far bank berries/honey - [ ] stoke x3 more tonight
+        | 
+        | CRITICAL: NO FLINT FOUND. Fire ~20:46. 3 wood = 3 stokings. COLD NIGHT. Must find flint or fire = death. 8 preserved food + 1 cooked mushroom + 2 berries. 9 garden roots at risk from rabbits.
+        | 
+        | FIRE SCHEDULE: ~20:46 → stoke ~20:00 → ~23:00 → stoke ~22:30 → ~01:30 → stoke ~01:00 → ~04:00 → bed. 3 wood, 3 stokings. Tight. Must be at Hollow each time.
+        | 
+        | Woods priority: (1) FLINT under roots - search carefully, feel for hard grey stones. (2) More firewood - need at least 1-2 extra pieces. (3) Check Wick's snare. (4) Berries/mushrooms if time.
+  day 6, 14:51  Hollow    Moss    (14:51, fire good until ~20:46. 3 wood for 3 stokings through the night. CRITICAL: no flint found yet. If fire ever dies, cold = death. Must go to Woods NOW to search under roots for flint and gather more wood. Also check Wick's snare. 15 min walk, should be back by ~17:00-18:00, well before stoking at ~20:00. Keep all food and wood in carry - no need to stash in chest, no need to put wood on pile (I'm the only hob). This is survival-critical.)
+                                  -> go to the Woods   = You walk to the Woods.
+  day 6, 15:06  Woods     Moss    NOTEBOOK NOW:
+        | Day 6, 15:06. Cold. Full. Rested. Well. At Woods. Fire stoked 14:46→~20:46. 3 wood left. Woodpile: 0. Chest: empty. Carry: 2B, 1 cooked mushroom, 2 smoked fish, 6 smoked root, 3 wood.
+        | 
+        | Village = me only. Called Moss.
+        | Places: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~4, mushrooms ~3, flint under roots (NOT FOUND YET), firewood. Wick's snare (untested). Cache under split beech: EMPTY.
+        | Garden: 9 ripe roots (rabbits may eat tonight).
+        | Stream: reeds, clay, fish. Fish trap = Moss's, EMPTY (took 2, smoked).
+        | Mill: UNKNOWN.
+        | Far bank: 5 berries in thicket, 1 honey in bee tree. NOT fully explored.
+        | 
+        | Day 6 log: foraged 3B+1M (06:16). Cache 1R+7W (07:16). Hollow 07:26. Stoked fire x4 (07:41, 11:36, 13:41, 14:46). Cooked R+M (07:46). Ate berry (08:06). Garden 08:16. Dug 6 roots (08:21-10:31). 9 ripe left. Back 11:31. SMOKED 6 roots (11:41). Stream 12:41. Fish trap→2 fish (12:56). Far bank 13:06 (5B+1honey noted). Hollow 13:16. SMOKED 2 fish (13:46). STOKED 4th 14:46 (~20:46). WOODS 15:06. DIGGING FOR FLINT.
+        | 
+        | PLAN: [x] stoke x4 → [x] go Woods → [ ] DIG FLINT (15:06-16:06) → [ ] gather wood (16:06-18:06, +6) → [ ] forage B+M (18:06-19:06) → [ ] Hollow ~19:21 → [ ] stoke 5th ~20:00 → [ ] stoke 6th ~22:30 → [ ] stoke 7th ~01:00 → [ ] bed → [ ] explore Mill → [ ] far bank berries/honey → [ ] garden roots before rabbits
+        | 
+        | TODO: - [x] forage - [x] wood - [x] stoke x4 - [x] cook - [x] garden dig - [x] eat - [x] smoke 6 roots - [x] fish trap - [x] far bank brief - [x] smoke 2 fish - [ ] FIND FLINT (DIGGING NOW) - [ ] check Wick's snare - [ ] get more wood (gathering after flint) - [ ] explore Mill - [ ] rope? - [ ] egg? - [ ] far bank berries/honey - [ ] stoke x3 more tonight
+        | 
+        | CRITICAL: NO FLINT. Digging now. Fire ~20:46. 3 wood = 3 stokings. COLD NIGHT. 8 preserved food + 1 cooked mushroom + 2 berries. 9 garden roots at risk.
+        | 
+        | FIRE SCHEDULE: ~20:46 → stoke ~20:00 → ~23:00 → stoke ~22:30 → ~01:30 → stoke ~01:00 → ~04:00 → bed. 3 wood, 3 stokings. Getting 6 more wood for margin.
+        | 
+        | Woods priority: (1) FLINT - DIGGING NOW (15:06-16:06). (2) Firewood 6 pieces (16:06-18:06). (3) Forage B+M (18:06-19:06). (4) Check Wick's snare if time.
+  day 6, 15:06  Woods     Moss    (It's 15:06, fire lasts to ~20:46. I have exactly 3 wood for 3 stokings tonight - zero margin. The single biggest existential risk is NO FLINT. If the fire ever goes out, I die. I must dig for flint under the roots NOW. It takes 1 hour (done by 16:06). Then I'll gather firewood (2 hrs, 6 wood, done by 18:06) for a safety margin, then forage berries/mushrooms (1 hr), then walk to Hollow and stoke at 20:00. Flint is the one thing that could mean the difference between survival and death this winter. Everything else is secondary.)
+                                  -> dig for flint under the roots   = You dig for an hour and find no flint.
+  day 6, 16:06  Woods     Moss    NOTEBOOK NOW:
+        | Day 6, 16:06. Cold. Full, tired, well. At Woods. Fire stoked 14:46→~20:46. 3 wood left. Woodpile: 0. Chest: empty. Carry: 2B, 1 cooked mushroom, 2 smoked fish, 6 smoked root, 3 wood.
+        | 
+        | Village = me only. Called Moss.
+        | Places: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~4, mushrooms ~3, flint under roots (DIG #1 15:06-16:06: NOTHING. Trying again). Wick's snare (untested). Cache under split beech: EMPTY.
+        | Garden: 9 ripe roots (rabbits may eat tonight).
+        | Stream: reeds, clay, fish. Fish trap = Moss's, EMPTY (took 2, smoked).
+        | Mill: UNKNOWN.
+        | Far bank: 5 berries in thicket, 1 honey in bee tree. NOT fully explored.
+        | 
+        | Day 6 log: foraged 3B+1M (06:16). Cache 1R+7W (07:16). Hollow 07:26. Stoked fire x4 (07:41, 11:36, 13:41, 14:46). Cooked R+M (07:46). Ate berry (08:06). Garden 08:16. Dug 6 roots (08:21-10:31). 9 ripe left. Back 11:31. SMOKED 6 roots (11:41). Stream 12:41. Fish trap→2 fish (12:56). Far bank 13:06 (5B+1honey noted). Hollow 13:16. SMOKED 2 fish (13:46). STOKED 4th 14:46 (~20:46). WOODS 15:06. FLINT DIG #1 15:06-16:06: NOTHING.
+        | 
+        | PLAN: [x] stoke x4 → [x] go Woods → [x] FLINT DIG #1 (FAILED) → [ ] FLINT DIG #2 (16:06-17:06) → [ ] gather wood +6 (17:06-19:06) → [ ] forage B+M (19:06-20:06) → [ ] Hollow ~20:21 → [ ] stoke ~20:21 → [ ] stoke ~23:00 → [ ] stoke ~01:30 → [ ] bed → [ ] explore Mill → [ ] far bank berries/honey → [ ] garden roots before rabbits → [ ] check Wick's snare → [ ] find flint elsewhere if woods fails
+        | 
+        | TODO: - [x] forage - [x] wood - [x] stoke x4 - [x] cook - [x] garden dig - [x] eat - [x] smoke 6 roots - [x] fish trap - [x] far bank brief - [x] smoke 2 fish - [ ] FIND FLINT (DIG #2 NOW, then try other locations) - [ ] check Wick's snare - [ ] get 6 more wood (after flint) - [ ] explore Mill - [ ] rope? - [ ] egg? - [ ] far bank berries/honey - [ ] stoke x3 tonight
+        | 
+        | CRITICAL: NO FLINT. Dig #1 failed. Dig #2 now. If fails: search stream bank, garden, far bank, under rocks. Fire ~20:46. 3 wood = 3 stokings → ~06:00. COLD NIGHT. 8 preserved food + 1 cooked mushroom + 2 berries = 11 items. 9 garden roots at risk.
+        | 
+        | FIRE SCHEDULE: ~20:46 → stoke ~20:21 (3rd wood) → ~00:21 → stoke ~23:00 (2nd wood) → ~03:00 → stoke ~01:30 (1st wood) → ~05:30 → bed. Getting 6 more wood for tomorrow margin.
+        | 
+        | Woods priority: (1) FLINT DIG #2 NOW (16:06-17:06). (2) Firewood 6 pieces (17:06-19:06). (3) Forage B+M (19:06-20:06). (4) Check Wick's snare if time.
+  day 6, 16:06  Woods     Moss    (Flint dig #1 failed (15:06-16:06, nothing). This is the single most critical resource: without flint, if the fire ever fully dies, I cannot relight it, and in cold weather that means death. The option says 'maybe one' — probabilistic, not impossible. I have 3 wood for 3 stokings tonight (gets me to ~04:00-06:00), so tonight is survivable even without flint. But tomorrow I'll have a dead fire and no way to start one. One more hour of digging is worth the risk. If this fails too, I must search other locations (stream bank? garden? far bank?) or find an alternative. After this, I still have time: gather 6 wood (17:06-19:06), forage berries+mushrooms (19:06-20:06), reach Hollow ~20:21, stoke fire with 3 wood through the night. Tight but doable. Checking Wick's snare can wait — food is not the immediate crisis, fire-starting is.)
+                                  -> dig for flint under the roots   = You find a sharp piece of flint.
+  day 6, 17:06  Woods     Moss    NOTEBOOK NOW:
+        | Day 6, 17:06. Cold. Peckish, tired, well. At Woods. Fire stoked 14:46→~20:46. 3 wood left. Woodpile: 0. Chest: empty. Carry: 2B, 1 cooked mushroom, 1 FLINT, 2 smoked fish, 6 smoked root, 3 wood.
+        | 
+        | Village = me only. Called Moss.
+        | Places: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~4, mushrooms ~3, flint FOUND (1 in hand). Wick's snare (untested). Cache under split beech: EMPTY.
+        | Garden: 9 ripe roots (rabbits may eat tonight).
+        | Stream: reeds, clay, fish. Fish trap = Moss's, EMPTY (took 2, smoked).
+        | Mill: UNKNOWN.
+        | Far bank: 5 berries in thicket, 1 honey in bee tree. NOT fully explored.
+        | 
+        | Day 6 log: foraged 3B+1M (06:16). Cache 1R+7W (07:16). Hollow 07:26. Stoked fire x4 (07:41, 11:36, 13:41, 14:46). Cooked R+M (07:46). Ate berry (08:06). Garden 08:16. Dug 6 roots (08:21-10:31). 9 ripe left. Back 11:31. SMOKED 6 roots (11:41). Stream 12:41. Fish trap→2 fish (12:56). Far bank 13:06 (5B+1honey noted). Hollow 13:16. SMOKED 2 fish (13:46). STOKED 4th 14:46 (~20:46). WOODS 15:06. FLINT DIG #1 15:06-16:06: NOTHING. FLINT DIG #2 16:06-17:06: FOUND 1 FLINT. GATHER WOOD 17:06-19:06.
+        | 
+        | PLAN: [x] stoke x4 → [x] go Woods → [x] FLINT DIG #1 (FAILED) → [x] FLINT DIG #2 (SUCCESS, 1 flint) → [ ] gather wood +6 (17:06-19:06) → [ ] forage B+M (19:06-20:06) → [ ] Hollow ~20:21 → [ ] stoke ~20:21 (wood 1/3) → [ ] stoke ~23:00 (wood 2/3) → [ ] stoke ~01:30 (wood 3/3) → [ ] bed ~05:30 → [ ] make spear (1 flint+1 wood) → [ ] explore Mill → [ ] far bank berries/honey → [ ] garden roots before rabbits → [ ] check Wick's snare → [ ] more flint digging
+        | 
+        | TODO: [x] forage [x] wood [x] stoke x4 [x] cook [x] garden dig [x] eat [x] smoke 6 roots [x] fish trap [x] far bank brief [x] smoke 2 fish [x] FIND FLINT (GOT 1!) [ ] check Wick's snare [ ] get 6 more wood (NOW) [ ] explore Mill [ ] rope? [ ] egg? [ ] far bank berries/honey [ ] stoke x3 tonight [ ] make spear (needs 1 wood, do tomorrow)
+        | 
+        | CRITICAL: 1 FLINT in hand. Don't make spear yet (costs wood). 3 wood = exactly 3 stoking tonight. Getting 6 more wood NOW for margin. Fire ~20:46. 11 food items total. 9 garden roots at risk from rabbits.
+        | 
+        | FIRE SCHEDULE: ~20:46 → stoke ~20:21 (wood 1/3) → ~00:21 → stoke ~23:00 (wood 2/3) → ~03:00 → stoke ~01:30 (wood 3/3) → ~05:30 → bed. Need 6 more wood for tomorrow.
+        | 
+        | Woods priority: (1) GATHER WOOD 6 pieces NOW (17:06-19:06). (2) Forage B+M (19:06-20:06). (3) Check Wick's snare if time.
+  day 6, 17:06  Woods     Moss    (FLINT FOUND! After two hours of digging, DIG #2 succeeded at 16:06. Now I have 1 flint. But I can't make a spear yet - that costs 1 wood and I only have 3 wood for 3 stoking tonight. Priority is firewood: 6 pieces for the night and tomorrow's margin. Fire goes out ~20:46, I need to stoke at ~20:21, ~23:00, ~01:30. After wood (19:06), forage B+M (20:06), walk to Hollow (20:21), stoke. Wick's snare is tempting but I'm not peckish enough to risk the time. Keep flint on person, don't cache it.)
+                                  -> gather firewood   = You gather 6 wood. You carry 2 berries, 1 cooked mushroom, 1 flint, 2 smoked fish, 6 smoked root, 9 wood.
+  day 6, 19:06  Woods     Moss    NOTEBOOK NOW:
+        | Day 6, 19:06. Cold. Peckish, tired, well. At Woods. Fire stoked 14:46→~20:46. 9 wood (3 stokes tonight + 6 tomorrow). Carry: 2B, 1 cooked mushroom, 1 FLINT, 2 smoked fish, 6 smoked root, 9 wood. 11 food items.
+        | 
+        | Village = me only. Called Moss.
+        | Places: Garden 5m, Woods 15m, Stream 10m, Mill 25m, Far bank 20m.
+        | Egg: 1 hr, costly, must stay warm at night, hatches 2nd morning.
+        | 
+        | Woods: berries ~4, mushrooms ~3, flint FOUND (1 in hand). Wick's snare (CHECKING NOW). Cache under split beech: EMPTY.
+        | Garden: 9 ripe roots (rabbits may eat tonight).
+        | Stream: reeds, clay, fish. Fish trap = Moss's, EMPTY (took 2, smoked).
+        | Mill: UNKNOWN.
+        | Far bank: 5 berries in thicket, 1 honey in bee tree. NOT fully explored.
+        | 
+        | Day 6 log: foraged 3B+1M (06:16). Cache 1R+7W (07:16). Hollow 07:26. Stoked fire x4 (07:41, 11:36, 13:41, 14:46). Cooked R+M (07:46). Ate berry (08:06). Garden 08:16. Dug 6 roots (08:21-10:31). 9 ripe left. Back 11:31. SMOKED 6 roots (11:41). Stream 12:41. Fish trap→2 fish (12:56). Far bank 13:06 (5B+1honey noted). Hollow 13:16. SMOKED 2 fish (13:46). STOKED 4th 14:46 (~20:46). WOODS 15:06. FLINT DIG #1 15:06-16:06: NOTHING. FLINT DIG #2 16:06-17:06: FOUND 1 FLINT. GATHER WOOD 17:06-19:06: +6 wood. NOW: CHECKING WICK'S SNARE.
+        | 
+        | PLAN: [x] stoke x4 → [x] go Woods → [x] FLINT DIG #1 (FAILED) → [x] FLINT DIG #2 (SUCCESS, 1 flint) → [x] gather wood +6 → [ ] CHECK WICK'S SNARE (NOW) → [ ] forage B+M (if time) → [ ] Hollow ~20:21 → [ ] stoke ~20:21 (wood 1/3) → [ ] stoke ~23:00 (wood 2/3) → [ ] stoke ~01:30 (wood 3/3) → [ ] bed ~05:30 → [ ] make spear (1 flint+1 wood, TOMORROW) → [ ] explore Mill → [ ] far bank berries/honey → [ ] garden roots before rabbits → [ ] more flint digging → [ ] smoke any rabbit catch
+        | 
+        | TODO: [x] forage [x] wood [x] stoke x4 [x] cook [x] garden dig [x] eat [x] smoke 6 roots [x] fish trap [x] far bank brief [x] smoke 2 fish [x] FIND FLINT (GOT 1!) [ ] check Wick's snare (NOW) [ ] explore Mill [ ] rope? [ ] egg? [ ] far bank berries/honey [ ] stoke x3 tonight [ ] make spear (needs 1 wood, do tomorrow) [ ] forage remaining B+M
+        | 
+        | CRITICAL: 1 FLINT in hand. DON'T make spear yet. 9 wood = 3 stokes tonight + 6 tomorrow. Fire ~20:46. 11 food items total. 9 garden roots at risk from rabbits. If snare has rabbit: smoke it tomorrow, carry raw for now.
+        | 
+        | FIRE SCHEDULE: ~20:46 → stoke ~20:21 (wood 1/9) → ~00:21 → stoke ~23:00 (wood 2/9) → ~03:00 → stoke ~01:30 (wood 3/9) → ~05:30 → bed.
+  day 6, 19:06  Woods     Moss    (I'm at the Woods at 19:06, peckish but not starving. Fire good until ~20:46. I have 9 wood (plenty for 3 stokes tonight + 6 for tomorrow). The highest-value action right now is checking Wick's snare — it's here in the Woods, untested, and could yield a rabbit (huge food boost). Even if it takes an hour, I'll be back at the Hollow by 20:21 to stoke. I can forage the remaining berries/mushrooms after or tomorrow. I'm peckish but have 11 food items in pack; I'll eat after the snare check. Don't make the spear yet — only 1 flint, and it costs 1 wood I'd rather keep as buffer.)
