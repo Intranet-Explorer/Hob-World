@@ -32,10 +32,22 @@ rather keep reading. A change stays only at 5 of 5; 4 of 5 is "probably" and is 
   buries it. Day 5: the hatchling Bramble. Day 6: Bramble's lockbox; Pip steals Wick's rope to make Bramble a
   blanket, and Wick sees it. Day 7: Bramble, refused by Pip three times, makes two ropes alone and finishes the
   fence after dark while Wick lies close to dying. Nobody but Pip knows Tallow is dead; the others still have
-  opinions of it ("Still a ghost. No fire, no food, no help").
+  opinions of it ("Still a ghost. No fire, no food, no help"). Day 8 (the first split, 4 of 5): hunger and
+  refusals. Day 9: Wick guards Bramble, distrusts Pip, and lays an egg, Burdock. Day 10 by the half day (three
+  branches to noon, pick, three more to dawn: twice the picking for the same compute), morning 5 of 5: Pip hides
+  six wood from its cache, Bramble catches it, and Pip and Wick come to blows.
+- **The judge had to be fixed twice on the way.** Readers were shown the hour past the next dawn that a branch runs
+  to save that dawn, and on day 8 three of them named an egg laid in it, which never happened in the kept story;
+  now every transcript is cut at the dawn. From day 10 the judge counted no turns (a two-digit day); fixed before
+  any reader saw it. And `keep` had dropped what the night brings (dawns, hatchings), so Bramble's hatching was
+  missing from the village page; rebuilt.
 - **Ten minutes is too short for slow changes.** The director, the missing hob and wants as plans each lost on
   their first pair of a 30-turn scene. `HOURS=6 hob/ab.sh` now judges six hours of the world instead (about two and a
-  half hours a round); the director is the first to be retried that way.
+  half hours a round). Every change put to it since has lost its first pair: the director again ("loops on the same
+  threats") and one axe, Wick's (it worked as meant: Pip asked for it, got it and locked it away, and the reader
+  still chose the other side). Readers name repetition against nearly every losing side, but a word-level
+  repetition count does not tell winners from losers: what they mean is the same kind of exchange (ask, refuse,
+  ask someone else), not the same words. Branch and pick is what is making the story, not new rules.
 - **Things owed: not kept (4 of 7).** Each gift became a debt the hobs could see ("Tallow owes you 1 wood"), and
   they did bring the debts up, but a debt the reader never saw being made read as noise. It is on
   `tried/things-owed`.
