@@ -26,6 +26,7 @@ NOT_FOR_HOBS = re.compile(r"band|album|song|singer|rapper|film|television|tv |se
                           r"company|brand|footballer|politician|actor|actress|musician|born|disambiguation|"
                           r"same term|beauty|medical condition|anatomy|keratin|bank|software|browser|password|cosmetic|polish|fashion|drum|percussion|instrument", re.I)
 
+LIFE = re.compile(r"\((born |né )|\(.{0,60}\b\d{4}\s*[–-]\s*.{0,20}\b\d{4}\)")   # a person's life: not for hobs
 SAY = {"snare": "snare trap animal"}          # the words a hob means, where the plain word finds a drum or a protein
 
 
@@ -43,7 +44,8 @@ def look(topic, sentences=3):
                      f"&exintro=1&explaintext=1&exsentences={sentences}&format=json&gsrsearch={q}")
             hits = sorted(r.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
             good = [p for p in hits if not NOT_FOR_HOBS.search(p.get("description", "") + " " + p["title"])
-                    and "may refer to" not in p.get("extract", "")]
+                    and "may refer to" not in p.get("extract", "")
+                    and not LIFE.search(p.get("extract", "")[:200])]
             if good:
                 break
         text = (f"{good[0]['title']}. {good[0].get('extract', '').strip()}" if good

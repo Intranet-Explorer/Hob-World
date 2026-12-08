@@ -4,6 +4,7 @@ Time is in minutes from day 1, 06:00. Every action has a place, a length and an 
 awake in the same place sees it. Projects keep their progress for anyone to pick up.
 """
 import random
+import re
 from collections import Counter
 
 DAY = 24 * 60
@@ -898,7 +899,6 @@ class Village:
             self.hurt(x, dmg, f"hit by {h.name}")
             return f"You hit {x.name}." + (f" {x.name} falls and does not get up. It is dead." if x.dead else "")
         if kind == "lay":
-            import re
             m = re.match(r"\W*([A-Z][a-z]+)\s*(?::\s*(.*)|\W*$)", words or "")   # "Bramble: keep the fire in", "Bramble"
             name = m.group(1) if m and m.group(1) not in self.hobs else self.rng.choice(
                 [n for n in ("Bramble", "Nettle", "Sorrel", "Tansy", "Burdock", "Ember", "Rush") if n not in self.hobs])
@@ -943,6 +943,7 @@ class Village:
     def lookup(self, h, words):
         from .almanac import clean, look
         topic = clean(words or "")[:60] or "village"
+        topic = next((k for k, keys in TOPICS.items() if any(re.search(rf"\b{w}", topic, re.I) for w in keys)), topic)
         text = look(topic)
         learned = []
         for kind, keys in TOPICS.items():

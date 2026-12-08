@@ -2,6 +2,7 @@
 
     python3 -m hob.teller docs/runs/saga3 7               the story of day 7, printed
     python3 -m hob.teller docs/runs/saga3 7 --out story.md
+    python3 -m hob.teller docs/runs/saga4/day9.txt       a kept day of a saga grown by branch and pick
 """
 import argparse
 import re
@@ -36,12 +37,16 @@ SCHEMA = {"type": "object", "properties": {"title": {"type": "string"}, "story":
 
 def day_text(run, day):
     """The day's lines, without the bookkeeping: no opinions or plans, and long results cut short."""
-    text = (Path(run) / "run.txt").read_text()
-    m = re.search(rf"=== DAWN, day {day}\b.*?(?=\n=== DAWN, day {day + 1}\b|\n=== THE END|\n=== STOPPED|\Z)", text, re.S)
-    if not m:
-        raise SystemExit(f"no day {day} in {run}")
+    if Path(run).is_file():
+        text = Path(run).read_text()
+    else:
+        m = re.search(rf"=== DAWN, day {day}\b.*?(?=\n=== DAWN, day {day + 1}\b|\n=== THE END|\n=== STOPPED|\Z)",
+                      (Path(run) / "run.txt").read_text(), re.S)
+        if not m:
+            raise SystemExit(f"no day {day} in {run}")
+        text = m.group(0)
     out = []
-    for line in m.group(0).splitlines():
+    for line in text.splitlines():
         if re.search(r"^\s+(thinks|plan|lessons):", line) or "GOING ON from" in line:
             continue
         line = re.sub(r"\s{2,}", "  ", line.strip())
@@ -59,7 +64,7 @@ def tell(run, day, model=MODEL):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("run")
-    ap.add_argument("day", type=int)
+    ap.add_argument("day", type=int, nargs="?")
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--out")
     a = ap.parse_args()
