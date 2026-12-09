@@ -3,6 +3,19 @@
 Kept current from the night of 6 to 7 December 2026 on. The loop itself is in [LOOP.md](LOOP.md); the best day,
 told and then shown raw, is in [READ-THIS-FIRST.md](READ-THIS-FIRST.md).
 
+## 8 December, evening: the quest, a want given from outside
+
+- **Hobs follow a want they are handed.** Told "Reach the moon." with a ladder of ten real steps on a board, four
+  hobs read the first step out of the Almanac on day 1 and built both buildable rungs, the charcoal clamp and the
+  kiln, by day 3, in all three runs. `hob/quest.py`; the run and report in `docs/runs/moon/`.
+- **A fifth of the calls.** A task engine carries the work and asks the model only at a turn: 40 to 56 calls a day
+  against 212 to 257 for a saga4 day.
+- **Not all of them follow it.** Tallow took up 3 goal tasks in 21 and put nothing into a rung; Wick went off to
+  build the smokehouse once the clamp stood. Food and the hearth took most of every hob's tasks.
+- **The notebooks are thin.** Told to keep what they learned, are working on and promised, they keep a line or a
+  short log, and sometimes invent things (Moss keeps the hearth lit "for the hatchling"; there is none).
+- **A village bug found and fixed:** cooking from your own chest, or food going bad in it, read as a theft.
+
 ## 8 December, afternoon on: no new rules; winter, saga5, and making it watchable
 
 - **Winter can be lived through now** by a hob that acts sensibly. A scripted hob with no model

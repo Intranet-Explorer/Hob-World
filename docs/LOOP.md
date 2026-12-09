@@ -941,3 +941,21 @@ Almanac 'tallow'." Full notebook: `docs/runs/body/solo/notebooks.md`.
 so nothing was saved to go on from, and it starts again from day 6, 06:00. At about a minute a call, with every talk
 reply a full think, three days for four is about 15 hours. The part that ran is in `docs/runs/body/four-paused/`.
 Still to do: the four, then saga5 (held until the user has seen this) and the end of saga4.
+
+## The quest: hobs given their want (8 December, evening)
+
+The four-AI run was dropped at the user's word; saga4 and saga5 stand as they are. A game beside the village,
+`hob/quest.py`: a want whispered from outside (`whispers.txt`, one hob or all, before any day); a task engine
+(learn, get, build, food, hearth wood, rest), carried by code, the model asked only when a task is done or stuck,
+the hob is spoken to, something of its is taken, its body is in trouble or its want changes; every project has a
+place and a state, and each hob knows where things are and where it last saw the others; a board in the Hollow
+(goal, ladder marked from the world, who is doing what, what is short, lines the hobs write); a notebook each,
+and nothing else carried over a night; the page shows tasks beside each hob, projects filling at their places, the
+board and the climb; the teller tells each day at dawn, following the goal.
+
+**The moon, three days, four hobs, from day 1** (`docs/runs/moon/REPORT.md`): all four learned the charcoal clamp
+from the Almanac on day 1; the clamp went up on day 2 (Wick and Moss), the kiln on day 3 (Pip and Moss): 2 of 10,
+all that can be built. Tallow did almost nothing for the goal; Wick built the smokehouse. 56, 40 and 51 model calls
+a day, against 212 to 257 for a saga4 day with four hobs. Two earlier runs are kept: `moon-1` (a village bug made
+cooking from your own chest read as a theft; fixed) and `moon-2` (a hob with no task at night stopped to think
+every half hour; the teller counted food as turning from the goal; both fixed). Both of those built both rungs too.

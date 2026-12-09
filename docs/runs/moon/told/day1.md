@@ -1,0 +1,9 @@
+## The Clay and the Wood
+
+The board in the Hollow read: Reach the moon. Pip woke to the want, but its first thought was of the cold hearth. It went to Tallow, who was staring at the dead fire. "Oi, Tallow. Fire's dead. Light one, will ya? I'll dig us some roots if you do." Pip slipped away to the Garden, digging two roots, then two more, while Tallow lit the fire. When Moss arrived to dig, Pip said, "Morning, Moss. You dig, I'll be gone. Don't let the bunnies feast!" and left for the Mill.
+
+At the Mill, Pip read the Almanac on charcoal clamps. Tallow was there. Pip said, "You’re here, Tallow? Go fetch twelve wood from the Woods for the charcoal clamp. I’ll grab the clay. You’re the strong one, after all." Tallow went to the Woods. Pip went to the Stream and dug four clay. Wick passed by, saying, "Fish won't come. Winter's coming. I'm going to the Mill for the Almanac. Watch the hearth." Pip replied, "Sure, sure, Moss will do it. You'd leave the whole village to smoke if I let you. Now shoo, go read your book." Wick left. Moss also left for the Mill. Pip handed Moss two roots, saying, "Aye, aye. I'll mind the fire. Now go and make a mess at the Mill, Tallow's friend." Pip kept the second root.
+
+Pip fished at the Stream, catching one fish. It then went to the Mill to read about kilns. Moss passed, saying, "Wick takes the kiln. I'm off to the Stream for clay." Pip offered Moss some nails, saying, "Careful at the Stream, Mossie. Here, take these, I found 'em in the beam." Moss took them. Wick passed, saying, "Right then. I'm off for hearth wood. Better keep the fire up, or we freeze." Pip said, "Good luck with the ladders, Wickie. Don't break 'em all like the rabbits." Wick left.
+
+Pip went to the Woods and gathered twelve wood. It ate a raw root, then walked to the Hollow. It cooked the fish and the remaining root on the fire. It ate the cooked root. It curled up in its nook.

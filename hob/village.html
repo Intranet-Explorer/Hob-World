@@ -326,7 +326,8 @@ async function load(fresh) {
   const wasEnd = pos >= events.length - 1;
   events = events.concat(more);
   if (fresh || more.length) moments = await (await fetch(`/moments?run=${encodeURIComponent(run)}`)).json();
-  if (fresh) pos = Math.max(0, events.length - 1);
+  const at = new URLSearchParams(location.search).get("pos");   // a link to one moment: ?run=...&pos=N
+  if (fresh) pos = at !== null && +at < events.length ? +at : Math.max(0, events.length - 1);
   else if (more.length && wasEnd && live && !timer) pos = events.length - 1;
   show();
 }
