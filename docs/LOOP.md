@@ -959,3 +959,11 @@ all that can be built. Tallow did almost nothing for the goal; Wick built the sm
 a day, against 212 to 257 for a saga4 day with four hobs. Two earlier runs are kept: `moon-1` (a village bug made
 cooking from your own chest read as a theft; fixed) and `moon-2` (a hob with no task at night stopped to think
 every half hour; the teller counted food as turning from the goal; both fixed). Both of those built both rungs too.
+
+**The Almanac is offline now** (9 December, at the user's suggestion). Kiwix's English Wikipedia "mini"
+(`wikipedia_en_all_mini_2026-09.zim`, every article's opening and infobox, 18 million entries, 14.4 GB, checksum
+checked) sits in `runs/wiki/`, read with `libzim` installed in `runs/pylib/`; neither is committed. A lookup takes an
+exact title first, then the copy's own search, and goes online only when the copy has nothing a hob could use;
+lookups take under a tenth of a second and are never rate-limited. The 38 answers already cached stay as they
+were, so old runs replay the same. Three words needed pointing by hand: snare (a disambiguation page here), nails
+(a nail technician), reeds (a surname).
