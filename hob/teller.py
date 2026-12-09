@@ -92,7 +92,8 @@ def names(ev):
     return {n for e in ev[-1:] for n in e.get("hobs", {})} | {e.get("hob") for e in ev if e.get("hob")}
 
 
-def tell(run, day, model=MODEL, follow=None):
+def tell(run, day, model=MODEL, follow=None, lead=""):
+    """`lead`: what to steer by, put before the teller's brief (the quest's goal)."""
     text = day_text(run, day)
     who, other, turns = thread(run, text, follow)
     if who:
@@ -103,7 +104,7 @@ def tell(run, day, model=MODEL, follow=None):
                         turns="\n".join(f"- {m[1]}: {m[4]}" for m in turns) or "- none")
     else:                                        # no events to steer by: the whole day
         p = TELL.format(who="the village", upper="THE VILLAGE", also="", turns="- none")
-    secs, got = ask(p + text, SCHEMA, model, timeout=600, ctx=16384, predict=1200, temp=0.3)
+    secs, got = ask(lead + p + text, SCHEMA, model, timeout=600, ctx=16384, predict=1200, temp=0.3)
     d = json.loads(got["message"]["content"])
     return f"## {d['title'].strip()}\n\n{d['story'].strip()}\n"
 

@@ -88,6 +88,24 @@
   .death .stage, .egg .stage, .found .stage { color: var(--bad); font-size: 16px; }
   .hatch .stage { color: var(--good); font-size: 16px; }
   .empty { color: var(--soft); padding: 30px 0; }
+  #map .tok .task { font: 600 11px var(--ui); fill: var(--ink); text-anchor: start; }
+  #map .proj text { font: 600 10px var(--ui); fill: var(--ink); }
+  #map .proj rect.bg { fill: var(--panel); opacity: .8; }
+  #map .proj rect.fill { fill: var(--ember); }
+  #map .proj.built rect.fill { fill: var(--good); }
+  #board { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 10px 0; font-size: 13px; }
+  #board[hidden] { display: none; }
+  #board h2 { font: 600 16px var(--ui); margin: 0 0 2px; }
+  #board .goal { font: italic 16px/1.4 var(--voice); margin: 0 0 8px; }
+  #board .climb { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--soft); margin-bottom: 6px; }
+  #board .climb i { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; display: block; }
+  #board .climb b { display: block; height: 100%; background: var(--good); }
+  #board ol { margin: 0 0 6px; padding-left: 22px; }
+  #board li { margin: 1px 0; }
+  #board li.built { color: var(--good); font-weight: 600; }
+  #board li.half { color: var(--ember); font-weight: 600; }
+  #board li.locked { color: var(--soft); }
+  #board .notes { list-style: none; padding: 0; margin: 4px 0 0; border-top: 1px solid var(--line); padding-top: 4px; }
 </style>
 </head>
 <body>
@@ -101,8 +119,9 @@
   </header>
   <div class="grid">
     <div class="sticky">
-      <svg id="map" viewBox="0 0 640 360" role="img" aria-label="Map of the village and where each hob is">
+      <svg id="map" viewBox="0 0 640 400" role="img" aria-label="Map of the village and where each hob is">
         <g id="places"></g>
+        <g id="projs"></g>
         <circle id="glow" cx="315" cy="150" r="70" fill="var(--ember)" opacity="0"></circle>
         <g id="toks"></g>
       </svg>
@@ -111,6 +130,7 @@
         <input id="pos" type="range" min="0" max="0" value="0" aria-label="Position in the run">
         <span id="at">0 / 0</span>
       </div>
+      <section id="board" hidden></section>
       <div class="hobs" id="cards"></div>
       <ul class="projects" id="projects"></ul>
       <section id="moments"><h2>Moments</h2><ol id="mlist"></ol></section>
@@ -129,12 +149,12 @@
 </main>
 <script>
 const PLACES = {
-  "Woods":    {x: 14,  y: 14,  w: 196, h: 330, fill: "--woods", sub: "wood, berries, flint"},
+  "Woods":    {x: 14,  y: 14,  w: 196, h: 372, fill: "--woods", sub: "wood, berries, flint"},
   "Hollow":   {x: 224, y: 60,  w: 182, h: 170, fill: "--home",  sub: "hearth, chests, beds"},
-  "Garden":   {x: 224, y: 244, w: 182, h: 100, fill: "--earth", sub: "root beds"},
+  "Garden":   {x: 224, y: 244, w: 182, h: 142, fill: "--earth", sub: "root beds"},
   "Mill":     {x: 420, y: 14,  w: 206, h: 100, fill: "--stone", sub: "stone, nails, the Almanac"},
-  "Stream":   {x: 420, y: 128, w: 96,  h: 216, fill: "--water", sub: "reeds, clay, fish"},
-  "Far bank": {x: 530, y: 128, w: 96,  h: 216, fill: "--far",   sub: "?"},
+  "Stream":   {x: 420, y: 128, w: 96,  h: 258, fill: "--water", sub: "reeds, clay, fish"},
+  "Far bank": {x: 530, y: 128, w: 96,  h: 258, fill: "--far",   sub: "?"},
 };
 let HOBS = ["Wick", "Tallow", "Moss", "Pip"];
 const SPARE = ["#b5523b", "#3b6fb5", "#9a8a1c", "#2f8f6f", "#b53b7d", "#6b6b6b"];
@@ -156,7 +176,7 @@ function tok(h) {
   if (!getComputedStyle(document.documentElement).getPropertyValue("--" + h).trim())
     document.documentElement.style.setProperty("--" + h, SPARE[HOBS.indexOf(h) % SPARE.length]);
   $("toks").insertAdjacentHTML("beforeend", `<g class="tok" id="tok-${h}"><circle r="15" fill="var(--${h})"></circle>
-     <text y="4">${h[0]}</text><text class="zz" x="0" y="-19" text-anchor="middle"></text></g>`);
+     <text y="4">${h[0]}</text><text class="zz" x="0" y="-19" text-anchor="middle"></text><text class="task" x="20" y="4"></text><title></title></g>`);
 }
 
 function hourOf(clock) { const m = /(\d\d):(\d\d)/.exec(clock || ""); return m ? +m[1] + m[2] / 60 : 12; }
@@ -171,17 +191,42 @@ function show() {
   document.body.classList.toggle("night", h >= 21 || h < 6);
   $("glow").setAttribute("opacity", e.village.fire > 0 ? 0.18 : 0);
   for (const n of Object.keys(e.hobs)) if (!HOBS.includes(n)) { HOBS.push(n); tok(n); }
-  const at = {};
+  const at = {}, quest = !!e.ladder, projs = {};
+  for (const pr of e.village.projects) (projs[pr.place] = projs[pr.place] || []).push(pr);
+  const count = {};
+  for (const n of HOBS) { const s = e.hobs[n]; if (s && PLACES[s.place]) count[s.place] = (count[s.place] || 0) + 1; }
   for (const n of HOBS) {
     const s = e.hobs[n];
     if (!s || !PLACES[s.place]) { $("tok-" + n)?.setAttribute("transform", "translate(-99 -99)"); continue; }   // buried: off the map
     const p = PLACES[s.place], k = at[s.place] = (at[s.place] || 0) + 1;
-    const x = p.x + 28 + ((k - 1) % 3) * 40, y = p.y + 62 + Math.floor((k - 1) / 3) * 40;
+    let x = p.x + 28 + ((k - 1) % 3) * 40, y = p.y + 62 + Math.floor((k - 1) / 3) * 40, room = 0;
+    if (quest) {                       // a row each, with what it is doing beside it; two columns if the place is short
+      const rows = Math.max(1, Math.floor((p.h - 54 - 18 * (projs[s.place] || []).length) / 30) + 1);
+      const cols = Math.ceil(count[s.place] / rows), cw = p.w / cols;
+      x = p.x + 22 + Math.floor((k - 1) / rows) * cw; y = p.y + 56 + ((k - 1) % rows) * 30; room = Math.floor((cw - 40) / 6);
+    }
     const g = $("tok-" + n);
     g.setAttribute("transform", `translate(${x} ${y})`);
     g.classList.toggle("asleep", s.asleep); g.classList.toggle("dead", !!s.dead);
-    g.querySelector(".zz").textContent = s.dead ? "dead" : s.asleep ? "z z" : "";
+    g.querySelector(".zz").textContent = s.dead ? "dead" : s.asleep && !quest ? "z z" : "";
+    const doing = s.dead ? "" : s.asleep ? "asleep" : (e.tasks && e.tasks[n]) || s.doing || "";
+    g.querySelector(".task").textContent = quest ? (doing.length > room ? doing.slice(0, Math.max(1, room - 1)) + "…" : doing) : "";
+    g.querySelector("title").textContent = `${n}: ${doing}${s.doing && s.doing !== doing ? " (now: " + s.doing + ")" : ""}`;
   }
+  $("projs").innerHTML = !quest ? "" : Object.entries(projs).map(([place, list]) => {
+    const p = PLACES[place];
+    return list.map((pr, i) => {
+      const need = Object.values(pr.needs).reduce((a, b) => a + b, 0);
+      const got = Object.entries(pr.needs).reduce((a, [k, m]) => a + Math.min(pr.got[k] || 0, m), 0);
+      const f = pr.done ? 1 : (got / need + pr.hours / pr.of) / 2, y = p.y + p.h - 10 - i * 18, w = p.w - 16;
+      const name = (pr.kind === "lockbox" ? pr.owner + "'s " : "") + pr.kind;
+      return `<g class="proj${pr.done ? " built" : ""}"><title>${esc(name)}: ${pr.done ? "built" : Object.entries(pr.needs).map(([k, m]) => `${pr.got[k] || 0}/${m} ${k}`).join(", ") + `, ${pr.hours}/${pr.of} h`}</title>
+        <text x="${p.x + 8}" y="${y - 3}">${pr.done ? "✓ " : ""}${esc(name.length * 6 > w - 30 ? name.slice(0, Math.floor((w - 30) / 6)) + "…" : name)} ${pr.done ? "" : Math.round(f * 100) + "%"}</text>
+        <rect class="bg" x="${p.x + 8}" y="${y}" width="${w}" height="5" rx="2"></rect>
+        <rect class="fill" x="${p.x + 8}" y="${y}" width="${w * f}" height="5" rx="2"></rect></g>`;
+    }).join("");
+  }).join("");
+  drawBoard(e);
   $("cards").innerHTML = HOBS.filter(n => e.hobs[n]).map(n => {
     const s = e.hobs[n], op = lastLook(n);
     const bar = (label, v) => `<span>${label}</span><i><b style="width:${Math.max(0, Math.min(100, v))}%" class="${v < 25 ? "low" : ""}"></b></i>`;
@@ -201,6 +246,22 @@ function show() {
   $("at").textContent = `${pos + 1} / ${events.length}`;
   script();
   drawMoments();
+}
+function drawBoard(e) {
+  const b = $("board");
+  b.hidden = !e.ladder;
+  if (!e.ladder) return;
+  const built = e.ladder.filter(r => r.status === "built").length;
+  const half = e.ladder.find(r => r.status === "half-built");
+  const climb = (built + (half ? half.frac : 0)) / e.ladder.length;
+  const notes = (e.board.lines || []).filter(l => !l[2].startsWith("doing: ")).slice(-5);
+  const doing = Object.entries(e.tasks || {}).filter(([n, t]) => t && e.hobs[n] && !e.hobs[n].dead);
+  b.innerHTML = `<h2>The board in the Hollow</h2><p class="goal">${esc(e.board.goal || "No goal written yet.")}</p>
+    <div class="climb"><span>up the ladder</span><i><b style="width:${(climb * 100).toFixed(1)}%"></b></i><span>${built} of ${e.ladder.length} built</span></div>
+    <ol>${e.ladder.map(r => `<li class="${r.status === "built" ? "built" : r.status === "half-built" ? "half" : r.place ? "" : "locked"}" title="${esc(r.line)}">
+      ${esc(r.name)} <span class="where">${r.status === "half-built" ? Math.round(r.frac * 100) + "% built" : esc(r.status)}${r.place ? " · " + esc(r.place) : ""}</span></li>`).join("")}</ol>
+    ${doing.length ? `<div><b>Doing:</b> ${doing.map(([n, t]) => `<span style="color:var(--${n})">${n}</span> ${esc(t)}`).join(" · ")}</div>` : ""}
+    ${notes.length ? `<ul class="notes">${notes.map(l => `<li><span class="who" style="--c:var(--${l[1]})">${esc(l[1])}</span> ${esc(l[2])}</li>`).join("")}</ul>` : ""}`;
 }
 let moments = [];
 const MNAME = { death: "death", blow: "blow", theft: "theft seen", hatch: "hatching", egg: "egg", promise: "promise broken", want: "new want" };
@@ -227,6 +288,9 @@ function item(e, i) {
   if (e.type === "dawn") return `<li class="dawn">${esc(e.text.replace("DAWN, ", "— ").replace(/\.$/, ""))} —</li>`;
   if (["death", "collapse", "hatch", "egg", "found", "want"].includes(e.type))
     return `<li class="${e.type}${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="who">${e.hob}</span> <span class="where">at the ${esc(e.place)}</span><p class="stage">${esc(e.text.replace("DIES", "dies").replace("HATCHES:", "hatches,").replace("EGG LOST: ", "").replace("FINDS", "finds"))}</p></li>`;
+  if (e.type === "task") return `<li class="${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="who">${e.hob}</span> <span class="where">at the ${esc(e.place)}</span><p class="stage">takes up: ${esc(e.text)}${e.goal ? "" : " <span class='where'>(not the goal)</span>"}</p></li>`;
+  if (e.type === "board") return `<li class="${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="who">${e.hob}</span> <span class="where">writes on the board</span><p class="line">“${esc(e.text)}”</p></li>`;
+  if (e.type === "notebook") return `<li class="${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><details><summary><span class="who">${e.hob}</span> <span class="where">rewrites its notebook</span></summary><pre style="white-space:pre-wrap;font:13px/1.4 var(--voice)">${esc(e.text)}</pre></details></li>`;
   if (e.type === "look") return `<li class="look${now}" style="--c: var(--${e.hob})"><time>${e.clock.slice(-5)}</time><span class="who">${e.hob} looks back</span>
       <p class="aside" style="font-style:normal">${esc(e.yesterday)}</p>
       <ul>${Object.entries(e.opinions).map(([k, v]) => `<li><b>${k}</b>: ${esc(v)}</li>`).join("")}</ul>
