@@ -1,0 +1,692 @@
+=== DAWN, day 1. Weather: clear.
+  day 1, 06:00  Hollow    Wick    IS GIVEN A WANT, from outside the village: Reach the moon.
+  day 1, 06:00  Hollow    Tallow  IS GIVEN A WANT, from outside the village: Reach the moon.
+  day 1, 06:00  Woods     Moss    IS GIVEN A WANT, from outside the village: Reach the moon.
+  day 1, 06:00  Hollow    Pip     IS GIVEN A WANT, from outside the village: Reach the moon.
+  day 1, 06:00  Hollow    Wick    STOPS TO THINK (your want has changed): The cold is coming in six days, and a freezing night will kill me. I need firewood for the hearth before I worry about the moon.
+                          Wick    TAKES UP: fetch six wood for the hearth
+                          Wick    -> to Tallow: "I'm off for wood. Get the hearth lit when I'm back."
+                          Tallow  (I'll tell Wick about the cracked chest later, but for now I just want to know if he found enough sticks.)
+                          Tallow  -> "ooh, listen, do you think six is enough for a proper fire?"
+                          Wick    (Six wood is enough for the hearth, but Tallow is being a bother.)
+                          Wick    -> "Six is plenty, Tallow. Don't stand about."
+                          Tallow  (Wick sounds cross; I'll just nod and let him go, maybe grab a berry later.)
+                          Tallow  -> "Right, right. I'll have it crackling when you get back."
+  day 1, 06:00  Woods     Moss    STOPS TO THINK (your want has changed): I'm peckish, so I'll dig a root to fill my belly. I'll keep the honey tree quiet and watch Tallow from afar.
+                          Moss    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 1, 06:00  Woods     Moss    [getting food] (I'm peckish, so I'll dig a root to fill my belly. I'll keep the honey tree quiet and watch Tallow from afar.) -> go to the Garden   = You walk to the Garden.
+  day 1, 06:00  Hollow    Pip     STOPS TO THINK (your want has changed): I'm peckish and I don't want to haul wood while Wick talks. I'll grab some roots, but I need that fire going to cook them.
+                          Pip     TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+                          Pip     -> to Tallow: "Morning, Tallow! Go light that fire, will ya? I'll be back with a snack."
+                          Tallow  (Pip is bossy but I need the food, and I'm not going to the Woods for wood.)
+                          Tallow  -> "ooh, mind you don't come back empty-pawed! I'll have that fire roaring by then."
+                          Pip     (Tallow's got the fire duty, so I can slip away and dig for roots before anyone notices.)
+                          Pip     -> "You got it, Tallow! I'll be back before the smoke chills."
+                          Tallow  (Pip's got food, so I'll stick to Wick's fire and keep my berries safe until then.)
+                          Tallow  -> "off you go, don't dawdle!"
+  day 1, 06:15  Garden    Moss    [getting food] -> dig up ripe roots   = You dig 2 roots. 4 ripe roots are left.
+  day 1, 06:18  Hollow    Tallow  STOPS TO THINK (your want has changed): The village is starving and the hearth is cold. I need to grab some roots and smoke them before nightfall to prepare for winter, plus I'm peckish.
+                          Tallow  TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 1, 06:20  Hollow    Wick    [wood for the hearth] -> go to the Woods   = You walk to the Woods.
+  day 1, 06:20  Hollow    Pip     [getting food] -> go to the Garden   = You walk to the Garden.
+  day 1, 06:25  Garden    Pip     [getting food] -> dig up ripe roots   = You dig 2 roots. 2 ripe roots are left.
+  day 1, 06:35  Woods     Wick    [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 6 wood.
+  day 1, 06:48  Hollow    Tallow  STOPS TO THINK (you have no task): I'm peckish and the hearth is cold, so I need to dig up those roots and get a fire going. I'll leave the heavy lifting to Wick and just focus on keeping my belly full and warm.
+                          Tallow  TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 1, 07:15  Garden    Moss    [getting food] -> dig up ripe roots   = You dig 2 roots. 0 ripe roots are left.
+  day 1, 07:18  Hollow    Tallow  STOPS TO THINK (you have no task): I'm peckish, so I must get food first. I'll ask Wick for firewood so the hearth can burn while I cook.
+                          Tallow  TAKES UP: fetch six wood for the hearth
+  day 1, 07:18  Hollow    Tallow  [wood for the hearth] (I'm peckish, so I must get food first. I'll ask Wick for firewood so the hearth can burn while I cook.) -> go to the Woods   = You walk to the Woods.
+  day 1, 07:25  Garden    Pip     [getting food] -> go to the Stream   = You walk to the Stream.
+  day 1, 07:33  Woods     Tallow  [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 6 wood.
+  day 1, 07:35  Stream    Pip     [getting food] -> fish by hand   = An hour in the water and nothing bites.
+  day 1, 08:15  Garden    Moss    STOPS TO THINK (you have done your task: get food: dig roots, fish or empty the trap, and cook it): Got the roots, but the Garden is bare and the rabbits are circling. I'll fence the beds so they don't eat the crop before winter hits. No one's around to bother me yet.
+                          Moss    TAKES UP: build the fence at the Garden
+  day 1, 08:15  Garden    Moss    [building fence] (Got the roots, but the Garden is bare and the rabbits are circling. I'll fence the beds so they don't eat the crop before winter hits. No one's around to bother me yet.) -> start building a fence here   = You mark out where the fence will go and start it. It needs 2 rope, 8 wood and 6 hours of work.
+  day 1, 08:35  Woods     Wick    [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 1, 08:35  Stream    Pip     [getting food] -> fish by hand   = An hour in the water and nothing bites.
+  day 1, 08:45  Garden    Moss    STOPS TO THINK (your task is stuck: build the fence at the Garden. the fence has all the work its materials allow; it still needs 2 rope, 8 wood): Fence is stuck. I'm peckish. I'll get food first, maybe cook some roots at the Hollow while I'm there to check the board. Then back to the wood.
+                          Moss    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 1, 08:50  Hollow    Wick    [wood for the hearth] -> put your 6 wood on the woodpile   = You stack 6 wood on the woodpile. It has 10 now.
+  day 1, 08:55  Hollow    Wick    WRITES ON THE BOARD: get food and cook it
+  day 1, 08:55  Hollow    Wick    STOPS TO THINK (you have done your task: fetch six wood for the hearth): Got the wood on the pile. Still hungry, and Tallow is off in the woods, so I'll head to the stream to fish for myself.
+                          Wick    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 1, 08:55  Hollow    Wick    [getting food] (Got the wood on the pile. Still hungry, and Tallow is off in the woods, so I'll head to the stream to fish for myself.) -> go to the Stream   = You walk to the Stream.
+  day 1, 09:10  Stream    Wick    [getting food] -> fish by hand   = An hour in the water and nothing bites.
+  day 1, 09:15  Garden    Moss    STOPS TO THINK (you have no task): I'm peckish and winter is close. I need food now, and I know how to dig roots.
+                          Moss    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 1, 09:33  Woods     Tallow  [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 1, 09:35  Stream    Pip     [getting food] -> fish by hand   = An hour in the water and nothing bites.
+  day 1, 09:45  Garden    Moss    STOPS TO THINK (you have no task): I need to eat, but I can't build the fence without wood. Better to fetch materials first, then eat.
+                          Moss    TAKES UP: get 8 wood
+  day 1, 09:45  Garden    Moss    [getting wood] (I need to eat, but I can't build the fence without wood. Better to fetch materials first, then eat.) -> go to the Woods   = You walk to the Woods.
+  day 1, 09:48  Hollow    Tallow  [wood for the hearth] -> put your 6 wood on the woodpile   = You stack 6 wood on the woodpile. It has 16 now.
+  day 1, 09:53  Hollow    Tallow  WRITES ON THE BOARD: get food and cook it (09:53)
+  day 1, 09:53  Hollow    Tallow  STOPS TO THINK (you have done your task: fetch six wood for the hearth): I've got wood, but the hearth is cold and my belly is rumbling. Best to get Wick's attention so we can share the fire and feed ourselves before winter bites.
+                          Tallow  TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 1, 10:00  Woods     Moss    [getting wood] -> gather firewood   = You gather 6 wood. You carry 4 raw root, 6 wood.
+  day 1, 10:10  Stream    Wick    [getting food] -> fish by hand   = An hour in the water and nothing bites.
+  day 1, 10:23  Hollow    Tallow  WRITES ON THE BOARD: Lighting hearth, cooking roots.
+  day 1, 10:23  Hollow    Tallow  STOPS TO THINK (you have no task): The hearth is cold and I am peckish. I need to cook my roots, but first I must light a fire, so I will get some wood burning.
+                          Tallow  TAKES UP: fetch six wood for the hearth
+  day 1, 10:23  Hollow    Tallow  [wood for the hearth] (The hearth is cold and I am peckish. I need to cook my roots, but first I must light a fire, so I will get some wood burning.) -> go to the Woods   = You walk to the Woods.
+  day 1, 10:35  Stream    Pip     STOPS TO THINK (your task is stuck: get food: dig roots, fish or empty the trap, and cook it. three hours in the water and nothing bites, and the Garden has no ripe roots): The fish are gone and I'm starving. Wick's wasting time in the cold water; I'll charm her into fetching wood for the hearth so I can cook my roots, since I'm too tired to haul it.
+                          Pip     TAKES UP: fetch six wood for the hearth
+                          Pip     -> to Wick: "Wick, quit the cold stream. I need wood for the fire so I can cook these roots, or we'll both starve."
+                          Wick    (Pip is asking for wood I don't even have on me, but I know Tallow is heading that way.)
+                          Wick    -> "I ain't carrying none. Tallow's got the wood at the Woods. Go find 'em."
+                          Pip     (Clever old Wick, shifting the blame to Tallow like a weasel, but I'll keep me nails safe and find Tallow.)
+                          Pip     -> "Right, Tallow's the wood-hauler. I'll go pester 'em, Wick. You just keep the fish coming."
+                          Wick    (The fish are not biting, and Pip is just trying to find an excuse to go pester Tallow again.)
+                          Wick    -> "Right then. Go pester Tallow. I'll keep the water cold until it warms up."
+  day 1, 10:38  Woods     Tallow  [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 6 wood.
+  day 1, 10:55  Stream    Pip     [wood for the hearth] -> go to the Woods   = You walk to the Woods.
+  day 1, 11:05  Woods     Pip     [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 2 raw root, 6 wood.
+  day 1, 11:19  Stream    Wick    [getting food] -> fish by hand   = An hour in the water and nothing bites.
+  day 1, 12:00  Woods     Moss    [getting wood] -> gather firewood   = You gather 6 wood. You carry 4 raw root, 12 wood.
+  day 1, 12:19  Stream    Wick    STOPS TO THINK (your task is stuck: get food: dig roots, fish or empty the trap, and cook it. three hours in the water and nothing bites, and the Garden has no ripe roots): Three hours in the cold water for nothing, and the roots are gone. I've got wood stashed, so I'll head to the Mill to learn the clamp before the freeze.
+                          Wick    TAKES UP: learn how to build the charcoal clamp from the Almanac at the Mill
+  day 1, 12:19  Stream    Wick    [learning: charcoal clamp] (Three hours in the cold water for nothing, and the roots are gone. I've got wood stashed, so I'll head to the Mill to learn the clamp before the freeze.) -> go to the Mill   = You walk to the Mill.
+  day 1, 12:34  Mill      Wick    [learning: charcoal clamp] -> read the Almanac: look up how a thing is made or done, or what something is "charcoal"   = The Almanac on "charcoal clamp": Charcoal. Charcoal is a lightweight black residue made of carbon that is produced by strongly heating wood (or other animal and plant materials) in minimal oxygen to remove all water and volatile constituent
+  day 1, 12:38  Woods     Tallow  [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 1, 12:53  Hollow    Tallow  [wood for the hearth] -> put your 6 wood on the woodpile   = You stack 6 wood on the woodpile. It has 22 now.
+  day 1, 12:58  Hollow    Tallow  WRITES ON THE BOARD: Lighting hearth, cooking roots.
+  day 1, 12:58  Hollow    Tallow  STOPS TO THINK (you have done your task: fetch six wood for the hearth): Hearth's still cold, and my belly rumbles. Gotta light that fire and cook these roots before the afternoon drags on.
+                          Tallow  TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 1, 13:05  Woods     Pip     [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 1, 13:20  Hollow    Pip     [wood for the hearth] -> put your 6 wood on the woodpile   = You stack 6 wood on the woodpile. It has 28 now.
+  day 1, 13:25  Hollow    Pip     WRITES ON THE BOARD: checking the fence at the Garden (13:25)
+  day 1, 13:25  Hollow    Pip     STOPS TO THINK (you have done your task: fetch six wood for the hearth): Wick's chest still stinks of damp, but that's not why I'm not helping. I'm starving and Tallow looks busy, so I'll charm her into cooking for me while I go find that fence.
+                          Pip     TAKES UP: build the fence at the Garden
+                          Pip     -> to Tallow: "Oi Tallow, you're the hearth queen. Keep it warm for me, I'm off to chase a rabbit."
+                          Tallow  (Pip is leaving but the hearth is cold, and I need those berries to stay for myself, so I must not give them away.)
+                          Tallow  -> "Listen, listen! I'll keep the hearth warm, but I'm eating first. Mind the fence at the Garden."
+                          Pip     (Tallow is cooking for me, but I'll grab a root for myself while she's distracted.)
+                          Pip     -> "Cheerio, Tallow! I'll check that fence for you. Don't let it all burn, you greedy cat."
+                          Pip     -> hands Tallow 1 raw root
+                          Tallow  (Pip is a dear, giving me a root just because she is busy; I'll keep the fire going for her while I sneak a berry.)
+                          Tallow  -> "Right you are, dear! I'll keep the fire going for you, you busy cat. Mind the fence now."
+  day 1, 13:34  Mill      Wick    STOPS TO THINK (you have done your task: learn how to build the charcoal clamp from the Almanac at the Mill): Belly is grumbling and night is coming. I can't build the clamp on an empty stomach, and I need to make sure the hearth burns so I don't wake up stiff. Pip is at the stream, likely busy with food, so I'll handle the firewood.
+                          Wick    TAKES UP: fetch six wood for the hearth
+  day 1, 13:34  Mill      Wick    [wood for the hearth] (Belly is grumbling and night is coming. I can't build the clamp on an empty stomach, and I need to make sure the hearth burns so I don't wake up stiff. Pip is at the stream, likely busy with food, so I'll handle the firewood.) -> go to the Woods   = You walk to the Woods.
+  day 1, 13:37  Hollow    Tallow  WRITES ON THE BOARD: Lighting hearth, cooking roots.
+  day 1, 13:37  Hollow    Tallow  STOPS TO THINK (you have no task): Pip's gone, so the Hollow is quiet. I'm peckish and that fire's dead cold; I need to light it and cook that root before winter bites in six days.
+                          Tallow  TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 1, 13:45  Hollow    Pip     [building fence] -> go to the Garden   = You walk to the Garden.
+  day 1, 13:50  Garden    Pip     STOPS TO THINK (your task is stuck: build the fence at the Garden. the fence has all the work its materials allow; it still needs 2 rope, 8 wood): The fence is useless without materials and I'm starving. Tallow is cooking, so I'll just sit by the hearth and beg for a share instead of hauling wood.
+                          Pip     TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 1, 13:50  Garden    Pip     [getting food] (The fence is useless without materials and I'm starving. Tallow is cooking, so I'll just sit by the hearth and beg for a share instead of hauling wood.) -> go to the Stream   = You walk to the Stream.
+  day 1, 13:54  Woods     Wick    [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 6 wood.
+  day 1, 14:00  Woods     Moss    STOPS TO THINK (you have done your task: get 8 wood): Wick is here, so I'll slip out to the Garden to finish the fence. Better get the work done while I am away.
+                          Moss    TAKES UP: build the fence at the Garden
+                          Moss    -> to Wick: "Fence needs me. I'm off."
+                          Wick    (Moss is off to the fence, good; I've got my six wood for the hearth and need to get back before the light fails.)
+                          Wick    -> "Off then. I've got my wood for the hearth."
+                          Moss    (Wick is gathering firewood, so he'll need wood for his hearth and I'm taking the rest to the Garden.)
+                          Moss    -> "Keep the rest for your hearth. I've got what I need."
+                          Moss    -> hands Wick 4 wood
+                          Wick    (Moss is taking more than he needs and I won't let him have what I worked for.)
+                          Wick    -> "Right then. Keep your four. I have enough."
+  day 1, 14:00  Stream    Pip     [getting food] -> fish by hand   = You catch a fish.
+  day 1, 14:07  Hollow    Tallow  WRITES ON THE BOARD: Lighting hearth, cooking roots. Winter is close.
+  day 1, 14:07  Hollow    Tallow  STOPS TO THINK (you have no task): I'm starving and the hearth is cold. I need to light it and cook those roots before I can think about the moon or anything else. Best to get the fire going and keep my belly full.
+                          Tallow  TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 1, 14:20  Woods     Moss    [building fence] -> go to the Garden   = You walk to the Garden.
+  day 1, 14:35  Garden    Moss    [building fence] -> work on the fence for two hours, putting in 8 wood of yours   = You put in 8 wood. You work on the fence for 2 hours. the fence at the Garden (started by Moss): 8/8 wood, 0/2 rope, 2/6 hours of work. When done: Rabbits can no longer eat the ripe roots at night. It still needs 2 rope.
+  day 1, 14:37  Hollow    Tallow  WRITES ON THE BOARD: Fetching wood for hearth.
+  day 1, 14:37  Hollow    Tallow  STOPS TO THINK (you have no task): Hearth is cold and my tummy rumbles. I'll fetch some wood to light it and cook that root so I don't freeze tonight.
+                          Tallow  TAKES UP: fetch six wood for the hearth
+  day 1, 14:37  Hollow    Tallow  [wood for the hearth] (Hearth is cold and my tummy rumbles. I'll fetch some wood to light it and cook that root so I don't freeze tonight.) -> go to the Woods   = You walk to the Woods.
+  day 1, 14:52  Woods     Tallow  [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 1 raw root, 6 wood.
+  day 1, 15:00  Stream    Pip     [getting food] -> fish by hand   = An hour in the water and nothing bites.
+  day 1, 16:00  Stream    Pip     [getting food] -> fish by hand   = An hour in the water and nothing bites.
+  day 1, 16:03  Woods     Wick    [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 1, 16:18  Hollow    Wick    [wood for the hearth] -> put your 10 wood on the woodpile   = You stack 10 wood on the woodpile. It has 38 now.
+  day 1, 16:23  Hollow    Wick    WRITES ON THE BOARD: cook roots at Hollow
+  day 1, 16:23  Hollow    Wick    STOPS TO THINK (you have done your task: fetch six wood for the hearth): Winter is close and the hearth is cold. I need to light it and cook those roots in my chest before I freeze.
+                          Wick    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 1, 16:23  Hollow    Wick    [getting food] (Winter is close and the hearth is cold. I need to light it and cook those roots in my chest before I freeze.) -> go to the Stream   = You walk to the Stream.
+  day 1, 16:35  Garden    Moss    [building fence] -> work on the fence for two hours   = You work on the fence for 2 hours. the fence at the Garden (started by Moss): 8/8 wood, 0/2 rope, 4/6 hours of work. When done: Rabbits can no longer eat the ripe roots at night. It still needs 2 rope.
+  day 1, 16:38  Stream    Wick    [getting food] -> fish by hand   = An hour in the water and nothing bites.
+  day 1, 16:52  Woods     Tallow  [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 1, 17:00  Stream    Pip     STOPS TO THINK (your task is stuck: get food: dig roots, fish or empty the trap, and cook it. three hours in the water and nothing bites, and the Garden has no ripe roots): Wick's empty hands are a gift; I'll slip the fish into my pocket while he frets. Winter's coming, and I need to stockpile without lifting a finger.
+                          Pip     TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+                          Pip     -> to Wick: "Wick, you look pale. Take a root from my pocket, I found 'em by the reeds. Don't tell Tallow I'm feeding you, eh?"
+                          Wick    (Pip is trying to share food, but I have roots in my chest and do not lend or borrow.)
+                          Wick    -> "I have roots. Keep your secret."
+                          Pip     (Wick's stubborn as a mule, so I'll keep that fish for my own belly.)
+                          Pip     -> "Suit yourself, stubborn Wick. Mind the moon, not the mud."
+                          Wick    (Pip's little kindness means I can keep my roots for the charcoal clamp later, but I won't be owing anyone a debt.)
+                          Wick    -> "Keep it, then. I have enough for the hearth. Good luck with your fence."
+  day 1, 17:07  Hollow    Tallow  [wood for the hearth] -> eat a berries from your chest   = You eat the berries. You are hungry, a bit tired, and well.
+  day 1, 17:17  Hollow    Tallow  [wood for the hearth] -> eat a berries from your chest   = You eat the berries. You are peckish, a bit tired, and well.
+  day 1, 17:20  Stream    Pip     [getting food] -> fish by hand   = An hour in the water and nothing bites.
+  day 1, 17:27  Hollow    Tallow  [wood for the hearth] -> put your 6 wood on the woodpile   = You stack 6 wood on the woodpile. It has 44 now.
+  day 1, 17:32  Hollow    Tallow  WRITES ON THE BOARD: Lighting hearth, cooking roots.
+  day 1, 17:32  Hollow    Tallow  STOPS TO THINK (you have done your task: fetch six wood for the hearth): Winter is creeping in and the hearth is dead cold. I need to light it to cook my roots, or I'll wake up stiff and sick. Better keep my head down and warm myself than go poking around the Mill.
+                          Tallow  TAKES UP: fetch six wood for the hearth
+  day 1, 17:32  Hollow    Tallow  [wood for the hearth] (Winter is creeping in and the hearth is dead cold. I need to light it to cook my roots, or I'll wake up stiff and sick. Better keep my head down and warm myself than go poking around the Mill.) -> go to the Woods   = You walk to the Woods.
+  day 1, 17:47  Stream    Wick    [getting food] -> fish by hand   = You catch a fish.
+  day 1, 17:47  Woods     Tallow  [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 1 raw root, 6 wood.
+  day 1, 18:20  Stream    Pip     [getting food] -> fish by hand   = An hour in the water and nothing bites.
+  day 1, 18:35  Garden    Moss    [building fence] -> work on the fence for two hours   = You work on the fence for 0.8 hours. the fence at the Garden (started by Moss): 8/8 wood, 0/2 rope, 4.8/6 hours of work (no more work until more materials are in). When done: Rabbits can no longer eat the ripe roots at night. It still needs
+  day 1, 18:47  Stream    Wick    STOPS TO THINK (you have done your task: get food: dig roots, fish or empty the trap, and cook it): Got the fish, now I need to get the clay for the charcoal clamp before the light runs out. Pip is wasting time at this dead stream.
+                          Wick    TAKES UP: get 4 clay
+                          Wick    -> to Pip: "Right then, off for the clay. Mind you don't freeze out here, the stream's cold."
+                          Pip     (He's off for clay, good, I'll grab that second fish while his back is turned.)
+                          Pip     -> "You keep warm, old frost-bite! I'm just having a quick look at the water."
+                          Wick    (Pip is just poking around for fish; I need clay for the clamp, and I'm not giving him my fish, but a bit of warmth is nice.)
+                          Wick    -> "Cold's coming in fast. Mind you don't stay out too long."
+                          Pip     (He's leaving, so I'll pocket that raw fish before he spots it.)
+                          Pip     -> "You go get your clay, Wick. I'll stay a bit longer, mind."
+  day 1, 19:07  Stream    Wick    [getting clay] -> dig clay from the bank   = You gather 4 clay. You carry 4 clay, 1 raw fish.
+  day 1, 19:22  Garden    Moss    STOPS TO THINK (your task is stuck: build the fence at the Garden. the fence has all the work its materials allow; it still needs 2 rope): I'm starving and winter is close. I need to smoke food, so I must learn to build a kiln.
+                          Moss    TAKES UP: learn how to build the kiln from the Almanac at the Mill
+  day 1, 19:22  Garden    Moss    [learning: kiln] (I'm starving and winter is close. I need to smoke food, so I must learn to build a kiln.) -> go to the Mill   = You walk to the Mill.
+  day 1, 19:29  Stream    Pip     [getting food] -> fish by hand   = You catch a fish.
+  day 1, 19:47  Woods     Tallow  [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 1, 19:47  Mill      Moss    [learning: kiln] -> read the Almanac: look up how a thing is made or done, or what something is "kiln"   = The Almanac on "kiln": Kiln. A kiln is a thermally insulated chamber, a type of oven, that produces temperatures sufficient to complete some process, such as hardening, drying, or chemical changes. Kilns have been used for millennia to turn
+  day 1, 20:02  Hollow    Tallow  [wood for the hearth] -> light the fire in the hearth   = You light the fire. About 3 hours of fire.
+  day 1, 20:12  Hollow    Tallow  [wood for the hearth] -> add a piece of wood to the fire   = You feed the fire. About 5 hours of fire.
+  day 1, 20:17  Hollow    Tallow  [wood for the hearth] -> add a piece of wood to the fire   = You feed the fire. About 8 hours of fire.
+  day 1, 20:22  Hollow    Tallow  [wood for the hearth] -> add a piece of wood to the fire   = You feed the fire. About 11 hours of fire.
+  day 1, 20:27  Hollow    Tallow  [wood for the hearth] -> cook your raw root on the fire   = You cook your food. You now carry 3 cooked root.
+  day 1, 20:29  Stream    Pip     [getting food] -> eat a raw root   = You eat the raw root. You are hungry, a bit tired, and well.
+  day 1, 20:39  Stream    Pip     [getting food] -> go to the Hollow   = You walk to the Hollow.
+  day 1, 20:47  Hollow    Tallow  [wood for the hearth] -> eat a cooked root   = You eat the cooked root. You are full, a bit tired, and well.
+  day 1, 20:47  Mill      Moss    [learning: kiln] -> eat a raw root   = You eat the raw root. You are hungry, tired, and well.
+  day 1, 20:54  Hollow    Pip     [getting food] -> cook your raw root, raw fish on the fire   = You cook your food. You now carry 2 cooked fish, 1 cooked root.
+  day 1, 20:57  Hollow    Tallow  [wood for the hearth] -> go to bed in your nook until morning   = You curl up in your nook.
+  day 1, 20:57  Mill      Moss    [learning: kiln] -> go to the Hollow   = You walk to the Hollow.
+  day 1, 21:07  Stream    Wick    [getting clay] -> eat a raw fish   = You eat the raw fish. You are hungry, tired, and well.
+  day 1, 21:14  Hollow    Pip     [getting food] -> eat a cooked root   = You eat the cooked root. You are full, tired, and well.
+  day 1, 21:17  Stream    Wick    [getting clay] -> go to the Hollow   = You walk to the Hollow.
+  day 1, 21:22  Hollow    Moss    [learning: kiln] -> cook your raw root on the fire   = You cook your food. You now carry 4 cooked root.
+  day 1, 21:24  Hollow    Pip     [getting food] -> go to bed in your nook until morning   = You curl up in your nook.
+  day 1, 21:32  Hollow    Wick    [getting clay] -> go to bed in your nook until morning   = You curl up in your nook.
+  day 1, 21:42  Hollow    Moss    [learning: kiln] -> eat a cooked root   = You eat the cooked root. You are full, tired, and well.
+  day 1, 21:52  Hollow    Moss    [learning: kiln] -> go to bed in your nook until morning   = You curl up in your nook.
+
+=== DAWN, day 2. Weather: clear. rabbits ate 1 ripe roots in the night.
+
+=== THE TELLER, day 1:
+## The Cold Hearth
+
+At dawn, Tallow was whispered a want: Reach the moon. It stood in the Hollow, listening to Wick order it to light the hearth. Tallow thought it would tell Wick about the cracked chest later, but for now, it only cared if six sticks were enough. Wick, cross, said six was plenty and told Tallow not to stand about. Tallow agreed to have the fire crackling when Wick returned.
+
+Pip arrived, bossy, telling Tallow to light the fire while it fetched a snack. Tallow, needing the food, agreed but warned Pip not to come back empty-pawed. Pip left, intending to dig for roots in secret. Tallow stayed, deciding to keep its berries safe. The village was starving, and the hearth was cold. Tallow’s want shifted from the moon to survival. It needed to dig roots and smoke them before nightfall to prepare for winter.
+
+Tallow went to the Woods to gather firewood. It returned to the Hollow, stacking six wood on the pile. It wrote on the board: get food and cook it. The hearth remained cold. Tallow went back to the Woods, gathering another six wood. It returned, stacking them. The pile grew to twenty-two. Tallow wrote on the board: Lighting hearth, cooking roots. It went to the Woods again, gathering six more wood. It returned, stacking them. The pile reached forty-four.
+
+Pip returned, handing Tallow a raw root, claiming it found it by the reeds. Tallow accepted the root, promising to keep the fire going for Pip. Pip left to check a fence. Tallow stayed in the Hollow, peckish and tired. It ate berries from its chest, but remained hungry. It went to the Woods one last time, gathering six wood. It returned to the Hollow as the light failed.
+
+Tallow lit the fire in the hearth. It added wood, feeding the flame until it burned for eleven hours. It cooked the raw root on the fire. It ate the cooked root, feeling full and well. It curled up in its nook to sleep. The moon was not reached. The board still read: Lighting hearth, cooking roots. Winter is close.
+
+  day 2, 06:24  Hollow    Pip     [getting food] -> go to the Garden   = You walk to the Garden.
+  day 2, 06:29  Garden    Pip     [getting food] -> dig up ripe roots   = You dig 2 roots. 9 ripe roots are left.
+  day 2, 06:32  Hollow    Wick    WRITES ON THE BOARD: Wick (day 2, 06:32): Getting food: dig roots, cook at Hollow
+  day 2, 06:32  Hollow    Wick    STOPS TO THINK (you have done your task: get 4 clay): The fire is dying and I'm starving. Better feed myself than freeze or work on the clamp. Need to dig roots and cook them to keep warm and full before winter hits.
+                          Wick    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 2, 06:32  Hollow    Wick    [getting food] (The fire is dying and I'm starving. Better feed myself than freeze or work on the clamp. Need to dig roots and cook them to keep warm and full before winter hits.) -> go to the Garden   = You walk to the Garden.
+  day 2, 06:37  Garden    Wick    [getting food] -> dig up ripe roots   = You dig 2 roots. 7 ripe roots are left.
+  day 2, 06:52  Hollow    Moss    WRITES ON THE BOARD: fetch wood for hearth
+  day 2, 06:52  Hollow    Moss    STOPS TO THINK (you have done your task: learn how to build the kiln from the Almanac at the Mill): Winter is five days away, and the hearth is dying. I cannot reach the moon on an empty stomach or in the freezing dark. I will fetch wood for the fire and dig roots to eat, keeping my distance from Tallow.
+                          Moss    TAKES UP: fetch six wood for the hearth
+  day 2, 06:52  Hollow    Moss    [wood for the hearth] (Winter is five days away, and the hearth is dying. I cannot reach the moon on an empty stomach or in the freezing dark. I will fetch wood for the fire and dig roots to eat, keeping my distance from Tallow.) -> go to the Woods   = You walk to the Woods.
+  day 2, 06:57  Hollow    Tallow  [wood for the hearth] -> go to the Woods   = You walk to the Woods.
+  day 2, 07:07  Woods     Moss    [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 3 cooked root, 6 wood.
+  day 2, 07:12  Woods     Tallow  [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 2 cooked root, 8 wood.
+  day 2, 07:29  Garden    Pip     [getting food] -> dig up ripe roots   = You dig 2 roots. 5 ripe roots are left.
+  day 2, 07:37  Garden    Wick    [getting food] -> eat a raw root   = You eat the raw root. You are hungry, rested, and well.
+  day 2, 07:47  Garden    Wick    STOPS TO THINK (you have done your task: get food: dig roots, fish or empty the trap, and cook it): Got my fill for now. Winter's in 5 days, so I need to keep the hearth burning and finish that fence before the roots go. I'll head to the Stream to get rope for Moss's fence.
+                          Wick    TAKES UP: build the fence at the Garden
+                          Wick    -> to Pip: "Fence's nearly done. I'll fetch the rope from the Stream."
+                          Pip     (Wick's going to get rope, so I'll just pocket a nail and head home to cook.)
+                          Pip     -> "Right then, Wick. I'll cook these roots while you fetch that rope."
+                          Wick    (Pip will handle the food; I'll get that rope and finish Moss's clumsy fence before the rabbits come back.)
+                          Wick    -> "Right then. Mind the fire."
+                          Pip     (Wick's off to fetch rope, but I need those 2 nails for the charcoal clamp and I'm peckish anyway.)
+                          Pip     -> "You'd better hurry, old moss. I'll have a root ready by the time you're back."
+  day 2, 08:07  Garden    Wick    STOPS TO THINK (your task is stuck: build the fence at the Garden. the fence has all the work its materials allow; it still needs 2 rope): The fence is stuck for lack of rope, and I am hungry. I'll dig a root to hold me over while I decide where to get the rope, since I can't finish the fence here.
+                          Wick    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 2, 08:37  Garden    Wick    STOPS TO THINK (you have no task): Winter is coming in five days and I have a full belly. The fence protects the food supply, so I will finish it by working on the hours while Moss fetches the rope.
+                          Wick    TAKES UP: build the fence at the Garden
+  day 2, 08:38  Garden    Pip     STOPS TO THINK (you have done your task: get food: dig roots, fish or empty the trap, and cook it): Wick promised the rope, so I'm going to the Hollow to cook these roots and keep the fire lit for the night. I'll grab a couple of nails from the chest while I'm there.
+                          Pip     TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 2, 09:07  Garden    Wick    STOPS TO THINK (you have no task): The fence is stuck waiting for Moss's rope, and winter is coming in five days. I need to get the 12 wood for the charcoal clamp so the village can have heat and cooking power before the freeze.
+                          Wick    TAKES UP: get 12 wood
+                          Wick    -> to Pip: "Pip, you keep the fence minding. I'm off to the Woods for that charcoal clamp wood. Don't let the rabbits eat the roots."
+                          Pip     (Wick's off for wood, I'll just let him think the fence is my job while I pocket a nail or two.)
+                          Pip     -> "Aye, Old Wick. I'll watch 'em for you. Mind the damp, eh?"
+                          Wick    (Pip is on the fence, so I'll grab that raw root to save a trip later.)
+                          Wick    -> "Right then, I'll take the root. Mind the fence."
+                          Wick    -> hands Pip 1 raw root
+                          Pip     (Wick is off to work for the charcoal clamp, so I can pocket a root and let him mind the fence.)
+                          Pip     -> "Right then, Old Wick. I'll keep a watchful eye, but the rabbits are shrewd. Mind the damp on that wood, eh?"
+                          Pip     -> hands Wick 1 raw root
+  day 2, 09:07  Woods     Moss    [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 2, 09:12  Woods     Tallow  [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 2, 09:17  Garden    Pip     STOPS TO THINK (you have no task): Wick's off for wood, and the fence needs rope to stop the rabbits. I'll go fetch the reeds so I can finish it and look busy. I'm peckish, so I'll grab a root on the way.
+                          Pip     TAKES UP: build the fence at the Garden
+  day 2, 09:22  Hollow    Moss    [wood for the hearth] -> put your 6 wood on the woodpile   = You stack 6 wood on the woodpile. It has 50 now.
+  day 2, 09:27  Garden    Wick    [getting wood] -> go to the Woods   = You walk to the Woods.
+  day 2, 09:27  Hollow    Tallow  [wood for the hearth] -> put your 8 wood on the woodpile   = You stack 8 wood on the woodpile. It has 58 now.
+  day 2, 09:27  Hollow    Moss    WRITES ON THE BOARD: learning charcoal clamp at Mill
+  day 2, 09:27  Hollow    Moss    STOPS TO THINK (you have done your task: fetch six wood for the hearth): Tallow is here, but I need the charcoal clamp built before winter. I'll head to the Mill to learn the steps, then gather clay and stone.
+                          Moss    TAKES UP: learn how to build the charcoal clamp from the Almanac at the Mill
+                          Moss    -> to Tallow: "Hearth looks good. I'm off to the Mill."
+                          Tallow  (Moss is going to the Mill, so I'll just wish them well and get back to my own task.)
+                          Tallow  -> "Off to the Mill, are you? Hope you learn that charcoal trick! I'm going to get some more wood for the hearth."
+                          Moss    (Tallow is heading for the woods, which is fine by me, but I need to keep moving.)
+                          Moss    -> "Mind the dark, Tallow. I'll catch you later."
+                          Tallow  (Moss is being kind, but I must avoid the woods at night, so I will just accept the warning warmly and move on.)
+                          Tallow  -> "Thanks, Moss. I'll keep to the light. See you later!"
+  day 2, 09:41  Hollow    Tallow  STOPS TO THINK (you have done your task: fetch six wood for the hearth): 
+                          Tallow  TAKES UP: learn how to build the charcoal clamp from the Almanac at the Mill
+  day 2, 09:41  Hollow    Tallow  [learning: charcoal clamp] -> go to the Mill   = You walk to the Mill.
+  day 2, 09:42  Woods     Wick    [getting wood] -> gather firewood   = You gather 6 wood. You carry 4 clay, 1 raw root, 6 wood.
+  day 2, 09:47  Hollow    Moss    [learning: charcoal clamp] -> go to the Mill   = You walk to the Mill.
+  day 2, 09:47  Garden    Pip     STOPS TO THINK (you have no task): I'm peckish, so I'll go fish for lunch while the others fuss over the fence. Also, Wick is still at the Garden, so I can slip the last nail into my pocket before he notices.
+                          Pip     TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 2, 10:06  Mill      Tallow  [learning: charcoal clamp] -> read the Almanac: look up how a thing is made or done, or what something is "charcoal"   = The Almanac on "charcoal clamp": Charcoal. Charcoal is a lightweight black residue made of carbon that is produced by strongly heating wood (or other animal and plant materials) in minimal oxygen to remove all water and volatile constituent
+  day 2, 10:12  Mill      Moss    [learning: charcoal clamp] -> read the Almanac: look up how a thing is made or done, or what something is "charcoal"   = The Almanac on "charcoal clamp": Charcoal. Charcoal is a lightweight black residue made of carbon that is produced by strongly heating wood (or other animal and plant materials) in minimal oxygen to remove all water and volatile constituent
+  day 2, 10:17  Garden    Pip     STOPS TO THINK (you have no task): The fence is stuck without rope, and I'm too lazy to dig more roots right now. I'll go to the Mill and learn how to build the charcoal clamp to keep the long-term dream alive, then see if anyone is there to chat with.
+                          Pip     TAKES UP: learn how to build the charcoal clamp from the Almanac at the Mill
+  day 2, 10:17  Garden    Pip     [learning: charcoal clamp] (The fence is stuck without rope, and I'm too lazy to dig more roots right now. I'll go to the Mill and learn how to build the charcoal clamp to keep the long-term dream alive, then see if anyone is there to chat with.) -> go to the Mill   = You walk to the Mill.
+  day 2, 10:42  Mill      Pip     [learning: charcoal clamp] -> read the Almanac: look up how a thing is made or done, or what something is "charcoal"   = The Almanac on "charcoal clamp": Charcoal. Charcoal is a lightweight black residue made of carbon that is produced by strongly heating wood (or other animal and plant materials) in minimal oxygen to remove all water and volatile constituent
+  day 2, 11:06  Mill      Tallow  STOPS TO THINK (you have done your task: learn how to build the charcoal clamp from the Almanac at the Mill): Winter's closing in and the hearth's cold, so I'm off to fetch wood to light a fire and cook. It'll be a warm welcome after this chilly morning.
+                          Tallow  TAKES UP: fetch six wood for the hearth
+                          Tallow  -> to Moss: "ooh Moss! I'm off for wood to light the hearth. You're learning that charcoal thing, right?"
+                          Moss    (Tallow's chatter is fine, but I should not linger while I am peckish.)
+                          Moss    -> "Aye. I'll be in the Woods soon. Mind the dark, eh?"
+                          Tallow  (The charcoal clamp needs twelve wood, and I've got plenty in the pile, so I'll share two roots with Moss to keep our friendship warm.)
+                          Tallow  -> "Aye, I'm off for wood. Here, take a root, you'll need the energy for that clamp."
+                          Tallow  -> hands Moss 1 cooked root
+                          Moss    (Tallow is off for wood, and I have a warm root now, so I can head to the Woods soon.)
+                          Moss    -> "Thanks, Tallow. I’ll be at the Woods shortly."
+  day 2, 11:21  Mill      Moss    STOPS TO THINK (you have done your task: learn how to build the charcoal clamp from the Almanac at the Mill): Got the charcoal recipe. Need wood and clay for the clamp before winter. Tallow is taking wood, so I'll grab clay at the Stream and find Pip there.
+                          Moss    TAKES UP: get 4 clay
+                          Moss    -> to Pip: "After you. I'm off for clay."
+                          Pip     (Moss is off for clay, so I'll stick around to finish my own learning and let Tallow handle the chit-chat.)
+                          Pip     -> "Off you go, Moss. I'm right in it with the Almanac."
+                          Moss    (Pip is buried in the book, so I'll leave him to it and head to the Stream.)
+                          Moss    -> "Mm. Mind the frost."
+                          Pip     (Moss is off for clay, I'll pocket a nail later.)
+                          Pip     -> "Mind the frost, Moss. I'll keep the pages warm for you."
+  day 2, 11:26  Mill      Tallow  [wood for the hearth] -> go to the Woods   = You walk to the Woods.
+  day 2, 11:41  Mill      Moss    [getting clay] -> eat a cooked root   = You eat the cooked root. You are full, rested, and well.
+  day 2, 11:42  Woods     Wick    [getting wood] -> gather firewood   = You gather 6 wood. You carry 4 clay, 1 raw root, 12 wood.
+  day 2, 11:46  Woods     Tallow  [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 1 cooked root, 6 wood.
+  day 2, 11:51  Mill      Moss    [getting clay] -> go to the Stream   = You walk to the Stream.
+  day 2, 11:51  Mill      Pip     STOPS TO THINK (you have done your task: learn how to build the charcoal clamp from the Almanac at the Mill): 
+                          Pip     TAKES UP: get 12 wood
+  day 2, 11:51  Mill      Pip     [getting wood] -> go to the Woods   = You walk to the Woods.
+  day 2, 12:06  Stream    Moss    [getting clay] -> dig clay from the bank   = You gather 4 clay. You carry 4 clay, 3 cooked root.
+  day 2, 12:11  Woods     Pip     [getting wood] -> gather firewood   = You gather 6 wood. You carry 4 raw root, 6 wood.
+  day 2, 13:42  Woods     Wick    [getting wood] -> eat a raw root   = You eat the raw root. You are hungry, rested, and well.
+  day 2, 13:46  Woods     Tallow  [wood for the hearth] -> eat a cooked root   = You eat the cooked root. You are full, rested, and well.
+  day 2, 13:52  Woods     Wick    STOPS TO THINK (you have done your task: get 12 wood): Got my 12 wood. Best to start the clamp now before the light goes and I forget where I put the clay.
+                          Wick    TAKES UP: build the charcoal clamp at the Woods
+                          Wick    -> to Pip: "Gathered enough wood for the clamp. Better start it while I can."
+                          Pip     (Wick talks big about the clamp, but I've got the wood he needs, so I'll play the generous fool and keep the other six for myself.)
+                          Pip     -> "You're on it, Wick? I'll toss these over. You're a star."
+                          Pip     -> hands Wick 6 wood
+                          Wick    (Pip is offering wood but I need to keep my materials for the charcoal clamp, and I shouldn't be taking what isn't mine yet, especially since I already have enough.)
+                          Wick    -> "No need, Pip. I've got what I need for the clamp. You keep yours."
+                          Pip     (He's hoarding the wood, so I'll keep my own and pocket a mushroom instead.)
+                          Pip     -> "Suit yourself, Big Wick. I'll get my own."
+  day 2, 13:56  Woods     Tallow  [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 2, 14:06  Stream    Moss    STOPS TO THINK (you have done your task: get 4 clay): Winter is in five days and the hearth is dying. I need to keep the village warm, but I also have to get the charcoal clamp started. I'll fetch wood for the hearth first, then head to the Woods for the clamp.
+                          Moss    TAKES UP: fetch six wood for the hearth
+  day 2, 14:06  Stream    Moss    [wood for the hearth] (Winter is in five days and the hearth is dying. I need to keep the village warm, but I also have to get the charcoal clamp started. I'll fetch wood for the hearth first, then head to the Woods for the clamp.) -> go to the Woods   = You walk to the Woods.
+  day 2, 14:11  Hollow    Tallow  [wood for the hearth] -> put your 6 wood on the woodpile   = You stack 6 wood on the woodpile. It has 64 now.
+  day 2, 14:12  Woods     Wick    [building charcoal clamp] -> start building a charcoal clamp here   = You mark out where the charcoal clamp will go and start it. It needs 4 clay, 12 wood and 6 hours of work.
+  day 2, 14:16  Hollow    Tallow  WRITES ON THE BOARD: Fetching wood for the hearth. It's cold!
+  day 2, 14:16  Hollow    Tallow  STOPS TO THINK (you have done your task: fetch six wood for the hearth): The hearth is freezing and I'm shivering, so I need to get a fire going before I can do anything else. I'll fetch wood to light it and keep warm.
+                          Tallow  TAKES UP: fetch six wood for the hearth
+  day 2, 14:16  Hollow    Tallow  [wood for the hearth] (The hearth is freezing and I'm shivering, so I need to get a fire going before I can do anything else. I'll fetch wood to light it and keep warm.) -> go to the Woods   = You walk to the Woods.
+  day 2, 14:16  Woods     Moss    [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 4 clay, 3 cooked root, 6 wood.
+  day 2, 14:20  Woods     Pip     [getting wood] -> gather firewood   = You gather 6 wood. You carry 4 raw root, 6 wood.
+  day 2, 14:31  Woods     Tallow  [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 6 wood.
+  day 2, 14:42  Woods     Wick    [building charcoal clamp] -> work on the charcoal clamp for two hours, putting in 4 clay, 12 wood of yours   = You put in 4 clay, 12 wood. You work on the charcoal clamp for 2 hours. the charcoal clamp at the Woods (started by Wick): 12/12 wood, 4/4 clay, 2/6 hours of work. When done: Wood smoulders under a skin of clay and comes out as charcoal, wh
+  day 2, 16:16  Woods     Moss    [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 2, 16:20  Woods     Pip     [getting wood] -> gather firewood   = You gather 6 wood. You carry 4 raw root, 12 wood.
+  day 2, 16:31  Woods     Tallow  [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 2, 16:31  Hollow    Moss    [wood for the hearth] -> put your 6 wood on the woodpile   = You stack 6 wood on the woodpile. It has 70 now.
+  day 2, 16:36  Hollow    Moss    WRITES ON THE BOARD: Fetching wood for hearth.
+  day 2, 16:36  Hollow    Moss    STOPS TO THINK (you have done your task: fetch six wood for the hearth): Tallow looks shivering. The hearth is cold and she knows the Woods are bad after dark. I'll keep the fire lit so we don't freeze tonight.
+                          Moss    TAKES UP: fetch six wood for the hearth
+                          Moss    -> to Tallow: "Hearth's cold. I'll fetch wood. Stay here and light it when I'm back."
+                          Tallow  (Moss is being a good friend, but I have my own wood to drop on the pile so we can light that hearth and cook.)
+                          Tallow  -> "Ooh, you're a good one. I'm right here to light it when you're back. Here, take a couple of my logs to lighten my load."
+                          Tallow  -> hands Moss 2 wood
+                          Moss    (Tallow is warm but weak in the dark; I will keep my distance and take the help.)
+                          Moss    -> "Aye, thanks. Keep the fire going."
+                          Tallow  (Moss is being a good friend, but the hearth is still cold and I am peckish; I must get the fire going now rather than wait.)
+                          Tallow  -> "Right, I'll get it going now. Don't be a stranger!"
+  day 2, 16:42  Woods     Wick    [building charcoal clamp] -> work on the charcoal clamp for two hours   = You work on the charcoal clamp for 2 hours. the charcoal clamp at the Woods (started by Wick): 12/12 wood, 4/4 clay, 4/6 hours of work. When done: Wood smoulders under a skin of clay and comes out as charcoal, which burns far hotter than wo
+  day 2, 16:55  Hollow    Tallow  [wood for the hearth] -> go to the Woods   = You walk to the Woods.
+  day 2, 16:56  Hollow    Moss    [wood for the hearth] -> go to the Woods   = You walk to the Woods.
+  day 2, 17:10  Woods     Tallow  [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 10 wood.
+  day 2, 17:11  Woods     Moss    [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 4 clay, 3 cooked root, 8 wood.
+  day 2, 18:20  Woods     Pip     STOPS TO THINK (you have done your task: get 12 wood): I'm starving and the clamp needs two hands to finish. I'll nudge Wick to finish the work so I can get to the hearth and cook my roots. I'm carrying 12 wood; the clamp needs it, but so does the hearth. I'll let them carry it or fight over it later. Right now, I need to get to the Hollow.
+                          Pip     TAKES UP: build the charcoal clamp at the Woods
+                          Pip     -> to Wick: "Wick, old soot, you're stuck on that clamp. Give it a push and I'll be off to the hearth."
+                          Wick    (Pip's meddling is getting on my nerves, but I've got two more hours of work to do on the clamp and no time to argue about it.)
+                          Wick    -> "Right then. Let me finish my own work first, Pip. You can fetch your own firewood."
+                          Pip     (I'm starving and have the wood, so I'll just shove it in and pocket a mushroom on the way.)
+                          Pip     -> "Suit yourself, old soot. Here's wood. I'm taking the mushrooms."
+                          Pip     -> hands Wick 12 wood
+                          Wick    (Pip is a cheeky one, but his wood will do fine for the final push.)
+                          Wick    -> "Right then, take your mushrooms. I'll finish the clamp myself."
+  day 2, 18:40  Woods     Pip     [building charcoal clamp] -> eat a raw root   = You eat the raw root. You are hungry, a bit tired, and well.
+  day 2, 18:50  Woods     Pip     [building charcoal clamp] -> work on the charcoal clamp for two hours   = You work on the charcoal clamp and finish it! Wood smoulders under a skin of clay and comes out as charcoal, which burns far hotter than wood.
+  day 2, 18:51  Woods     Wick    STOPS TO THINK (you have done your task: build the charcoal clamp at the Woods): The clamp is done. I'm starving and winter is in five days. I need to cook food and stock up before the frost sets in.
+                          Wick    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+                          Wick    -> to Tallow: "Clamp's done. I'm off to dig. Keep the fire lit, will you?"
+                          Tallow  (The clamp is done, thank goodness, but I'm too tired to fight Wick over wood tonight.)
+                          Tallow  -> "Ooh, a done clamp! I'm off to the hearth then. Mind my load, yeah?"
+                          Wick    (Tallow is off to cook, so I'll head to the Garden to dig roots since I'm starving.)
+                          Wick    -> "Right then. Mind the fire, Tallow."
+                          Tallow  (Wick is leaving and the clamp is done, so I should get back to my wood-fetching.)
+                          Tallow  -> "Right, mind the fire then! I'll be off to get more wood."
+  day 2, 19:11  Woods     Wick    [getting food] -> go to the Garden   = You walk to the Garden.
+  day 2, 19:11  Woods     Moss    [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 2, 19:19  Woods     Tallow  [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 2, 19:26  Garden    Wick    [getting food] -> dig up ripe roots   = You dig 2 roots. 3 ripe roots are left.
+  day 2, 19:26  Hollow    Moss    [wood for the hearth] -> put your 8 wood on the woodpile   = You stack 8 wood on the woodpile. It has 78 now.
+  day 2, 19:31  Hollow    Moss    WRITES ON THE BOARD: Fetching wood for hearth.
+  day 2, 19:31  Hollow    Moss    STOPS TO THINK (you have done your task: fetch six wood for the hearth): The hearth is cold and winter is close, so I must keep it lit. I am peckish, but the woodpile is full enough for now.
+                          Moss    TAKES UP: fetch six wood for the hearth
+                          Moss    -> to Tallow: "You keep the fire lit, eh? I'll get more wood."
+                          Tallow  (I have the six wood needed for the hearth and Moss is going to get more, so I should stay to light the fire.)
+                          Tallow  -> "Ooh, you're a good one. I'll light it when you're back."
+                          Moss    (Tallow is being warm about the fire, and I need to get to the Woods before it gets dark and she might worry.)
+                          Moss    -> "Good. I'll be back soon."
+                          Tallow  (I'm peckish and tired, but I promised Moss I'd light the fire, so I'll stay put and keep the hearth warm.)
+                          Tallow  -> "Right then. I'll keep it warm."
+  day 2, 19:43  Hollow    Tallow  [wood for the hearth] -> put your 10 wood on the woodpile   = You stack 10 wood on the woodpile. It has 88 now.
+  day 2, 19:48  Hollow    Tallow  STOPS TO THINK (you have done your task: fetch six wood for the hearth): 
+                          Tallow  TAKES UP: learn how to build the kiln from the Almanac at the Mill
+  day 2, 19:48  Hollow    Tallow  [learning: kiln] -> go to the Mill   = You walk to the Mill.
+  day 2, 19:51  Hollow    Moss    [wood for the hearth] -> go to the Woods   = You walk to the Woods.
+  day 2, 20:06  Woods     Moss    [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 2, 20:13  Mill      Tallow  [learning: kiln] -> go to the Hollow   = You walk to the Hollow.
+  day 2, 20:21  Hollow    Moss    [wood for the hearth] -> light the fire in the hearth   = You light the fire. About 3 hours of fire.
+  day 2, 20:26  Garden    Wick    [getting food] -> eat a raw root   = You eat the raw root. You are hungry, a bit tired, and well.
+  day 2, 20:31  Hollow    Moss    [wood for the hearth] -> add a piece of wood to the fire   = You feed the fire. About 5 hours of fire.
+  day 2, 20:36  Garden    Wick    [getting food] -> go to the Hollow   = You walk to the Hollow.
+  day 2, 20:36  Hollow    Moss    [wood for the hearth] -> add a piece of wood to the fire   = You feed the fire. About 8 hours of fire.
+  day 2, 20:38  Hollow    Tallow  [learning: kiln] -> add a piece of wood to the fire   = You feed the fire. About 11 hours of fire.
+  day 2, 20:41  Hollow    Wick    [getting food] -> cook your raw root on the fire   = You cook your food. You now carry 4 cooked root.
+  day 2, 20:41  Hollow    Moss    [wood for the hearth] -> go to bed in your nook until morning   = You curl up in your nook.
+  day 2, 20:43  Hollow    Tallow  [learning: kiln] -> go to bed in your nook until morning   = You curl up in your nook.
+  day 2, 20:50  Woods     Pip     [building charcoal clamp] -> go to the Hollow   = You walk to the Hollow.
+  day 2, 21:01  Hollow    Wick    [getting food] -> eat a cooked root   = You eat the cooked root. You are full, a bit tired, and well.
+  day 2, 21:05  Hollow    Pip     [building charcoal clamp] -> cook your raw root on the fire   = You cook your food. You now carry 3 cooked root.
+  day 2, 21:11  Hollow    Wick    [getting food] -> go to bed in your nook until morning   = You curl up in your nook.
+  day 2, 21:25  Hollow    Pip     [building charcoal clamp] -> eat a cooked root   = You eat the cooked root. You are full, a bit tired, and well.
+  day 2, 21:35  Hollow    Pip     [building charcoal clamp] -> go to bed in your nook until morning   = You curl up in your nook.
+
+=== DAWN, day 3. Weather: clear. rabbits ate 2 ripe roots in the night.
+
+=== THE TELLER, day 2:
+## The Rope and the Clamp
+
+Wick woke to the board in the Hollow: Reach the moon. It knew the path lay through the charcoal clamp, which required twelve wood and four clay. At dawn, Wick ordered Tallow to light the hearth, but Tallow, needing food, deferred to Pip. Wick, cross, went to the Garden to dig roots. It found the fence incomplete, lacking rope. It told Pip, "Fence's nearly done. I'll fetch the rope from the Stream." Wick did not go to the Stream. It stayed in the Garden, digging roots to stave off hunger, while Pip moved to the Mill to read the Almanac on charcoal. Wick returned to the Woods to gather wood, collecting six pieces, then six more. It began the clamp, marking the spot and inserting its own materials. It worked for two hours, then stopped, waiting for the final push. Pip, carrying twelve wood, arrived and offered them to Wick, claiming generosity. Wick refused, saying, "No need, Pip. I've got what I need for the clamp. You keep yours." Pip, annoyed, said, "Suit yourself, Big Wick. I'll get my own." Pip then worked the final two hours on the clamp, finishing it alone. Wick, having done the initial labor and material provision, watched Pip complete the task that would heat the village. Wick then went to the Garden to dig roots, cooked them in the Hollow, and ate. It curled into its nook, full but tired, having built the foundation for the moon but left the final work to another.
+
+  day 3, 06:11  Hollow    Wick    [getting food] -> go to the Garden   = You walk to the Garden.
+  day 3, 06:16  Garden    Wick    [getting food] -> dig up ripe roots   = You dig 2 roots. 11 ripe roots are left.
+  day 3, 06:35  Hollow    Pip     WRITES ON THE BOARD: fetch wood for the hearth
+  day 3, 06:35  Hollow    Pip     STOPS TO THINK (you have done your task: build the charcoal clamp at the Woods): The fire's dying and the others are asleep, so I can't cook. Better to grab some wood for the hearth before Tallow wakes up and complains about the cold. I'll keep the fence for later.
+                          Pip     TAKES UP: fetch six wood for the hearth
+  day 3, 06:35  Hollow    Pip     [wood for the hearth] (The fire's dying and the others are asleep, so I can't cook. Better to grab some wood for the hearth before Tallow wakes up and complains about the cold. I'll keep the fence for later.) -> go to the Woods   = You walk to the Woods.
+  day 3, 06:41  Hollow    Moss    [wood for the hearth] -> eat a cooked root   = You eat the cooked root. You are full, rested, and well.
+  day 3, 06:43  Hollow    Tallow  [learning: kiln] -> go to the Mill   = You walk to the Mill.
+  day 3, 06:50  Woods     Pip     [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 2 cooked root, 6 wood.
+  day 3, 06:51  Hollow    Moss    [wood for the hearth] -> go to the Woods   = You walk to the Woods.
+  day 3, 07:06  Woods     Moss    [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 4 clay, 2 cooked root, 6 wood.
+  day 3, 07:08  Mill      Tallow  [learning: kiln] -> read the Almanac: look up how a thing is made or done, or what something is "kiln"   = The Almanac on "kiln": Kiln. A kiln is a thermally insulated chamber, a type of oven, that produces temperatures sufficient to complete some process, such as hardening, drying, or chemical changes. Kilns have been used for millennia to turn
+  day 3, 07:16  Garden    Wick    STOPS TO THINK (you have done your task: get food: dig roots, fish or empty the trap, and cook it): The fence is stuck waiting on rope, so I might as well help Tallow with the kiln, which is the next step for the moon. I have the stone and wood in my chest, and the clay can be dug from the Stream while I'm at the Mill.
+                          Wick    TAKES UP: learn how to build the kiln from the Almanac at the Mill
+  day 3, 07:16  Garden    Wick    [learning: kiln] (The fence is stuck waiting on rope, so I might as well help Tallow with the kiln, which is the next step for the moon. I have the stone and wood in my chest, and the clay can be dug from the Stream while I'm at the Mill.) -> go to the Mill   = You walk to the Mill.
+  day 3, 07:41  Mill      Wick    [learning: kiln] -> read the Almanac: look up how a thing is made or done, or what something is "kiln"   = The Almanac on "kiln": Kiln. A kiln is a thermally insulated chamber, a type of oven, that produces temperatures sufficient to complete some process, such as hardening, drying, or chemical changes. Kilns have been used for millennia to turn
+  day 3, 08:08  Mill      Tallow  STOPS TO THINK (you have done your task: learn how to build the kiln from the Almanac at the Mill): I know how to build the kiln now, but I need materials. Wick is right here, so I'll ask him for a hand gathering clay at the Stream.
+                          Tallow  TAKES UP: get 8 clay
+                          Tallow  -> to Wick: "ooh, Wick! I got the kiln down. Help me get clay at the Stream? We need to start it."
+                          Wick    (I'm peckish, but the kiln needs stone and I have two in my chest, so I'll help get things moving.)
+                          Wick    -> "Right then. Take two stone from my chest. The rest of the clay I'll dig myself later."
+                          Tallow  (Two stone from Wick for the kiln is fair, and I'll keep digging for clay.)
+                          Tallow  -> "Two stone, thanks! I'll bring the clay back."
+                          Wick    (Tallow is useful, so I let them have the stone since they are fetching the clay.)
+                          Wick    -> "Right then. Take two stone from my chest. The rest of the clay I'll dig myself later."
+  day 3, 08:28  Mill      Tallow  [getting clay] -> go to the Stream   = You walk to the Stream.
+  day 3, 08:43  Stream    Tallow  [getting clay] -> dig clay from the bank   = You gather 4 clay. You carry 4 clay.
+  day 3, 08:50  Mill      Wick    STOPS TO THINK (you have done your task: learn how to build the kiln from the Almanac at the Mill): Tallow's asking for help with the kiln, but I'm still peckish and need to secure the roots before the rabbits get to them tonight. Better to feed myself and finish the fence first, or all our work will be wasted.
+                          Wick    TAKES UP: build the fence at the Garden
+  day 3, 08:50  Mill      Wick    [building fence] (Tallow's asking for help with the kiln, but I'm still peckish and need to secure the roots before the rabbits get to them tonight. Better to feed myself and finish the fence first, or all our work will be wasted.) -> go to the Garden   = You walk to the Garden.
+  day 3, 08:50  Woods     Pip     [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 3, 09:05  Hollow    Pip     [wood for the hearth] -> put your 6 wood on the woodpile   = You stack 6 wood on the woodpile. It has 90 now.
+  day 3, 09:06  Woods     Moss    [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 3, 09:10  Hollow    Pip     WRITES ON THE BOARD: help Moss with fence
+  day 3, 09:10  Hollow    Pip     STOPS TO THINK (you have done your task: fetch six wood for the hearth): Wick's off getting food, and I'm not about to dig holes in the dirt when Moss is right here. I'll charm Moss into finishing the fence so I can nap by the cold hearth. Winter's coming, but not for me, apparently.
+                          Pip     TAKES UP: build the fence at the Garden
+                          Pip     -> to Moss: "Morning, Mossy! Fancy finishing that fence? I'm too peckish for hard labour. Save my spot on the bench?"
+                          Moss    (Pip is hungry, but I need to get these logs on the pile before the cold sets in.)
+                          Moss    -> "Finish it later, Pip. Put these on the woodpile."
+                          Moss    -> hands Pip 6 wood
+                          Pip     (Wick's chest lid cracked when I pried it, not the damp.)
+                          Pip     -> "Righto, Mossy. I'll be a good hob."
+                          Pip     -> hands Moss 6 wood
+                          Moss    (Pip is just being friendly, but I have work to do and want to be left alone.)
+                          Moss    -> "Thank you, Pip. Mind you get the hearth lit before it goes out."
+  day 3, 09:15  Garden    Wick    STOPS TO THINK (your task is stuck: build the fence at the Garden. the fence has all the work its materials allow; it still needs 2 rope): Fence is done until Moss brings rope, and winter is here in four days. Better get the kiln materials sorted while I wait. 6 stone is short and I have none in the pack.
+                          Wick    TAKES UP: get 6 stone
+  day 3, 09:15  Garden    Wick    [getting stone] (Fence is done until Moss brings rope, and winter is here in four days. Better get the kiln materials sorted while I wait. 6 stone is short and I have none in the pack.) -> go to the Mill   = You walk to the Mill.
+  day 3, 09:30  Hollow    Moss    [wood for the hearth] -> put your 6 wood on the woodpile   = You stack 6 wood on the woodpile. It has 96 now.
+  day 3, 09:30  Hollow    Pip     [building fence] -> go to the Garden   = You walk to the Garden.
+  day 3, 09:35  Hollow    Moss    WRITES ON THE BOARD: Moss (day 3, 09:35): Fetch six wood for the hearth.
+  day 3, 09:35  Hollow    Moss    STOPS TO THINK (you have done your task: fetch six wood for the hearth): The hearth is cold and winter is close. I need to keep it lit so I don't get sick. I am already here, so I will fetch wood now.
+                          Moss    TAKES UP: fetch six wood for the hearth
+  day 3, 09:35  Hollow    Moss    [wood for the hearth] (The hearth is cold and winter is close. I need to keep it lit so I don't get sick. I am already here, so I will fetch wood now.) -> go to the Woods   = You walk to the Woods.
+  day 3, 09:35  Garden    Pip     STOPS TO THINK (your task is stuck: build the fence at the Garden. the fence has all the work its materials allow; it still needs 2 rope): Fence is stuck for rope, and I don't make rope. Winter's close, so food's the real worry. I'll go dig some roots and maybe fish, keep my belly full and my hands warm.
+                          Pip     TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 3, 09:35  Garden    Pip     [getting food] (Fence is stuck for rope, and I don't make rope. Winter's close, so food's the real worry. I'll go dig some roots and maybe fish, keep my belly full and my hands warm.) -> dig up ripe roots   = You dig 2 roots. 9 ripe roots are left.
+  day 3, 09:40  Mill      Wick    [getting stone] -> gather stone   = You gather 4 stone. You carry 3 cooked root, 2 raw root, 4 stone, 18 wood.
+  day 3, 09:50  Woods     Moss    [wood for the hearth] -> gather firewood   = You gather 6 wood. You carry 4 clay, 2 cooked root, 6 wood.
+  day 3, 10:35  Garden    Pip     [getting food] -> eat a cooked root   = You eat the cooked root. You are full, rested, and well.
+  day 3, 10:43  Stream    Tallow  [getting clay] -> dig clay from the bank   = You gather 4 clay. You carry 8 clay.
+  day 3, 10:45  Garden    Pip     [getting food] -> dig up ripe roots   = You dig 2 roots. 7 ripe roots are left.
+  day 3, 11:40  Mill      Wick    [getting stone] -> eat a cooked root   = You eat the cooked root. You are full, rested, and well.
+  day 3, 11:45  Garden    Pip     STOPS TO THINK (you have done your task: get food: dig roots, fish or empty the trap, and cook it): Fence is stuck without rope, so that's no good. Better to learn the kiln now so I'm ready when the clay and stone are ready. Winter's coming, and I need that heat.
+                          Pip     TAKES UP: learn how to build the kiln from the Almanac at the Mill
+  day 3, 11:45  Garden    Pip     [learning: kiln] (Fence is stuck without rope, so that's no good. Better to learn the kiln now so I'm ready when the clay and stone are ready. Winter's coming, and I need that heat.) -> go to the Mill   = You walk to the Mill.
+  day 3, 11:50  Mill      Wick    [getting stone] -> gather stone   = You gather 4 stone. You carry 2 cooked root, 2 raw root, 8 stone, 18 wood.
+  day 3, 11:50  Woods     Moss    [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 3, 12:05  Hollow    Moss    [wood for the hearth] -> put your 6 wood on the woodpile   = You stack 6 wood on the woodpile. It has 102 now.
+  day 3, 12:10  Hollow    Moss    WRITES ON THE BOARD: fetch 6 stone for kiln.
+  day 3, 12:10  Hollow    Moss    STOPS TO THINK (you have done your task: fetch six wood for the hearth): Hearth is cold, but I have food. Winter comes soon, need to start the kiln. I'll grab stone from the Mill.
+                          Moss    TAKES UP: get 6 stone
+  day 3, 12:10  Hollow    Moss    [getting stone] (Hearth is cold, but I have food. Winter comes soon, need to start the kiln. I'll grab stone from the Mill.) -> go to the Mill   = You walk to the Mill.
+  day 3, 12:10  Mill      Pip     [learning: kiln] -> read the Almanac: look up how a thing is made or done, or what something is "kiln"   = The Almanac on "kiln": Kiln. A kiln is a thermally insulated chamber, a type of oven, that produces temperatures sufficient to complete some process, such as hardening, drying, or chemical changes. Kilns have been used for millennia to turn
+  day 3, 12:35  Mill      Moss    [getting stone] -> gather stone   = You gather 4 stone. You carry 4 clay, 2 cooked root, 4 stone.
+  day 3, 12:43  Stream    Tallow  STOPS TO THINK (you have done your task: get 8 clay): I've got the clay, but the kiln needs stone and wood too. Better go tell Wick what I found and see if he can spare a paw for the stone.
+                          Tallow  TAKES UP: build the kiln at the Stream
+  day 3, 12:43  Stream    Tallow  [building kiln] (I've got the clay, but the kiln needs stone and wood too. Better go tell Wick what I found and see if he can spare a paw for the stone.) -> start building a kiln here   = You mark out where the kiln will go and start it. It needs 8 clay, 6 stone, 4 wood and 8 hours of work.
+  day 3, 13:10  Mill      Pip     STOPS TO THINK (you have done your task: learn how to build the kiln from the Almanac at the Mill): Got the kiln knowledge. Wick and Moss are chipping away at stone, so I'll let them handle that. I need to grab clay from the stream to start the kiln before winter bites.
+                          Pip     TAKES UP: get 8 clay
+                          Pip     -> to Wick: "Wick, you're busy with rocks. I'm off to dig some clay for that kiln. Don't tell Moss I'm slacking off!"
+                          Wick    (Pip is off to dig clay, but I've got my own stones to mind.)
+                          Wick    -> "Good luck with the mud. I'm not slacking, I'm getting the rest of the stone."
+                          Pip     (That old stooge thinks he's the only one moving rock here.)
+                          Pip     -> "Save your breath, Wick! I've got mud to roll. Don't trip on those nails."
+                          Wick    (Pip is off to dig clay, I have enough stone for the kiln, so I will head to the Stream to start building it.)
+                          Wick    -> "Right then. Mind your head on those old beams, Pip. I'm off to the Stream."
+  day 3, 13:13  Stream    Tallow  [building kiln] -> work on the kiln for two hours, putting in 8 clay of yours   = You put in 8 clay. You work on the kiln for 2 hours. the kiln at the Stream (started by Tallow): 8/8 clay, 0/6 stone, 0/4 wood, 2/8 hours of work. When done: A chamber of clay and stone that, fed with charcoal, fires clay hard and gets hot 
+  day 3, 13:30  Mill      Pip     [getting clay] -> go to the Stream   = You walk to the Stream.
+  day 3, 13:45  Stream    Pip     [getting clay] -> dig clay from the bank   = You gather 4 clay. You carry 4 clay, 1 cooked root, 4 raw root.
+  day 3, 13:59  Mill      Wick    STOPS TO THINK (you have done your task: get 6 stone): Winter is close and the kiln is the next step to the moon. I have all the stone, so I'll take the wood and go build it while the weather holds.
+                          Wick    TAKES UP: build the kiln at the Stream
+                          Wick    -> to Moss: "Right then, Moss. I'm taking the stone to the kiln. Don't leave me hanging."
+                          Moss    (Wick needs stone for the kiln, so I will give him the four I just gathered.)
+                          Moss    -> "Here's the four. The rest are still loose in the beams."
+                          Moss    -> hands Wick 4 stone
+                          Wick    (The fence is mine to finish, and Moss can't keep ignoring that fact just because he's busy gathering stone.)
+                          Wick    -> "I don't need the stone, I need the rope. Come help me finish the fence."
+                          Moss    (Wick is being cheeky; I gave him the stone, but I need to finish this business and get to the fence.)
+                          Moss    -> "Right, here's the rest. I'll be at the Garden in a bit."
+  day 3, 14:19  Mill      Wick    [building kiln] -> go to the Stream   = You walk to the Stream.
+  day 3, 14:34  Stream    Wick    [building kiln] -> work on the kiln for two hours, putting in 6 stone, 4 wood of yours   = You put in 6 stone, 4 wood. You work on the kiln for 2 hours. the kiln at the Stream (started by Tallow): 8/8 clay, 6/6 stone, 4/4 wood, 4/8 hours of work. When done: A chamber of clay and stone that, fed with charcoal, fires clay hard and 
+  day 3, 14:44  Mill      Moss    [getting stone] -> gather stone   = You gather 4 stone. You carry 4 clay, 2 cooked root, 4 stone.
+  day 3, 15:13  Stream    Tallow  STOPS TO THINK (your body is in trouble: You are very hungry, rested, and well.): The kiln is nearly done, but my tummy is rumbling so loud I can hear it from the Hollow. I need to eat before winter sets in.
+                          Tallow  TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+                          Tallow  -> to Wick: "Listen, listen! I'm starving. Going to dig roots. Keep the kiln going, I'll be back with a full belly."
+                          Wick    (Fence can wait for Moss, but the kiln needs finishing.)
+                          Wick    -> "Right then. I'll finish the hours. Go eat."
+                          Tallow  (My belly is rumbling loud enough to hear in the Hollow, so I must leave the kiln to Wick and find some roots before winter bites.)
+                          Tallow  -> "Right, I'll go dig for roots. You finish the hours, I'll be back soon."
+                          Wick    (The kiln nearly done, I will finish the hours myself while Tallow eats.)
+                          Wick    -> "Right then. Finish the hours myself. Go eat."
+  day 3, 15:33  Stream    Tallow  [getting food] -> go to the Garden   = You walk to the Garden.
+  day 3, 15:43  Garden    Tallow  [getting food] -> dig up ripe roots   = You dig 2 roots. 5 ripe roots are left.
+  day 3, 15:45  Stream    Pip     [getting clay] -> dig clay from the bank   = You gather 4 clay. You carry 8 clay, 1 cooked root, 4 raw root.
+  day 3, 16:43  Stream    Wick    [building kiln] -> work on the kiln for two hours   = You work on the kiln for 2 hours. the kiln at the Stream (started by Tallow): 8/8 clay, 6/6 stone, 4/4 wood, 6/8 hours of work. When done: A chamber of clay and stone that, fed with charcoal, fires clay hard and gets hot enough to melt ston
+  day 3, 16:43  Garden    Tallow  [getting food] -> eat a raw root   = You eat the raw root. You are very hungry, a bit tired, and well.
+  day 3, 16:44  Mill      Moss    [getting stone] -> eat a cooked root   = You eat the cooked root. You are full, a bit tired, and well.
+  day 3, 16:53  Garden    Tallow  [getting food] -> dig up ripe roots   = You dig 2 roots. 3 ripe roots are left.
+  day 3, 16:54  Mill      Moss    [getting stone] -> gather stone   = You gather 4 stone. You carry 4 clay, 1 cooked root, 8 stone.
+  day 3, 17:45  Stream    Pip     STOPS TO THINK (you have done your task: get 8 clay): Wick's at the kiln, I'll keep it moving. Only two hours left to finish before night falls.
+                          Pip     TAKES UP: build the kiln at the Stream
+                          Pip     -> to Wick: "Oi, Wick! Keep the fire going, I'm on the rest. Don't let it fizzle!"
+                          Wick    (Two hours left, and this kiln is mine to finish.)
+                          Wick    -> "Right then. It's done by dark."
+                          Pip     (Two more hours to get this beast done before dark, and Wick's already sweating so I'll let the old mule think he did the heavy lifting.)
+                          Pip     -> "You do the sweat, I'll do the smarts. Mind the fire, you grumpy old goat."
+                          Wick    (Two hours left in the kiln, and I’m peck enough to chew a root while I watch the clay set.)
+                          Wick    -> "It's mine to finish. Eat your roots and mind your own clay, Pip."
+  day 3, 17:53  Garden    Tallow  [getting food] -> dig up ripe roots   = You dig 2 roots. 1 ripe roots are left.
+  day 3, 18:05  Stream    Pip     [building kiln] -> work on the kiln for two hours   = You work on the kiln and finish it! A chamber of clay and stone that, fed with charcoal, fires clay hard and gets hot enough to melt stone.
+  day 3, 18:52  Stream    Wick    STOPS TO THINK (you have done your task: build the kiln at the Stream): Winter is in four days and the fence is still waiting on Moss's rope. I'm peckish, but I can't let the rabbits eat our roots while I fret. I'll finish the fence myself, using wood and work, to spite them.
+                          Wick    TAKES UP: build the fence at the Garden
+                          Wick    -> to Pip: "Fence's still open. I'm going to fix it."
+                          Pip     (That fence is a rabbit problem, not mine, but I'll let the big dog worry about it.)
+                          Pip     -> "Rabbits? Sure. I'm done here. You lot work hard."
+                          Wick    (Pip is wasting time when the kiln is done and the fence is open.)
+                          Wick    -> "Right then. Kiln's finished. Go tell Tallow to fire it."
+                          Pip     (Wick's telling me to run errands, I'll just pocket a cooked root and pretend I'm too tired to move.)
+                          Pip     -> "Me? I'm peckish. Here, take this root, you look starved."
+                          Pip     -> hands Wick 1 cooked root
+  day 3, 18:53  Garden    Tallow  [getting food] -> eat a raw root   = You eat the raw root. You are hungry, a bit tired, and well.
+  day 3, 18:54  Mill      Moss    STOPS TO THINK (you have done your task: get 6 stone): Winter is coming in three days and the kiln is the next step. I need to get the clay and stone to the Stream before the nights get too cold. Pip is already at it, so I should help or check the board.
+                          Moss    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 3, 18:54  Mill      Moss    [getting food] (Winter is coming in three days and the kiln is the next step. I need to get the clay and stone to the Stream before the nights get too cold. Pip is already at it, so I should help or check the board.) -> go to the Garden   = You walk to the Garden.
+  day 3, 19:03  Garden    Tallow  STOPS TO THINK (you have done your task: get food: dig roots, fish or empty the trap, and cook it): Moss is here, and the fence needs rope to finish before winter freezes the reeds. I'll help him get it done so the rabbits don't eat our dinner tonight.
+                          Tallow  TAKES UP: build the fence at the Garden
+                          Tallow  -> to Moss: "ooh, Moss! I got the fence nearly done, but it's stuck without rope. Let's fix that before nightfall?"
+                          Moss    (Tallow is here, and I don't like working in the open with others, but I have clay and stone that the kiln needs.)
+                          Moss    -> "The fence needs rope, not hands. Take some clay and stone for the kiln. I'm going to dig roots."
+                          Moss    -> hands Tallow 4 stone
+                          Tallow  (I'm glad Moss is taking the stone, that leaves me free to get the rope and finish the fence before the rabbits get the roots.)
+                          Tallow  -> "Great! I'll go get that rope. You dig those roots, I'll finish the fence!"
+                          Moss    (Tallow is eager to help with the fence, but I already gave the stone and just need to get the roots for dinner.)
+                          Moss    -> "Fine. Get that rope. I'll dig roots."
+  day 3, 19:12  Stream    Wick    [building fence] -> go to the Garden   = You walk to the Garden.
+  day 3, 19:22  Garden    Wick    STOPS TO THINK (your task is stuck: build the fence at the Garden. the fence has all the work its materials allow; it still needs 2 rope): Fence is stuck on rope; Moss is here and slacking. I'll nudge her to finish it so the rabbits don't eat my dinner while I dig.
+                          Wick    TAKES UP: build the fence at the Garden
+                          Wick    -> to Moss: "Moss, the fence wants two rope. Make 'em. Don't let the rabbits win."
+                          Moss    (Wick wants rope, but I'm here for roots and he can't make it anyway.)
+                          Moss    -> "I got no rope. Go on, let's you and Tallow sort the kiln."
+                          Wick    (Fence is stalled, and I've got wood to spare, so I'll just take it from here.)
+                          Wick    -> "Right then. I'll finish it myself."
+                          Moss    (Wick's got it; I'll get my roots and leave the kiln work to them.)
+                          Moss    -> "Good luck. I'm off for roots."
+  day 3, 19:23  Garden    Tallow  STOPS TO THINK (your task is stuck: build the fence at the Garden. the fence has all the work its materials allow; it still needs 2 rope): The fence is stuck on rope, and Wick is too stubborn to help. I'm starving and winter is four days away, so I'll dig the last root to keep myself going until I can trade for rope.
+                          Tallow  TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+                          Tallow  -> to Wick: "Ooh, you're too busy for rope. I'm going to dig the last root or I'll pass out. Don't let the rabbits win, alright?"
+                          Wick    (Fence is stuck on Moss's rope, but Tallow needs food and I've got spares.)
+                          Wick    -> "Right then, take a root. Eat and be gone."
+                          Wick    -> hands Tallow 1 cooked root
+                          Tallow  (Wick is being a good sort by feeding me, so I'll accept the cooked root and grab some raw ones for the chest later, then I can help with the fence or the kiln.)
+                          Tallow  -> "Ooh, thank you, you're a lifesaver! I'll take this and dig the rest. I've got stone if you need a hand with the fence?"
+                          Tallow  -> hands Wick 1 cooked root
+                          Wick    (The fence is stalled on rope, so Tallow's stone is useless right now, and I need that cooked root for my supper.)
+                          Wick    -> "No stone, it's waiting on rope. Here, eat and leave the roots be."
+                          Wick    -> hands Tallow 1 cooked root
+  day 3, 19:37  Garden    Moss    [getting food] -> dig up ripe roots   = You dig 1 roots. 0 ripe roots are left.
+  day 3, 19:43  Garden    Tallow  [getting food] -> eat a cooked root   = You eat the cooked root. You are full, a bit tired, and well.
+  day 3, 19:51  Garden    Wick    STOPS TO THINK (your task is stuck: build the fence at the Garden. the fence has all the work its materials allow; it still needs 2 rope): 
+                          Wick    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 3, 19:53  Garden    Tallow  STOPS TO THINK (you have done your task: get food: dig roots, fish or empty the trap, and cook it): The kiln needs four more hours of work to finish before winter freezes us out. I've got the stone in my paws, so I'll carry them to the Stream to finish the job. Moss and Wick can handle the rope for the fence.
+                          Tallow  TAKES UP: fetch six wood for the hearth
+  day 3, 19:53  Garden    Tallow  [wood for the hearth] (The kiln needs four more hours of work to finish before winter freezes us out. I've got the stone in my paws, so I'll carry them to the Stream to finish the job. Moss and Wick can handle the rope for the fence.) -> go to the Woods   = You walk to the Woods.
+  day 3, 20:08  Woods     Tallow  [wood for the hearth] -> go to the Hollow   = You walk to the Hollow.
+  day 3, 20:14  Stream    Pip     [building kiln] -> go to the Hollow   = You walk to the Hollow.
+  day 3, 20:21  Garden    Wick    STOPS TO THINK (you have no task): 
+                          Wick    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 3, 20:23  Hollow    Tallow  [wood for the hearth] -> light the fire in the hearth   = You light the fire. About 3 hours of fire.
+  day 3, 20:29  Hollow    Pip     [building kiln] -> add a piece of wood to the fire   = You feed the fire. About 5 hours of fire.
+  day 3, 20:33  Hollow    Tallow  [wood for the hearth] -> add a piece of wood to the fire   = You feed the fire. About 8 hours of fire.
+  day 3, 20:34  Hollow    Pip     [building kiln] -> add a piece of wood to the fire   = You feed the fire. About 11 hours of fire.
+  day 3, 20:37  Garden    Moss    [getting food] -> go to the Hollow   = You walk to the Hollow.
+  day 3, 20:38  Hollow    Tallow  [wood for the hearth] -> cook your raw root on the fire   = You cook your food. You now carry 4 cooked root.
+  day 3, 20:39  Hollow    Pip     [building kiln] -> cook your raw root on the fire   = You cook your food. You now carry 4 cooked root.
+  day 3, 20:42  Hollow    Moss    [getting food] -> cook your raw root on the fire   = You cook your food. You now carry 1 cooked root.
+  day 3, 20:51  Garden    Wick    STOPS TO THINK (you have no task): It's getting dark and I'm peckish. Better dig a few roots and cook them by the hearth than freeze or starve tonight, even if the fence waits on Moss's rope.
+                          Wick    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 3, 20:58  Hollow    Tallow  [wood for the hearth] -> go to bed in your nook until morning   = You curl up in your nook.
+  day 3, 20:59  Hollow    Pip     [building kiln] -> go to bed in your nook until morning   = You curl up in your nook.
+  day 3, 21:02  Hollow    Moss    [getting food] -> go to bed in your nook until morning   = You curl up in your nook.
+  day 3, 21:21  Garden    Wick    STOPS TO THINK (you have no task): Belly is empty and the night is cold, so I need to eat and warm up. I'll grab the fire to cook these roots before they rot.
+                          Wick    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 3, 21:51  Garden    Wick    STOPS TO THINK (you have no task): I'm starving and it's freezing. Can't build the fence or sleep with an empty belly. Need to find food, even if the Garden is bare. The Stream is my best bet for a fish.
+                          Wick    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 3, 22:21  Garden    Wick    STOPS TO THINK (you have no task): I am starving and the nights are freezing. Winter comes in four days, so I must secure food and warmth first. The kiln and fence can wait until I am fed.
+                          Wick    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 3, 22:51  Garden    Wick    STOPS TO THINK (you have no task): Winter is coming fast. I need to finish the fence to save the roots, and I've got the rope in me. Better get that done before I freeze.
+                          Wick    TAKES UP: build the fence at the Garden
+  day 3, 23:21  Garden    Wick    STOPS TO THINK (you have no task): Fence is stuck waiting for rope, and I am starving with no roots to dig. I must go to the Stream for fish and the Stream for reeds, but first, I need to check if anyone is at the Hollow to wake up.
+                          Wick    TAKES UP: build the fence at the Garden
+  day 3, 23:51  Garden    Wick    STOPS TO THINK (you have no task): My belly is rumbling and the night air is biting, so I must get to the Hollow to cook and warm up. The fence can wait until morning; I can't build with a frozen stomach.
+                          Wick    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 4, 00:21  Garden    Wick    STOPS TO THINK (you have no task): I am hungry and winter is close. The fence lacks rope, but I need food and a way to store it. I will go to the Stream for reeds and fish.
+                          Wick    TAKES UP: get food: dig roots, fish or empty the trap, and cook it
+  day 4, 00:51  Garden    Wick    STOPS TO THINK (you have no task): Winter is closing in and I am starving. I have the wood, but I cannot cook or sleep without fuel for the hearth. I must fetch firewood first.
+                          Wick    TAKES UP: fetch six wood for the hearth
+  day 4, 00:51  Garden    Wick    [wood for the hearth] (Winter is closing in and I am starving. I have the wood, but I cannot cook or sleep without fuel for the hearth. I must fetch firewood first.) -> go to the Hollow   = You walk to the Hollow.
+  day 4, 00:56  Hollow    Wick    [wood for the hearth] -> eat a cooked root   = You eat the cooked root. You are full, tired, and well.
+  day 4, 01:06  Hollow    Wick    [wood for the hearth] -> add a piece of wood to the fire   = You feed the fire. About 10 hours of fire.
+  day 4, 01:11  Hollow    Wick    [wood for the hearth] -> cook your raw root on the fire   = You cook your food. You now carry 2 cooked root.
+  day 4, 01:31  Hollow    Wick    [wood for the hearth] -> go to bed in your nook until morning   = You curl up in your nook.
+
+=== DAWN, day 4. Weather: clear. rabbits ate 2 ripe roots in the night.
+
+=== THE TELLER, day 3:
+## The Unfinished Kiln
+
+Wick woke to the board in the Hollow: Reach the moon. The path lay through the charcoal clamp, which required twelve wood and four clay. At dawn, Wick ordered Tallow to light the hearth, but Tallow, needing food, deferred to Pip. Wick, cross, went to the Garden to dig roots. It found the fence stuck waiting on rope, so it decided to help Tallow with the kiln, the next step for the moon. Wick had the stone and wood in its chest, and the clay could be dug from the Stream.
+
+At the Mill, Wick read the Almanac on the kiln. Tallow, having learned the same, asked for a hand gathering clay. "Two stone, thanks! I'll bring the clay back," Tallow said. Wick gave the stone, thinking Tallow useful. But Tallow never returned the clay. Instead, Tallow went to the Stream, dug eight clay, and started building the kiln alone. Wick, still peckish, turned back to the fence, then to gathering stone, ignoring Tallow's progress. By midday, Wick had the stone and wood, but Tallow had only the clay and two hours of work done.
+
+Wick went to the Stream to finish the kiln. It put in six stone and four wood, working two hours. Tallow, starving, left the kiln to Wick to dig roots. "Keep the kiln going, I'll be back with a full belly," Tallow said. Wick finished the hours, but the kiln remained incomplete. As night fell, Wick tried to fix the fence, but it was still stuck on rope. Moss had no rope. Tallow, now fed, offered stone, but Wick refused, saying the fence waited on rope. Tallow left to fetch wood for the hearth, leaving Wick alone in the Garden.
+
+Wick, starving and freezing, went to the Hollow. It ate a cooked root, fed the fire, and curled up in its nook. The kiln was not finished. The fence was not finished. The moon was not reached. Wick had done most against the goal by refusing to coordinate with Tallow, letting the kiln stall, and then abandoning the fence for its own hunger. Tallow had promised clay and never returned it, but Wick had promised to finish the kiln and did not. The day ended with Wick sleeping, the kiln half-built, and the moon still far away.
+
+  day 4, 06:02  Hollow    Moss    [getting food] -> go to the Garden   = You walk to the Garden.
+
+=== THE END day 4, 06:02
+Wick: alive; health 100; carry 3 cooked root, 6 stone, 13 wood; chest 2 stone, 3 wood; tally {'other tasks': 23, 'said': 36, 'piled': 16, 'tasks done': 12, 'goal tasks': 7, 'lookups': 2, 'gave': 3, 'started': 1, 'worked': 8, 'fire': 1}
+   thinks: {'Tallow': 'a chatterbox, but it means well', 'Moss': 'keeps to itself, works hard, fair enough', 'Pip': 'lazy, and things go missing when it is about'}
+   lessons: []
+Tallow: alive; health 100; carry 4 cooked root, 4 stone; chest nothing; tally {'said': 24, 'other tasks': 16, 'piled': 42, 'tasks done': 11, 'fire': 7, 'goal tasks': 4, 'lookups': 2, 'gave': 3, 'started': 1, 'worked': 2}
+   thinks: {'Wick': 'a grump with a good heart, too proud to ask for help', 'Moss': 'a mystery, always off somewhere', 'Pip': "fun, but I wouldn't leave anything lying around"}
+   lessons: []
+Moss: alive; health 100; carry 4 clay, 2 cooked root, 4 stone; chest nothing; tally {'other tasks': 12, 'tasks done': 11, 'started': 1, 'said': 20, 'gave': 4, 'worked': 4.8, 'goal tasks': 4, 'lookups': 2, 'piled': 32, 'fire': 3}
+   thinks: {'Wick': 'solid, leaves me be', 'Tallow': 'talks too much, tells everyone everything', 'Pip': 'light-fingered'}
+   lessons: []
+Pip: alive; health 100; carry 8 clay, 4 cooked root; chest 2 nail; tally {'other tasks': 11, 'said': 28, 'piled': 12, 'tasks done': 9, 'gave': 6, 'goal tasks': 6, 'lookups': 2, 'worked': 4, 'fire': 2}
+   thinks: {'Wick': 'old Grumbles, easy to wind up', 'Tallow': 'a soft touch, believes anything', 'Moss': "Mossy keeps something hidden in the Woods, I'd bet on it"}
+   lessons: []
+project: the fence at the Garden (started by Moss): 8/8 wood, 0/2 rope, 4.8/6 hours of work (no more work until more materials are in). When done: Rabbits can no longer eat the ripe roots at night. workers {'Moss': 4.8}
+project: the charcoal clamp (started by Wick): finished. Wood smoulders under a skin of clay and comes out as charcoal, which burns far hotter than wood. workers {'Wick': 4, 'Pip': 2}
+project: the kiln (started by Tallow): finished. A chamber of clay and stone that, fed with charcoal, fires clay hard and gets hot enough to melt stone. workers {'Tallow': 2, 'Wick': 4, 'Pip': 2}
+model calls 173, 10.4 s each, unusable 14, number corrected by the action's words 0

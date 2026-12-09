@@ -92,14 +92,16 @@ def names(ev):
     return {n for e in ev[-1:] for n in e.get("hobs", {})} | {e.get("hob") for e in ev if e.get("hob")}
 
 
-def tell(run, day, model=MODEL, follow=None, lead=""):
-    """`lead`: what to steer by, put before the teller's brief (the quest's goal)."""
+def tell(run, day, model=MODEL, follow=None, lead="", keep=()):
+    """`lead`: what to steer by, put before the teller's brief (the quest's goal). `keep`: words whose lines are
+    kept even when they are not about the hob followed (the goal's own steps)."""
     text = day_text(run, day)
     who, other, turns = thread(run, text, follow)
     if who:
-        keep = [x for x in (who, other) if x]
+        names_ = [x for x in (who, other) if x]
         text = "\n".join(line for line in text.splitlines()
-                         if any(n in line for n in keep) or line.startswith("=== DAWN"))
+                         if any(n in line for n in names_) or line.startswith("=== DAWN")
+                         or any(w in line for w in keep))
         p = TELL.format(who=who, upper=who.upper(), also=f", and its quarrel with {other}," if other else "",
                         turns="\n".join(f"- {m[1]}: {m[4]}" for m in turns) or "- none")
     else:                                        # no events to steer by: the whole day

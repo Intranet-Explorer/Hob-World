@@ -154,7 +154,7 @@ def menu(v, h):
                     out.append(dict(kind="get", what=m, n=min(n - h.hands[m], 12), goal=False))
     if h.place == "Hollow" and (h.health < 60 or h.sick):
         out.append(dict(kind="rest", goal=False))
-    seen, uniq = set(), []
+    seen, uniq = {k for k, t in getattr(h, "stuck", {}).items() if v.t - t < 180}, []
     for t in out:
         key = (t["kind"], t.get("what"))
         if key not in seen:
@@ -288,7 +288,8 @@ def recent(h):
 
 def book(h):
     return ("Your notebook. Only you read it, and it is all you will remember of earlier days: what you do not write "
-            "here, you will have forgotten by tomorrow.\n<<<\n" + (h.notebook or "(empty)") + "\n>>>")
+            "here, you will have forgotten by tomorrow. Keep in it what you have learned, what you are working on, and "
+            "what you have promised and been promised.\n<<<\n" + (h.notebook or "(empty)") + "\n>>>")
 
 
 def quest_mind(h, v):
@@ -362,7 +363,8 @@ class Quest(Run):
         """The teller's short episode of a day, following the goal and the hob that did most toward it or against it."""
         try:
             who_, lead = goal_thread(self.out, day, self.v.board["goal"])
-            story = teller.tell(str(self.out), day, self.model, follow=who_, lead=lead)
+            story = teller.tell(str(self.out), day, self.model, follow=who_, lead=lead,
+                                keep=["and finish it", "mark out where", "WRITES ON THE BOARD", "GIVEN A WANT"])
         except Exception as e:                      # a story that fails does not stop the village
             story = f"(the teller could not tell day {day}: {e})\n"
         (self.out / "told").mkdir(exist_ok=True)
@@ -396,13 +398,14 @@ class Quest(Run):
         self.flush_feed()
         why = ("your want has changed" if h.want_changed else
                "something of yours has been taken" if robbed else
-               "your body is in trouble: " + h.feel() if trouble(h) and v.t - h.trouble_at >= 120 else
-               "you have no task" if not h.task else None)
+               "your body is in trouble: " + h.feel() if trouble(h) and v.t - h.trouble_at >= 120 else None)
         if why:
             return self.decide(h, opts, why)
         o = upkeep(v, h, opts)
         if o:
             return self.act(h, o, "")
+        if not h.task:
+            return self.decide(h, opts, "you have no task")
         s = step(v, h, opts)
         if isinstance(s, list):
             s, words = s
@@ -415,6 +418,7 @@ class Quest(Run):
                 h.remember(v.t, f"You finished your task: {task_name(was)}.")
                 return self.decide(h, opts, f"you have done your task: {task_name(was)}")
             h.remember(v.t, f"Your task stuck: {task_name(was)}. {(s or '')[len('blocked: '):]}")
+            h.stuck[(was["kind"], was.get("what"))] = v.t
             return self.decide(h, opts, f"your task is stuck: {task_name(was)}. {(s or 'blocked: ')[len('blocked: '):]}")
         self.act(h, s, words)
 
@@ -436,6 +440,7 @@ class Quest(Run):
                 and not victim.asleep and victim.place == h.place:
             self.confront(victim, h, result.replace("You ", f"{h.name} ", 1).split(". ")[0])
         self.event(type="act", hob=h.name, place=place, thought=thought, act=shown, kind=o[1], auto=not thought,
+                   goal=bool(h.task and h.task.get("goal")),
                    words=words if o[1] == "lookup" else "", result=result)
 
     def decide(self, h, opts, why):
@@ -463,15 +468,16 @@ class Quest(Run):
                              + ', "words": what you say to them, or "", "board": '
                              + ('a line you write on the board here in the Hollow, or "" to write nothing'
                                 if h.place == "Hollow" else '"" (the board is in the Hollow)')
-                             + ', "notebook": your notebook as it should stand from now on, in full, or "" to leave it '
-                               'as it is}.'])
+                             + ', "notebook": your notebook as it should stand from now on, in full (it replaces what is '
+                               'there: keep what still matters; a list of what you just did is not worth keeping), or "" '
+                               'to leave it as it is}.'])
         d = self.ask(h, p, DECIDE, "decide") or {}
         h.last_call = v.t
         book_ = str(d.get("notebook", "")).strip()
         if book_ and book_ != h.notebook:
             h.notebook = book_[:NOTEBOOK_MAX]
             self.event(type="notebook", hob=h.name, place=h.place, text=h.notebook)
-        line = re.sub(rf"^{h.name}\s*:\s*", "", " ".join(str(d.get("board", "")).split()))[:200]   # it signs it already
+        line = re.sub(rf"^{h.name}\s*(\([^)]*\))?\s*:\s*", "", " ".join(str(d.get("board", "")).split()))[:200]  # signed already
         if line and h.place == "Hollow":
             v.board["lines"].append((v.t, h.name, line))
             self.say(f"{clock(v.t):>14}  {h.place:<8}  {h.name:<6}  WRITES ON THE BOARD: {line}")
@@ -499,12 +505,13 @@ class Quest(Run):
             return self.act(h, s, w, thought)
         h.busy_until = v.t + 30                     # done already or stuck at once: think again in a while
         h.remember(v.t, f"You meant to {task_name(h.task)}, but " + (s or "could not"))
+        h.stuck[(h.task["kind"], h.task.get("what"))] = v.t
         h.task = None
 
 
 def enlist(h):
     for k, x in dict(quest=True, task=None, notebook="", seen_hobs={}, seen_things={}, board_seen=None, last_call=-1,
-                     want_changed=False, trouble_at=-999).items():
+                     want_changed=False, trouble_at=-999, stuck={}).items():
         if not hasattr(h, k):
             setattr(h, k, x)
 
@@ -519,12 +526,12 @@ def goal_thread(out, day, goal):
             continue
         if e["type"] == "act" and e["kind"] in ("work", "start") and any(n in e["act"] for n in BUILDABLE):
             toward[e["hob"]] += 3
-        elif e["type"] == "act" and e["kind"] in ("gather", "lookup", "fetch") and e.get("auto"):
+        elif e["type"] == "act" and e.get("goal"):
             toward[e["hob"]] += 1
         elif e["type"] == "act" and e["kind"] in ("steal", "raid", "hit"):
             against[e["hob"]] += 4
-        elif e["type"] == "task" and not e.get("goal"):
-            against[e["hob"]] += 1
+        elif e["type"] == "task" and not e.get("goal") and e["text"].startswith("build"):
+            against[e["hob"]] += 2
     best = toward.most_common(1)[0] if toward else (None, 0)
     worst = against.most_common(1)[0] if against else (None, 0)
     if worst[1] > best[1]:
