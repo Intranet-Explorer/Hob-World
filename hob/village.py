@@ -409,6 +409,7 @@ class Village:
                         del store[k]
             if rotted:
                 h.remember(self.t, f"Overnight your {things(rotted)} went bad and you threw it out.")
+                h.chest_seen -= rotted                    # gone bad, not stolen
             if h.chilled_night > 5 * 60:
                 cold = self.weather_night == "cold"
                 self.hurt(h, 20 if cold else 8, "the cold")
@@ -719,6 +720,7 @@ class Village:
                 del h.chest[k]
                 h.hands[new] += n
                 done[new] += n
+            h.chest_seen = +h.chest                   # it took them out itself: nothing was stolen
             self.see(h, f"{kind} food on the fire")
             return f"You {kind} your food. You now carry {things(done)}."
         if kind == "store":
